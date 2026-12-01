@@ -314,3 +314,5 @@ no-br,[data-btnp],[data-total],[data-ctaline]{white-space:nowrap}
   .dec .u-coach .u-ph{top:auto!important;bottom:-2.4em!important}
   .dec .u-coach .u-card{display:none!important}
 }
+/* Winnow round 6: /join/'s January screens on phones, words 11 px and up (its weeks use .wr-s) */
+@media (max-width:760px){.wr-s .u{overflow:hidden}.wr-s .u-sc{font-size:11.5px!important}}

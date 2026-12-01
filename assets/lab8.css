@@ -513,7 +513,7 @@ html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
 .v6 .fr .u-coach .u-thread{padding-left:8px;padding-right:8px}
 .v6 .fr .u-coach .u-stat{padding-left:14px;padding-right:14px}
 /* the hours calendar on phones: events grow to their text */
-@media (max-width:760px){.v6 .cv-e{height:auto!important;min-height:0}.v6 .cv-e b,.v6 .cv-e small{white-space:normal}}
+@media (max-width:760px){.v6 .cv-e b,.v6 .cv-e small{white-space:normal}}   /* blocks keep their own heights (Winnow 6) */
 
 /* =====================================================================================================================
    Cycle 4 (Sean, Dec 2): the header's timer, scarier and its own (the old one broke between 900 and 1100 px)
@@ -1728,3 +1728,33 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 /* 19 the band pictures feathered into the page */
 .ib-pic img{border-radius:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .ev-stamp{white-space:normal!important;max-width:100%;box-sizing:border-box;line-height:1.35}
+
+/* ===== Winnow round 6 (Dec 2) ===== */
+/* A the Day 1 coach phone: the thread fits above the composer, the note beside the phone, never over it */
+.v6 .dec .u-coach .u-scr{display:flex;flex-direction:column}
+.v6 .dec .u-coach .u-thread{flex:1 1 0;min-height:0!important;overflow:hidden;justify-content:flex-end;margin-bottom:4.9em}
+@media (min-width:1101px){.v6 .dec .u-coach .u-card{left:26.5em!important}}
+@media (min-width:761px) and (max-width:1100px){.v6 .dec .u-coach .u-card{display:none!important}}
+/* B the hours calendar: room for every block and its time; on phones a small painting in the corner */
+@media (min-width:761px){.v6 .eve .cv-b{height:640px}}
+@media (max-width:760px){
+  .v6 .eve .cv-b{height:780px}
+  .v6 .eve .cv-e.has-ic>:not(.cv-ic){max-width:calc(100% - 44px)!important}
+  .v6 .eve .cv-e .cv-ic{max-width:40px!important;height:auto!important;top:6px!important;bottom:auto!important}
+  .v6 .eve .cv-e b{-webkit-line-clamp:3}
+}
+@media (max-width:360px){.v6 .eve .cv-e.sh{min-height:64px}}
+/* C the wall on phones: one column of all eight */
+.wl-one{display:none}
+@media (max-width:640px){.wl-cols{grid-template-columns:1fr!important;height:620px!important}.wl-cols .wl-col{display:none!important}.wl-cols .wl-one{display:block!important}}
+/* D January's screens on phones: words 11 px and up */
+@media (max-width:760px){.v6 .dec .u-sc{font-size:11.5px!important}}
+/* polish: wall cards the full column width; the math chips wrap on tiny phones; January at 1024 cropped, not shrunk */
+.wl-cols .wc{width:100%!important;max-width:none!important;align-self:stretch;box-sizing:border-box}
+@media (max-width:360px){.mt-chips{flex-wrap:wrap!important;row-gap:6px}}
+@media (min-width:901px) and (max-width:1100px){.v6 .dec .u-sc{font-size:12px!important}.v6 .dec .u{overflow:hidden}}
+/* polish: "Which one sounds like you" a little more branded Ana (Sean #38): a cream thread, her sunflower on the fix note */
+.x-dm .im-th,.x-dm .im-thread,.x-dm .ip-th{background:#FFF8EE!important}
+.dm-fix{position:relative}
+.dm-fix:before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-4px;background:url(../img/vip/paint/dk-sunflower.webp) center/contain no-repeat}
+.dm-fix>i,.dm-fix>svg,.dm-fix>.ck{display:none!important}
