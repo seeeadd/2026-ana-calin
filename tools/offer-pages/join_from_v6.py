@@ -1,0 +1,276 @@
+"""/join (Dec 2): the v6 short page Sean likes (join-v6/index.html), with Ana's Exit Lab offer (her drafts at
+howwegrowtoday.com/exit-lab/ and /b.html) and three new sections: results, the First Sale Guarantee, a short FAQ.
+join-v6 stays as it is; this writes join/index.html. Run from the repo root: python3 tools/offer-pages/join_from_v6.py"""
+import re
+
+s = open('join-v6/index.html').read()
+
+
+def rep(a, b, n=1):
+    global s
+    c = s.count(a)
+    assert c == n, (c, a[:90])
+    s = s.replace(a, b)
+
+
+def sub(pat, b, n=1):
+    global s
+    s, c = re.subn(pat, b, s, flags=re.S)
+    assert c == n, (c, pat[:90])
+
+
+# ---- head and scripts
+rep('<!-- KEPT: /join-v6/ (the v6 short page with Sean\'s January date edit, kept Dec 2; the live /join/ is v7) -->\n', '')
+sub(r'<!-- Ana Calin, offer short \(/join\), v6:.*?-->',
+    '<!-- Ana Calin, offer short (/join), Dec 2: the v6 design Sean likes, with Ana\'s Exit Lab offer (Jan 5 to Feb 1, four live '
+    'review calls, Ana AI Coach, three bonuses, the First Sale Guarantee, doors close Thu Dec 24) and three new sections: results, '
+    'the guarantee, a short FAQ. Built from join-v6/index.html by tools/offer-pages/join_from_v6.py. Settings: ../assets/lab-settings.js. '
+    'Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). -->')
+rep('<link rel="stylesheet" href="../assets/wins.css">', '<link rel="stylesheet" href="../assets/wins.css">\n<link rel="stylesheet" href="../assets/join-lab.css">')
+rep('<script src="../assets/offer-settings.js"></script>\n<script src="../assets/offer.js"></script>',
+    '<script src="../assets/lab-settings.js"></script>\n<script src="../assets/offer-lab.js"></script>')
+
+# ---- sticky pill and the brand line
+rep('<div class="cd-num" data-t1>Mon</div>', '<div class="cd-num" data-t1>Thu</div>')
+rep('<div class="cd-num" data-t2>Dec 21</div>', '<div class="cd-num" data-t2>Dec 24</div>')
+rep('<a class="sticky-cta" href="#checkout" data-toorder>Start my offer</a>', '<a class="sticky-cta" href="#checkout" data-toorder>Join The Exit Lab</a>')
+rep('<div class="right">Round 1 of <span data-prog>The Exit Lab</span>: <b>2 payments of $850, or $1,500</b></div>',
+    '<div class="right"><span data-prog>The Exit Lab</span>, Jan 5 to Feb 1: <b>2 payments of $850, or $1,500</b></div>')
+
+# ---- the order card
+rep('<h2 class="co-h2">You\'re one step from <em>your first launch.</em></h2>', '<h2 class="co-h2">You\'re one step from <em>your first sale.</em></h2>')
+rep('<span><span data-prog>The Exit Lab</span>, Round 1<small>Mon Jan 4 to Wed Feb 3, 2027</small></span>',
+    '<span><span data-prog>The Exit Lab</span><small>Tue Jan 5 to Mon Feb 1, 2027</small></span>')
+sub(r'<ul class="rl-items">.*?</ul>',
+    '<ul class="rl-items"><li><span>30 days, one task a day</span><i></i><em>Included</em></li>'
+    '<li><span>Four live review calls with me</span><i></i><em>Included</em></li>'
+    '<li><span>Ana AI Coach, every day</span><i></i><em>Included</em></li>'
+    '<li><span>Bonus: the Bonus Vault</span><i></i><em>Included</em></li>'
+    '<li><span>Bonus: The Exit Plan recordings</span><i></i><em>Included</em></li>'
+    '<li><span>Bonus: the worksheet pack</span><i></i><em>Included</em></li>'
+    '<li><span>My First Sale Guarantee</span><i></i><em>Included</em></li></ul>')
+rep('<dt>Payment 2, <span data-pay2>in 30 days</span></dt>', '<dt>Payment 2, <span data-pay2>in a month</span></dt>')
+rep('<span class="cta-tx">Start my first paid offer, <span data-btnp>$850 today</span></span>',
+    '<span class="cta-tx">Yes, I want my first sale, <span data-btnp>$850 today</span></span>')
+sub(r'(<div class="secured">.*?</svg>)Secure checkout\. No refunds outside my do-the-work promise\.</div>',
+    r'\1Secure checkout. You pick your payment option there, and can add a private 1:1 with me.</div>')
+rep('<div class="co-note"><b>This is the founding round</b>, so this is the lowest it will ever cost. Later rounds will cost more.</div>',
+    '<div class="co-note"><b>My First Sale Guarantee.</b> Complete the 30 daily tasks, join at least 3 of the 4 live review calls '
+    'and send your sales email to at least 10 real people. No sale by February 28, 2027? Email me your work and get every penny back, '
+    'on either payment option. <a href="#guarantee">The guarantee</a></div>')
+sub(r'<div class="co-note"><b>Join if you\'ll do the work\.</b>.*?</div>',
+    '<div class="co-note"><b>Join if you\'ll do the work.</b> 30 to 60 minutes a day in January, one task at a time. '
+    'Questions first? <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></div>')
+
+# ---- Ana's note
+rep('<h1 class="value-h1">You wrote it this week. <em>Now we send it.</em></h1>', '<h1 class="value-h1">Come launch it <em>with me in January.</em></h1>')
+sub(r'<p class="value-sub">.*?</p>',
+    '<p class="value-sub">You saw the first part of each step at The Exit Plan. In The Exit Lab we do all of it, together: one task a day, '
+    'four live reviews with me, and an AI coach that checks your work. If you do the work and don\'t make a sale, you get every penny back.</p>')
+rep('aria-label="Everything in Round 1: the daily task, Ana AI Coach and your sentence"', 'aria-label="Inside The Exit Lab: the daily task, Ana AI Coach and your reader"')
+rep('<b>The Exit Lab</b><span>Round 1</span><em>Week 1</em>', '<b>The Exit Lab</b><span>Your People</span><em>Week 1</em>')
+for a, b in (('Your one reader', 'Your Exit Number'), ('Your sentence', 'What people ask you for'), ('Send your one question', 'Choose your reader'),
+             ('Read the replies', 'The topic inside your topic'), ('Lock the price', 'Set up your Substack'), ('Name it', 'Your welcome email')):
+    rep('<small>' + a + '</small>', '<small>' + b + '</small>')
+rep('<small>Wed Jan 6 · Day 3</small><b>Send your one question</b>', '<small>Week 1 · Day 3</small><b>Choose your reader</b>')
+rep('<span class="u-lp">Send your sentence to your whole list, as a question. Then close the laptop and let the replies come in.</span>',
+    '<span class="u-lp">Out of everyone who already asks you for help, pick the one person you most want to help. Write her down in one line.</span>')
+rep('Write it in one line</span>', 'List who asks you for help</span>')
+rep('Ask: would you want this?</span>', 'Pick the one you most want to help</span>')
+rep('<span class="u-lc"><i></i>Send it to everyone</span>', '<span class="u-lc"><i></i>Write her in one line</span>')
+rep('<div class="u-thread"><div class="u-b me">Is $149 too much for this?</div><div class="u-b ai">Not for a first paid role after a career break. Keep $149, then lock it tonight.</div><div class="u-b me">Locked. Sending the question now.</div></div>',
+    '<div class="u-thread"><div class="u-b me">Is my reader too broad? "Women going back to work."</div><div class="u-b ai">Narrow it: mothers going back after a one to five year break. They\'re the ones asking you.</div><div class="u-b me">That\'s her. Writing it down.</div></div>')
+rep('<small>Day 1 · the sentence</small><div class="u-cp">Your first paid role after a career break.</div>',
+    '<small>Day 3 · my reader</small><div class="u-cp">Mothers going back to work after a career break.</div>')
+rep('<span><b>$1.4M</b>from her newsletter</span><span><b>16,907</b>buyers</span><span><b>0</b>sales calls</span>',
+    '<span><b>$1.4M</b>from one newsletter</span><span><b>80,000</b>readers today</span><span><b>0</b>sales calls, ever</span>')
+rep('<div class="band"><b>The biggest thing I\'ve ever offered.</b> Here\'s what you get</div>', '<div class="band"><b>The Exit Lab.</b> Here\'s what you get</div>')
+
+
+def inc(t, b):
+    return '<div class="inc"><img class="mk" src="../img/mark.png" alt=""><div><h3 class="inc-title">' + t + '</h3><p class="inc-body">' + b + '</p></div></div>'
+
+
+sub(r'(<div class="band"><b>The Exit Lab\.</b> Here\'s what you get</div>\s*).*?(\s*<div class="band">)The bonuses</div>.*?(\s*<p class="pg-k">)',
+    r'\1' + inc('30 days, one task a day', '30 to 60 minutes, unlocked each morning, in the order I\'d do it myself. By February 1 you have an offer, a price, a page and a launch you\'ve sent.')
+    + inc('Four live review calls with me', '60 minutes, once a week. I review 3 to 5 people\'s work live each time: invitations, offers, sales emails, next-cycle plans. So you never wonder if you\'re doing it right.')
+    + inc('Ana AI Coach, every day', 'Trained on how I teach. It checks your invitation, your offer, your price and your sales email as you write them, between calls.')
+    + r'\2Three bonuses, yours on day 1</div>'
+    + inc('The Bonus Vault', '15 extra lessons, workshops and prompt packs, including my full workshop Your First $1K After Corporate, six AI prompt packs, pricing, and workshops that convert.')
+    + inc('The Exit Plan recordings', 'All three days of the live event: your people, what to sell, and from first sale to steady income. Go back to any part, any time.')
+    + inc('The worksheet pack', 'A worksheet for every step: your Exit Number, the working page, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates.')
+    + r'\3')
+
+
+def pg(d, t, x):
+    return '<div class="pg"><span class="pg-m">January</span><b class="pg-d">' + d + '</b><span class="pg-t">' + t + '</span><span class="pg-x">' + x + '</span></div>'
+
+
+sub(r'<div class="pages">.*?</div></div>\s*<a class="more-link"',
+    '<div class="pages">' + pg('5 to 11', 'Your People', 'Your Exit Number, your reader, 10 real people invited.')
+    + pg('12 to 18', 'What to Sell', 'One offer, one price, a page and a checkout.')
+    + pg('19 to 25', 'Sell It in Writing', 'The sales email, your launch emails, launch day.')
+    + pg('26 to Feb 1', 'Deliver, Read, Repeat', 'Read the numbers, close, deliver, plan the next cycle.') + '</div>\n        <a class="more-link"')
+rep('data-keep>See everything inside the 30 days</a>', 'data-keep>See everything inside The Exit Lab</a>')
+
+# ---- the weeks: Ana's four weeks, the example screens put where they fit (week 2 the checkout, week 3 the page and emails)
+arts = re.findall(r'<article class="wr">.*?</article>', s, re.S)
+assert len(arts) == 4
+scr = [a[a.find('<div class="wr-s">'):] for a in arts]
+
+
+def dots(done, on):
+    return ''.join('<i class="done"></i>' if k < done else '<i class="on"></i>' if k < done + on else '<i class=""></i>' for k in range(30))
+
+
+def wr(k, rng, h3, dos, done, on, keep, screen):
+    return ('<article class="wr"><div class="wr-t"><span class="wr-k">' + k + '</span><h3>' + h3 + '</h3><ul class="wr-do">'
+            + ''.join('<li>' + d + '</li>' for d in dos) + '</ul><div class="mbar" aria-label="' + rng + ', in the 30 days"><div class="mbar-d" aria-hidden="true">'
+            + dots(done, on) + '</div><span class="mbar-e"><b>Jan 5</b><b></b><b>Feb 1</b></span></div><span class="wr-keep"><img class="mk" src="../img/mark.png" alt=""><span>You keep: <b>'
+            + keep + '</b></span></span></div>\n        ' + screen)
+
+
+new = [
+    wr('Week 1 · Your People, Jan 5 to 11', 'Jan 5 to 11', 'Real people tell you <mark>yes</mark> before you build a thing.',
+       ['Your Exit Number, and what people already ask you for', 'Choose your reader and the topic inside your topic', 'Set up your Substack and invite 10 real people'],
+       0, 7, '10 real people who know what you\'re building', scr[0]),
+    wr('Week 2 · What to Sell, Jan 12 to 18', 'Jan 12 to 18', 'Something people can <mark>buy</mark>, with a checkout that works.',
+       ['Read the replies and pick one product', 'Set your price, and check it before you build it', 'Your offer page, your terms and your checkout'],
+       7, 7, 'One offer, a price, a page and a checkout', scr[2]),
+    wr('Week 3 · Sell It in Writing, Jan 19 to 25', 'Jan 19 to 25', 'Your sales email and launch emails, <mark>written</mark> and sent.',
+       ['The sales email, your subject lines and your story', 'Answer the objections before anyone asks', 'Your launch emails, a launch calendar, and launch day'],
+       14, 7, 'A launch, sent to the people who trust you', scr[1]),
+    wr('Week 4 · Deliver, Read, Repeat, Jan 26 to Feb 1', 'Jan 26 to Feb 1', 'Read the replies, <mark>close</mark>, and plan the next round.',
+       ['Read the numbers, the replies and the DMs', 'Close, and follow up with the "not yet"s', 'Deliver, collect feedback, and plan your next cycle at 5x'],
+       21, 9, 'A plan for your next cycle', scr[3]),
+]
+i = s.find(arts[0]); j = s.find(arts[3]) + len(arts[3])
+s = s[:i] + '\n      '.join(new) + s[j:]
+# the screens: no calendar dates on days (Jan 5 to Feb 1 is 28 days for 30 tasks), so the captions say the day
+rep('<span class="wr-cap">Wed Jan 6, 9:41 pm</span>', '<span class="wr-cap">Day 7, 9:41 pm</span>')
+rep('<span class="wr-cap">Wed Jan 20, 8:52 pm</span>', '<span class="wr-cap">Day 14, 8:52 pm</span>')
+rep('<span class="wr-cap">Wed Jan 13, 9:14 pm</span>', '<span class="wr-cap">Day 18, 9:14 pm</span>')
+rep('<span class="wr-cap">Mon Feb 1, 8:00 am</span>', '<span class="wr-cap">Day 25, 8:14 am</span>')
+sub(r'<span><b>You sent "One question"</b> to 1,214 readers at 8:31 pm: "Your first paid role after a career break\. Would you want this\?"</span>',
+    '<span><b>You invited 10 people</b> at 8:31 pm: "I\'m writing for mothers going back to work after a break. Would you read it?"</span>')
+rep('<span class="u-subj">Re: One question</span>', '<span class="u-subj">Re: Would you read it?</span>', 6)
+for a, b in (('Mon Feb 1, 8:00 am', 'Launch day, 8:00 am'), ('Tue Feb 2, 8:00 am', 'Day 2, 8:00 am'), ('Wed Feb 3, 6:00 pm', 'Last day, 6:00 pm')):
+    rep(a + '</small>', b + '</small>')
+rep('<span class="u-edt">The Return is open</span><span class="u-eds">Your first paid role after a career break. Doors close Wed Feb 3.</span>',
+    '<span class="u-edt">Last call: The Return closes tonight</span><span class="u-eds">Your first paid role after a career break. Doors close at midnight.</span>')
+rep('<span class="u-date">Monday, February 1</span>', '<span class="u-date">Last day of the launch</span>')
+sub(r'Re: The Return is open<br>', 'Re: Last call<br>', 4)
+rep('<div class="a-h"><h2>What you walk away with, week by week.</h2>', '<div class="a-h"><h2>Four weeks. A win every week.</h2>')
+
+# ---- results (new) above the readers' notes
+R = [
+    ('big', 'Podcast host', 'Jill made <b>$1,500</b> in a month from under 400 subscribers.', 'I\'ve implemented Ana\'s money map and make $1500 over the last month with a less than 400 subscriber base!', 'JH', 'Jill Hart', 'Podcast host, World Changer'),
+    ('', 'Chess writer', 'One post has converted <b>$3,500</b> in paid subscriptions.', 'I used Ana\'s system to name my best post. It drives much of my profit.', 'NS', 'Nate Solon', 'Writes about chess'),
+    ('', 'Book coach', '<b>17</b> new paid subscribers in two weeks, after 4.5 years of writing.', 'I launched my 90-Day Write-Grow-Monetize System. 30 paid subscribers in total.', 'NM', 'Neera Mahajan', 'Author and book coach'),
+    ('', 'Newsletter writer', 'Her 8k newsletter made a few hundred dollars in a year. <b>Three days</b> changed that.', 'I\'ve done more in 3 days toward real revenue generation than in the previous 13 months.', 'AD', 'Amaya Dinesa', 'Self As Source'),
+    ('', 'Creator', 'Added <b>$2k</b> in a week, after 9 hours on work that didn\'t pay.', 'The 2-hour model forced me to focus on what actually converts.', 'J', 'Jessy', 'Creator'),
+    ('', 'Coach', 'Enrolled an <b>$11k</b> 1:1 client who replied to one of her posts.', 'It all started with Ana helping me identify my "thing" and it\'s really resonating with the right people!', 'MB', 'Marni Battista', 'Coach'),
+    ('', 'Moved his list', 'Crossed his first <b>$1,000</b>, then <b>$2,000</b>, after moving an 18,000-subscriber list.', 'I joined her bootcamp, and it gave me the clarity and direction I needed to grow on Substack.', 'S', 'Sharyph', 'Moved his list from X and LinkedIn'),
+]
+rz = ''.join('<figure class="rz' + (' ' + c if c else '') + '"><span class="rz-k">' + k + '</span><p class="rz-r">' + r + '</p><blockquote>' + q
+             + '</blockquote><figcaption><span class="ini">' + ini + '</span><span><b>' + n + '</b>' + w + '</span></figcaption></figure>' for c, k, r, q, ini, n, w in R)
+rep('<div class="a-h"><h2>In their own words.</h2><p>Readers and students of How We Grow, word for word. The words are theirs; the highlighting is mine.</p></div>\n    <div class="nq-g">',
+    '<div class="a-h"><h2>People like you, <em>getting paid.</em></h2><p>Coaches, authors, podcasters and teachers, with small lists, in niches you wouldn\'t expect.</p></div>\n'
+    '    <div class="rz-g">' + rz + '<p class="rz-note">From my Wall of Love and past programs. Individual results vary and are not typical or guaranteed.</p></div>\n'
+    '    <div class="own-h"><b>In their own words.</b><span>Readers and students of How We Grow, word for word. The words are theirs; the highlighting is mine.</span></div>\n'
+    '    <div class="nq-g">')
+s = s.replace('<section class="a-sec">\n  <div class="a-in">\n    <div class="a-h"><h2>People like you,', '<section class="a-sec" id="results">\n  <div class="a-in">\n    <div class="a-h"><h2>People like you,', 1)
+# Jill's older note ($3K) would sit beside her newer number ($1,500) from Ana's draft; the draft wins
+sub(r'\s*<figure class="aw-c aw-note"><span class="aw-r">\$3K\+ in a month</span>.*?</figure>', '')
+rep('show all 11 wins', 'show all 10 wins')
+
+# ---- the coach and the promises
+rep('<div class="a-h"><h2>Bonuses and promises.</h2><p>What every seat includes, and the bonuses that go with joining live this week.</p></div>',
+    '<div class="a-h"><h2>Your coach, and my promises.</h2><p>Ana AI Coach checks your work every day between calls. Here\'s what else you can count on.</p></div>')
+sub(r'<div class="phz" aria-label="Where we are this week">.*?</div>\s*</div>\s*<div class="live-b">.*?</div></div>',
+    '<div class="phz" aria-label="Where we are">\n'
+    '      <div class="ph" data-ph="1"><span class="ph-d">Wed Dec 9</span><b>Doors open</b><small>Live on Day 2 of The Exit Plan</small><span class="ph-e">during the workshop</span></div>\n'
+    '      <div class="ph" data-ph="2"><span class="ph-d">Dec 10 to Dec 23</span><b>The Exit Lab is open</b><small>Everything included, both ways to pay</small><span class="ph-e">join any day</span></div>\n'
+    '      <div class="ph" data-ph="3"><span class="ph-d">Thu Dec 24</span><b>Doors close</b><small>11:59 pm New York</small><span class="ph-e">the last day to join</span></div>\n'
+    '      <div class="ph" data-ph="4"><span class="ph-d">Tue Jan 5</span><b>Day 1</b><small>Everyone starts together</small><span class="ph-e">the first task unlocks</span></div>\n'
+    '    </div>')
+rep('<span class="coach-k">Included, any hour</span>', '<span class="coach-k">Included, every day</span>')
+sub(r'<h3>Ana AI Coach</h3><p>Trained on how I built the newsletter.*?</p>',
+    '<h3>Ana AI Coach</h3><p>Trained on how I teach. Between calls, it checks your work as you write it: your invitation, your offer, your price and your sales email. You\'re never stuck waiting a week for an answer.</p>')
+sub(r'<ul class="coach-q">.*?</ul>',
+    '<ul class="coach-q"><li>What\'s my Exit Number?</li><li>Who is my reader?</li><li>Check my invitation</li><li>Is this price too high?</li><li>Check my sales email</li><li>What do I do next cycle?</li></ul>')
+rep('Then ask your list tonight.', 'Then put it in your invitation tonight.')
+sub(r'<ul class="prom"><li>(<i>.*?</i>)<b>A missed day costs nothing</b><span>.*?</span></li><li>(<i>.*?</i>)<b>A real person answers</b><span>.*?</span></li>',
+    r'<ul class="prom"><li>\1<b>Your first sale, or every penny back</b><span>Do the work and make no sale by February 28, 2027, and you get every penny back. <a href="#guarantee">The three conditions</a>.</span></li>'
+    r'<li>\2<b>A real person answers</b><span>Questions before you join? Email <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a>. I\'d rather you feel sure than rushed.</span></li>')
+sub(r'<div class="why2"><b>Why there\'s a deadline</b><p>.*?</p></div>',
+    '<div class="why2"><b>Why there\'s a deadline</b><p>Everyone starts together on Tue Jan 5, so we can review your work at the same moments and you\'re never a week behind. That\'s why the doors close on Thu Dec 24 at 11:59 pm New York.</p></div>')
+
+# ---- the guarantee (new), after the coach and promises
+SF = '<svg viewBox="282 107 708 708" aria-hidden="true"><use href="#hwg-head"/></svg>'
+GQ = ('<section class="a-sec" id="guarantee">\n  <div class="a-in">\n    <div class="gq">\n'
+      '      <div><div class="gq-seal">' + SF + '<span>First Sale Guarantee</span></div><span class="gq-k">My First Sale Guarantee</span>'
+      '<h2>Your first sale, <em>or every penny back.</em></h2></div>\n'
+      '      <div><ol class="gq-c"><li><i>1</i>Complete the 30 daily tasks</li><li><i>2</i>Join at least 3 of the 4 live review calls</li><li><i>3</i>Send your sales email to at least 10 real people</li></ol>\n'
+      '        <p class="gq-r">If you\'ve done those three things and haven\'t made a single sale by <b>February 28, 2027</b>, email me your work and get every penny back. On either payment option.</p>\n'
+      '        <div class="gq-s"><p>You bring the work. I carry the risk.</p><div><span class="sig">Ana</span><small>Ana Calin · How We Grow</small></div></div></div>\n'
+      '    </div>\n  </div>\n</section>\n')
+rep('<section class="a-sec" id="buildmap">', GQ + '<section class="a-sec" id="buildmap">')
+
+# ---- January, on the wall calendar
+rep('<div class="a-h"><h2>January, start to finish.</h2><p>The program, the AI coach for a year, every workshop I\'ve run, and your launch in front of my readers. One enrollment, 2 payments or 1.</p></div>',
+    '<div class="a-h"><h2>January, start to finish.</h2><p>The 30 days, four live reviews with me, the AI coach and three bonuses. One enrollment, 2 payments or 1.</p></div>')
+rep('aria-label="January 2027: doors close Mon Dec 21, Day 1 on Mon Jan 4, the launch Feb 1 to 3"',
+    'aria-label="January 2027: doors close Thu Dec 24, Day 1 on Tue Jan 5, launched by Jan 25, the last day Mon Feb 1"')
+
+
+def dc(n, cls='on', em='', dl='', feb=False):
+    return ('<div class="dc ' + cls + '"><span class="dn">' + str(n) + ('<small>Feb</small>' if feb else '') + '</span>'
+            + ('<em>' + em + '</em>' if em else '') + ('<span class=dl>' + dl + '</span>' if dl else '') + '</div>')
+
+
+cells = [dc(4, 'out'), dc(5, 'on start', 'Week 1', 'Day 1')] + [dc(n) for n in range(6, 11)] + [dc(11, 'on', '', '10 people invited'), dc(12, 'on', 'Week 2')]
+cells += [dc(n) for n in range(13, 18)] + [dc(18, 'on', '', 'Something to buy'), dc(19, 'on', 'Week 3')] + [dc(n) for n in range(20, 25)]
+cells += [dc(25, 'launch', '', 'Launch day'), dc(26, 'on', 'Week 4')] + [dc(n) for n in range(27, 32)]
+cells += [dc(1, 'on', '', 'Next cycle planned', True)] + [dc(n, 'out', feb=True) for n in range(2, 8)]
+sub(r'(<div class="dcal-g">(?:<span>[A-Za-z]{3}</span>){7}).*?(</div>\s*</div>\s*<div class="full-side">)', r'\1' + ''.join(cells) + r'\2')
+sub(r'<ol class="keys">.*?</ol>',
+    '<ol class="keys"><li><b>Thu Dec 24</b><span>Doors close, 11:59 pm New York.</span></li><li><b>Tue Jan 5</b><span>Day 1. Everyone starts together.</span></li>'
+    '<li><b>Jan 5 to 11</b><span>Week 1: Your People</span></li><li><b>Jan 12 to 18</b><span>Week 2: What to Sell</span></li>'
+    '<li><b>Jan 19 to 25</b><span>Week 3: Sell It in Writing</span></li><li><b>Jan 26 to Feb 1</b><span>Week 4: Deliver, Read, Repeat</span></li></ol>')
+sub(r'<div class="allm"><p>All month</p><ul>.*?</ul></div>',
+    '<div class="allm"><p>All month</p><ul><li><b>Ana AI Coach</b><span>feedback every day</span></li><li><b>Live review calls</b><span>four, one a week</span></li>'
+    '<li><b>Three bonuses</b><span>yours on day 1</span></li></ul></div>')
+
+# ---- the FAQ (new), before the signed close
+FAQ = [
+    ('I have no newsletter and no readers. Is it too early?', 'No. Day 1 is your Exit Number, then one reader, one topic and your Substack setup. By day 7 you invite 10 real people.'),
+    ('I have a full-time job. Can I really do this?', 'Yes. 30 to 60 minutes a day, one task at a time, with a worksheet for each and feedback from Ana AI Coach every day.'),
+    ('Will you look at my work personally?', 'I review 3 to 5 people\'s work on every live call, 12 to 20 across the Lab. Everyone gets daily feedback from Ana AI Coach. You can add a private 1:1 with me at checkout.'),
+    ('Is there a payment plan?', 'Yes: 2 monthly payments of $850, or $1,500 paid in full. You choose at checkout.'),
+    ('Can I make money from this?', 'That\'s the point, and the guarantee means you\'re not the only one taking the risk. What you earn depends on what you sell, who you reach and the work you put in, so I can\'t promise you a number.'),
+]
+FQ = ('<section class="a-sec tint" id="faq">\n  <div class="a-in">\n    <div class="a-h"><h2>Quick answers.</h2><p>The questions people asked most during the workshop week.</p></div>\n    <div class="fq">'
+      + ''.join('<details' + (' open' if k == 0 else '') + '><summary>' + q + '</summary><p>' + a + '</p></details>' for k, (q, a) in enumerate(FAQ))
+      + '</div>\n    <p class="fq-more">Something else? Email <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></p>\n  </div>\n</section>\n')
+rep('<section class="sign">', FQ + '<section class="sign">')
+
+# ---- the signed close and the footer
+rep('<h2>Your first offer, sent to the readers who already trust you.</h2>', '<h2>Start January knowing exactly what to do.</h2>')
+sub(r'<p class="sign-lede">The three days wrote it\..*?</p>\s*<p class="sign-lede">Round 1 runs.*?</p>',
+    '<p class="sign-lede">On January 5, bring the idea you had during the workshop. If you\'ve already started, bring the draft.</p>\n'
+    '    <p class="sign-lede">The Exit Lab runs Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24 at 11:59 pm New York.</p>')
+rep('<span>Start my first paid offer, <span data-btnp>$850 today</span></span></a>', '<span>Yes, I want my first sale, <span data-btnp>$850 today</span></span></a>')
+rep('<a href="#checkout" data-toorder>See both options</a>. Secure checkout.</p>', '<a href="#checkout" data-toorder>See both options</a>. Covered by my First Sale Guarantee.</p>')
+rep('data-keep>Read everything inside the 30 days</a>', 'data-keep>Read everything inside The Exit Lab</a>')
+rep('<span class="ft-t"><span data-prog>The Exit Lab</span>, Round 1: Mon Jan 4 to Wed Feb 3, 2027. Doors close Mon Dec 21, 11:59 pm New York.</span>',
+    '<span class="ft-t"><span data-prog>The Exit Lab</span>: Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24, 11:59 pm New York.</span>')
+rep('<a href="mailto:sean@theafterharvest.com">sean@theafterharvest.com</a></span>', '<a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></span>')
+rep('The quotes are word for word; the highlighting is Ana\'s. No refunds outside Ana\'s promise.</p>',
+    'The quotes are word for word; the highlighting is Ana\'s. The results are from Ana\'s Wall of Love and past programs; individual results vary and are not typical or guaranteed. Refunds follow Ana\'s First Sale Guarantee.</p>')
+
+# nothing old left
+for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
+    assert old not in s, old
+open('join/index.html', 'w').write(s)
+print('join/index.html', len(s))
