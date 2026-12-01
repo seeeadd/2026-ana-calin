@@ -363,3 +363,15 @@ h2 em,h3 em{font-style:italic;color:var(--blue)}
 }
 @media (max-width:1060px){.rd-map .rd-stop,.rd-map .rd-start,.rd-map .rd-end{width:auto}}
 @media (max-width:1060px){.rd-stop .rd-art{margin-left:52px}}
+
+/* ---------- one container for every section, old and new (Sean: "why don't some of them have side padding") ---------- */
+*,*:before,*:after{box-sizing:border-box}
+body{margin:0}
+main .wrap,footer .wrap{width:100%;max-width:1200px;margin-left:auto;margin-right:auto;padding-left:32px;padding-right:32px}
+@media (max-width:760px){main .wrap,footer .wrap{padding-left:20px;padding-right:20px}}
+.later{width:min(1136px,calc(100% - 40px))}
+/* the month that moves sideways needs a page that doesn't clip it: hidden made .v6 a scroll box and broke the pin */
+.v6{overflow:visible!important;overflow-x:clip!important}
+/* the kit carries the registration page's "main > section:not(.vb):not(.vh) .wrap{max-width:none}" (its frozen-form
+   layout); this page wants the one 1,200px column everywhere */
+main .wrap{max-width:1200px!important;margin-left:auto!important;margin-right:auto!important}
