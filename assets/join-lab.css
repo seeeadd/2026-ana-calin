@@ -181,7 +181,7 @@ html[data-ev^=live] .hx-prog,html[data-ev=d1] .hx-prog,html[data-ev=d2] .hx-prog
   body.mb-on .demo{bottom:86px}
 }
 @media (max-width:379px){.pb-x{display:none}.pb-cd{padding:0 8px}}
-@media (max-width:400px){.jbar .btn .bq{display:none}}
+.jbar .btn .bq{margin-left:0;font-size:.92em}
 @media (prefers-reduced-motion:reduce){.lab-pbar,.jbar{transition:none}}
 
 /* ---- the facts ticker: a news crawl of real lines under the brand line; it stops under the pointer (or a tap) ---- */
@@ -194,19 +194,20 @@ html[data-ev=closed] .ev-tk-k{background:#6E6253;color:#fff}
 .ev-tk-k i{width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;animation:evBlink 1.2s steps(1) infinite}
 .ev-tk-v{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
 .ev-tk-t{display:flex;width:max-content;animation:evTick 60s linear infinite}
-.ev-tk-t span{position:relative;padding:0 22px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
-.ev-tk-t span:after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun)}
+.ev-tk-t>span{position:relative;padding:0 22px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ev-tk-t>span:after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun)}
 .ev-tk-t .ev-hot{color:var(--sun)}
+.ev-tk-t>.ev-hot:empty{display:none}
 .ev-tick:hover .ev-tk-t,.ev-tick.paused .ev-tk-t{animation-play-state:paused}
 @keyframes evTick{to{transform:translateX(-50%)}}
 /* closed: no crawl and no prices, one still line */
 html[data-ev=closed] .ev-tick{height:auto;min-height:38px}
 html[data-ev=closed] .ev-tk-k i{animation:none;opacity:.6}
 html[data-ev=closed] .ev-tk-t{animation:none;width:auto}
-html[data-ev=closed] .ev-tk-t span{display:none}
-html[data-ev=closed] .ev-tk-t span:first-child{display:block;padding:9px 18px;white-space:normal;line-height:1.35;color:rgba(255,248,238,.82)}
-html[data-ev=closed] .ev-tk-t span:after{display:none}
-@media (max-width:560px){.ev-tick{height:34px}.ev-tk-k{padding:0 11px;font-size:10px;letter-spacing:.1em}.ev-tk-t span{font-size:12px;padding:0 16px}html[data-ev=closed] .ev-tick{min-height:34px}html[data-ev=closed] .ev-tk-t span:first-child{padding:8px 14px}}
+html[data-ev=closed] .ev-tk-t>span{display:none}
+html[data-ev=closed] .ev-tk-t>span:first-child{display:block;padding:9px 18px;white-space:normal;line-height:1.35;color:rgba(255,248,238,.82)}
+html[data-ev=closed] .ev-tk-t>span:after{display:none}
+@media (max-width:560px){.ev-tick{height:34px}.ev-tk-k{padding:0 11px;font-size:10px;letter-spacing:.1em}.ev-tk-t>span{font-size:12px;padding:0 16px}html[data-ev=closed] .ev-tick{min-height:34px}html[data-ev=closed] .ev-tk-t>span:first-child{padding:8px 14px}}
 @media (prefers-reduced-motion:reduce){.ev-tk-t{animation:none}.ev-tk-k i,.hx-live i,.lcd-k i{animation:none}}
 
 /* ---- the note's kicker follows the day; the order card carries the time the doors opened, live ---- */
@@ -219,14 +220,17 @@ html[data-ev=last] .ev-kick:before{background:#fff;box-shadow:0 0 0 3px rgba(255
 html[data-ev=closed] .ev-kick{background:#EFE7DA;color:#6E6253}
 html[data-ev=closed] .ev-kick:before{background:#B5A893;box-shadow:none}
 @media (max-width:420px){.ev-kick{font-size:12.5px;letter-spacing:0;padding:5px 11px 5px 9px;gap:7px}}
-.ev-stamp{display:inline-block;margin:12px 0 4px;padding:4px 10px;border:1.5px dashed rgba(200,16,46,.55);border-radius:6px;color:#B3121D;font-weight:800;font-size:11.5px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-1.2deg);transform-origin:left center}
-.ev-stamp:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#E3242B;vertical-align:middle}
+.ev-stamp{display:inline-block;margin:14px 0 6px;padding:4px 10px;border:2px solid rgba(223,9,138,.85);border-radius:6px;color:#C40F78;font-weight:800;font-size:12.5px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;
+  transform:rotate(-2deg);transform-origin:left center;background:url(../img/vip/paint/tx-grain.webp) center/160px;background-blend-mode:multiply;opacity:.92}
+.ev-stamp:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#DF098A;vertical-align:middle}
 .ev-stamp.shut{border-color:rgba(110,98,83,.45);color:#6E6253}
 .ev-stamp.shut:before{background:#B5A893}
 /* the stamp keeps to one line: the time drops off when the order card is narrow (a container query, so it follows the card, not the screen) */
 .co-card{container-type:inline-size}
-@container (max-width:420px){.ev-stamp .st-t{display:none}}
+@container (max-width:405px){.ev-stamp .st-t{display:none}}
+@container (max-width:460px){.ev-stamp.soon .st-t{display:none}}   /* before doors open the line is longer ("about 12:55 pm") */
 @media (max-width:440px){.ev-stamp .st-t{display:none}}
+@media (max-width:380px){.ev-stamp{font-size:11.5px;letter-spacing:.02em;padding:4px 8px}}
 /* closed: the order card reads as closed (no price), the close no longer offers both options */
 body.is-closed .co-card .tg,body.is-closed .co-card .rl-sum,body.is-closed .co-card .total,body.is-closed .co-card .rl-h b,body.is-closed .secured,body.is-closed .sign-fine{display:none}
 
@@ -255,7 +259,9 @@ body.is-closed .co-card .tg,body.is-closed .co-card .rl-sum,body.is-closed .co-c
 .sign{background:var(--esp)}
 .wr{border-color:var(--esp);box-shadow:5px 5px 0 var(--esp)}
 .wr:last-child .wr-k{background:var(--esp)}
-.wr-s{border-color:var(--esp);background:radial-gradient(60% 55% at 18% 8%,rgba(255,212,0,.14),rgba(255,212,0,0) 70%),linear-gradient(140deg,var(--esp),var(--esp2))}
+.wr-s{border-color:var(--esp);background:#F3EBDD}
+.wr-s:before{content:"";position:absolute;inset:0;background:url(../img/vip/paint/tx-linen.webp) 0 0/300px;opacity:.3;pointer-events:none}
+.wr-cap{position:relative;color:var(--ink-60)}
 .aw-c,.aw-more{border-color:var(--esp)}
 .gq-seal span,.gq-c li i{background:var(--esp)}
 .fq{border-top-color:var(--esp)}
@@ -270,6 +276,29 @@ body.is-closed .co-card .tg,body.is-closed .co-card .rl-sum,body.is-closed .co-c
 .ev-kick{background:#FFF8EE;color:var(--ink,#1A1412);box-shadow:inset 0 0 0 1px rgba(43,31,18,.15);font-weight:700}
 .ev-kick:before{background:#FF4D4D;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(227,36,43,.35)}
 html[data-ev=last] .ev-kick{color:#fff;box-shadow:none}
-.ev-stamp{border:2px solid rgba(223,9,138,.85);color:#C40F78;transform:rotate(-2deg);-webkit-mask:url(../img/vip/paint/tx-grain.webp) center/180px;mask:url(../img/vip/paint/tx-grain.webp) center/180px}
+.ev-stamp{border:2px solid rgba(223,9,138,.85);color:#C40F78;transform:rotate(-2deg);-webkit-mask:none;mask:none}   /* Winnow 37: no grain mask (it faded the stamp out); the grain sits behind the ink instead (above) */
 .ev-stamp:before{background:#DF098A}
 .hx-live i{background:#FF4D4D!important;box-shadow:0 0 0 2px #fff}
+
+/* =====================================================================================================================
+   Winnow's review (Dec 2), items 32, 33 and 35 (31, 34, 36 and 37 are folded into the blocks above and the build)
+   ===================================================================================================================== */
+/* 32: a real person on every results note (Sean asked for one per review); Jessy's painted hourglass until a photo is public */
+.rz img.ini{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#E2D5C8;box-shadow:0 0 0 2px #fff,0 0 0 3.5px var(--esp)}
+.rz img.ini.obj{object-fit:contain;padding:3px;background:#FFF8E6}
+/* 33: her traced signature (/program's), written by her pen the first time it's seen (assets/join-event.js) */
+.sig-w{display:block}
+.sig-w .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sig-w svg.sig{display:block;height:auto;margin:0;overflow:visible;font-size:0;transform:rotate(-4deg)}
+.sig-w svg.sig .ink path{fill:var(--sig-ink,var(--ink));stroke:var(--sig-ink,var(--ink));transition:fill 1.8s ease,stroke 1.8s ease}
+.sig-w svg.sig.wet .ink path{fill:var(--sig-wet,#A80F55);stroke:var(--sig-wet,#A80F55)}
+.gq-sig{--sig-ink:var(--ink)}
+.gq-sig svg.sig{width:150px;margin-left:auto}
+.sign-sig{--sig-ink:var(--sun);--sig-wet:#FFF1B3;margin-top:24px}
+.sign-sig svg.sig{width:210px}
+@media (max-width:560px){.gq-sig svg.sig{width:124px}.sign-sig svg.sig{width:176px}}
+/* 35: a date, a time or an amount never splits across two lines */
+no-br,[data-btnp],[data-total],[data-ctaline]{white-space:nowrap}
+/* the four January pages: the dates keep to one line in the narrowest card ("26 to Feb 1"), all four at the same size */
+.pg{container-type:inline-size}
+.pg-d{font-size:min(29px,28cqi)}

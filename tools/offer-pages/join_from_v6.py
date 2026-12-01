@@ -164,16 +164,16 @@ rep('<div class="a-h"><h2>What you walk away with, week by week.</h2>', '<div cl
 
 # ---- results (new) above the readers' notes
 R = [
-    ('big', 'Podcast host', 'Jill made <b>$1,500</b> in a month from under 400 subscribers.', 'I\'ve implemented Ana\'s money map and make $1500 over the last month with a less than 400 subscriber base!', 'JH', 'Jill Hart', 'Podcast host, World Changer'),
-    ('', 'Chess writer', 'One post has converted <b>$3,500</b> in paid subscriptions.', 'I used Ana\'s system to name my best post. It drives much of my profit.', 'NS', 'Nate Solon', 'Writes about chess'),
-    ('', 'Book coach', '<b>17</b> new paid subscribers in two weeks, after 4.5 years of writing.', 'I launched my 90-Day Write-Grow-Monetize System. 30 paid subscribers in total.', 'NM', 'Neera Mahajan', 'Author and book coach'),
-    ('', 'Newsletter writer', 'Her 8k newsletter made a few hundred dollars in a year. <b>Three days</b> changed that.', 'I\'ve done more in 3 days toward real revenue generation than in the previous 13 months.', 'AD', 'Amaya Dinesa', 'Self As Source'),
-    ('', 'Creator', 'Added <b>$2k</b> in a week, after 9 hours on work that didn\'t pay.', 'The 2-hour model forced me to focus on what actually converts.', 'J', 'Jessy', 'Creator'),
-    ('', 'Coach', 'Enrolled an <b>$11k</b> 1:1 client who replied to one of her posts.', 'It all started with Ana helping me identify my "thing" and it\'s really resonating with the right people!', 'MB', 'Marni Battista', 'Coach'),
-    ('', 'Moved his list', 'Crossed his first <b>$1,000</b>, then <b>$2,000</b>, after moving an 18,000-subscriber list.', 'I joined her bootcamp, and it gave me the clarity and direction I needed to grow on Substack.', 'S', 'Sharyph', 'Moved his list from X and LinkedIn'),
+    ('big', 'Podcast host', 'Jill made <b>$1,500</b> in a month from under 400 subscribers.', 'I\'ve implemented Ana\'s money map and make $1500 over the last month with a less than 400 subscriber base!', 'people/jill.webp', 'Jill Hart', 'Podcast host, World Changer'),
+    ('', 'Chess writer', 'One post has converted <b>$3,500</b> in paid subscriptions.', 'I used Ana\'s system to name my best post. It drives much of my profit.', 'people/nate.webp', 'Nate Solon', 'Writes about chess'),
+    ('', 'Book coach', '<b>17</b> new paid subscribers in two weeks, after 4.5 years of writing.', 'I launched my 90-Day Write-Grow-Monetize System. 30 paid subscribers in total.', 'people/neera.webp', 'Neera Mahajan', 'Author and book coach'),
+    ('', 'Newsletter writer', 'Her 8k newsletter made a few hundred dollars in a year. <b>Three days</b> changed that.', 'I\'ve done more in 3 days toward real revenue generation than in the previous 13 months.', 'people/amaya.webp', 'Amaya Dinesa', 'Self As Source'),
+    ('', 'Creator', 'Added <b>$2k</b> in a week, after 9 hours on work that didn\'t pay.', 'The 2-hour model forced me to focus on what actually converts.', 'lab-hourglass.webp', 'Jessy', 'Creator'),
+    ('', 'Coach', 'Enrolled an <b>$11k</b> 1:1 client who replied to one of her posts.', 'It all started with Ana helping me identify my "thing" and it\'s really resonating with the right people!', 'people/marni.webp', 'Marni Battista', 'Coach'),
+    ('', 'Moved his list', 'Crossed his first <b>$1,000</b>, then <b>$2,000</b>, after moving an 18,000-subscriber list.', 'I joined her bootcamp, and it gave me the clarity and direction I needed to grow on Substack.', 'people/sharyph.webp', 'Sharyph', 'Moved his list from X and LinkedIn'),
 ]
 rz = ''.join('<figure class="rz' + (' ' + c if c else '') + '"><span class="rz-k">' + k + '</span><p class="rz-r">' + r + '</p><blockquote>' + q
-             + '</blockquote><figcaption><span class="ini">' + ini + '</span><span><b>' + n + '</b>' + w + '</span></figcaption></figure>' for c, k, r, q, ini, n, w in R)
+             + '</blockquote><figcaption><img class="ini' + (' obj' if 'people/' not in ini else '') + '" src="../img/lab/' + ini + '" alt="" width="36" height="36" loading="lazy"><span><b>' + n + '</b>' + w + '</span></figcaption></figure>' for c, k, r, q, ini, n, w in R)
 rep('<div class="a-h"><h2>In their own words.</h2><p>Readers and students of How We Grow, word for word. The words are theirs; the highlighting is mine.</p></div>\n    <div class="nq-g">',
     '<div class="a-h"><h2>People like you, <em>getting paid.</em></h2><p>Coaches, authors, podcasters and teachers, with small lists, in niches you wouldn\'t expect.</p></div>\n'
     '    <div class="rz-g">' + rz + '<p class="rz-note">From my Wall of Love and past programs. Individual results vary and are not typical or guaranteed.</p></div>\n'
@@ -324,6 +324,48 @@ rep('<script src="../assets/offer-lab.js"></script>', '<script src="../assets/of
 rep('Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). -->',
     'Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). The live event layer and the header (/program\'s, '
     'Dec 2): ../assets/join-event.js and the end of ../assets/join-lab.css. -->')
+
+# ---- Winnow's review (Dec 2), items 31 to 35
+# 31: no "Example", "Illustration" or "Test mode" labels on the screens (the footer says they are examples); the card
+# field shows only its last four digits, the name field the reader's
+sub(r'<span class="u-ex">(?:Example|Illustration)</span>', '', 6)
+sub(r'\s*<span class="u-tm">Test mode</span>', '')
+rep('data-cps="22">4242 4242 4242 4242</span>', 'data-cps="22">•••• 4242</span>')
+rep('data-cps="20">Test payment</span>', 'data-cps="20">Your reader</span>')
+rep('<b>Test payment succeeded</b>', '<b>Payment succeeded</b>')
+# 33: her traced signature in place of the typed "Ana" (tools/offer-pages/parts/sig.html, /program's), on the guarantee
+# card and the signed close; each copy gets its own ids so the two pens write separately (assets/join-event.js)
+SIG = open('tools/offer-pages/parts/sig.html').read().strip()
+SIG_IDS = re.findall(r'id="(sig[a-z]+)"', SIG)
+assert sorted(SIG_IDS) == ['sigink', 'sigm', 'signib', 'sigsoft'], SIG_IDS
+
+
+def sig(suffix, cls):
+    t = SIG
+    for i in SIG_IDS:
+        t = t.replace('id="' + i + '"', 'id="' + i + suffix + '"').replace('url(#' + i + ')', 'url(#' + i + suffix + ')')
+    return t.replace('<span class="sig-w">', '<span class="sig-w ' + cls + '">', 1)
+
+
+rep('<div><span class="sig">Ana</span><small>Ana Calin · How We Grow</small></div>', '<div>' + sig('-g', 'gq-sig') + '<small>Ana Calin · How We Grow</small></div>')
+rep('<span class="sig">Ana</span>\n    <a class="sign-more"', sig('-c', 'sign-sig') + '\n    <a class="sign-more"')
+# 35: the phone ticket says the price; no date, time or amount ever splits across two lines
+rep('<span class="bt">Join The Exit Lab <small class="bq" data-btnp>$850 today</small></span>', '<span class="bt">Join · <small class="bq" data-btnp>$850 today</small></span>')
+MON = r'(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|June?|July?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)'
+DAY = r'(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,? )?' + MON + r' \d{1,2}\b(?:, \d{4})?'
+NW = re.compile(DAY + r'(?: to (?:' + DAY + r'|\d{1,2}\b(?:, \d{4})?))?'                    # Thu Dec 24 · Jan 26 to Feb 1 · Jan 5 to 11
+                r'|\b\d{1,2} to (?:' + MON + r' )?\d{1,2}\b'                                 # 26 to Feb 1 · 5 to 11
+                r'|\b\d{1,2}(?::\d{2})? ?(?:am|pm)\b(?: New York)?'                          # 11:59 pm New York
+                r'|\$\d(?:[\d,.]*\d)?(?:[kKM]\b)?(?: (?:today|each))?')                            # $850 today · $1,500 · $1.4M
+head, body = s.split('<body>', 1)
+parts, skip = re.split(r'(<[^>]+>)', body), 0
+for k, t in enumerate(parts):
+    if t.startswith('<'):
+        m = re.match(r'<(/?)(script|style|svg|title)\b', t)
+        if m: skip += -1 if m.group(1) else (0 if t.endswith('/>') else 1)
+    elif not skip and t.strip():
+        parts[k] = NW.sub(lambda m: '<no-br>' + m.group(0) + '</no-br>', t)   # its own tag: no span rule of the page's reaches it
+s = head + '<body>' + ''.join(parts)
 
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):

@@ -11,6 +11,11 @@
   function now() { return isNaN(Q) ? Date.now() : Q + (Date.now() - T0) }
   function q(s) { return d.querySelectorAll(s) }
   function set(s, t) { q(s).forEach(function (e) { if (e.textContent !== t) e.textContent = t }) }
+  /* a date, a time or an amount never splits across two lines (the build wraps the page's own; these are the live ones) */
+  var MON = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*', DAY = '(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*,? )?' + MON + ' \\d{1,2}\\b(?:, \\d{4})?';
+  var NW = new RegExp(DAY + '(?: to (?:' + DAY + '|\\d{1,2}\\b))?|\\b\\d{1,2} to \\d{1,2}\\b|\\b\\d{1,2}(?::\\d{2})?\\s?(?:am|pm)\\b(?: New York)?|\\$\\d(?:[\\d,.]*\\d)?(?: today| each)?|Day \\d', 'g');
+  function nw(t) { return t.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c] }).replace(NW, function (m) { return '<no-br>' + m + '</no-br>' }) }
+  function put(s, t) { var h = nw(t); q(s).forEach(function (e) { if (e.innerHTML !== h) e.innerHTML = h }) }
 
   /* The Exit Plan: Tue Dec 8 to Thu Dec 10, 12:00 pm New York (17:00 UTC), about 90 minutes a day. Doors open live on
      Day 2 (Wed Dec 9, about 12:55 pm New York) and close Thu Dec 24, 11:59 pm New York. */
@@ -25,13 +30,13 @@
   var TX = {
     pre:      ['Doors open live on Day 2 of The Exit Plan, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
     live1:    ['Live right now: Day 1. Doors open live on Day 2.', 'Live · Day 1 · Your people', 'Live now · Day 1'],
-    d1:       ['Day 1 is done. Doors open live tomorrow, on Day 2.', 'Tomorrow · Day 2 · 12:00 pm New York · doors open live', 'Day 2 tomorrow'],
+    d1:       ['Day 1 is done. Doors open live tomorrow, on Day 2.', '12:00 pm New York · doors open live on Day 2', 'Day 2 tomorrow'],
     live2pre: ['Live right now: Day 2. Doors open in a few minutes.', 'Live · Day 2 · What to sell', 'Live now · Day 2'],
     live2:    ['Doors just opened, live on Day 2.', 'Live · Day 2 · Doors are open', 'Live now · Doors open'],
-    d2:       ['You heard me make this offer live, on Day 2.', 'As offered live on Day 2 · Day 3 tomorrow, 12:00 pm New York', 'Day 3 tomorrow'],
+    d2:       ['You heard me make this offer live, on Day 2.', 'As offered live on Day 2 · 12:00 pm New York', 'Day 3 tomorrow'],
     live3:    ['Live right now: Day 3. Bring your questions.', 'Live · Day 3 · From first sale to steady income', 'Live now · Day 3'],
     post:     ['The workshop is over. The Lab isn’t.', 'As offered live on Day 2 · Doors close Thu Dec 24', 'Doors open'],
-    last:     ['Last day. Doors close tonight, 11:59\u00a0pm New York.', 'Last day · Doors close tonight · 11:59 pm New York', 'Last day'],
+    last:     ['Last day. Doors close tonight, 11:59\u00a0pm New York.', 'Doors close tonight · 11:59 pm New York', 'Last day'],
     closed:   ['Doors are closed. Thank you for being there.', 'Doors closed Thu Dec 24, 11:59 pm New York. Thank you for being there.', 'Closed']
   };
 
@@ -66,30 +71,30 @@
     tab(t, ph, live);
     if (ph === cur) return; cur = ph;
     html.dataset.ev = ph; html.classList.toggle('ev-live', live);
-    set('[data-ev-kick]', T[0]); set('[data-ev-tkline]', T[1]); set('[data-ev-tkk]', T[2]);
+    put('[data-ev-kick]', T[0]); put('[data-ev-tkline]', live ? '' : T[1]); set('[data-ev-tkk]', T[2]);
     /* the header: the red pill only while she's live; the thin line fills through the three days */
     q('[data-ev-air]').forEach(function (e) { e.hidden = !live });
-    set('[data-ev-airtxt]', 'Live now · Day ' + day);
+    put('[data-ev-airtxt]', 'Live now · Day ' + day);
     q('[data-ev-fill]').forEach(function (e) { e.style.width = (Math.max(0, Math.min(3, k - .5)) / 3 * 100).toFixed(1) + '%' });
     q('[data-ev-shut]').forEach(function (e) { e.hidden = ph !== 'closed' });
     q('.lcd,.pb-cd').forEach(function (e) { e.hidden = ph === 'closed' });
     /* the phone bar's small line */
     q('[data-pb-note]').forEach(function (e) {
       e.classList.toggle('ev-pblive', live || ph === 'last');
-      e.innerHTML = live ? '<span>Live now · Day ' + day + '</span>'
+      e.innerHTML = live ? '<span>Live now · <no-br>Day ' + day + '</no-br></span>'
         : ph === 'last' ? '<span>Last day</span><span class="pb-x"> · doors close tonight</span>'
-        : ph === 'closed' ? '<span>Doors closed Thu Dec 24</span>'
+        : ph === 'closed' ? '<span>Doors closed <no-br>Thu Dec 24</no-br></span>'
         : '<span>The Exit Lab</span><span class="pb-x"> · with Ana Calin</span>';
     });
     /* the order card's stamp: when the doors opened, live (or will, or closed) */
     var st = t < OPEN ? ['Doors open live · Wed Dec 9', ', about 12:55 pm New York'] : ph === 'closed' ? ['Doors closed · Thu Dec 24', ', 11:59 pm New York'] : ['Doors opened live · Wed Dec 9', ', 12:55 pm New York'];
-    q('[data-ev-stamp]').forEach(function (e) { e.firstChild.textContent = st[0]; e.lastChild.textContent = st[1]; e.classList.toggle('shut', ph === 'closed') });
+    q('[data-ev-stamp]').forEach(function (e) { e.firstChild.innerHTML = nw(st[0]); e.lastChild.innerHTML = nw(st[1]); e.classList.toggle('shut', ph === 'closed'); e.classList.toggle('soon', t < OPEN) });
     /* the brand line: no price once doors are closed */
-    q('[data-ev-price]').forEach(function (e) { if (!e.dataset.v) e.dataset.v = e.textContent; e.textContent = ph === 'closed' ? 'doors closed Thu Dec 24' : e.dataset.v });
+    q('[data-ev-price]').forEach(function (e) { if (!e.dataset.v) e.dataset.v = e.innerHTML; e.innerHTML = ph === 'closed' ? nw('doors closed Thu Dec 24') : e.dataset.v });
     /* the time, labelled for what it counts down to */
     set('[data-cd-label]', t < OPEN ? 'Doors open in' : 'Doors close in');
     q('.lcd[role=timer]').forEach(function (e) { e.setAttribute('aria-label', t < OPEN ? 'Time until doors open' : 'Time until doors close') });
-    if (tz && !/New_York|Detroit|Toronto/.test(tz)) set('[data-local-close]', ph === 'closed' ? 'with Ana Calin · Jan 5 to Feb 1' : t < OPEN ? 'Doors open ' + local(OPEN) + ', your time' : 'Doors close ' + local(CLOSE) + ', your time');
+    if (tz && !/New_York|Detroit|Toronto/.test(tz)) put('[data-local-close]', ph === 'closed' ? 'with Ana Calin · Jan 5 to Feb 1' : t < OPEN ? 'Doors open ' + local(OPEN) + ', your time' : 'Doors close ' + local(CLOSE) + ', your time');
     favicon(live);
   }
 
@@ -115,6 +120,24 @@
     if (!slim && y > 160) { slim = true; hx.classList.add('min') } else if (slim && y < 90) { slim = false; hx.classList.remove('min') }
   }
   if (hx) { addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(upd) } }, { passive: true }); upd() }
+
+  /* ---- her signature writes itself the first time it's well in view (/program's pen, assets/lab8.js): the mask's strokes
+     draw in order, a wet nib leads, the ink dries from wet to its colour */
+  if (!reduce && 'IntersectionObserver' in window) q('svg.sig').forEach(function (svg) {
+    var ps = [].slice.call(svg.querySelectorAll('.sp')), nib = svg.querySelector('.nib'), lens = ps.map(function (p) { return p.getTotalLength() });
+    if (!ps.length) return;
+    ps.forEach(function (p, i) { p.style.strokeDasharray = (lens[i] + 2) + ' ' + (lens[i] + 2); p.style.strokeDashoffset = lens[i] + 2 });
+    svg.classList.add('wet');
+    var T = 1150, tot = lens.reduce(function (a, b) { return a + b }, 0), segs = [], t = 0;
+    lens.forEach(function (l, i) { var du = Math.max(45, T * l / tot); segs.push({ i: i, s: t, d: du }); t += du + (l < 40 ? 8 : 28) }); var end = t;
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2 }
+    function frame(t0) { return function (n) { var e = n - t0;
+      segs.forEach(function (g) { var k = Math.min(1, Math.max(0, (e - g.s) / g.d)), l = lens[g.i], v = ease(k); ps[g.i].style.strokeDashoffset = (l + 2) * (1 - v);
+        if (nib && k > 0 && k < 1) { var pt = ps[g.i].getPointAtLength(l * v); nib.setAttribute('cx', pt.x); nib.setAttribute('cy', pt.y); nib.setAttribute('opacity', '1') } });
+      if (e < end) requestAnimationFrame(frame(t0)); else { if (nib) nib.setAttribute('opacity', '0'); setTimeout(function () { svg.classList.remove('wet') }, 150) } } }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { requestAnimationFrame(function (n) { frame(n)(n) }) }, 250) } }, { threshold: .6 });
+    io.observe(svg);
+  });
 
   /* ---- the ticker stops under the pointer (CSS); a tap stops it too, for a thumb */
   q('.ev-tick').forEach(function (e) { e.addEventListener('click', function () { e.classList.toggle('paused') }) });
