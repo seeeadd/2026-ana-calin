@@ -514,3 +514,37 @@ html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
 .v6 .fr .u-coach .u-stat{padding-left:14px;padding-right:14px}
 /* the hours calendar on phones: events grow to their text */
 @media (max-width:760px){.v6 .cv-e{height:auto!important;min-height:0}.v6 .cv-e b,.v6 .cv-e small{white-space:normal}}
+
+/* =====================================================================================================================
+   Cycle 4 (Sean, Dec 2): the header's timer, scarier and its own (the old one broke between 900 and 1100 px)
+   ===================================================================================================================== */
+.lcd{flex:none;display:flex;align-items:center;gap:4px;padding:6px 8px 6px 12px;margin-left:auto;border-radius:14px;background:#17110F;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.4),0 10px 22px -12px rgba(23,17,15,.7)}
+.lcd[hidden]{display:none!important}
+.lcd-k{display:flex;align-items:center;gap:7px;margin-right:8px;font-weight:800;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF5A5F;white-space:nowrap}
+.lcd-k i{width:8px;height:8px;border-radius:50%;background:#FF3B3F;box-shadow:0 0 0 0 rgba(255,59,63,.7);animation:lcdPing 1.4s ease-out infinite}
+@keyframes lcdPing{0%{box-shadow:0 0 0 0 rgba(255,59,63,.7)}80%,100%{box-shadow:0 0 0 8px rgba(255,59,63,0)}}
+.lcd-u{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lcd-u b{position:relative;display:block;min-width:36px;padding:5px 5px 4px;border-radius:7px;text-align:center;font-family:var(--sans);font-weight:800;font-size:20px;line-height:1;letter-spacing:-.02em;color:#FFF8EE;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#3A2E29 0 49%,#2A211D 51% 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.45)}
+.lcd-u b:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.lcd-u small{font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,238,.5)}
+.lcd-u.s b{color:#FF5A5F}
+.lcd-u b.flip{animation:lcdFlip .42s cubic-bezier(.3,1.3,.5,1)}
+@keyframes lcdFlip{0%{transform:rotateX(70deg);opacity:.2}100%{transform:none;opacity:1}}
+.lcd-c{align-self:flex-start;margin-top:4px;font-weight:800;font-size:16px;color:rgba(255,248,238,.35)}
+.lcd.last{background:#7A0E14}.lcd.last .lcd-u b{background:linear-gradient(180deg,#9E1A22 0 49%,#86131A 51% 100%)}.lcd.last .lcd-k{color:#FFD7D8}
+.lab-fb .fb-bar{gap:14px}
+.lab-fb.min .lcd{padding:4px 6px 4px 10px}
+.lab-fb.min .lcd-u b{font-size:15px;min-width:28px;padding:4px 4px 3px}
+.lab-fb.min .lcd-u small{display:none}
+.lab-fb.min .lcd-c{margin-top:2px;font-size:13px}
+@media (max-width:1180px){.lcd-k span{display:none}.lcd-k{margin-right:4px}}
+@media (max-width:1060px){.lab-fb .fb-t b{font-size:13.5px}}
+@media (max-width:860px){.lcd-u small{display:none}.lcd-u b{font-size:16px;min-width:30px}}
+@media (max-width:760px){.lcd{display:none}}
+.lab-pbar .pb-cd{background:#17110F!important;box-shadow:none!important}
+.lab-pbar .pb-cd small{color:#FF5A5F!important}.lab-pbar .pb-cd b{color:#FFF8EE!important}
+.lab-fb .fb-id{flex:0 0 auto}
+.lab-fb .lt{flex:1 1 auto;justify-content:center;min-width:0}
+.lab-fb .lt li span{display:none}.lab-fb .lt li.now span{display:inline}

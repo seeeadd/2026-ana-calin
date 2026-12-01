@@ -10,7 +10,7 @@
   (function () {
     var target = phase === 'pre' ? L.OPENS : L.CLOSES, els = {};
     d.querySelectorAll('[data-cd-label]').forEach(function (e) { e.textContent = phase === 'pre' ? 'Doors open in' : phase === 'closed' ? 'Doors are closed' : 'Doors close in' });
-    if (phase === 'closed') { d.querySelectorAll('.fb-cd,.pb-cd').forEach(function (e) { e.hidden = true }); return }
+    if (phase === 'closed') { d.querySelectorAll('.lcd,.fb-cd,.pb-cd').forEach(function (e) { e.hidden = true }); return }
     ['d', 'h', 'm', 's'].forEach(function (k) { els[k] = d.querySelectorAll('[data-cd="' + k + '"]') });
     function pad(n) { return (n < 10 ? '0' : '') + n }
     function tick() {
@@ -18,6 +18,8 @@
       Object.keys(v).forEach(function (k) { els[k].forEach(function (e) { if (e.textContent !== v[k]) { e.textContent = v[k]; if (e.tagName === 'B' && !reduce) { e.classList.remove('flip'); void e.offsetWidth; e.classList.add('flip') } } }) });
     }
     tick(); setInterval(tick, 1000);
+    /* the last day: the whole plate turns red */
+    if (phase === 'open' && target - now() < 864e5) d.querySelectorAll('.lcd').forEach(function (e) { e.classList.add('last') });
     /* the closing time in their own city, under the name */
     var lc = d.querySelector('[data-local-close]');
     try {
