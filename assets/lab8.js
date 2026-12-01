@@ -26,7 +26,7 @@
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (lc && tz && !/New_York|Detroit|Toronto/.test(tz)) {
         var t = new Date(L.CLOSES).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(' AM', ' am').replace(' PM', ' pm');
-        lc.textContent = 'Doors close ' + t + ' · ' + tz.split('/').pop().replace(/_/g, ' ');
+        lc.textContent = 'Doors close ' + t + ', your time';
       }
     } catch (e) {}
   })();
@@ -276,10 +276,11 @@
     d.querySelectorAll('[data-ev-tkline]').forEach(function (e) { e.textContent = T[1] });
     d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : 'REPLAY' });
     var air = d.querySelector('[data-ev-air]');
-    if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' of The Exit Plan' + (ph === 'live2' ? ' · doors just opened' : '') }
-    if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' of The Exit Plan'; e.classList.add('ev-pblive') });
+    if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) }
+    if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2); e.classList.add('ev-pblive') });
     if (ph === 'last') d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = 'Last day · doors close tonight'; e.classList.add('ev-pblive') });
     if (OPEN > t) d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = 'Doors open live · Wed Dec 9, about 12:55 pm New York' });
+    var fill = d.querySelector('[data-ev-fill]'); if (fill) fill.style.width = (Math.max(0, Math.min(4, k - 1)) / 4 * 100) + '%';
     /* the timeline: days gone crossed off, today marked, a marker where we are */
     var tl = d.querySelector('[data-ev-tl]');
     if (tl) {

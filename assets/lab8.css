@@ -1063,3 +1063,80 @@ body[data-page=program] .btn.sm .sf-b:after{display:none!important}
 /* the last day: the page's accents turn urgent red */
 html[data-ev=last] .lcd{background:#7A0E14}
 .lab-pbar .pb-t small.ev-pblive{color:#C8102E!important;font-weight:800}
+
+/* =====================================================================================================================
+   Sean, Dec 2: "the dark colours are random, they don't fit: a better dark that goes with the branding, a very dark
+   (yellowish) brown, and not all the time" + "fix the sticky header, it looks ugly, random". One brand dark below,
+   used on few things; the header rebuilt as one calm bar.
+   ===================================================================================================================== */
+:root{--esp:#2B1F12;--esp2:#3D2C18;--esp3:#523B20;--esp-hi:#F6E7C1}
+/* the header: one cream bar, her mark and the name, the time and the button as a matching espresso pair, a thin event line */
+.hx{padding:10px 12px 0!important}
+.hx .hx-bar{position:relative;width:min(1180px,100%)!important;height:62px;display:flex;align-items:center;gap:16px!important;padding:0 8px 0 14px!important;border-radius:12px!important;
+  background:rgba(255,252,246,.94)!important;backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border:1px solid rgba(43,31,18,.12)!important;box-shadow:0 10px 30px -18px rgba(43,31,18,.45)!important}
+.hx .hx-bar:before{display:none!important}
+.hx-id{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none;color:var(--ink);flex:0 1 auto}
+.hx-id img{width:34px;height:34px;flex:none}
+.hx-id span{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.hx-id b{font-family:var(--serif);font-weight:400;font-size:23px;letter-spacing:-.01em;white-space:nowrap}
+.hx-id small{margin-top:3px;font-size:11.5px;font-weight:600;color:#7A6A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-live{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:#C8231E;color:#fff;font-weight:800;font-size:12px;letter-spacing:.02em;white-space:nowrap}
+.hx-live[hidden]{display:none}
+.hx-live i{width:7px;height:7px;border-radius:50%;background:#fff;animation:evBlink 1.2s steps(1) infinite}
+.hx .hx-cd{margin-left:auto!important;height:46px;padding:0 12px!important;border-radius:9px!important;background:var(--esp)!important;box-shadow:inset 0 0 0 1px rgba(246,231,193,.08)!important;gap:3px}
+.hx .hx-cd .lcd-k{color:#F2B9A0!important;font-size:9.5px;margin-right:8px}
+.hx .hx-cd .lcd-k i{background:#E8503A!important}
+.hx .hx-cd .lcd-u b{min-width:32px;font-size:18px!important;padding:4px 4px 3px!important;border-radius:5px!important;background:linear-gradient(180deg,var(--esp3) 0 49%,var(--esp2) 51% 100%)!important;color:#FFF4DC!important}
+.hx .hx-cd .lcd-u.s b{color:#FF8A70!important}
+.hx .hx-cd .lcd-u small{color:rgba(255,244,220,.5)!important;font-size:7.5px}
+.hx .hx-cd .lcd-c{color:rgba(255,244,220,.3)!important}
+.hx .btn.sm{height:46px;min-height:46px!important;border-radius:9px!important}
+.hx-prog{position:absolute;left:14px;right:14px;bottom:-1px;height:3px;border-radius:2px;background:rgba(43,31,18,.10)}
+.hx-prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,#E8B400,#FFD400);transition:width .8s var(--ease)}
+.hx-prog b{position:absolute;left:var(--x);top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#FFFCF6;box-shadow:0 0 0 1.5px rgba(43,31,18,.35)}
+.hx .lt,.ev-tl,.ev-air{display:none!important}
+/* slim state: the same bar, a little shorter; nothing jumps */
+.hx.min{padding-top:6px!important}
+.hx.min .hx-bar{height:52px;width:min(1080px,100%)!important;border-radius:10px!important}
+.hx.min .hx-id img{width:28px;height:28px}.hx.min .hx-id b{font-size:20px}.hx.min .hx-id small{display:none}
+.hx.min .hx-cd{height:38px}.hx.min .hx-cd .lcd-u b{font-size:15px!important;min-width:26px}.hx.min .hx-cd .lcd-u small{display:none}.hx.min .hx-cd .lcd-k{display:none}
+.hx.min .btn.sm{height:38px;min-height:38px!important}
+@media (max-width:1100px){.hx .hx-cd .lcd-k span{display:none}}
+@media (max-width:900px){.hx .hx-cd .lcd-u small{display:none}.hx-id small{display:none}}
+@media (max-width:760px){.hx{display:none}}
+/* the phone bar: the same family */
+.lab-pbar{background:rgba(255,252,246,.96)!important;border-bottom:1px solid rgba(43,31,18,.12)}
+.lab-pbar .pb-cd{background:var(--esp)!important}
+.lab-pbar .pb-cd b{color:#FFF4DC!important}.lab-pbar .pb-cd small{color:#F2B9A0!important}
+.lab-pbar .pb-ic{border-radius:8px!important}
+
+/* one brand dark: honey espresso, in place of the near-black */
+body[data-page=program] .btn,body[data-page=program] .v6 .btn.join{background-color:var(--esp)!important}
+.lcd{background:var(--esp)}
+.lcd-u b{background:linear-gradient(180deg,var(--esp3) 0 49%,var(--esp2) 51% 100%)}
+.ev-tick{background:var(--esp)}
+.v6 .ev-kick{background:var(--esp)}
+.tk:nth-child(7){background:var(--esp)}
+.ev-chy em{background:var(--esp)}
+.dm-dev,.ip{background:#141210}
+/* "Why listen to me" leaves the dark: her studio wall, the index cards pinned to it */
+.x-why{background:#EFE5D3!important;color:var(--ink)!important}
+.x-why:before{background-image:url(../img/vip/paint/tx-stucco.webp)!important;opacity:.45!important;mix-blend-mode:normal!important}
+.x-why:after{background:radial-gradient(60% 70% at 78% 40%,rgba(255,212,0,.12),transparent 70%)!important;opacity:1!important}
+.x-why h2{color:var(--ink)!important}.x-why h2 em{color:var(--blue)!important}
+.x-why .tip{color:var(--ink2)!important}
+.why-h .eyebrow{color:var(--pink-ink)!important}
+.why-ph{box-shadow:0 30px 60px -36px rgba(43,31,18,.7)!important}
+/* the price stays the one dark moment, in the brand dark */
+.v6 .price{background:var(--esp)!important}
+.hx.min .hx-bar,.hx .hx-bar{background:rgba(255,252,246,.985)!important}
+
+/* header, Sean Dec 2 ("ugly, random"): no rivets; the event line only shows while the event runs, as a clean edge */
+.hx-prog b{display:none!important}
+.hx-prog{display:none;left:12px;right:12px;bottom:-1px;height:2px;background:rgba(43,31,18,.08)}
+html[data-ev^=live] .hx-prog,html[data-ev=d1] .hx-prog,html[data-ev=d2] .hx-prog{display:block}
+.lab-pbar .pb-ic{border-radius:50%;background:#FFD400}
+/* the last 24 hours keep the red plate (urgency), over the brand dark */
+.hx .hx-cd.last{background:#7A0E14!important}
+.hx .hx-cd.last .lcd-u b{background:linear-gradient(180deg,#9E1A22 0 49%,#86131A 51% 100%)!important}
+.hx .hx-cd.last .lcd-k{color:#FFD7D8!important}
