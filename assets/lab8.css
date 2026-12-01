@@ -1670,7 +1670,7 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .v6 .hero{background:none!important;position:relative;isolation:isolate}
 .v6 .hero:before{content:"";position:absolute;left:0;right:0;top:0;height:640px;z-index:-1;background:url(../img/lab/lab-view-v3.webp) center 42%/cover no-repeat;opacity:.85;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
 .v6 .hero .ed-wrap{position:relative;padding-top:120px}
-.v6 .hero .sun-p{width:140px!important;height:auto!important}
+/* Sean, Dec 2: "bring old sunflower animation": her animated sunflower (blooms, follows the pointer) is back */
 .v6 .hero .sun-p img{display:block;width:100%;height:auto;transform:rotate(var(--hr,0deg)) translate(var(--hx,0),var(--hy,0));transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 10px 12px rgba(60,40,20,.2))}
 @media (max-width:760px){.v6 .hero:before{height:220px;opacity:.9}.v6 .hero .ed-wrap{padding-top:96px}}
 /* B16 the six attendees, painted at home in the evening (zoom-t1..6) */
@@ -1699,7 +1699,8 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .v6 .eve .cv-e{min-height:52px;box-sizing:border-box}
 /* 7 the wall: two columns at every width, a taller window */
 .wl-cols{grid-template-columns:1fr 1fr!important;height:620px!important}
-.wl-col{display:block!important}
+.wl-cols .wl-col:not(.wl-one){display:block!important}
+@media (min-width:641px){.wl-cols .wl-one{display:none!important}}   /* the phone column never shows on wider screens (Sean, Dec 2: the wall broke) */
 /* 8 the receipt fits a 320 phone */
 .rcpt,.rc-paper{max-width:100%!important;min-width:0!important;box-sizing:border-box}
 .rc-t{table-layout:fixed;width:100%}.rc-t th.a,.rc-t td.a{width:64px}.rc-t th.q,.rc-t td.q{width:30px}
@@ -1758,3 +1759,9 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .dm-fix{position:relative}
 .dm-fix:before{content:"";display:inline-block;width:18px;height:18px;margin-right:6px;vertical-align:-4px;background:url(../img/vip/paint/dk-sunflower.webp) center/contain no-repeat}
 .dm-fix>i,.dm-fix>svg,.dm-fix>.ck{display:none!important}
+/* Sean, Dec 2: "should there really be a big gap in between here?" No: the post card sits just under the header, her
+   painted sky shows as a strip above it and at its sides */
+.v6 .hero{padding-top:0!important}
+.v6 .hero .ed-wrap{padding-top:104px!important}
+.v6 .hero:before{height:520px!important;background-position:center 30%!important}
+@media (max-width:760px){.v6 .hero .ed-wrap{padding-top:76px!important}.v6 .hero:before{height:180px!important}}
