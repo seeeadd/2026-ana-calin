@@ -821,3 +821,8 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .x-dm .dm-ana p{font-size:15.5px!important;line-height:1.38}
 .x-dm .dm-ana p b{font-size:21px!important}
 @media (max-width:760px){.x-dm .dm-ana p{font-size:15px!important}}
+
+/* cycle 5 · no more SOLD tag (Sean: "it's very depressing"): the first sale is a sunflower, sales you count are coins */
+.mt-tags i{width:26px;height:26px;background-image:url(../img/vip/paint/dk-coin.webp)!important;transform:rotate(calc(var(--i) * 23deg))}
+.v6 .cross .t3-lane:nth-child(4) .t3-end:after{background-image:url(../img/vip/paint/dk-sunflower.webp)!important;transform:rotate(-6deg)!important}
+.rd2-band.view .p4 img{transform:rotate(-4deg)!important}
