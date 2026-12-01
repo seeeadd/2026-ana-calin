@@ -239,7 +239,7 @@ function ready(){
             new FontFace('MR', 'url(../assets/fonts/g/manrope-normal-b222d8.woff2)', { weight: '200 800' }),
             new FontFace('HD', 'url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)')];
   fontsReady = Promise.all(fs.map(function(f){ return f.load().then(function(l){ document.fonts.add(l) }) }).concat(
-    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=2').then(function(i){ plates[k] = i }) }),
+    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=4').then(function(i){ plates[k] = i }) }),
     [loadImg('img/head.png?v=1').then(function(i){ plates.head = i })]));
   return fontsReady;
 }
@@ -264,8 +264,13 @@ function going(){
   var cv = canvas(1080, 1350), c = cv.getContext('2d');
   c.drawImage(plates.going, 0, 0, 1080, 1350);
   face(c, 230, 250, 140); name(c, 420, 330, 128, 560);
-  pill(c, 96, 1216, 'Save your free seat: ' + me.link.replace('https://', ''), 30, 888);
+  cta(c, 96, 1196, 34);
   return cv;
+}
+// a short button, and the link on its own line under it (the full link in one pill was too long)
+function cta(c, x, y, size){
+  pill(c, x, y, 'Save your free seat →', size, 900);
+  var u = me.link.replace('https://', ''); c.fillStyle = '#1B63A9'; fit(c, u, '800 $px MR', Math.round(size * .78), 880); c.fillText(u, x + 4, y + size + 34 + 50);
 }
 function name(c, x, y, size, max){ c.save(); c.translate(x, y); c.rotate(-.06); fit(c, me.first, '400 $px HD', size, max); c.fillStyle = '#1B63A9'; c.fillText(me.first, 0, 0); c.restore() }
 function face(c, cx, cy, r){
@@ -281,7 +286,7 @@ function story(){
   var cv = canvas(1080, 1920), c = cv.getContext('2d');
   c.drawImage(plates.story, 0, 0, 1080, 1920);
   face(c, 236, 370, 120); name(c, 400, 420, 120, 600);
-  pill(c, 96, 1616, 'Save your free seat: ' + me.link.replace('https://', ''), 30, 888);
+  cta(c, 96, 1566, 36);
   return cv;
 }
 function seat(){
