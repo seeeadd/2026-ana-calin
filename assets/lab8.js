@@ -196,7 +196,7 @@
 
   /* ---- the hours calendar: a small painted object beside every event, and the red "now" line creeping down */
   (function () {
-    var ICONS = [[/dinner|lunch/i, 'dk-dish', 'k-meal'], [/exit lab/i, 'dk-sunflower', 'k-lab'], [/coach/i, 'mini-wa', 'k-coach'], [/client|call/i, 'laptop', 'k-work'], [/email/i, 'env', 'k-mail'], [/school/i, 'sticky', 'k-life'], [/list|question/i, 'notes5', 'k-task']];
+    var ICONS = [[/dinner|lunch/i, 'dk-dish', 'k-meal'], [/exit lab/i, 'dk-sunflower', 'k-lab'], [/coach/i, 'mini-wa', 'k-coach'], [/client call/i, 'coffee', 'k-work'], [/client/i, 'planner', 'k-work'], [/email/i, 'env', 'k-mail'], [/school/i, 'sticky', 'k-life'], [/list|question/i, 'notes5', 'k-task']];
     d.querySelectorAll('.v6 .eve .cv-e').forEach(function (e) {
       var b = e.querySelector('b'); if (!b || e.querySelector('.cv-ic')) return;
       for (var k = 0; k < ICONS.length; k++) if (ICONS[k][0].test(b.textContent)) {
@@ -204,6 +204,8 @@
         im.src = ICONS[k][1].indexOf('../') === 0 ? '../img/' + ICONS[k][1].slice(3) + '.png' : '../img/vip/paint/' + ICONS[k][1] + '.webp';
         e.insertBefore(im, e.firstChild); e.classList.add('has-ic', ICONS[k][2]); break;
       }
+      if (matchMedia('(max-width:760px)').matches && e.offsetHeight < 60) { e.classList.add('ic-sm'); var c = e.querySelector('.cv-ic'); if (c) c.remove(); e.classList.remove('has-ic') }
+
     });
   })();
 
@@ -275,14 +277,15 @@
       closed:   ['Doors are closed. Thank you for being there.', 'The Exit Plan · Dec 8 to 10, 2026', 'Closed']
     }[ph];
     d.querySelectorAll('[data-ev-kick]').forEach(function (e) { e.textContent = T[0] });
-    d.querySelectorAll('[data-ev-chytxt]').forEach(function (e) { e.textContent = T[1] });
+    var CHY = { pre: 'Free and live · Dec 8 to 10', d1: 'Day 2 tomorrow · doors open live', d2: 'Day 3 tomorrow', post: 'Doors close Thu Dec 24', last: 'Doors close tonight', closed: 'The Exit Plan · Dec 8 to 10' };
+    d.querySelectorAll('[data-ev-chytxt]').forEach(function (e) { e.textContent = CHY[ph] || T[1] });
     d.querySelectorAll('[data-ev-tkk]').forEach(function (e) { e.textContent = T[2] });
     d.querySelectorAll('[data-ev-tkline]').forEach(function (e) { e.textContent = T[1] });
     d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : (ph === 'pre' || ph === 'd1') ? 'COMING UP' : 'DOORS OPEN' });
     var still = live ? 'Live now · The Exit Plan · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : 'Ana Calin · How We Grow';   /* the kicker and caption already say when; the still just says who */
     var cap = /^(pre|live1|d1|live2pre)$/.test(ph) ? 'Watch me open the doors live on Day 2. The recording goes up here the night of Wed Dec 9.' : ph === 'live2' ? 'The doors are open. I’m explaining the offer live, right now.' : ph === 'closed' ? 'Ana Calin, How We Grow.' : 'Ana Calin, How We Grow. I opened the doors live on Day 2.';
     d.querySelectorAll('[data-ev-still]').forEach(function (e) { e.textContent = still });
-    d.querySelectorAll('[data-ev-badge]').forEach(function (e) { e.lastChild.nodeValue = live ? 'LIVE' : ph === 'closed' ? 'The Exit Plan · 2026' : (ph === 'pre' || ph === 'live1' || ph === 'd1') ? 'On Zoom · Dec 8 to 10' : 'Live on Day 2 · Wed Dec 9' });
+    d.querySelectorAll('[data-ev-badge]').forEach(function (e) { e.lastChild.nodeValue = live ? 'Live · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : ph === 'pre' ? 'Coming up · Dec 8' : ph === 'd1' ? 'Next · Day 2 tomorrow' : ph === 'd2' ? 'Next · Day 3 tomorrow' : 'Ended · Dec 8 to 10' });
     d.querySelectorAll('[data-ev-cap]').forEach(function (e) { e.textContent = cap });
     if (ph === 'closed') d.querySelectorAll('.ev-tk-t').forEach(function (e) {   /* closed reads as closed: no price, no doors-close line */
       var f = ['Doors closed Thu Dec 24', 'The Exit Plan · Dec 8 to 10, 2026', 'Thank you for being there', 'Get on the list at How We Grow'];
@@ -302,7 +305,7 @@
         var a = lis[Math.max(0, Math.min(lis.length - 1, Math.floor(k) - 1))], bb = lis[Math.max(0, Math.min(lis.length - 1, Math.ceil(k) - 1))];
         var ra = a.getBoundingClientRect(), rb = bb.getBoundingClientRect(), rt = tl.getBoundingClientRect(), f = k - Math.floor(k);
         var x = k < 1 ? ra.left - rt.left - 8 : (ra.left + ra.width / 2) + ((rb.left + rb.width / 2) - (ra.left + ra.width / 2)) * f - rt.left;
-        you.style.left = x + 'px';
+        you.style.left = Math.max(you.offsetWidth / 2 + 4, x) + 'px';
       };
       place(); addEventListener('resize', place); if (d.fonts) d.fonts.ready.then(place);
       /* phones: the strip scrolls so today sits in the middle */

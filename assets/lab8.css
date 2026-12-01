@@ -1357,7 +1357,7 @@ html[data-ev=last] .v6 .ev-kick{background:#B3121D!important;color:#fff!importan
 .tk:nth-child(even) img{background:#FFE1EE}
 .tk small{grid-column:2;font-size:12px!important}
 .tk b{grid-column:2;font-size:26px!important}
-.tk span{grid-column:2;font-size:14px!important;color:var(--ink2)}
+.tk>span{grid-column:2;font-size:14px!important;color:var(--ink2)}
 .tk.tk-p img{background:#FFD400!important}
 .tk.tk-p,.tk.tk-p b,.tk.tk-p small,.tk.tk-p span{background-color:#FFFDF9!important;color:var(--ink)!important}
 /* 12 January: dates in ink, the strip's active week outlined, past days pale yellow, bigger digits */
@@ -1557,3 +1557,112 @@ footer a{color:var(--ink)!important;text-decoration:underline;text-decoration-th
 .rd2 .rd2-mview{display:none!important}
 @media (max-width:760px){.rd2 .rd2-mview{display:block!important}}
 .rd2-band.view .rd2-pt i{top:auto!important;bottom:18%!important;left:-16px!important;transform:none!important}
+
+/* ===== Winnow round 4 (Dec 2) ===== */
+/* A1 the one-line date spans stay inline text, whatever their parent does to spans */
+.nw{display:inline!important;white-space:nowrap!important;font:inherit!important;color:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;margin:0!important;padding:0!important;background:none!important;border:0!important;position:static!important}
+/* every traced signature fits its box */
+.hwg-cap .sig-w,.hwg-cap svg.sig{display:block;width:100%!important;max-width:100%!important;height:auto!important}
+/* A2 the promise signature inside the note; the note nearly level; side room between 901 and 1100 */
+.x-promise .pr-sig{width:150px!important;right:24px!important;bottom:18px!important}
+.x-promise .pr-c.no{position:relative;padding-bottom:96px!important}
+@media (min-width:900px){.x-promise .pr-g{transform:rotate(-.15deg)}}
+@media (min-width:901px) and (max-width:1100px){.x-promise .wrap{padding:0 32px!important}}
+@media (max-width:760px){.x-promise .pr-sig{position:static!important;width:140px!important;margin:14px 0 0 auto}.x-promise .pr-c.no{padding-bottom:26px!important}}
+/* A3 the still life stops being sticky below 1100 */
+@media (max-width:1100px){.v6 .inside .in-shot.sl{position:relative!important;top:auto!important;margin-bottom:28px}}
+/* A4 the order section never wider than the phone */
+@media (max-width:760px){.or-g{grid-template-columns:minmax(0,1fr)!important}.or-card{max-width:100%!important;min-width:0!important;box-sizing:border-box}}
+@media (max-width:360px){.or-t h2{font-size:40px!important}}
+/* A5 the stamp, inked and visible */
+.ev-stamp{-webkit-mask:none!important;mask:none!important;border:2px solid rgba(223,9,138,.85)!important;color:#C40F78!important;font-size:12.5px!important;font-weight:800!important;transform:rotate(-2deg);background:url(../img/vip/paint/tx-grain.webp) center/160px!important;background-blend-mode:multiply;opacity:.92}
+/* A6 the hours: paintings beside the words, never over them; her note on pink paper; the now line under the events */
+.v6 .eve .cv-e.has-ic:before{display:none!important}
+.v6 .eve .cv-e .cv-ic{top:0!important;bottom:0;right:0!important;height:100%!important;width:auto!important;max-width:42%!important;object-fit:contain;object-position:right center;transform:none!important;z-index:0!important;opacity:1!important}
+.v6 .eve .cv-e.has-ic>:not(.cv-ic){position:relative;z-index:1;max-width:58%}
+.v6 .eve .cv-now{z-index:0!important}.v6 .eve .cv-e{z-index:1}
+.v6 .eve .ev-pp{background:#FFF4F8!important;border-left:3px solid #F72585;border-radius:2px 2px 6px 6px!important;-webkit-mask:linear-gradient(#000,#000) 0 10px/100% 100% no-repeat,radial-gradient(circle at 6px 10px,#000 6px,transparent 6.5px) 0 0/12px 12px repeat-x;mask:linear-gradient(#000,#000) 0 10px/100% 100% no-repeat,radial-gradient(circle at 6px 10px,#000 6px,transparent 6.5px) 0 0/12px 12px repeat-x;padding-top:28px!important}
+.v6 .eve .ev-pp p{font-size:17px!important;color:var(--ink)!important}
+/* A7 three ways: end labels aligned to their ends; on smaller screens each lane reads top to bottom */
+.v6 .cross .t3-track{overflow:visible!important}
+.v6 .cross .t3-ticks span:first-child{transform:none!important;text-align:left}.v6 .cross .t3-ticks span:last-child{transform:translateX(-100%)!important;text-align:right}
+@media (max-width:1100px){
+  .v6 .cross .t3-scroll{overflow:visible!important}.v6 .cross .t3{min-width:0!important;width:100%!important}
+  .v6 .cross .t3-axis{display:none!important}
+  .v6 .cross .t3-lane{display:grid!important;grid-template-columns:1fr!important;gap:14px!important;padding:22px 20px!important;height:auto!important}
+  .v6 .cross .t3-lab{order:1}.v6 .cross .t3-end{order:2}.v6 .cross .t3-track{order:3}
+  .v6 .cross .t3-end{width:auto!important;padding:4px 0 0 70px!important;min-height:56px;text-align:left!important}
+  .v6 .cross .t3-lane .t3-end:after{left:0!important;top:0!important;width:56px!important;height:56px!important}
+  .v6 .cross .t3-track{position:static!important;height:auto!important;display:flex!important;flex-direction:column;gap:6px;padding-left:4px}
+  .v6 .cross .t3-line{display:none!important}
+  .v6 .cross .t3-e{position:static!important;transform:none!important;left:auto!important;top:auto!important;display:flex!important;align-items:center;gap:10px;opacity:1!important}
+  .v6 .cross .t3-e i{position:static!important;flex:none;margin:0!important}
+  .v6 .cross .t3-e small{position:static!important;transform:none!important;white-space:normal!important;font-size:15px!important;text-align:left}
+  .v6 .cross .t3-e .sh{display:none!important}.v6 .cross .t3-e .lg{display:inline!important}
+}
+/* A8 the usual way vs The Exit Lab: paintings in their own corner, paper cards */
+.v6 .in-board .ow-c:after{top:20px!important;right:20px!important;width:104px!important;height:104px!important}
+.v6 .in-board .ow-c ol{padding-right:136px!important}
+.v6 .in-board .ow-c.old{background:#FFFDF9!important;color:var(--ink3)!important;box-shadow:0 0 0 1px rgba(43,31,18,.1)!important}
+.v6 .in-board .ow-c.new{background:#FFFDF9!important;border-left:4px solid #FFD400!important}
+.v6 .in-board .ow-c.new b,.v6 .in-board .ow-c b{color:var(--ink)!important}
+@media (max-width:760px){.v6 .in-board .ow-c ol{padding-right:0!important}.v6 .in-board .ow-c:after{width:72px!important;height:72px!important;top:14px!important;right:14px!important}}
+/* A9 the recordings: readable labels; no play button without a video */
+.rp-l span{color:var(--ink2)!important;font-size:14px!important}.rp-l b{color:var(--ink)!important;font-size:14px!important}
+.rp-play{display:none!important}
+/* A10 why listen on phones: the painting in its corner, the number beside it */
+@media (max-width:760px){.ic .ic-o{position:absolute!important;top:10px!important;right:10px!important;width:72px!important;height:72px!important}.ic b{padding-right:84px}}
+/* A11 the month's list: tick and words on one line */
+.v6 .de-list li{display:grid!important;grid-template-columns:28px 1fr;column-gap:12px;align-items:start;padding-left:0!important}
+.v6 .de-list li::before{position:static!important;grid-column:1;margin-top:.12em}
+/* A12 doors close: the three live days as small sun dots, a legend under the month */
+.v6 .nov-g i.lv:after{content:"";position:absolute;left:50%;bottom:6px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:#FFD400;box-shadow:0 0 0 1px rgba(150,110,0,.45)}
+.nov-lg{display:flex;align-items:center;gap:8px;margin:14px 0 0;font:700 13.5px/1.3 var(--sans);color:var(--ink2)}
+.nov-lg i{width:8px;height:8px;border-radius:50%;background:#FFD400;box-shadow:0 0 0 1px rgba(150,110,0,.45)}
+.v6 .nov p{color:var(--ink2)}
+/* A13 the ledger: the number, its unit under it */
+.mt-sums p{grid-template-columns:120px 1fr!important}
+.mt-sums b{white-space:nowrap;font-size:40px!important;line-height:.95}
+.mt-sums b small{display:block;margin-top:4px;font-size:14px;font-weight:700;color:var(--ink3);letter-spacing:0}
+/* A14 the hero on phones: the sunflower steps aside; a short badge; a one-line chyron */
+@media (max-width:760px){.v6 .hero .sun-big{display:none!important}}
+.zm-badge{white-space:nowrap}
+.v6 .zm .ev-chy span{white-space:nowrap!important;text-overflow:ellipsis;overflow:hidden}
+@media (max-width:420px){.v6 .zm .ev-chy em{display:none!important}.v6 .zm .ev-chy span,.v6 .zm .ev-chy-l{font-size:11px!important}}
+/* B17 Ana's reply, bigger (Sean #43) */
+.dm-ana p{font-size:17px!important;line-height:1.45!important}
+.dm-ana [data-h]{font-size:24px!important;line-height:1.15!important}
+@media (max-width:760px){.dm-ana p{font-size:16px!important}.dm-ana [data-h]{font-size:22px!important}}
+/* B20 between 901 and 1100: the two-column layouts keep their pictures */
+@media (min-width:901px) and (max-width:1100px){
+  .v6 .fr{grid-template-columns:1fr 340px!important;gap:36px!important}
+  .v6 .pc-g{grid-template-columns:420px 1fr!important;gap:40px!important}
+  .why-g{grid-template-columns:280px 1fr!important;gap:40px!important}
+  .v6 .ev-g{grid-template-columns:320px 1fr!important;gap:40px!important}
+}
+/* B21 phones: the January screens cropped at a readable size; the still life without the props */
+@media (max-width:760px){.v6 .dec .u-sc{font-size:10.5px!important}.v6 .dec .u{overflow:hidden}.sl-pen,.sl-sheet{display:none!important}.v6 .inside .in-shot.sl{aspect-ratio:620/420}}
+/* B22 who it's for on phones */
+@media (max-width:760px){.nb8{padding-left:22px!important}.nb8:before{display:none}.nb8 li{grid-template-columns:24px 1fr 44px!important}.nb8 li .nb8-ic{grid-column:3!important;width:44px!important;height:44px!important}.nb8 li>span{grid-column:2!important}}
+/* B24 the keyboard suggestions read as a scroll */
+.im-sgs{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)!important;mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)!important}
+/* B27 the math chips: real tap targets */
+@media (max-width:760px){.mt-chips .chip{min-height:44px!important}}
+/* B28 no lone words in headings */
+h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
+/* B29 week 3: the launch panel slides in under the page window */
+.v6 .dec .u-pw{z-index:3}.v6 .dec .u-lw{z-index:2}
+@media (max-width:1100px){
+  .v6 .cross .t3-lane>*{grid-area:auto!important;grid-column:1!important}
+  .v6 .cross .t3-lane{grid-template-areas:none!important}
+  .v6 .cross .t3-e{width:auto!important;height:auto!important;position:relative!important}
+  .v6 .cross .t3-e i{position:relative!important;left:auto!important;top:auto!important;width:12px!important;height:12px!important}
+  .v6 .cross .l3 .t3-e i{width:14px!important;height:14px!important;border-width:2px!important}
+  .v6 .cross .t3-e small{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;max-width:none!important}
+  .v6 .cross .t3-end{max-width:none!important}
+}
+/* the practical details: values that hold a date stay big (the one-line span is a span, not a sub line) */
+.tk span{font-size:inherit}
+.tk>span{grid-column:2;font-size:14px!important;color:var(--ink2)}
+.tk b .nw,.tk span .nw{font-size:inherit!important}
+@media (max-width:760px){.ev-stamp{white-space:normal!important;max-width:100%;box-sizing:border-box;line-height:1.35}}

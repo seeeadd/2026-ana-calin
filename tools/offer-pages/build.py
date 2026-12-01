@@ -82,8 +82,8 @@ def note(n):
 
 # Winnow 3 (Dec 2): the moving wall keeps typed words (named results and readers' notes); every screenshot lives once,
 # in "Word for word" below, so nothing shows twice
-row1 = [res(RES[0]), note(NOTES[0]), res(RES[1]), note(NOTES[2]), res(RES[2]), res(RES[3])]   # Gustavo's words live once, under That's the month (Winnow 22.2)
-row2 = [note(NOTES[3]), res(RES[4]), note(NOTES[4]), res(RES[5]), note(NOTES[5]), res(RES[6])]
+row1 = [note(NOTES[0]), res(RES[2]), note(NOTES[2]), res(RES[3])]   # nobody twice on the page (Winnow 4): Jill, Nate and Marni lead above, Jessy and Marni are in Word for word
+row2 = [note(NOTES[3]), res(RES[6]), note(NOTES[4]), note(NOTES[5])]
 
 
 def track(cards):   # the row twice, the second copy hidden from screen readers, so the drift loops without a seam
@@ -150,7 +150,7 @@ src = src.replace('{{PROOFGRID}}', ''.join('<div class="pf-c">' + ''.join(c) + '
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
 for when, n in CHIPS.items():
     src = re.sub(r'(<b>' + when + r'</b>[^<]*</span><h3>.*?</h3>)', lambda m: m.group(1) + '<p class="fr-chips"><span>' + n + '</span><span>1 live review</span><span>a worksheet each</span></p>', src, count=1, flags=re.S)
-src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone.</span>', 1)
+src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone</span>', 1)
 for price, art in (('$67', 'vip/paint/mini-wa'), ('$197', 'vip/paint/mini-spr'), ('$1,000', 'lab/chair')):   # the price ruler, more visual (cycle 5)
     src = src.replace('<i></i><b>' + price + '</b>', '<img class="rl-art" src="../img/' + art + '.webp" alt="" loading="lazy"><i></i><b>' + price + '</b>', 1)
 src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-kick" data-ev-kick></p>\n', 1) if '<div class="ed-doc">\n' in src else src.replace('<div class="ed-doc">', '<div class="ed-doc"><p class="ev-kick" data-ev-kick></p>', 1)
@@ -174,6 +174,7 @@ def _nw(m):
     return '>' + NW.sub(lambda x: '<span class="nw">' + x.group(0) + '</span>', t) + '<'
 _parts = re.split(r'(<script.*?</script>|<style.*?</style>|<title>.*?</title>)', src, flags=re.S)
 src = ''.join(p if p.startswith(('<script', '<style', '<title')) else re.sub(r'>([^<>]+)<', _nw, p) for p in _parts)
+src = src.replace('<span data-btnp>$850 today</span>, <span data-ctaline>or $1,500 in full</span>.', '<span data-payline>$1,500, or 2 payments of $850.</span>')
 src = src.replace('$850 today, or $1,500 in full.', '<span data-payline>$1,500, or 2 payments of $850.</span>')   # one price phrase everywhere (Winnow G10); pay in full updates it (B8)   # pay in full updates these (Winnow B8)
 open(os.path.join(R, 'program/index.html'), 'w').write(src)
 print('built program/index.html', len(src))
