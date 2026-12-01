@@ -91,7 +91,29 @@ h1 em{color:var(--blue);white-space:nowrap}
 .hand{font:400 26px/1.1 HD;color:var(--blue)}
 .foot{padding:56px 0 60px;text-align:center;color:var(--mute);font-size:14px}
 .foot .hand{display:block;margin-bottom:8px}
+.glass{position:fixed;left:50%;top:12px;z-index:50;width:min(760px,calc(100% - 24px));display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:999px;background:rgba(255,253,247,.62);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border:1.5px solid rgba(255,255,255,.75);box-shadow:0 10px 30px -12px rgba(26,20,18,.35),inset 0 1px 0 rgba(255,255,255,.8);transform:translate(-50%,-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.glass.on{transform:translate(-50%,0)}
+.glass .gl{flex:none;display:inline-flex;align-items:center;gap:6px;background:#E8174F;color:#fff;font:800 11px/1 MR;letter-spacing:.12em;padding:7px 10px 7px 8px;border-radius:999px}
+.glass .gl i{display:block;width:7px;height:7px;border-radius:50%;background:#fff;animation:lp 1.2s ease-in-out infinite}
+@keyframes lp{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.6)}50%{opacity:.5;box-shadow:0 0 0 5px rgba(255,255,255,0)}}
+.glass .gt{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:800 15px/1.2 MR;color:var(--blue)}
+.glass .gt small{display:block;font:700 11px/1.2 MR;color:var(--mute);letter-spacing:.04em}
+.glass .cp{height:42px;background:var(--y);border-width:2px}
+.glass .gs{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:2px solid var(--ink);background:#fff;cursor:pointer;flex:none}
+.glass .gs svg{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.glass{transition:none}.glass .gl i{animation:none}}
+.again{margin-top:46px;background:var(--ink);color:#fff;border-radius:26px;padding:30px;text-align:center}
+.again h2{font:400 clamp(34px,4.6vw,50px)/1 IS;margin:0 0 6px;color:#fff}.again h2 em{color:var(--y)}
+.again p{color:rgba(255,255,255,.75);margin:0 auto 16px;max-width:560px}
+.again .link{justify-content:center}.again code{background:#fff;border-color:var(--y);color:var(--blue);flex:0 1 auto}
+.again .cp{background:var(--y);border-color:var(--y)}
+.sh{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sh a,.sh button{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 15px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:800 14px MR;color:var(--ink);text-decoration:none;cursor:pointer}
+.sh .wa{background:#25D366;border-color:#128C4A;color:#06341b}
+.msg .sh{margin-top:12px}.msg .sh .cp{margin:0}
+.pic.story img{max-height:640px;object-fit:contain;background:none}
 @media (max-width:760px){
+ .glass .gt small{display:none}
  .card{padding:20px;box-shadow:5px 5px 0 var(--ink)}
  .pics,.msgs{grid-template-columns:1fr}
  .btns{grid-template-columns:1fr 1fr}
@@ -102,11 +124,12 @@ h1 em{color:var(--blue);white-space:nowrap}
 <body>
 <header class="top"><div class="wrap"><img src="../img/fav/vip-favicon-192.png" alt="">The Exit Plan<span class="vip">VIP partners</span></div></header>
 
+<div class="glass" id="glass" aria-hidden="true"><span class="gl"><i></i>LIVE DEC 8</span><span class="gt"><small>your link, share it today</small><span id="gk"></span></span><button class="gs" id="gshare" type="button" aria-label="Share your link" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button><button class="cp" data-copy="gk" type="button">Copy</button></div>
 <main>
 <section class="hero"><div class="wrap">
   <span class="lbl">For Ana’s VIPs</span>
   <h1>Bring a friend to <em>The Exit Plan</em></h1>
-  <p class="lead">Get your own link, pictures with your name on them, and a few messages ready to send. It takes a minute.</p>
+  <p class="lead">The Exit Plan is free and live on Zoom, Dec 8 to 10. Get your own link, pictures with your name on them, and messages ready to send. It takes a minute.</p>
 
   <form class="card form" id="f" novalidate>
     <label class="f"><span>Your first name</span><input type="text" id="first" autocomplete="given-name" maxlength="40" required></label>
@@ -133,14 +156,17 @@ h1 em{color:var(--blue);white-space:nowrap}
 <section class="sec"><div class="wrap">
   <span class="n">2</span>
   <h2>Your <em>pictures</em></h2>
-  <p class="sub">Post the first one, send the second to one friend, put the third under your emails. On a phone, press and hold a picture to save it.</p>
+  <p class="sub">Each one shows it’s a live event, with Ana teaching on Zoom and the dates. Post the story, send the seat to one friend, put the banner under your emails. On a phone, press and hold a picture to save it.</p>
   <div class="pics">
+    <div class="pic story"><img id="i4" alt="Instagram story: come with me to The Exit Plan, live on Zoom, Dec 8 to 10" width="1080" height="1920">
+      <h3>Instagram or WhatsApp story</h3><p>Post it, then add a link sticker with your link on Instagram.</p>
+      <div class="row"><a class="dl" id="d4" download="exit-plan-story.png">Download</a><button class="cp" type="button" data-share="4" hidden>Share</button></div></div>
     <div class="pic"><img id="i1" alt="I'm going to The Exit Plan, with your name and photo" width="1080" height="1350">
-      <h3>“I’m going”</h3><p>For your Substack Notes, Instagram or WhatsApp status.</p>
-      <div class="row"><a class="dl" id="d1" download="im-going-the-exit-plan.png">Download</a></div></div>
+      <h3>“I’m going”</h3><p>For your Substack Notes, an Instagram post or a newsletter.</p>
+      <div class="row"><a class="dl" id="d1" download="im-going-the-exit-plan.png">Download</a><button class="cp" type="button" data-share="1" hidden>Share</button></div></div>
     <div class="pic"><img id="i2" alt="I saved you a seat, from you to a friend" width="1200" height="900">
       <h3>“I saved you a seat”</h3><p>For one friend. Add their name if you like.</p>
-      <div class="row"><input type="text" id="for" placeholder="Your friend’s name" maxlength="24" aria-label="Your friend’s name"><a class="dl" id="d2" download="i-saved-you-a-seat.png">Download</a></div></div>
+      <div class="row"><input type="text" id="for" placeholder="Your friend’s name" maxlength="24" aria-label="Your friend’s name"><a class="dl" id="d2" download="i-saved-you-a-seat.png">Download</a><button class="cp" type="button" data-share="2" hidden>Share</button></div></div>
     <div class="pic wide"><img id="i3" alt="Email signature banner: I'll be at The Exit Plan, join me" width="1200" height="240">
       <h3>Email signature</h3><p>Add it under your name in Gmail or Outlook, then link it to your link above. Every email you send this week invites someone.</p>
       <div class="row"><a class="dl" id="d3" download="exit-plan-signature.png">Download</a></div></div>
@@ -167,6 +193,12 @@ h1 em{color:var(--blue);white-space:nowrap}
     <span class="hand">or say it your way</span>
     <ol><li>What have you been good at for years?</li><li>Why did you say yes to The Exit Plan?</li><li>What do you want to have by Dec 10?</li></ol>
     <p>Answer these three in a Note, a story or a message, then add your link. It sounds like you, which is why it works.</p>
+  </div>
+  <div class="again">
+    <h2>Don’t forget <em>your link</em></h2>
+    <p>Everything above works only if your link goes with it. Send it to one person today.</p>
+    <div class="link"><code id="lk2"></code><button class="cp" data-copy="lk2" type="button">Copy link</button></div>
+    <div class="sh" style="justify-content:center"><a class="wa" id="wa2" target="_blank" rel="noopener">Send on WhatsApp</a><a id="em2">Send by email</a></div>
   </div>
 </div></section>
 </div>
@@ -207,7 +239,7 @@ function ready(){
             new FontFace('MR', 'url(../assets/fonts/g/manrope-normal-b222d8.woff2)', { weight: '200 800' }),
             new FontFace('HD', 'url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)')];
   fontsReady = Promise.all(fs.map(function(f){ return f.load().then(function(l){ document.fonts.add(l) }) }).concat(
-    ['going', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=1').then(function(i){ plates[k] = i }) }),
+    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=2').then(function(i){ plates[k] = i }) }),
     [loadImg('img/head.png?v=1').then(function(i){ plates.head = i })]));
   return fontsReady;
 }
@@ -231,18 +263,25 @@ function show(cv, img, a, name){
 function going(){
   var cv = canvas(1080, 1350), c = cv.getContext('2d');
   c.drawImage(plates.going, 0, 0, 1080, 1350);
-  var cx = 280, cy = 300, r = 170;
+  face(c, 230, 250, 140); name(c, 420, 330, 128, 560);
+  pill(c, 96, 1216, 'Save your free seat: ' + me.link.replace('https://', ''), 30, 888);
+  return cv;
+}
+function name(c, x, y, size, max){ c.save(); c.translate(x, y); c.rotate(-.06); fit(c, me.first, '400 $px HD', size, max); c.fillStyle = '#1B63A9'; c.fillText(me.first, 0, 0); c.restore() }
+function face(c, cx, cy, r){
   c.save(); c.translate(cx, cy); c.rotate(-.05); c.translate(-cx, -cy);
   c.shadowColor = 'rgba(30,30,60,.28)'; c.shadowBlur = 26; c.shadowOffsetY = 10;
-  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, r + 14, 0, Math.PI * 2); c.fill();
-  c.shadowColor = 'transparent';
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, r + 12, 0, Math.PI * 2); c.fill(); c.shadowColor = 'transparent';
   c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip();
   if (photo) cover(c, photo, cx, cy, r);
   else { c.fillStyle = '#FFE680'; c.fillRect(cx - r, cy - r, 2 * r, 2 * r); var hs = 2 * r * .92; c.drawImage(plates.head, cx - hs / 2, cy - hs / 2, hs, hs * plates.head.height / plates.head.width) }
   c.restore(); c.restore();
-  c.save(); c.translate(500, 330); c.rotate(-.06);
-  var n = me.first; fit(c, n, '400 $px HD', 128, 500); c.fillStyle = '#1B63A9'; c.fillText(n, 0, 0); c.restore();
-  pill(c, 104, 1206, 'come with me: ' + me.link.replace('https://', ''), 30, 880);
+}
+function story(){
+  var cv = canvas(1080, 1920), c = cv.getContext('2d');
+  c.drawImage(plates.story, 0, 0, 1080, 1920);
+  face(c, 236, 370, 120); name(c, 400, 420, 120, 600);
+  pill(c, 96, 1616, 'Save your free seat: ' + me.link.replace('https://', ''), 30, 888);
   return cv;
 }
 function seat(){
@@ -261,13 +300,14 @@ function seat(){
 function sig(){
   var cv = canvas(1200, 240), c = cv.getContext('2d');
   c.drawImage(plates.sig, 0, 0, 1200, 240);
-  c.fillStyle = '#1A1412'; fit(c, 'I’ll be at The Exit Plan', '400 $px IS', 66, 630); c.fillText('I’ll be at The Exit Plan', 236, 130);
+  c.fillStyle = '#1A1412'; fit(c, 'I’ll be at The Exit Plan', '400 $px IS', 62, 560); c.fillText('I’ll be at The Exit Plan', 336, 124);
   return cv;
 }
 function draw(){ return ready().then(function(){
   show(going(), $('i1'), $('d1'), 'im-going-the-exit-plan-' + me.code + '.png');
   show(seat(), $('i2'), $('d2'), 'i-saved-you-a-seat-' + me.code + '.png');
   show(sig(), $('i3'), $('d3'), 'exit-plan-signature-' + me.code + '.png');
+  show(story(), $('i4'), $('d4'), 'exit-plan-story-' + me.code + '.png');
 }) }
 var ft; $('for').addEventListener('input', function(){ clearTimeout(ft); ft = setTimeout(function(){ if (me) ready().then(function(){ show(seat(), $('i2'), $('d2'), 'i-saved-you-a-seat-' + me.code + '.png') }) }, 250) });
 
@@ -284,7 +324,10 @@ function renderMsgs(){
   $('msgs').innerHTML = '';
   messages(me.link).forEach(function(m, i){
     var d = document.createElement('div'); d.className = 'msg';
-    d.innerHTML = '<span class="k"></span><h3></h3><pre id="m' + i + '"></pre><button class="cp" type="button" data-copy="m' + i + '">Copy</button>';
+    var t = m[2], wa = 'https://wa.me/?text=' + encodeURIComponent(t), sub = /^Subject: (.*)\n\n/.exec(t);
+    var mail = 'mailto:?subject=' + encodeURIComponent(sub ? sub[1] : 'The Exit Plan, Dec 8 to 10') + '&body=' + encodeURIComponent(sub ? t.slice(sub[0].length) : t);
+    var extra = m[0].indexOf('WhatsApp') === 0 ? '<a class="wa" target="_blank" rel="noopener" href="' + wa + '">Send on WhatsApp</a>' : m[0] === 'Email' ? '<a href="' + mail + '">Open in my email</a>' : '';
+    d.innerHTML = '<span class="k"></span><h3></h3><pre id="m' + i + '"></pre><div class="sh"><button class="cp" type="button" data-copy="m' + i + '">Copy</button>' + extra + '</div>';
     d.querySelector('.k').textContent = m[0]; d.querySelector('h3').textContent = m[1]; d.querySelector('pre').textContent = m[2];
     $('msgs').appendChild(d);
   });
@@ -297,10 +340,32 @@ document.addEventListener('click', function(e){
 function fallback(t){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy') } catch(e) {} a.remove() }
 
 function open(){
-  $('lk').textContent = me.link; renderMsgs();
+  $('lk').textContent = me.link; $('lk2').textContent = me.link; $('gk').textContent = me.link.replace('https://', ''); renderMsgs();
+  var hi = 'Come with me to The Exit Plan, Ana Calin’s free 3-day live workshop on Zoom, Dec 8 to 10 at 12 pm New York. Save your free seat: ' + me.link;
+  $('wa2').href = 'https://wa.me/?text=' + encodeURIComponent(hi);
+  $('em2').href = 'mailto:?subject=' + encodeURIComponent('come with me to The Exit Plan (free, live, Dec 8 to 10)') + '&body=' + encodeURIComponent(hi);
+  if (navigator.share) { $('gshare').hidden = false; document.querySelectorAll('[data-share]').forEach(function(b){ b.hidden = false }) }
+  watch();
   if (COMMISSION) { $('comm').textContent = COMMISSION; $('comm').hidden = false }
   $('out').hidden = false; draw();
 }
+var watching = false;
+function watch(){
+  if (watching) return; watching = true;
+  var tick = function(){ var r = $('lk').getBoundingClientRect(), g = $('glass'), on = !$('out').hidden && r.bottom < 0;
+    g.classList.toggle('on', on); g.setAttribute('aria-hidden', on ? 'false' : 'true') };
+  addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+}
+$('gshare').addEventListener('click', function(){ if (navigator.share) navigator.share({ title: 'The Exit Plan', text: 'Come with me to The Exit Plan, free and live on Zoom, Dec 8 to 10.', url: me.link }).catch(function(){}) });
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-share]'); if (!b || !me) return;
+  var img = $('i' + b.getAttribute('data-share'));
+  fetch(img.src).then(function(r){ return r.blob() }).then(function(bl){
+    var file = new File([bl], 'the-exit-plan-' + me.code + '.png', { type: 'image/png' }), data = { files: [file], text: 'Come with me, free and live on Zoom: ' + me.link };
+    if (navigator.canShare && navigator.canShare(data)) return navigator.share(data);
+    return navigator.share({ text: data.text, url: me.link });
+  }).catch(function(){});
+});
 $('f').addEventListener('submit', function(e){
   e.preventDefault(); $('err').textContent = '';
   var first = $('first').value.trim(), email = $('email').value.trim().toLowerCase(), code = slug($('code').value);

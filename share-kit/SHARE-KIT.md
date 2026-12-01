@@ -12,6 +12,12 @@ existing phone video.
 
 ---
 
+**Live, everywhere (Dec 1):** every GIF ends in the same live strip (red LIVE pill with a pulsing dot, "on Zoom · Dec 8
+to 10 · free", yellow "Save your free seat"); the Dec 8 one says LIVE NOW and "Join us live". The email header
+(`images/header-email.gif`) and sponsor card (`cards/sponsor-card.gif`) show Ana teaching on a Zoom call with LIVE and
+reactions rising; PNG versions sit next to them. Substack: `images/substack-cover.png` (1456×1048, everything inside the
+centre band so wide previews keep it) and `images/substack-social.png` (1200×630, for the social preview).
+
 ## 1. The GIFs (in `share-kit/gifs/`)
 
 Every GIF is 600 px wide (email width) and under 1 MB. Each has a `-still.png` for anywhere GIFs don't play.
