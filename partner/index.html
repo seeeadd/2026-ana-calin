@@ -312,7 +312,7 @@ $('f').addEventListener('submit', function(e){
   me = { first: first, email: email, code: code, link: link };
   var btn = $('go'); if (window.AnaBusy) AnaBusy.on(btn, 'Making your link', 'Drawing your pictures');
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch(x) {}
-  var send = again ? Promise.resolve() : fetch('../api/ana-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+  var send = again ? Promise.resolve() : fetch('/api/ana-survey/', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ kind: 'partner', page: 'partner', first: first, email: email, ref: code, tz: tz, answers: { code: code, link: link } }) }).catch(function(){});
   Promise.all([send, ready().catch(function(){})]).then(function(){
     store.set(me); saved = me; if (window.AnaBusy) AnaBusy.off(btn); open();
