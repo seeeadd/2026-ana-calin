@@ -20,7 +20,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 LAY = os.path.join(HERE, 'layers')
-OUT = os.path.join(ROOT, 'img', 'vip', 'paint')
+OUT = os.path.join(ROOT, os.environ['PAINT_OUT']) if os.environ.get('PAINT_OUT') else os.path.join(ROOT, 'img', 'vip', 'paint')  # PAINT_OUT=img/lab for the offer pages
 PRE = os.path.join(HERE, 'out')
 S = 2.0   # layers are rendered at 2x, so every size below is in CSS px times S
 

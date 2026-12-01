@@ -1,0 +1,116 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Ana's paint studio · The Exit Lab</title>
+<style>
+body{margin:0;padding:20px;background:#eee;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+svg[data-art]{background:transparent;display:block}
+</style></head>
+<body>
+<!-- The Exit Lab offer long (Dec 2): one painted object per named result on the wall of love (Sean chose objects over
+     faces). Same layers and pigments as studio.html: ink #3A2A22 · sheet #FFFCF4 · shadow #8E98AA · sun #F2C230 ·
+     Greek blue #1B63A9 · pink #DF098A · coffee #6B4226 · olive #5E7F3A.
+     Render: PAGE=http://localhost:8767/tools/paint/studio-lab.html node tools/paint/render.js lab-mic,...
+     Paint:  PAINT_OUT=img/lab python3 tools/paint/paint.py lab-mic ... -->
+
+<!-- Jill Hart, podcast host: a studio microphone -->
+<svg data-art="lab-mic" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><ellipse cx="128" cy="214" rx="62" ry="12"/><rect x="98" y="34" width="60" height="118" rx="30" transform="translate(8 6)"/></g>
+  <g data-mat="wash" fill="#4E5868" data-rim="2.4"><rect x="98" y="34" width="60" height="118" rx="30"/></g>
+  <g data-mat="wash" fill="#2F3744" data-density=".7"><rect x="112" y="150" width="32" height="14" rx="4"/><rect x="123" y="162" width="10" height="38" rx="3"/><ellipse cx="128" cy="206" rx="52" ry="11"/></g>
+  <g data-mat="gouache" fill="#F2C230" data-angle="0"><rect x="96" y="92" width="64" height="16" rx="5"/></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none">
+    <rect x="98" y="34" width="60" height="118" rx="30"/><rect x="96" y="92" width="64" height="16" rx="5"/>
+    <path d="M108 50h40M104 62h48M102 74h52M102 84h52M102 118h52M102 128h52M104 138h48"/>
+    <path d="M114 44v44M128 38v50M142 44v44M114 112v34M128 112v36M142 112v34" stroke-width=".8"/>
+    <path d="M78 96c0 44 20 62 50 62s50-18 50-62"/><ellipse cx="128" cy="206" rx="52" ry="11"/><path d="M123 162v38M133 162v38"/>
+  </g>
+  <g data-mat="white" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"><path d="M110 48c-4 10-5 26-4 38"/></g>
+</svg>
+
+<!-- Nate Solon, chess writer: a knight -->
+<svg data-art="lab-knight" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><ellipse cx="130" cy="214" rx="62" ry="12"/></g>
+  <g data-mat="wash" fill="#3D2E28" data-rim="2.6">
+    <path d="M70 206h100l-6-22H76z"/><path d="M82 184h76c-2-22-8-36-20-52 8-6 16-8 22-18 6-12 0-34-14-50-14-16-34-26-52-26l-8 14c-14 4-26 16-34 30-6 12-4 22 4 26 8 4 18-2 28-8 4 12-4 26-12 40-8 16-4 30 10 44z"/>
+  </g>
+  <g data-mat="wash" fill="#6B4E40" data-density=".55"><path d="M110 60c14 6 26 20 30 36-10-6-18-6-24-2z"/><path d="M84 184h74l-2-10H86z"/></g>
+  <g data-mat="ink" stroke="#2A1E1A" stroke-width="1.3" fill="none">
+    <path d="M70 206h100l-6-22H76z"/><path d="M82 184h76c-2-22-8-36-20-52 8-6 16-8 22-18 6-12 0-34-14-50-14-16-34-26-52-26l-8 14c-14 4-26 16-34 30-6 12-4 22 4 26 8 4 18-2 28-8 4 12-4 26-12 40-8 16-4 30 10 44z"/>
+    <path d="M98 44c-4 10-6 16-2 22"/><circle cx="96" cy="78" r="3.2" fill="#2A1E1A"/><path d="M60 104c4 2 8 2 10 0"/>
+    <path d="M124 40c10 6 18 14 24 24M132 52c8 6 12 12 16 20" stroke-width=".9"/>
+  </g>
+  <g data-mat="white" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"><path d="M112 34c14 2 30 12 40 26"/><path d="M90 148c-4 10-2 20 4 28"/></g>
+</svg>
+
+<!-- Neera Mahajan, author and book coach: an open book with a pink ribbon -->
+<svg data-art="lab-book" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><path d="M30 170c30-14 60-14 90 2 30-16 60-16 90-2l-4 22c-30-10-56-10-86 6-30-16-56-16-86-6z" transform="translate(6 8)"/></g>
+  <g data-mat="wash" fill="#1B63A9" data-rim="2.2"><path d="M26 168c32-16 62-16 94 2 32-18 62-18 94-2l-4 18c-32-12-58-12-90 6-32-18-58-18-90-6z"/></g>
+  <g data-mat="sheet" fill="#FFFCF4"><path d="M36 64c28-12 56-10 84 8v104c-28-16-56-18-84-8z"/><path d="M204 64c-28-12-56-10-84 8v104c28-16 56-18 84-8z"/></g>
+  <g data-mat="gouache" fill="#DF098A" data-angle="90"><path d="M150 66h12v126l-6-8-6 8z"/></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none">
+    <path d="M36 64c28-12 56-10 84 8v104c-28-16-56-18-84-8z"/><path d="M204 64c-28-12-56-10-84 8v104c28-16 56-18 84-8z"/>
+    <path d="M48 82c20-6 40-4 60 6M48 96c20-6 40-4 60 6M48 110c20-6 40-4 60 6M48 124c20-6 40-4 60 6M48 138c18-5 30-4 44 2" stroke-width=".8"/>
+    <path d="M132 88c20-10 40-12 60-6M132 102c20-10 40-12 60-6M132 116c10-5 12-6 16-6M168 112c10-2 18-2 24 0" stroke-width=".8"/>
+    <path d="M26 168c32-16 62-16 94 2 32-18 62-18 94-2l-4 18c-32-12-58-12-90 6-32-18-58-18-90-6z"/>
+  </g>
+</svg>
+
+<!-- Amaya Dinesa, Self As Source: a hand mirror -->
+<svg data-art="lab-mirror" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><g transform="translate(8 8) rotate(-18 120 120)"><ellipse cx="120" cy="92" rx="56" ry="66"/><rect x="110" y="150" width="20" height="76" rx="9"/></g></g>
+  <g data-mat="gouache" fill="#E3B23C" data-angle="70"><g transform="rotate(-18 120 120)"><ellipse cx="120" cy="92" rx="56" ry="66"/><rect x="110" y="150" width="20" height="76" rx="9"/><circle cx="120" cy="226" r="11"/></g></g>
+  <g data-mat="sheet" fill="#EEF5F9"><g transform="rotate(-18 120 120)"><ellipse cx="120" cy="92" rx="44" ry="54"/></g></g>
+  <g data-mat="wash" fill="#8FB8D6" data-rim="2.2"><g transform="rotate(-18 120 120)"><ellipse cx="120" cy="92" rx="44" ry="54"/></g></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none"><g transform="rotate(-18 120 120)">
+    <ellipse cx="120" cy="92" rx="56" ry="66"/><ellipse cx="120" cy="92" rx="44" ry="54"/><rect x="110" y="150" width="20" height="76" rx="9"/><circle cx="120" cy="226" r="11"/>
+    <path d="M70 60c-6 4-8 10-6 16M170 60c6 4 8 10 6 16M120 22v6M84 34l3 5M156 34l-3 5" stroke-width=".9"/></g></g>
+  <g data-mat="white" fill="none" stroke="#FFFDF7" stroke-width="4" stroke-linecap="round"><g transform="rotate(-18 120 120)"><path d="M92 62c8-10 18-14 28-14"/><path d="M90 78l18-18" stroke-width="2.4"/></g></g>
+</svg>
+
+<!-- Jessy, creator (the 2-hour model): an hourglass -->
+<svg data-art="lab-hourglass" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><ellipse cx="128" cy="214" rx="60" ry="11"/></g>
+  <g data-mat="wash" fill="#D9E4EA" data-density=".5"><path d="M82 42h76c0 40-28 58-34 78 6 20 34 38 34 78H82c0-40 28-58 34-78-6-20-34-38-34-78z"/></g>
+  <g data-mat="gouache" fill="#E8B23A" data-angle="0"><path d="M98 66h44c-6 18-18 30-22 46-4-16-16-28-22-46z"/><path d="M90 198h60c-4-18-14-28-30-34-16 6-26 16-30 34z"/><path d="M119 120h2v42h-2z"/></g>
+  <g data-mat="wash" fill="#8B5A33" data-rim="2"><rect x="66" y="26" width="108" height="18" rx="6"/><rect x="66" y="196" width="108" height="18" rx="6"/></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none">
+    <path d="M82 44c0 40 28 58 34 76-6 20-34 38-34 76M158 44c0 40-28 58-34 76 6 20 34 38 34 76"/>
+    <rect x="66" y="26" width="108" height="18" rx="6"/><rect x="66" y="196" width="108" height="18" rx="6"/>
+    <path d="M74 44v152M166 44v152" stroke-width="1.6"/><path d="M98 66h44" stroke-width=".8"/>
+  </g>
+  <g data-mat="white" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"><path d="M92 54c2 18 10 32 20 44"/><path d="M94 186c4-10 10-16 18-20" stroke-width="2.2"/></g>
+</svg>
+
+<!-- Marni Battista, coach (a 1:1 client who replied to a post): two cups, side by side -->
+<svg data-art="lab-cups" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><ellipse cx="80" cy="200" rx="50" ry="10"/><ellipse cx="166" cy="200" rx="50" ry="10"/></g>
+  <g data-mat="gouache" fill="#1B63A9" data-angle="90"><path d="M40 112h80l-8 80c-1 6-6 10-12 10H60c-6 0-11-4-12-10z"/></g>
+  <g data-mat="sheet" fill="#FFFCF4"><path d="M126 112h80l-8 80c-1 6-6 10-12 10h-40c-6 0-11-4-12-10z"/></g>
+  <g data-mat="gouache" fill="#DF098A" data-angle="0"><path d="M127 114h78l-1 10h-76z"/></g>
+  <g data-mat="wash" fill="#6B4226" data-rim="1.8"><ellipse cx="80" cy="114" rx="38" ry="7"/><ellipse cx="166" cy="114" rx="38" ry="7"/></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none">
+    <path d="M40 112h80l-8 80c-1 6-6 10-12 10H60c-6 0-11-4-12-10z"/><path d="M126 112h80l-8 80c-1 6-6 10-12 10h-40c-6 0-11-4-12-10z"/>
+    <ellipse cx="80" cy="113" rx="40" ry="8"/><ellipse cx="166" cy="113" rx="40" ry="8"/>
+    <path d="M118 130c-14 0-20 10-18 20s12 14 18 8M204 130c14 0 20 10 18 20s-12 14-18 8"/>
+    <path d="M70 92c-6-10 6-16 0-28M88 94c-6-10 6-16 0-30M156 92c-6-10 6-16 0-28M174 94c-6-10 6-16 0-30" stroke-width=".9"/>
+  </g>
+  <g data-mat="white" fill="none" stroke="#FFFDF7" stroke-width="3" stroke-linecap="round"><path d="M52 128c2 18 4 36 8 52"/></g>
+</svg>
+
+<!-- Sharyph, moved his list from X and LinkedIn: a moving parcel with letters inside -->
+<svg data-art="lab-parcel" width="240" height="240" viewBox="0 0 240 240">
+  <g data-mat="shadow" fill="#8E98AA"><path d="M40 200l90 18 76-26-4-18-86 22-72-14z"/></g>
+  <g data-mat="sheet" fill="#FFFCF4"><g transform="rotate(-8 120 80)"><rect x="70" y="40" width="64" height="46" rx="2"/></g><g transform="rotate(10 140 80)"><rect x="112" y="46" width="62" height="44" rx="2"/></g></g>
+  <g data-mat="gouache" fill="#C99A64" data-angle="10"><path d="M40 98l84 16v96l-84-18z"/><path d="M124 114l76-22v94l-76 24z"/></g>
+  <g data-mat="wash" fill="#A87C4C" data-density=".6"><path d="M40 98l84 16 76-22-82-14z"/><path d="M40 98l-14 24 84 18 14-26z"/></g>
+  <g data-mat="gouache" fill="#F2C230" data-angle="0"><path d="M140 140l44-13v26l-44 13z"/></g>
+  <g data-mat="ink" stroke="#3A2A22" stroke-width="1.2" fill="none">
+    <path d="M40 98l84 16v96l-84-18zM124 114l76-22v94l-76 24zM40 98l78-20 82 14M40 98l-14 24 84 18 14-26"/>
+    <g transform="rotate(-8 120 80)"><rect x="70" y="40" width="64" height="46" rx="2"/><path d="M70 40l32 24 32-24"/></g>
+    <g transform="rotate(10 140 80)"><rect x="112" y="46" width="62" height="44" rx="2"/><path d="M112 46l31 22 31-22"/></g>
+    <path d="M140 140l44-13v26l-44 13z"/><path d="M148 148l18-5M148 156l26-8" stroke-width=".8"/><path d="M60 150l40 8M60 162l30 6" stroke-width=".8"/>
+  </g>
+</svg>
+
+<script>document.addEventListener('DOMContentLoaded', function () { document.body.dataset.ready = '1' }); if (document.readyState !== 'loading') document.body.dataset.ready = '1';</script>
+</body></html>
