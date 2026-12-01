@@ -138,6 +138,8 @@ CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7
 for when, n in CHIPS.items():
     src = re.sub(r'(<b>' + when + r'</b>[^<]*</span><h3>.*?</h3>)', lambda m: m.group(1) + '<p class="fr-chips"><span>' + n + '</span><span>1 live review</span><span>a worksheet each</span></p>', src, count=1, flags=re.S)
 src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone.</span>', 1)
+for price, art in (('$67', 'vip/paint/mini-wa'), ('$197', 'vip/paint/mini-spr'), ('$1,000', 'lab/lab-cups')):   # the price ruler, more visual (cycle 5)
+    src = src.replace('<i></i><b>' + price + '</b>', '<img class="rl-art" src="../img/' + art + '.webp" alt="" loading="lazy"><i></i><b>' + price + '</b>', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
