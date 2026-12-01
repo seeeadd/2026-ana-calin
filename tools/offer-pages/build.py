@@ -55,10 +55,13 @@ NOTES = [
 PHOTO = {'Jill Hart': 'jill', 'Nate Solon': 'nate', 'Neera Mahajan': 'neera', 'Amaya Dinesa': 'amaya', 'Jessy': 'jessy', 'Marni Battista': 'marni', 'Sharyph': 'sharyph'}
 
 
+STARS = '<span class="wc-st" aria-label="5 stars">' + '<i></i>' * 5 + '</span>'
+
+
 def res(r):   # their real photo (Sean confirmed the people, Dec 2), the painted object kept as a sticker
     o, line, q, n, w = r
     return (f'<figure class="wc wr"><img class="wc-o" src="../img/lab/lab-{o}.webp" alt="" width="84" height="84" loading="lazy">'
-            f'<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><img class="wc-ph" src="../img/lab/people/{PHOTO[n]}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{n}</b>{w}</span></figcaption></figure>')
+            f'{STARS}<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><img class="wc-ph" src="../img/lab/people/{PHOTO[n]}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{n}</b>{w}</span></figcaption></figure>')
 
 
 def shot(s):
@@ -69,7 +72,7 @@ def shot(s):
 
 def note(n):
     f, q, who, when = n
-    return (f'<figure class="wc wn"><blockquote>{q}</blockquote><figcaption><img src="../img/av/{f}.webp" alt="" width="40" height="40" loading="lazy">'
+    return (f'<figure class="wc wn">{STARS}<blockquote>{q}</blockquote><figcaption><img src="../img/av/{f}.webp" alt="" width="40" height="40" loading="lazy">'
             f'<span><b>{who}</b>{when}</span></figcaption></figure>')
 
 
@@ -119,6 +122,10 @@ for _ in range(3):   # parts can include parts (the road sits inside "Everything
 src = src.replace('<section class="inside">', '<section class="inside" id="everything">').replace('<section class="dec" data-dec>', '<section class="dec" id="weeks" data-dec>')
 sprite = re.sub(r'<symbol id="tk".*?</symbol>', '', sprite, flags=re.S)
 src = src.replace('{{FAQ}}', open(os.path.join(P, 'parts', 'faq-pairs.html')).read())
+cards = row1 + row2   # the wall of love: three columns drifting up and down in turn, like her Testimonial.to wall
+cols = [cards[k::3] for k in range(3)]
+wallcols = ''.join(f'<div class="wl-col" data-dir="{"up" if k != 1 else "down"}"><div class="wl-colt"><div class="wl-set">' + ''.join(c) + '</div><div class="wl-set" aria-hidden="true">' + ''.join(c) + '</div></div></div>' for k, c in enumerate(cols))
+src = src.replace('{{WALLCOLS}}', wallcols)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left

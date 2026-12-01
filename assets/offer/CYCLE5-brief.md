@@ -17,3 +17,12 @@
     section (why each comes first, design, messaging, purpose) and combine what fits into Ana's page, in her own way.
 
 12. **Then Winnow judges everything** against the standard of Ana's landing pages and After Harvest's in general.
+
+## Progress (branch; not live until Sean says push)
+- Done 1: the six messages also on the left (`.dm-left button[data-q]`), in sync with the keyboard chips; replies bigger.
+- Done 9: no SOLD tag: the first sale is her sunflower (`dk-sunflower`), counted sales are coins (`dk-coin`).
+- Done 2: the wall of love is three columns drifting up and down (`.wl-cols`, built in build.py from the same cards),
+  stars on every card, pause on hover or tap.
+- Done 3: Is this for you: a painted picture beside every line, a blue tick or a grey cross on its corner.
+- Next: 4 method landscape + motion, 5 practical details, 6 That's the month background, 7 hours blocks with painted
+  backgrounds + the note, 8 three ways, 10 the price more visual, 11 Jeremy's structure (helper teardown), 12 Winnow.

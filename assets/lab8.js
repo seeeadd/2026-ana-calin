@@ -99,7 +99,7 @@
     }
   })();
 
-  d.querySelectorAll('.wl-row').forEach(function (r) { r.addEventListener('click', function () { r.classList.toggle('paused') }) });
+  d.querySelectorAll('.wl-row,.wl-col').forEach(function (r) { r.addEventListener('click', function () { r.classList.toggle('paused') }) });
 
   /* ---- the road: it draws itself as you scroll; each stop (its picture on the road and its card) lights when the
      line reaches it */
