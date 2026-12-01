@@ -442,3 +442,45 @@ body[data-page=program] .v6 .btn.join span:last-child{color:#FFE27A}
 .rd-ex .v6 .hook{padding:20px 0 6px!important;background:none!important}
 .rd-ex .v6 .hook .wrap{padding-left:0!important;padding-right:0!important}
 .rd-ex .v6 .hook h2{font-size:clamp(40px,4.2vw,62px)!important}
+
+/* =====================================================================================================================
+   Design cycle 3 (Sean, Dec 2: "do another design cycle on the offer long")
+   ===================================================================================================================== */
+/* the ticket's sunflower stub always sits on its left edge, also on full-width buttons */
+body[data-page=program] .btn{padding-left:78px!important}
+body[data-page=program] .btn .sf-b{position:absolute!important;left:0;top:0;bottom:0;width:62px;height:auto}
+body[data-page=program] .btn.sm{padding-left:58px!important}
+body[data-page=program] .btn.sm .sf-b{width:46px}
+body[data-page=program] .v6 .btn.join{padding-left:78px}
+body[data-page=program] .v6 .btn.join .sf{position:absolute;left:0;top:0;bottom:0;width:62px;margin:0}
+
+/* "Everything inside": each part with its own painted piece, the list tighter */
+.v6 .inside .in-stack li{position:relative;padding:14px 0 14px 70px;min-height:68px}
+.v6 .inside .in-stack li:before{content:"";position:absolute;left:0;top:50%;width:54px;height:54px;margin-top:-27px;background:center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(60,40,20,.18))}
+.v6 .inside .in-stack li:nth-child(1):before{background-image:url(../img/vip/paint/planner.webp)}
+.v6 .inside .in-stack li:nth-child(2):before{background-image:url(../img/vip/paint/mini-rev.webp)}
+.v6 .inside .in-stack li:nth-child(3):before{background-image:url(../img/vip/paint/mini-wa.webp)}
+.v6 .inside .in-stack li:nth-child(4):before{background-image:url(../img/vip/paint/dk-box.webp)}
+.v6 .inside .in-stack li:nth-child(5):before{background-image:url(../img/vip/paint/mini-rec.webp)}
+.v6 .inside .in-stack li:nth-child(6):before{background-image:url(../img/vip/paint/dk-tagback.webp)}
+.v6 .inside .in-stack li:nth-child(7):before{background-image:url(../img/vip/paint/seal.webp)}
+.v6 .inside .in-stack li:nth-child(n+4):after{content:"Bonus";position:absolute;right:0;top:16px;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--sun);font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.v6 .inside .in-stack li:nth-child(7):after{content:"Guarantee";background:var(--blue);color:#fff}
+.v6 .inside .in-stack li b{padding-right:86px}
+
+/* "Why listen to me": Ana herself, a taped print beside her numbers */
+.v6 .hinge .wrap{position:relative}
+.v6 .hinge .hg-top{padding-left:190px;position:relative;min-height:190px}
+.v6 .hinge .hg-top:before{content:"";position:absolute;left:0;top:-6px;width:160px;height:200px;border:8px solid #FFFDF7;border-bottom-width:30px;border-radius:3px;background:url(../img/real/ana-real-b.webp) center 20%/cover;box-shadow:0 22px 34px -18px rgba(0,0,0,.7);transform:rotate(-4deg)}
+.v6 .hinge .hg-top:after{content:"";position:absolute;left:46px;top:-18px;width:76px;height:24px;background:rgba(255,241,179,.85);transform:rotate(-8deg);box-shadow:0 2px 4px rgba(0,0,0,.2)}
+@media (max-width:760px){.v6 .hinge .hg-top{padding-left:0;padding-top:200px}.v6 .hinge .hg-top:before{width:136px;height:170px}.v6 .hinge .hg-top:after{left:34px}.v6 .inside .in-stack li b{padding-right:0}.v6 .inside .in-stack li:after{position:static;display:inline-block;margin-top:6px}}
+.v6 .hinge .hg-top:before{background-image:url(../img/real/ana-studio.webp);background-position:center 18%}
+.v6 .hinge .hg-n>div:not(:last-child) b{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:-.035em}
+/* the slim header: the plaque's digits stay crisp (no gloss over them, no pill behind each unit) */
+.lab-fb.min .fb-cd:after{display:none}
+.lab-fb.min .cdu,.lab-fb.min .cdu.s{background:none!important;box-shadow:none!important;padding:0 5px!important}
+.lab-fb.min .cdu b{color:#fff!important}.lab-fb.min .cdu.s b{color:#FFE27A!important}
+.lab-fb.min .fb-cdk{display:none}
+/* no "Example" or "Illustration" stamps on the recreated screens (the footer says they are examples) */
+body[data-page=program] .u-ex{display:none!important}
+.v6 .hinge .hg-n>div:not(:last-child) b{font-size:clamp(40px,4.2vw,58px)!important}
