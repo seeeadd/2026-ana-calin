@@ -120,7 +120,7 @@
   /* ---- January, moving sideways (v6): on a laptop the month is pinned and the frame in the middle is lit, the
      calendar under it fills to the end of that stretch; on a phone it's a swipe with dots */
   (function () {
-    var dec = d.querySelector('[data-dec]'); if (!dec) return;
+    var dec = d.querySelector('section[data-dec]'); if (!dec) return;
     var track = dec.querySelector('.dec-track'), frs = [].slice.call(dec.querySelectorAll('.fr')), cells = dec.querySelectorAll('[data-day]'), lab = dec.querySelector('[data-daylab]');
     var mq = matchMedia('(min-width: 1101px) and (min-height: 620px)'), pin = false, span = 0, last = -1;
     var LABS = ['Tue Jan 5', 'Jan 5 to 11', 'Jan 12 to 18', 'Jan 19 to 25', 'Jan 26 to Feb 1'];
@@ -166,6 +166,23 @@
     }
     place(); addEventListener('resize', place); if (d.fonts) d.fonts.ready.then(place);
   });
+
+  /* ---- Why listen to me: the index cards deal in one by one and the numbers count up */
+  (function () {
+    var box = d.querySelector('[data-why]'); if (!box) return;
+    function go() {
+      box.classList.add('in');
+      box.querySelectorAll('b[data-to]').forEach(function (b, k) {
+        var to = parseFloat(b.dataset.to), dec = +(b.dataset.decimals || 0), pre = b.dataset.pre || '', suf = b.dataset.suf || '', t0 = 0;
+        if (reduce || !to) return;
+        function fmt(v) { return pre + (dec ? v.toFixed(dec) : Math.round(v).toLocaleString('en-US')) + suf }
+        b.textContent = fmt(0);
+        setTimeout(function () { requestAnimationFrame(function f(n) { if (!t0) t0 = n; var e = Math.min(1, (n - t0) / 1300), v = to * (1 - Math.pow(1 - e, 3)); b.textContent = fmt(v); if (e < 1) requestAnimationFrame(f); else b.textContent = fmt(to) }) }, 250 + k * 180);
+      });
+    }
+    if (reduce || !('IntersectionObserver' in window)) { box.classList.add('in'); return }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); go() } }, { threshold: .35 }); io.observe(box);
+  })();
 
   /* ---- the math: the sales it takes, as SOLD tags you can count */
   (function () {
