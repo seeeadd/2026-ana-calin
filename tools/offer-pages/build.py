@@ -38,6 +38,9 @@ SHOTS = [
     ('stephanie', 'Rebranded in week 1', 'Stephanie: rebranded her Substack in week one', 900, 265, 'Stephanie Frank'),
     ('malinda', 'A name she loves', 'Malinda: first week of the challenge has been amazing', 900, 342, 'Malinda Zarate'),
     ('andrea', 'On the hot seat', 'Andrea on the Thursday hot seat', 900, 333, 'Andrea Dell'),
+    ('lab-jessy', '+$2k in a week', 'Jessy: the 2-hour model added $2k to my revenue in a week', 580, 510, 'Jessy'),
+    ('lab-marni', 'An $11k 1:1 client', 'Marni: enrolled an 11k 1-1 client who responded to a post', 813, 900, 'Marni Battista'),
+    ('lab-juliana', 'Her first paid subscriber', 'Juliana: started implementing what she learned from Ana and saw her first paid subscriber', 618, 900, 'Juliana S.'),
 ]
 NOTES = [
     ('adora', 'I finally see <mark>the possibility of monetizing</mark> here!', 'Adora Lee', 'Reader, Apr 2025'),
@@ -49,10 +52,13 @@ NOTES = [
 ]
 
 
-def res(r):
+PHOTO = {'Jill Hart': 'jill', 'Nate Solon': 'nate', 'Neera Mahajan': 'neera', 'Amaya Dinesa': 'amaya', 'Jessy': 'jessy', 'Marni Battista': 'marni', 'Sharyph': 'sharyph'}
+
+
+def res(r):   # their real photo (Sean confirmed the people, Dec 2), the painted object kept as a sticker
     o, line, q, n, w = r
     return (f'<figure class="wc wr"><img class="wc-o" src="../img/lab/lab-{o}.webp" alt="" width="84" height="84" loading="lazy">'
-            f'<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><b>{n}</b>{w}</figcaption></figure>')
+            f'<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><img class="wc-ph" src="../img/lab/people/{PHOTO[n]}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{n}</b>{w}</span></figcaption></figure>')
 
 
 def shot(s):
@@ -67,8 +73,8 @@ def note(n):
             f'<span><b>{who}</b>{when}</span></figcaption></figure>')
 
 
-row1 = [res(RES[0]), shot(SHOTS[0]), note(NOTES[0]), res(RES[1]), shot(SHOTS[1]), note(NOTES[1]), res(RES[2]), shot(SHOTS[2]), note(NOTES[2]), shot(SHOTS[3])]
-row2 = [res(RES[3]), shot(SHOTS[4]), note(NOTES[3]), res(RES[4]), shot(SHOTS[5]), note(NOTES[4]), res(RES[5]), shot(SHOTS[6]), note(NOTES[5]), res(RES[6]), shot(SHOTS[7]), shot(SHOTS[8])]
+row1 = [res(RES[0]), shot(SHOTS[0]), note(NOTES[0]), res(RES[1]), shot(SHOTS[9]), note(NOTES[1]), res(RES[2]), shot(SHOTS[1]), note(NOTES[2]), shot(SHOTS[11]), shot(SHOTS[2])]
+row2 = [res(RES[3]), shot(SHOTS[4]), note(NOTES[3]), res(RES[4]), shot(SHOTS[10]), note(NOTES[4]), res(RES[5]), shot(SHOTS[5]), note(NOTES[5]), res(RES[6]), shot(SHOTS[6]), shot(SHOTS[3]), shot(SHOTS[7]), shot(SHOTS[8])]
 
 
 def track(cards):   # the row twice, the second copy hidden from screen readers, so the drift loops without a seam
