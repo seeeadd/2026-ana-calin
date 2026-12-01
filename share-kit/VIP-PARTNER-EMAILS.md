@@ -1,136 +1,161 @@
-# VIP partner emails: when to send them, and the ChatGPT prompt (Dec 2026)
+# VIP partner emails and send plan | December 2026
 
-## When
+Updated December 2. These are revised drafts and an implementation plan. This file does not mean the emails or automation have been created, tested or scheduled in Kit.
 
-| Who | Email | When | How in Kit |
-|---|---|---|---|
-| VIPs who already bought | **Partner invite** | Now: Wed Dec 2, about 9 am New York | One broadcast to the tag `ep_vip`. Post the WhatsApp message in the VIP group the same morning. |
-| New VIP buyers from today | **Partner invite** (the “you just joined” version) | 1 day after they buy | Visual automation: trigger *tag added: `ep_vip`* → *wait 1 day* → email. Turn it off on Mon Dec 7 at 9 am New York (later buyers just get the two reminders). |
-| Everyone tagged `ep_vip` | **Nudge**: “who are you bringing?” | Fri Dec 4, about 9 am New York | Broadcast |
-| Everyone tagged `ep_vip` | **Last call**: “send your link once more, we go live tomorrow” | Mon Dec 7, about 9 am New York | Broadcast |
+## Send plan
 
-Why this way:
-- **Not on the purchase day.** That day they already get the receipt and the VIP welcome. A second ask the same day gets skimmed. One day later the welcome has landed and they're still excited.
-- **Not both 3 days and 2 days before.** VIPs also get the VIP prep emails. At most three partner emails each: invite, nudge, last call.
-- **Every email has one link,** `https://exitplan.howwegrowtoday.com/partner/?n={{ subscriber.first_name }}`, which opens the page with their name already filled in. Send yourself a test first to check the name comes through.
-- Partner sign-ups go to the Sheet, not Kit, so Kit can't tell who has already shared. That's why the nudge and last call are short and friendly, not "you haven't shared yet".
+All send times below are New York time (EST). 9 am New York is 10 pm Manila on the same date.
 
-Before the first send:
-1. Ana's Kit account is paid and active. It was unpaid on Nov 17; if sign-ups show "error 401" in the Sheet, check billing first.
-2. Decide the thank-you (the commission) or delete that line.
-3. Optional: paste the new `tools/survey-sheet.gs` into the Sheet's Apps Script (Deploy > Manage deployments > edit > New version) for the Partners tab. Until then, sign-ups land in the VIP review tab.
+| Email | Target time | Audience |
+|---|---|---|
+| 1. Current VIP invitation | Wed Dec 2, 9 am | Active subscribers tagged `ep_vip` who have not received a partner invitation. Keep purchases from the previous 24 hours in the new-buyer flow. |
+| 2. New VIP invitation | 24 hours after purchase | New `ep_vip` buyers who have not received email 1 or 2. Check eligibility and the cutoff immediately before sending. |
+| 3. Reminder | Fri Dec 4, 9 am | VIPs who received an invitation at least 24 hours earlier. |
+| 4. Final invitation | Mon Dec 7, 9 am | VIPs who received an invitation at least 24 hours earlier. |
 
-## The four emails, ready for Kit
+If the first target has passed, use the next suitable slot after the live page, tracking and email preview have been tested. Do not describe a past time as scheduled. Check the existing VIP prep schedule before choosing that slot.
 
-The link in every email (paste it as the button's URL, it fills in their name on the page):
-`https://exitplan.howwegrowtoday.com/partner/?n={{ subscriber.first_name }}`
+Stop partner invitations at **Dec 7, 9 am New York**, including queued emails. After that, prioritise workshop and VIP attendance messages. Later buyers do not receive reminders that have already been sent.
 
-Fill in or delete **[THANK-YOU]** before sending (the commission is still Ana's call).
+### Keep the automation small
 
-### 1. Partner invite · Wed Dec 2 · 9 am New York · broadcast to `ep_vip`
+- New VIP purchase adds `ep_vip`, then waits 24 hours.
+- Immediately before the invitation: confirm they still qualify, are subscribed, have not received either invitation, and it is before the cutoff.
+- After an invitation is sent, record `ep_partner_invited`. Both invitation versions share this record.
+- Make them eligible for partner reminders only after another 24 hours. A temporary `ep_partner_reminder_ready` tag is one implementation option.
+- Apply the same sent/eligibility records to recipients of the first broadcast. Do not backfill them into the new-buyer invitation.
+- Reminder broadcasts go only to eligible VIPs. Do not infer they shared, joined the partner page or recruited someone from an email click.
+- Maximum: one invitation and two reminders per person. Never two partner emails within 24 hours.
+- Implement the cutoff in Kit and test a queued subscriber. Stopping new automation entries alone is insufficient if a queued sequence can still send.
 
-Picture: `share-kit/images/vip-going.png` after the first paragraph, linked like the button.
+## Commission: decision still needed
 
-**Subject:** Who would you bring?
+Ana requested affiliate earnings in Slack, but no amount was found in the recent channel messages. The partner page currently has an empty `COMMISSION` setting.
 
-**Preview:** Your own link, ready in a minute.
+**Proposal for Ana, not approved terms:** $20 for each referred $67 VIP upgrade. No payment for a free registration. Keep the Lab outside this first offer unless separately agreed and tested.
 
-> You're coming to The Exit Plan as a VIP. Thank you.
->
-> I have one small ask before Tuesday. Is there someone you'd like to bring?
->
-> I made you a page with your own link, pictures with your name on them, and messages you can send as they are.
->
-> [Make my link!]
->
-> It takes a minute. Anyone who saves a free seat through your link is counted as yours. [THANK-YOU]
->
-> What works best is the simplest thing: send your link to one friend who keeps saying they want something of their own. A real message, not a post.
->
-> For them it's free: three live sessions on Zoom, Dec 8, 9 and 10 at noon New York time.
->
-> Ana
+Before offering that commission, confirm which purchases qualify, how refunds affect it and when partners are paid. Test that the partner code reaches the sale record. Match the approved terms on the partner page and in the emails.
 
-### 2. Partner invite for new VIPs · automation: tag added `ep_vip` → wait 1 day · turn off Mon Dec 7, 9 am New York
+The four bodies below are complete **share-a-free-invitation versions** with no reward placeholder. They must not be presented as the finished paid-affiliate invitation until the reward is agreed.
 
-Picture: `share-kit/images/vip-going.png` after the first paragraph.
+If Ana approves $20, add this sentence after the CTA in emails 1 and 2, with the full agreed terms available on the partner page:
 
-**Subject:** Bring someone with you
+> If someone joins through your link and buys the $67 VIP upgrade, you earn $20.
 
-**Preview:** Your link for a friend, ready in a minute.
+If earnings are the reason for the invitation, revise the subject and preview to make that clear after approval. Never send `[THANK-YOU]` to subscribers.
 
-> You joined The Exit Plan as a VIP yesterday. I'm so glad you're coming.
->
-> If there's someone you'd like next to you on Tuesday, I made you a page for that: your own link, a picture with your name on it, and messages ready to send.
->
-> [Make my link!]
->
-> It takes a minute. Anyone who saves a free seat through your link is counted as yours. [THANK-YOU]
->
-> Their seat is free: three live sessions on Zoom, Dec 8 to 10 at noon New York time.
->
-> Ana
+## Link, image and preview setup
 
-### 3. Nudge · Fri Dec 4 · 9 am New York · broadcast to `ep_vip` · plain
+- Sender: Ana Calin, `anacalin@howwegrowtoday.com`, using the established sending setup.
+- Use one primary CTA: **https://exitplan.howwegrowtoday.com/partner/**. The page asks for their first name, VIP purchase email and chosen code, then generates their sharing link.
+- The plain link works without a merge field. Name prefill can be restored after testing names with spaces, accents and ampersands. Do not claim the shared invitation link already exists before they create it.
+- Emails 1 and 2 may use `share-kit/images/vip-going.png` after the opening, linked to the same partner page. Maximum one graphic. Emails 3 and 4 stay plain.
+- Alt text: “Create your own invitation to The Exit Plan.” The copy must work with images hidden.
+- The Notion share kit is Ana's reference. Send VIPs to the partner page, which contains their tools and assets; they do not need the full Notion kit.
+- Use the established VIP subject markers, 🥂👑. No em dashes, invented results, guilt, false scarcity or assumptions that every VIP will attend.
+- Do not promise that plain text avoids Spam or Promotions. Keep the message useful and easy to act on.
 
-**Subject:** Who are you bringing on Tuesday?
+## Revised emails
 
-**Preview:** One message to one friend.
+### 1. Invite for current VIPs | December 2
 
-> Who are you bringing on Tuesday?
->
-> One message to one friend is enough. Your link and the words are ready for you here.
->
-> [Get my link!]
->
-> If you've already sent it, thank you.
->
-> Ana
+**Subject:** 🥂👑 Your friend can come for free
 
-### 4. Last call · Mon Dec 7 · 9 am New York · broadcast to `ep_vip` · plain
+**Preview:** Your invitation link, pictures and messages are ready.
 
-**Subject:** Tomorrow at noon
+Thanks for joining The Exit Plan as a VIP.
 
-**Preview:** One more message, if you have a minute today.
+Know someone who keeps saying, “I should do something with what I know”?
 
-> We go live tomorrow at noon New York time.
->
-> If you sent your link to someone, send them a quick "see you tomorrow" today. A message from a friend is often the reminder that gets people there.
->
-> Haven't sent it yet? There's still time.
->
-> [Get my link!]
->
-> See you tomorrow,
->
-> Ana
+Bring them. We’ll work on finding readers, choosing what to sell and building income of their own.
 
-## The prompt for ChatGPT
+[Make my sharing link](https://exitplan.howwegrowtoday.com/partner/)
 
-Copy everything in the box.
+You’ll get your own link, pictures you can personalise and messages ready to send. Start with one person who came to mind.
 
-```text
-You are writing emails for Ana Calin, a newsletter coach, to send from Kit to her VIP buyers. Write in Ana's voice: warm, plain, short sentences, first person, like a note to a friend. No hype, no em dashes, no exclamation marks in subject lines, no emojis in subject lines.
+Their workshop seat is free. VIP is a separate upgrade.
 
-FACTS (use only these, do not invent any numbers, names, results or testimonials):
-- The event: The Exit Plan, a free 3-day live workshop on Zoom with Ana Calin. Tue Dec 8, Wed Dec 9, Thu Dec 10, 2026, each day at 12 pm New York.
-- Day 1: Find your first readers and give them a reason to choose you.
-- Day 2: Choose a product worth building a business around.
-- Day 3: From your first sale to steady income.
-- Ana's newsletter business went from 12 subscribers to $1.4M.
-- The readers of these emails already bought VIP. They are coming for sure.
-- The ask: bring one friend. Each VIP has a partner page at https://exitplan.howwegrowtoday.com/partner/?n={{ subscriber.first_name }}
-  On it, in a minute, they get their own link, pictures with their name and photo on them (a story, an "I'm going" post, an "I saved you a seat" card for one friend, an email signature) and messages ready to send on WhatsApp, email and Substack.
-- Anyone who saves a free seat through their link is counted as theirs.
-- [THANK-YOU: leave this exact placeholder in square brackets where the reward would go. Ana will fill it in or delete it.]
-- Use {{ subscriber.first_name }} for their first name.
+Dec 8 to 10, at noon New York time. Their local date and time may differ.
 
-WRITE 4 EMAILS. For each: a subject line (under 45 characters, lowercase is fine), preview text (under 90 characters), and the body (under 120 words). One link per email, the partner page link above, written as a short plain sentence link such as "make your link here". End each with "Ana". Add a P.S. only if it earns its place.
+Ana
 
-1. PARTNER INVITE, for VIPs who already bought (sent Dec 2). Thank them for being VIP, then ask: is there one person you'd like to bring? Say what the page gives them, and that it takes a minute. The tip that works best: send your link to one friend who keeps saying they want something of their own. A real message, not a post.
-2. PARTNER INVITE, for new VIP buyers, sent 1 day after they buy. Same ask, but open with "you just joined" energy. Do not repeat the receipt or the VIP welcome.
-3. NUDGE (sent Fri Dec 4): "who are you bringing on Tuesday?" Light and short, under 70 words. Make it feel easy: one message to one friend.
-4. LAST CALL (sent Mon Dec 7): we go live tomorrow at 12 pm New York. If they already sent their link, suggest they send a "see you tomorrow" to that friend too, because it helps them actually show up. If not, there's still time today. Under 80 words.
+### 2. Invite for new VIPs | 24 hours after purchase
 
-After the 4 emails, give me 2 alternative subject lines for each, and tell me which one you'd pick and why in one line.
-```
+**Subject:** 🥂👑 Who would you do this with?
+
+**Preview:** You’ve joined VIP. Here’s an easy way to invite a friend.
+
+Thanks for joining as a VIP.
+
+If someone came to mind when you signed up for The Exit Plan, invite them along.
+
+Perhaps they’re good at what they do, but still wonder who would pay them for it. That’s a useful place to start.
+
+[Make my sharing link](https://exitplan.howwegrowtoday.com/partner/)
+
+Your page gives you a sharing link, pictures you can personalise and messages you can use. Pick one and send it to them.
+
+The workshop is free. VIP is a separate upgrade.
+
+We meet Dec 8 to 10, at noon New York time. Local dates and times may differ.
+
+Ana
+
+### 3. Reminder | December 4
+
+**Subject:** 🥂👑 Did someone come to mind?
+
+**Preview:** One person who’d find this useful. Their workshop seat is free.
+
+Did someone come to mind when I asked who you’d bring to The Exit Plan?
+
+You can send them something as simple as: “I signed up for this and thought you might like it too.”
+
+[Get my sharing link](https://exitplan.howwegrowtoday.com/partner/)
+
+Your page has pictures and messages if you’d like them.
+
+Already shared it? Thank you.
+
+Ana
+
+### 4. Final invitation | December 7
+
+**Subject:** 🥂👑 Before we start on Dec 8
+
+**Preview:** Still time to invite a friend. Noon New York time.
+
+We start The Exit Plan on Dec 8 at noon New York time. Your local date and time may differ.
+
+There’s still time to bring someone.
+
+[Get my sharing link](https://exitplan.howwegrowtoday.com/partner/)
+
+Already sent it? A simple “Still interested in joining me?” gives them a chance to register before we start.
+
+Their workshop seat is free. Your page has a message ready to send.
+
+Ana
+
+
+## Before scheduling
+
+1. Check the live partner page loads and can generate a link and the personalised assets.
+2. Test the referral path with a clearly labelled test entry: partner code, free registration and qualifying purchase attribution. Confirm where the partner record lands in the Sheet. The current script documentation says it may fall back to VIP review until the Partners tab script is deployed.
+3. Confirm the commission decision, then make the page and emails agree.
+4. Send previews to the team's test address. Check the destination, mobile layout, image and visible copy.
+5. Verify audience exclusions and invitation deduplication. Review the existing VIP prep emails for clashes.
+6. Only call the emails “scheduled” once Kit shows the actual schedule. Report the broadcast and sequence links.
+
+## Reference links
+
+- [Partner page](https://exitplan.howwegrowtoday.com/partner/)
+- [Ana's share kit](https://theseancanela.notion.site/share-kit-The-Exit-Plan-429c25c1ec5981fea65ee3df24b86882)
+- [Ana's affiliate request, November 28](https://afterharvest.slack.com/archives/C0C8D20EQSY/p1795865781799249)
+- [Ana's request to send it soon, December 1](https://afterharvest.slack.com/archives/C0C8D20EQSY/p1796129632825689)
+
+## Brief for future revisions
+
+Write as Ana: warm, plain, short, specific, lightly conversational. VIP buyers are the audience. Ask them to invite someone who wants to use their experience to build a newsletter business. Make the friend's free registration distinct from the paid VIP upgrade. Explain the benefit before listing sharing assets.
+
+Keep invitation bodies around 120 words or less, reminders under 80, subjects under 45 characters and previews under 90. Use one primary partner-page link. Preserve New York time and note that local dates may differ. Avoid “you joined yesterday,” unqualified “Tuesday/tomorrow/noon,” guaranteed attendance, and unapproved commissions. Offer one clear action per email.
