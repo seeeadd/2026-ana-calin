@@ -67,7 +67,7 @@ def res(r):   # their real photo (Sean confirmed the people, Dec 2), the painted
 def shot(s):
     f, tag, alt, w, h, n = s
     return (f'<figure class="wc ws"><span class="wc-tag">{tag}</span><img src="../img/wins/{f}.webp" alt="{H.escape(alt)}" width="{w}" height="{h}" loading="lazy">'
-            f'<figcaption><b>{n}</b>From her readers</figcaption></figure>')
+            f'<figcaption><b>{n}</b>From Ana’s Wall of Love</figcaption></figure>')
 
 
 def note(n):
@@ -76,8 +76,10 @@ def note(n):
             f'<span><b>{who}</b>{when}</span></figcaption></figure>')
 
 
-row1 = [res(RES[0]), shot(SHOTS[0]), note(NOTES[0]), res(RES[1]), shot(SHOTS[9]), note(NOTES[1]), res(RES[2]), shot(SHOTS[1]), note(NOTES[2]), shot(SHOTS[11]), shot(SHOTS[2])]
-row2 = [res(RES[3]), shot(SHOTS[4]), note(NOTES[3]), res(RES[4]), shot(SHOTS[10]), note(NOTES[4]), res(RES[5]), shot(SHOTS[5]), note(NOTES[5]), res(RES[6]), shot(SHOTS[6]), shot(SHOTS[3]), shot(SHOTS[7]), shot(SHOTS[8])]
+# Winnow 3 (Dec 2): the moving wall keeps typed words (named results and readers' notes); every screenshot lives once,
+# in "Word for word" below, so nothing shows twice
+row1 = [res(RES[0]), note(NOTES[0]), res(RES[1]), note(NOTES[1]), res(RES[2]), note(NOTES[2]), res(RES[3])]
+row2 = [note(NOTES[3]), res(RES[4]), note(NOTES[4]), res(RES[5]), note(NOTES[5]), res(RES[6])]
 
 
 def track(cards):   # the row twice, the second copy hidden from screen readers, so the drift loops without a seam
@@ -132,8 +134,9 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
     f = next((x for x in ('webp', 'png') if os.path.exists(os.path.join(R, 'img/lab/fit-' + side + '.' + x))), None)
     if f:
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
-PROOF = [('lab-jessy', 'Jessy'), ('lab-marni', 'Marni Battista'), ('lab-juliana', 'Juliana S.'), ('highticket', 'The High-Ticket Closer'), ('suzanne', 'Suzanne Harrison'), ('kwame', 'Kwame Twumasi-Ankrah')]
-src = src.replace('{{PROOFGRID}}', ''.join(f'<button type="button" class="pf"><img src="../img/wins/{n}.webp" alt="A message from {w}" loading="lazy"><span>{w}</span></button>' for n, w in PROOF))
+PROOF = [('lab-jessy', 'Jessy'), ('highticket', 'The High-Ticket Closer'), ('lab-marni', 'Marni Battista'), ('suzanne', 'Suzanne Harrison'), ('asteria', 'Asteria Rose'), ('lab-juliana', 'Juliana S.'), ('kwame', 'Kwame Twumasi-Ankrah'), ('jessica', 'Jessica Donovan'), ('jenna', 'Jenna Garagiola'), ('andrea', 'Andrea Dell'), ('stephanie', 'Stephanie Frank'), ('malinda', 'Malinda Zarate')]   # all 12, once (Winnow 3)
+TAG = {x[0]: x[1] for x in SHOTS}
+src = src.replace('{{PROOFGRID}}', ''.join(f'<button type="button" class="pf"><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" loading="lazy"><span>{w}</span></button>' for n, w in PROOF))
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
 for when, n in CHIPS.items():
     src = re.sub(r'(<b>' + when + r'</b>[^<]*</span><h3>.*?</h3>)', lambda m: m.group(1) + '<p class="fr-chips"><span>' + n + '</span><span>1 live review</span><span>a worksheet each</span></p>', src, count=1, flags=re.S)
@@ -152,5 +155,6 @@ def ver(m):   # every asset link carries a hash of the file, so a change is neve
     f = os.path.join(R, 'assets', m.group(1))
     return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')
 src = re.sub(r'\.\./assets/([\w./-]+\.(?:css|js))(?:\?v=[\w]+)?', ver, src)
+src = src.replace('$850 today, or $1,500 in full.', '<span data-payline>$850 today, or $1,500 in full.</span>')   # pay in full updates these (Winnow B8)
 open(os.path.join(R, 'program/index.html'), 'w').write(src)
 print('built program/index.html', len(src))

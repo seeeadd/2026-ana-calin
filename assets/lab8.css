@@ -730,7 +730,7 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 @media (max-width:760px){.v6 .in-board .in-why .ow{grid-template-columns:1fr}.v6 .in-board .ow-c li{font-size:16.5px}}
 
 /* ---------- cycle 4 · the practical details: a boarding pass, not a list ---------- */
-.v6 .inside .px{position:relative;margin:64px auto 0;max-width:1080px;padding:34px 40px 30px;border-radius:20px;background:#1C1513;color:#FFF8EE;box-shadow:0 40px 70px -40px rgba(23,17,15,.75)}
+.v6 .inside .px{position:relative;margin:64px auto 0;max-width:1080px;padding:34px 40px 30px;border-radius:20px;background:var(--esp);color:#FFF8EE;box-shadow:0 40px 70px -40px rgba(23,17,15,.75)}
 .v6 .inside .px:before,.v6 .inside .px:after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--cream)}
 .v6 .inside .px:before{left:-14px}.v6 .inside .px:after{right:-14px}
 .v6 .inside .px h3{font-family:var(--sans)!important;font-weight:800;font-size:12.5px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin:0 0 18px}
@@ -764,7 +764,7 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .dec .keep{margin-top:12px}
 
 /* ---------- cycle 4 · the hours calendar: a painted object on every event, more life ---------- */
-.v6 .eve .cv-e.has-ic{padding-left:46px!important;position:relative}
+.v6 .eve .cv-e.has-ic{padding-left:46px!important}
 .v6 .eve .cv-ic{position:absolute;left:8px;top:50%;width:30px;height:30px;margin-top:-15px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(60,40,20,.25));transition:transform .4s var(--ease)}
 .v6 .eve .cv-e:hover .cv-ic{transform:rotate(-8deg) scale(1.12)}
 .v6 .eve .cv-now{animation:cvNow 6s ease-in-out infinite alternate}
@@ -1001,7 +1001,7 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
    this is live, this is not an offer you get every day"). Everything follows the real schedule (assets/lab8.js).
    ===================================================================================================================== */
 /* ON AIR, while she's live */
-.ev-air{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:12px;width:min(1240px,100%);margin:0 auto 6px;padding:6px 14px;border-radius:8px;background:#1C1513;color:#FFF8EE;font-size:13px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.ev-air{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:12px;width:min(1240px,100%);margin:0 auto 6px;padding:6px 14px;border-radius:8px;background:var(--esp);color:#FFF8EE;font-size:13px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
 .ev-air[hidden]{display:none}
 .ev-sign{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:4px;background:#E3242B;color:#fff;font-weight:800;font-size:11px;letter-spacing:.16em;box-shadow:0 0 0 2px rgba(227,36,43,.35),0 0 16px rgba(227,36,43,.65)}
 .ev-sign i{width:7px;height:7px;border-radius:50%;background:#fff;animation:evBlink 1.2s steps(1) infinite}
@@ -1019,7 +1019,7 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .fb.min .ev-tl{opacity:0;transform:translateY(-6px);pointer-events:none;height:0;padding:0;margin:0;overflow:hidden}
 @media (max-width:900px){.ev-tl{display:none}}
 /* the hero: a kicker that follows the day, a broadcast chyron and REC on the video, a faint scanline */
-.v6 .ev-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 12px 5px 10px;border-radius:999px;background:#1C1513;color:#FFF8EE;font-weight:800;font-size:13px;letter-spacing:.01em}
+.v6 .ev-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 12px 5px 10px;border-radius:999px;background:var(--esp);color:#FFF8EE;font-weight:800;font-size:13px;letter-spacing:.01em}
 .v6 .ev-kick:before{content:"";width:8px;height:8px;border-radius:50%;background:#E3242B;box-shadow:0 0 0 3px rgba(227,36,43,.25)}
 html.ev-live .v6 .ev-kick:before{animation:evBlink 1.2s steps(1) infinite}
 html[data-ev=last] .v6 .ev-kick{background:#B3121D}
@@ -1030,13 +1030,13 @@ html[data-ev=closed] .v6 .ev-kick{background:var(--ink3)}
 .ev-rec i{width:7px;height:7px;border-radius:50%;background:#E3242B;animation:evBlink 1.2s steps(1) infinite}
 .ev-chy{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:stretch;overflow:hidden;border-radius:4px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);font-family:var(--sans);text-align:left}
 .ev-chy-l{display:flex;align-items:center;padding:6px 10px;background:#E3242B;color:#fff;font-weight:800;font-size:11px;letter-spacing:.16em}
-html:not(.ev-live) .ev-chy-l{background:#1C1513}
+html:not(.ev-live) .ev-chy-l{background:var(--esp)}
 html[data-ev=last] .ev-chy-l{background:#B3121D}
 .ev-chy span{flex:1;display:flex;align-items:center;padding:6px 10px;background:rgba(255,253,247,.95);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-chy em{display:flex;align-items:center;padding:6px 10px;background:#1C1513;color:var(--sun);font-style:normal;font-weight:800;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev-chy em{display:flex;align-items:center;padding:6px 10px;background:var(--esp);color:var(--sun);font-style:normal;font-weight:800;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
 @media (max-width:640px){.ev-chy span{font-size:10.5px}.ev-chy em{display:none}}
 /* the facts ticker: a news crawl of real lines */
-.ev-tick{display:flex;align-items:stretch;height:38px;margin:22px 0 0;background:#1C1513;color:#FFF8EE;overflow:hidden}
+.ev-tick{display:flex;align-items:stretch;height:38px;margin:22px 0 0;background:var(--esp);color:#FFF8EE;overflow:hidden}
 .ev-tk-k{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:#E3242B;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;z-index:1}
 html:not(.ev-live) .ev-tk-k{background:var(--sun);color:var(--ink)}
 html[data-ev=last] .ev-tk-k{background:#B3121D;color:#fff}
@@ -1056,7 +1056,7 @@ html[data-ev=last] .ev-tk-k{background:#B3121D;color:#fff}
 .ev-pm b{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
 .ev-pm i{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.06em}
 @media (max-width:760px){.ev-pm{left:14px;top:-40px;width:96px;height:96px}}
-.ev-day{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#1C1513;color:var(--sun);font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+.ev-day{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:var(--esp);color:var(--sun);font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
 /* the ticket stubs, printed with the event */
 body[data-page=program] .btn .sf-b:after{content:"THE EXIT PLAN · DEC 8 TO 10";display:block!important;position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:max-content;font:800 5.5px/1 var(--sans);letter-spacing:.12em;color:rgba(26,20,18,.55);border:0!important;animation:none!important;background:none!important;width:auto;height:auto;inset:auto auto 3px 50%}
 body[data-page=program] .btn.sm .sf-b:after{display:none!important}
@@ -1140,3 +1140,72 @@ html[data-ev^=live] .hx-prog,html[data-ev=d1] .hx-prog,html[data-ev=d2] .hx-prog
 .hx .hx-cd.last{background:#7A0E14!important}
 .hx .hx-cd.last .lcd-u b{background:linear-gradient(180deg,#9E1A22 0 49%,#86131A 51% 100%)!important}
 .hx .hx-cd.last .lcd-k{color:#FFD7D8!important}
+/* Winnow B3: on phones the price ruler is a list (the desktop pins were stacking behind $1,500) */
+@media (max-width:760px){
+  .v6 .price .ruler{height:auto!important;display:flex!important;flex-direction:column;margin:40px 0 36px!important;border-top:0!important}
+  .v6 .price .rl-p,.v6 .price .rl-me{position:static!important;transform:none!important;left:auto!important;display:flex!important;align-items:center!important;width:auto!important}
+  .v6 .price .rl-p small,.v6 .price .rl-me small{flex:1;text-align:left}
+  .v6 .price .rl-art{position:static!important;transform:none!important;width:40px!important;height:40px!important;margin:0 12px 0 0!important;order:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+}
+
+/* ---- Winnow 3, round 1 (Dec 2) ---- */
+/* B7: the chyron wraps on small phones instead of cutting off */
+@media (max-width:400px){.ev-chy span{white-space:normal;line-height:1.25;text-overflow:clip}}
+/* B9: nothing drifts under reduced motion */
+@media (prefers-reduced-motion:reduce){.wl-colt{animation:none!important;transform:none!important}.ev-tk-t{animation:none!important}}
+/* J10: the ticker pauses while you read it */
+.ev-tick:hover .ev-tk-t,.ev-tick:focus-within .ev-tk-t{animation-play-state:paused}
+/* B12: grey text that reads (4.5:1 and up) */
+:root,.v6{--ink3:#6E625A}
+.v6 .cv-h{color:#7A726B!important}
+.eyebrow,.in-kick,.v6 .eyebrow{font-size:13.5px!important}
+/* B13: footer links you can tap */
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+/* B14: no word alone on a line */
+.tip,.v6 .tip,blockquote,.v6 blockquote,h2,h3,.x-bonus h3,.sub,.or-ticks li,.rd2-card p,.ic p{text-wrap:pretty}
+/* row 3: the promise card, quieter: a hairline and her sunflower rule on top */
+.x-promise .pr-c.yes{border:1px solid rgba(26,20,18,.14)!important;box-shadow:inset 0 3px 0 var(--sun)}
+/* row 4: the order card breathes on small phones; the page chips on one row at 1024 */
+@media (max-width:400px){.or-card{padding:16px!important}.or-card .btn{font-size:16px}}
+@media (max-width:1180px) and (min-width:900px){nav.later a{padding:6px 12px 6px 6px!important;gap:8px!important;font-size:14px}nav.later{gap:8px!important}}
+/* row 6: the painting stays between 761 and 1060 px, full width above the stacked steps */
+@media (min-width:761px) and (max-width:1060px){.rd2-band.view{display:block!important;margin-bottom:22px}}
+/* row 7: the $0 reads */
+.hook b.er.z,.v6 .hook b.er.z{color:#8A7F76!important}
+/* row 9: the coach thread sits at the bottom of the phone, like a real chat */
+.v6 .dec .u-thread{justify-content:flex-end;min-height:100%;box-sizing:border-box}
+/* rows 19 and 20: the wall keeps typed words; Word for word holds all 12 screenshots once, in a masonry; a close button on the zoom */
+.pf-g{columns:3 260px!important;column-gap:18px!important}
+@media (max-width:760px){.pf-g{columns:2!important;column-gap:10px!important}.pf{padding:8px!important}.pf>span:last-child{font-size:12px}}
+.pf{position:relative}
+.pf-tag{position:absolute;left:10px;top:10px;z-index:1;padding:3px 9px;border-radius:999px;background:var(--sun);color:var(--ink);font:800 11.5px/1.3 var(--sans);box-shadow:0 2px 6px rgba(40,25,15,.2)}
+.pf-tag:empty{display:none}
+@media (max-width:760px){.pf-tag{font-size:10px;left:6px;top:6px;padding:2px 7px}}
+.pf-x{position:fixed;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:#FFFCF6;color:var(--ink);font:400 28px/1 var(--sans);cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.pf-x:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.pf{text-align:left}.pf-tag{position:static!important;display:inline-block;margin:0 0 10px;box-shadow:none!important}
+/* row 15: the price, weighed: her painted brass scale stands on the calculator; coins you can count; the right and the wrong person */
+.mt-side{position:relative}
+.mt-art{display:block;width:min(360px,80%);height:auto;margin:-40px auto -12px;position:relative;z-index:2;filter:drop-shadow(0 14px 14px rgba(60,40,10,.14))}
+.x-math .mt-tags{gap:6px}.x-math .mt-tags i{width:40px!important;height:40px!important}
+.mt-rw{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.mt-rw>div{padding:16px 18px;border-radius:14px;font-size:15px;line-height:1.5}
+.mt-rw b{display:block;margin-bottom:4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.mt-rw p{margin:0;text-wrap:pretty}
+.mt-r{background:#FFF4C2;box-shadow:inset 0 0 0 1px rgba(201,150,46,.35)}
+.mt-w{background:#F3EEE6;color:var(--ink2)}
+@media (max-width:760px){.mt-rw{grid-template-columns:1fr}.mt-art{margin:8px auto -20px;width:min(300px,86%)}}
+/* row 13: on wide screens the pay box stays in view while you read the receipt, and the side notes ride along */
+@media (min-width:1100px){
+  .v6 .price .rc-buy{position:sticky;bottom:12px;z-index:3;display:flex;align-items:center;gap:16px;margin:0 -14px;padding:12px 14px;border-radius:14px;background:#FFFDF9;box-shadow:0 -16px 26px -20px rgba(40,25,15,.45),0 0 0 1px rgba(26,20,18,.07)}
+  .v6 .price .rc-buy .o-tot{flex:1;margin:0!important;padding:0!important;border:0!important}
+  .v6 .price .rc-buy .btn{margin:0!important;flex:none}
+  .v6 .price .pc-side{position:sticky;top:110px}
+}
+.v6 section.price{overflow:clip!important}   /* clip, not hidden, so the pay box and side notes can stick */
+@media (min-width:1100px){
+  .v6 .price .rc-buy .o-tot{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:0;line-height:1.1}
+  .v6 .price .rc-buy .o-tot span{font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .v6 .price .rc-buy .o-tot b{font-size:30px!important;white-space:nowrap}
+  .v6 .price .rc-buy .btn{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;font-size:16px}
+}

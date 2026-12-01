@@ -10,7 +10,7 @@ def pre(sel):
     m = re.match(r'^(html|body)(\.[\w-]+)?\s+(.*)$', s)
     if m: return (m.group(2) or '') + ' .v6 ' + m.group(3) if m.group(2) else '.v6 ' + m.group(3)
     if s.startswith('.sf-js'): return '.sf-js .v6' + s[len('.sf-js'):]
-    if s.startswith('*'): return '.v6 ' + s
+    if s.startswith('*'): return ':where(.v6) ' + s  # the reset never beats the page's own classes (Winnow B2)
     return '.v6 ' + s
 def scope(css):
     out, i, n = [], 0, len(css)
@@ -46,6 +46,7 @@ head = ('/* v6 pieces inside the v7 offer page (Sean, Dec 2: keep the newsletter
 tail = '''
 .v6{--serif:'Instrument Serif',Georgia,serif;--sans:Manrope,system-ui,sans-serif;--ui:Manrope,system-ui,sans-serif;--ground:#FFFCF7;--ground2:#FFF7D6;--grain:none}
 .v6 .hero{background:transparent}
+:where(.v6) :is(h1,h2,h3,h4,h5,h6,p,ul,ol,figure,blockquote,section){margin:0}:where(.v6) section{padding:0}
 .v6 .ed-video:not(.has-v) .v-play{display:none}
 .v6 .btn.join{border-radius:999px;background-image:url(../img/vip/paint/tx-grain.webp),linear-gradient(120deg,#ffe13c,#ffd400 55%,#ffd91f);background-size:180px,auto;box-shadow:inset 0 1px 0 #fff0a3,0 4px 0 rgba(207,161,0,.28),0 10px 22px -12px rgba(255,180,0,.9);border:0;color:#1A1412}
 .v6 .eve,.v6 .cross{background:linear-gradient(180deg,#FFF9E4,#FFF7D6);border:0}

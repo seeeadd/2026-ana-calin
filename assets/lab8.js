@@ -10,7 +10,7 @@
   (function () {
     var target = phase === 'pre' ? L.OPENS : L.CLOSES, els = {};
     d.querySelectorAll('[data-cd-label]').forEach(function (e) { e.textContent = phase === 'pre' ? 'Doors open in' : phase === 'closed' ? 'Doors are closed' : 'Doors close in' });
-    if (phase === 'closed') { d.querySelectorAll('.lcd,.fb-cd,.pb-cd').forEach(function (e) { e.hidden = true }); return }
+    if (phase === 'closed') { d.querySelectorAll('.lcd,.fb-cd,.pb-cd').forEach(function (e) { e.hidden = true }); d.querySelectorAll('[data-local-close],.lab-pbar .pb-d').forEach(function (e) { e.textContent = 'Doors closed Thu Dec 24' }); return }
     ['d', 'h', 'm', 's'].forEach(function (k) { els[k] = d.querySelectorAll('[data-cd="' + k + '"]') });
     function pad(n) { return (n < 10 ? '0' : '') + n }
     function tick() {
@@ -26,7 +26,7 @@
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (lc && tz && !/New_York|Detroit|Toronto/.test(tz)) {
         var t = new Date(L.CLOSES).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(' AM', ' am').replace(' PM', ' pm');
-        lc.textContent = 'Doors close ' + t + ', your time';
+        lc.textContent = 'Doors close ' + t + ' · ' + tz.split('/').pop().replace(/_/g, ' ');
       }
     } catch (e) {}
   })();
@@ -207,11 +207,14 @@
   })();
 
   /* ---- word for word: tap a screenshot to read it big */
-  d.querySelectorAll('.pf').forEach(function (b) { b.addEventListener('click', function () {
-    var z = d.createElement('div'); z.className = 'pf-zoom'; z.setAttribute('role', 'dialog'); z.innerHTML = '<img alt="">';
-    z.firstChild.src = b.querySelector('img').src; z.firstChild.alt = b.querySelector('img').alt;
-    z.addEventListener('click', function () { z.remove() }); d.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { z.remove(); d.removeEventListener('keydown', k) } });
-    d.body.appendChild(z);
+  d.querySelectorAll('.pf').forEach(function (b) { b.addEventListener('click', function () {   /* a close button, focus inside, focus back after (Winnow B10) */
+    var z = d.createElement('div'); z.className = 'pf-zoom'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-modal', 'true'); z.setAttribute('aria-label', b.querySelector('img').alt);
+    z.innerHTML = '<button type="button" class="pf-x" aria-label="Close">×</button><img alt="">';
+    var im = z.querySelector('img'); im.src = b.querySelector('img').src; im.alt = b.querySelector('img').alt;
+    function close() { z.remove(); d.removeEventListener('keydown', k); b.focus() }
+    function k(e) { if (e.key === 'Escape') close(); if (e.key === 'Tab') { e.preventDefault(); z.querySelector('.pf-x').focus() } }
+    z.addEventListener('click', close); d.addEventListener('keydown', k);
+    d.body.appendChild(z); z.querySelector('.pf-x').focus();
   }) });
 
   /* ---- the math: the sales it takes, as SOLD tags you can count */
@@ -274,7 +277,14 @@
     d.querySelectorAll('[data-ev-chytxt]').forEach(function (e) { e.textContent = T[1] });
     d.querySelectorAll('[data-ev-tkk]').forEach(function (e) { e.textContent = T[2] });
     d.querySelectorAll('[data-ev-tkline]').forEach(function (e) { e.textContent = T[1] });
-    d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : 'REPLAY' });
+    d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : (ph === 'pre' || ph === 'd1') ? 'COMING UP' : 'DOORS OPEN' });
+    var still = live ? 'Live now · The Exit Plan · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : 'Ana Calin · How We Grow';   /* the kicker and caption already say when; the still just says who */
+    var cap = /^(pre|live1|d1|live2pre)$/.test(ph) ? 'Watch me open the doors live on Day 2. The recording goes up here the night of Wed Dec 9.' : ph === 'live2' ? 'The doors are open. I’m explaining the offer live, right now.' : ph === 'closed' ? 'Ana Calin, How We Grow.' : 'Ana Calin, How We Grow. I opened the doors live on Day 2.';
+    d.querySelectorAll('[data-ev-still]').forEach(function (e) { e.textContent = still });
+    d.querySelectorAll('[data-ev-cap]').forEach(function (e) { e.textContent = cap });
+    if (ph === 'closed') d.querySelectorAll('.ev-tk-t').forEach(function (e) {   /* closed reads as closed: no price, no doors-close line */
+      var f = ['Doors closed Thu Dec 24', 'The Exit Plan · Dec 8 to 10, 2026', 'Thank you for being there', 'Get on the list at How We Grow'];
+      e.innerHTML = f.concat(f).map(function (x, i) { return '<span' + (i >= f.length ? ' aria-hidden="true"' : '') + '>' + x + '</span>' }).join('') });
     var air = d.querySelector('[data-ev-air]');
     if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) }
     if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2); e.classList.add('ev-pblive') });
@@ -310,4 +320,40 @@
         im.src = '../img/fav/favicon-192.png' } catch (e) {}
     }
   })();
+
+  /* ---- pay in full: every button line follows the receipt's choice (Winnow B8) */
+  d.querySelectorAll('.tiers button[data-plan]').forEach(function (x) {
+    x.addEventListener('click', function () {
+      var full = x.getAttribute('data-plan') === 'full';
+      d.querySelectorAll('[data-btnp]').forEach(function (e) { e.textContent = full ? '$1,500 today' : '$850 today' });
+      d.querySelectorAll('[data-ctaline]').forEach(function (e) { e.textContent = full ? 'or 2 payments of $850' : 'or $1,500 in full' });
+      d.querySelectorAll('[data-payline]').forEach(function (e) { e.textContent = full ? '$1,500 today, or 2 payments of $850.' : '$850 today, or $1,500 in full.' });
+    });
+  });
+
+  /* ---- the math: digits only while typing, commas when you leave the field (Winnow 3) */
+  var goal = d.getElementById('goal');
+  if (goal) {
+    goal.addEventListener('input', function () { var v = goal.value.replace(/[^0-9]/g, '').slice(0, 7); if (v !== goal.value.replace(/,/g, '')) { goal.value = v; goal.dispatchEvent(new Event('input')) } });
+    goal.addEventListener('blur', function () { var n = parseInt(goal.value.replace(/[^0-9]/g, ''), 10); goal.value = n ? n.toLocaleString('en-US') : '' });
+    goal.addEventListener('focus', function () { goal.value = goal.value.replace(/,/g, '') });
+  }
+
+  /* ---- every New York time also in the visitor's own city (Winnow J8): "11:59 pm New York (Fri 12:59 pm in Manila)" */
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone, city = tz ? tz.split('/').pop().replace(/_/g, ' ') : '';
+    var fmt = function (ms, z) { return new Date(ms).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: z }).replace(' AM', ' am').replace(' PM', ' pm') };
+    var NYT = { '11:59 pm New York': L.CLOSES || Date.UTC(2026, 11, 25, 4, 59), '12:55 pm New York': L.OPENS || Date.UTC(2026, 11, 9, 17, 55), '12:00 pm New York': Date.UTC(2026, 11, 8, 17, 0) };
+    if (tz && fmt(NYT['11:59 pm New York'], tz) !== fmt(NYT['11:59 pm New York'], 'America/New_York')) {
+      var walk = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { var p = n.parentElement; return p && !p.closest('script,style,[data-local-close],.lcd,.hx,title') && /\d:\d\d [ap]m New York/i.test(n.nodeValue) ? 1 : 2 } }), nodes = [];
+      while (walk.nextNode()) nodes.push(walk.currentNode);
+      nodes.forEach(function (n) {
+        n.nodeValue = n.nodeValue.replace(/(\d{1,2}:\d\d [ap]m) New York/gi, function (m, t) {
+          var ms = NYT[t.toLowerCase() + ' New York']; if (!ms) return m;
+          var loc = fmt(ms, tz); if (t.toLowerCase() === '12:00 pm') loc = loc.replace(/^\w+ /, '') + ' each day';
+          return m + ' (' + loc + ' in ' + city + ')';
+        });
+      });
+    }
+  } catch (e) {}
 })();
