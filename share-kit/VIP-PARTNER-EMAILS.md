@@ -59,43 +59,43 @@ If earnings are the reason for the invitation, revise the subject and preview to
 
 ### 1. Invite for current VIPs | December 2
 
-**Subject:** 🥂👑 Your friend can come for free
+**Subject:** 🥂👑 Who would you bring to The Exit Plan?
 
-**Preview:** Your invitation link, pictures and messages are ready.
+**Preview:** Think of someone good at what they do, unsure what to sell.
 
-Thanks for joining The Exit Plan as a VIP.
+You’ve booked VIP for The Exit Plan. Who would you like to do the workshop with?
 
-Know someone who keeps saying, “I should do something with what I know”?
+Perhaps a friend everyone asks for advice, who still wonders what they could charge for.
 
-Bring them. We’ll work on finding readers, choosing what to sell and building income of their own.
+I’ll show them how I’d start a newsletter business with what they know, including where I’d find readers and what I’d sell first.
 
-[Make my sharing link](https://exitplan.howwegrowtoday.com/partner/)
+Their workshop seat is free. VIP is an optional upgrade.
 
-You’ll get your own link, pictures you can personalise and messages ready to send. Start with one person who came to mind.
+[Create my invitation](https://exitplan.howwegrowtoday.com/partner/)
 
-Their workshop seat is free. VIP is a separate upgrade.
+Use the email you bought VIP with. You’ll get your own sharing link, ready-written messages and graphics you can add your photo to.
 
-Dec 8 to 10, at noon New York time. Their local date and time may differ.
+Send it to a friend, or share it with your readers.
+
+Dec 8 to 10, at noon New York time. Local dates and times may differ.
 
 Ana
 
 ### 2. Invite for new VIPs | 24 hours after purchase
 
-**Subject:** 🥂👑 Who would you do this with?
+**Subject:** 🥂👑 Put your face on this invitation
 
-**Preview:** You’ve joined VIP. Here’s an easy way to invite a friend.
+**Preview:** Make it yours, then invite someone to the free workshop.
 
-Thanks for joining as a VIP.
+You’ve joined The Exit Plan as a VIP. If you’d like a friend to join you, I’ve put an invitation together that you can make your own.
 
-If someone came to mind when you signed up for The Exit Plan, invite them along.
+Add your photo, pick a message and send it with your own sharing link. You can post it for your readers, too.
 
-Perhaps they’re good at what they do, but still wonder who would pay them for it. That’s a useful place to start.
+[Make my invitation](https://exitplan.howwegrowtoday.com/partner/)
 
-[Make my sharing link](https://exitplan.howwegrowtoday.com/partner/)
+Use the email you bought VIP with.
 
-Your page gives you a sharing link, pictures you can personalise and messages you can use. Pick one and send it to them.
-
-The workshop is free. VIP is a separate upgrade.
+It’s for someone who wants to build a newsletter business from what they know. Their workshop seat is free, with VIP available separately.
 
 We meet Dec 8 to 10, at noon New York time. Local dates and times may differ.
 
@@ -103,40 +103,47 @@ Ana
 
 ### 3. Reminder | December 4
 
-**Subject:** 🥂👑 Did someone come to mind?
+**Subject:** 🥂👑 You can send them this
 
-**Preview:** One person who’d find this useful. Their workshop seat is free.
+**Preview:** A message for the friend you’d like to bring.
 
-Did someone come to mind when I asked who you’d bring to The Exit Plan?
+If you’d like to invite a friend to The Exit Plan, you can send this:
 
-You can send them something as simple as: “I signed up for this and thought you might like it too.”
+“I signed up for Ana’s free workshop on building a newsletter business from what you know. Thought you might like to join me.”
+
+Add your sharing link from this page:
 
 [Get my sharing link](https://exitplan.howwegrowtoday.com/partner/)
 
-Your page has pictures and messages if you’d like them.
+You can create one there if you haven’t yet.
 
-Already shared it? Thank you.
+Already invited someone? Thank you.
 
 Ana
 
 ### 4. Final invitation | December 7
 
-**Subject:** 🥂👑 Before we start on Dec 8
+**Subject:** 🥂👑 Before we start, bring them along
 
-**Preview:** Still time to invite a friend. Noon New York time.
+**Preview:** The Exit Plan starts Dec 8 at noon New York time.
 
-We start The Exit Plan on Dec 8 at noon New York time. Your local date and time may differ.
+If you meant to invite someone to The Exit Plan, there’s still time before we begin.
 
-There’s still time to bring someone.
+We start Dec 8 at noon New York time. Local dates and times may differ.
 
 [Get my sharing link](https://exitplan.howwegrowtoday.com/partner/)
 
-Already sent it? A simple “Still interested in joining me?” gives them a chance to register before we start.
+Send it to the person you had in mind. Their workshop seat is free.
 
-Their workshop seat is free. Your page has a message ready to send.
+Already invited them? A quick “Did you get a chance to register?” might help.
 
 Ana
 
+## Quill review | December 2
+
+Applied Quill's relevant promise, voice, truth and anti-slop checks to these short emails. Sources: `.claude/agents/quill.md`, `packs/youtube-scripts/JUDGE.md`, the linked `review.md`, `anti-slop.md` and `Anti-Slop Prompt.md` in the AH Launch Library. YouTube pacing and channel-specific rules are outside this email task.
+
+Changes from the previous draft: named the newsletter business in the invitation; removed the preview's claim that a personal link already exists; gave the reminder a complete message to use; tied the final send to the real start date; allowed both private invitations and sharing with readers; removed filler. Subject markers and dates follow Sean's instructions. No commission was added because the proposal is still awaiting Ana's decision.
 
 ## Before scheduling
 
