@@ -1,15 +1,113 @@
 #!/usr/bin/env python3
-"""Builds the offer pages from their sources: puts Ana's sunflower symbol (#sf) and the footer village from the
-registration page (index.html) into program.src.html and join.src.html. Run from anywhere: python3 tools/offer-pages/build.py"""
-import os, re
+"""Builds the offer long (/program, v8) from tools/offer-pages/program-v8.src.html.
+
+Fills in, from Ana's approved registration page (index.html): {{SPRITE}} (her symbols: the sunflower #sf, the arrow
+#arr ...) and {{VIL}} (the footer village); from tools/offer-pages/parts/: {{INC:name}} (the v6 pieces Sean kept, the
+December calendar, her signature); and from the data below: {{WALL1}} {{WALL2}} (the wall of love) and {{BOARD}}
+(January, all 30 tasks). Every fact here is Ana's (her drafts, chosen by Sean Dec 2) or a real reader's own words.
+
+/join is not built here: Sean chose the v6 design with the new offer (Dec 2), built by tools/offer-pages/join_from_v6.py.
+The v7 sources (program.src.html, join.src.html) are kept as sources only.
+Run from anywhere: python3 tools/offer-pages/build.py"""
+import os, re, html as H
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+P = os.path.join(R, 'tools/offer-pages')
 reg = open(os.path.join(R, 'index.html')).read()
-sf = re.search(r'<symbol id="sf".*?</symbol>', reg, re.S).group(0)
+i = reg.find('<symbol id="sf"'); a = reg.rfind('<svg', 0, i); b = reg.find('</svg>', reg.find('<symbol id="tk"', i)) + 6
+sprite = reg[a:b]
+assert '<symbol id="arr"' in sprite and sprite.count('<svg') >= 1
 i = reg.find('<svg class="ft-vil"'); vil = reg[i:reg.find('</svg>', i) + 6]
-# /join is no longer built from join.src.html (the v7 short page, kept as source only): Sean chose the v6 design with the
-# new offer (Dec 2), built by tools/offer-pages/join_from_v6.py.
-for name, out in (('program', 'program/index.html'),):
-    src = os.path.join(R, 'tools/offer-pages', name + '.src.html')
-    if not os.path.exists(src): continue
-    html = open(src).read().replace('{{SF}}', sf).replace('{{VIL}}', vil)
-    open(os.path.join(R, out), 'w').write(html); print('built', out)
+
+# ---- the wall of love: the named results (each with her painted object), readers' real screenshots, readers' notes
+RES = [
+    ('mic', 'Jill made <b>$1,500</b> in a month from under 400 subscribers.', 'I’ve implemented Ana’s money map and make $1500 over the last month with a less than 400 subscriber base!', 'Jill Hart', 'Podcast host, World Changer'),
+    ('knight', 'One post has converted <b>$3,500</b> in paid subscriptions.', 'I used Ana’s system to name my best post. It drives much of my profit.', 'Nate Solon', 'Writes about chess'),
+    ('book', '<b>17</b> new paid subscribers in two weeks, after 4.5 years of writing.', 'I launched my 90-Day Write-Grow-Monetize System. 30 paid subscribers in total.', 'Neera Mahajan', 'Author and book coach'),
+    ('mirror', 'Her 8k newsletter made a few hundred dollars in a year. <b>Three days</b> changed that.', 'I’ve done more in 3 days toward real revenue generation than in the previous 13 months.', 'Amaya Dinesa', 'Self As Source'),
+    ('hourglass', 'Added <b>$2k</b> in a week, after 9 hours on work that didn’t pay.', 'The 2-hour model forced me to focus on what actually converts.', 'Jessy', 'Creator'),
+    ('cups', 'Enrolled an <b>$11k</b> 1:1 client who replied to one of her posts.', 'It all started with Ana helping me identify my “thing” and it’s really resonating with the right people!', 'Marni Battista', 'Coach'),
+    ('parcel', 'Crossed his first <b>$1,000</b>, then <b>$2,000</b>, after moving an 18,000-subscriber list.', 'I joined her bootcamp, and it gave me the clarity and direction I needed to grow on Substack.', 'Sharyph', 'Moved his list from X and LinkedIn'),
+]
+SHOTS = [
+    ('highticket', '27 → 88 in 15 days', 'From 27 to 88 subscribers in 15 days', 900, 364, 'The High-Ticket Closer'),
+    ('suzanne', '+3 paid in week 1', 'Suzanne: #62 Rising, 16 subscribers and 3 paid in a week', 900, 388, 'Suzanne Harrison'),
+    ('kwame', '+18 in 30 days', 'Kwame: +18 subscribers, 2 paid away from double digits', 900, 353, 'Kwame Twumasi-Ankrah'),
+    ('asteria', 'First 100 subs', 'Asteria: first 100 subs', 900, 555, 'Asteria Rose'),
+    ('jessica', '52 subscribers', 'Jessica: woke up to 52 subscribers', 900, 275, 'Jessica Donovan'),
+    ('jenna', 'Raised her price', 'Jenna: increased the price, updated paid subscription', 900, 378, 'Jenna Garagiola'),
+    ('stephanie', 'Rebranded in week 1', 'Stephanie: rebranded her Substack in week one', 900, 265, 'Stephanie Frank'),
+    ('malinda', 'A name she loves', 'Malinda: first week of the challenge has been amazing', 900, 342, 'Malinda Zarate'),
+    ('andrea', 'On the hot seat', 'Andrea on the Thursday hot seat', 900, 333, 'Andrea Dell'),
+]
+NOTES = [
+    ('adora', 'I finally see <mark>the possibility of monetizing</mark> here!', 'Adora Lee', 'Reader, Apr 2025'),
+    ('gustavo', 'Can I just say that <mark>you have over delivered</mark>. Wow! It’s nice to have a clear map.', 'Gustavo Karakey', 'Student, Apr 2025'),
+    ('annemarie', 'You are wicked smart and share such valuable information … <mark>you are helping me do just that</mark>.', 'Anne-Marie Duchene', 'Reader, Apr 2025'),
+    ('hilde', 'Thank you so much, this was <mark>so worth my time and money</mark>', 'Hilde Palladino', 'Student, May 2025'),
+    ('sue', 'I was particularly thrilled about the content strategy and <mark>how that was all interrelated with the paywall strategy</mark>.', 'Sue Bolton', 'Student, Apr 2025'),
+    ('jeanette', 'What a <mark>brilliant, actionable, organised, inspiring</mark> bootcamp. Thank you, Ana.', 'Jeanette Martin', 'Student, Apr 2025'),
+]
+
+
+def res(r):
+    o, line, q, n, w = r
+    return (f'<figure class="wc wr"><img class="wc-o" src="../img/lab/lab-{o}.webp" alt="" width="84" height="84" loading="lazy">'
+            f'<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><b>{n}</b>{w}</figcaption></figure>')
+
+
+def shot(s):
+    f, tag, alt, w, h, n = s
+    return (f'<figure class="wc ws"><span class="wc-tag">{tag}</span><img src="../img/wins/{f}.webp" alt="{H.escape(alt)}" width="{w}" height="{h}" loading="lazy">'
+            f'<figcaption><b>{n}</b>From her readers</figcaption></figure>')
+
+
+def note(n):
+    f, q, who, when = n
+    return (f'<figure class="wc wn"><blockquote>{q}</blockquote><figcaption><img src="../img/av/{f}.webp" alt="" width="40" height="40" loading="lazy">'
+            f'<span><b>{who}</b>{when}</span></figcaption></figure>')
+
+
+row1 = [res(RES[0]), shot(SHOTS[0]), note(NOTES[0]), res(RES[1]), shot(SHOTS[1]), note(NOTES[1]), res(RES[2]), shot(SHOTS[2]), note(NOTES[2]), shot(SHOTS[3])]
+row2 = [res(RES[3]), shot(SHOTS[4]), note(NOTES[3]), res(RES[4]), shot(SHOTS[5]), note(NOTES[4]), res(RES[5]), shot(SHOTS[6]), note(NOTES[5]), res(RES[6]), shot(SHOTS[7]), shot(SHOTS[8])]
+
+
+def track(cards):   # the row twice, the second copy hidden from screen readers, so the drift loops without a seam
+    return '<div class="wl-set">' + ''.join(cards) + '</div><div class="wl-set" aria-hidden="true">' + ''.join(cards) + '</div>'
+
+
+# ---- January: Ana's day list (her draft), four weeks, the sheet of paper one state further each week
+WEEKS = [
+    ('1', 'Your People', 'Jan 5 to 11', 'wk1', [('1', 'Your Exit Number'), ('2', 'What people already ask you for'), ('3', 'Choose your reader'), ('4', 'The topic inside your topic'), ('5', 'Set up your Substack'), ('6', 'Your welcome email and a reason to subscribe'), ('7', 'Invite 10 real people')],
+     'I review your invitations', 'By January 11, real people know what you’re building.', '10 people, by day 7'),
+    ('2', 'What to Sell', 'Jan 12 to 18', 'wk2', [('8', 'Read the replies'), ('9', 'Pick one product'), ('10', 'Format and delivery limit'), ('11', 'Set your price'), ('12', 'Check it before you build it'), ('13', 'Your offer page'), ('14', 'Terms and checkout')],
+     'I review your offers', 'By January 18, you have something people can buy.', 'something to buy'),
+    ('3', 'Sell It in Writing', 'Jan 19 to 25', 'wk3', [('15', 'The sales email'), ('16', 'Subject lines and your story'), ('17', 'Objections'), ('18', 'Launch emails'), ('19', 'Notes that point to your offer'), ('20', 'Launch calendar'), ('21', 'Launch day')],
+     'I review your sales emails', 'By January 25, you’ve launched.', 'launched!'),
+    ('4', 'Deliver, Read, Repeat', 'Jan 26 to Feb 1', 'wk5', [('22, 23', 'Read the numbers, the replies and DMs'), ('24', 'Mid-launch check'), ('25', 'Close, and follow up with “not yet”'), ('26, 27', 'Deliver, collect feedback, recurring income'), ('28', 'Your 2-hour week'), ('29', 'Your next cycle at 5x'), ('30', 'Share your result')],
+     'I review your next-cycle plans', 'By February 1, you know what to do next.', 'what to do next'),
+]
+
+
+def week(w):
+    n, name, dates, art, days, call, win, stamp = w
+    tiles = ''.join(f'<li><span class="bd-d">{"Days" if "," in d else "Day"} {d}</span><span class="bd-x">{x}</span><i aria-hidden="true"></i></li>' for d, x in days)
+    return (f'<article class="bd-w w{n}" data-w="{n}"><header class="bd-wh"><span class="bd-sheet"><img src="../img/vip/paint/{art}.webp" alt="" loading="lazy"></span>'
+            f'<span class="bd-k">Week {n}</span><h3>{name}</h3><span class="bd-dt">{dates}</span></header>'
+            f'<ol class="bd-days">{tiles}</ol>'
+            f'<div class="bd-call"><small>Live review call {n}</small><b>{call}</b><span>60 minutes · with Ana</span></div>'
+            f'<p class="bd-win"><span class="bd-stamp">{stamp}</span>{win}</p></article>')
+
+
+board = ''.join(week(w) for w in WEEKS)
+
+src = open(os.path.join(P, 'program-v8.src.html')).read()
+for _ in range(3):   # parts can include parts (the road sits inside "Everything inside")
+    src = re.sub(r'\{\{INC:([\w-]+)\}\}', lambda m: open(os.path.join(P, 'parts', m.group(1) + '.html')).read(), src)
+src = src.replace('{{FAQ}}', open(os.path.join(P, 'parts', 'faq-pairs.html')).read())
+src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
+left = re.findall(r'\{\{[^}]+\}\}', src)
+assert not left, left
+for img in sorted(set(re.findall(r'src="\.\./(img/[^"]+)"', src))):
+    assert os.path.exists(os.path.join(R, img)), 'missing ' + img
+open(os.path.join(R, 'program/index.html'), 'w').write(src)
+print('built program/index.html', len(src))

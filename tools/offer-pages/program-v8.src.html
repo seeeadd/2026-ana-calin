@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>The Exit Lab · Ana Calin</title>
+<!-- Ana Calin, offer long (/program), v8 (Dec 2): the concept in assets/offer/CONCEPT-offer-long-v8.md. Shared parts come
+     from Ana's approved pages through assets/ana-kit.css (tools/offer-pages/kit.py); this page's own sections are in
+     assets/lab8.css and assets/lab8.js. Kept from v6 at Sean's request: the newsletter-post hero, the hours, the three
+     ways January can go, the price ruler and receipt (tools/offer-pages/parts/, styled by assets/exitlab-v6.css).
+     Built by tools/offer-pages/build.py from this file. -->
+<meta name="theme-color" content="#FFFCF7">
+<link rel="icon" href="../img/fav/favicon.ico?v=dc986e96" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fav/favicon-32.png?v=dc986e96">
+<link rel="apple-touch-icon" href="../img/fav/apple-touch-icon.png?v=dc986e96">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/g/manrope-normal-b222d8.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/g/instrument-serif-normal-c008db.woff2" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="../assets/ana-kit.css?v=1">
+<link rel="stylesheet" href="../assets/exitlab-v6.css">
+<link rel="stylesheet" href="../assets/lab8.css?v=1">
+</head>
+<body data-page="program">
+{{SPRITE}}
+
+<!-- 0 · the glass floating header (the registration page's), with the time until doors close and the three steps -->
+<header class="fb lab-fb">
+  <div class="fb-bar">
+    <a class="fb-id" href="#top" aria-label="The Exit Lab with Ana Calin, to the top">
+      <img class="fb-ic" src="../img/o/fav/header-ana.webp" alt="" width="44" height="44">
+      <span class="fb-t"><small>The Exit Lab<span class="fb-w"> · with Ana Calin</span></small><b data-local-close>Jan 5 to Feb 1 · doors close Dec 24</b></span>
+    </a>
+    <ol class="lt" aria-label="The three steps, as you read">
+      <li data-lt="1"><i>1</i><span>Your People</span></li>
+      <li data-lt="2"><i>2</i><span>What to Sell</span></li>
+      <li data-lt="3"><i>3</i><span>Sell It in Writing</span></li>
+    </ol>
+    <div class="fb-cd" aria-label="Time until doors close"><span class="fb-cdk"><i></i><span data-cd-label>Doors close in</span></span><span class="cdu"><b data-cd="d">00</b><small>days</small></span><span class="cdu"><b data-cd="h">00</b><small>hrs</small></span><span class="cdu"><b data-cd="m">00</b><small>min</small></span><span class="cdu s"><b data-cd="s">00</b><small>sec</small></span></div>
+    <a class="btn sm" href="#price" data-join data-cta="header"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">Join <small class="bq">$850 today</small></span><svg class="ar"><use href="#arr"/></svg></a>
+  </div>
+</header>
+<div class="pbar lab-pbar" id="pbar" role="region" aria-label="The Exit Lab, doors close">
+  <img class="pb-ic" src="../img/o/fav/header-ana.webp" alt="" width="38" height="38">
+  <span class="pb-t"><small>The Exit Lab · Jan 5 to Feb 1</small><b class="pb-d" data-cd-label>Doors close in</b></span>
+  <span class="pb-cd"><b><span data-cd="d">00</span>d <span data-cd="h">00</span>h <span data-cd="m">00</span>m</b></span>
+</div>
+
+<main id="top">
+
+<!-- 1 · hero: her newsletter post (v6) -->
+{{INC:v6-hero}}
+
+<!-- the parts of the page still to come, as a strip of small pictures (slide inside a slide) -->
+<nav class="later" aria-label="On this page">
+  <span class="later-k">On this page</span>
+  <a href="#sounds"><img src="../img/real/ana-real-b.webp" alt="" loading="lazy"><b>Ana answers you</b></a>
+  <a href="#method"><img src="../img/vip/paint/wk5-base.webp" alt="" loading="lazy"><b>The 3 steps</b></a>
+  <a href="#weeks"><img src="../img/vip/paint/wk2.webp" alt="" loading="lazy"><b>All 30 days</b></a>
+  <a href="#everything"><img src="../img/vip/paint/laptop.webp" alt="" loading="lazy"><b>Everything you get</b></a>
+  <a href="#guarantee"><img src="../img/vip/paint/seal.webp" alt="" loading="lazy"><b>The guarantee</b></a>
+</nav>
+
+
+
+<!-- 2 · hook: "My most-liked post made $0." (v6) -->
+{{INC:v6-hook}}
+
+<!-- 2 · "Which one sounds like you?": the message they'd send, and Ana's reply -->
+<section class="x-dm" id="sounds">
+  <div class="wrap dm-g">
+    <div class="dm-t" data-r>
+      <span class="eyebrow">Before you decide</span>
+      <h2><span class="l">Which one</span> <span class="l"><em>sounds like you?</em></span></h2>
+      <p class="tip">Tap the message you’d send me. I’ll answer it.</p>
+      <ul class="dm-q" role="list">
+        <li><button type="button" data-q="0" aria-pressed="true">I know my subject. I just don’t know what anyone would pay for.</button></li>
+        <li><button type="button" data-q="1" aria-pressed="false">I have no audience. Who would even read me?</button></li>
+        <li><button type="button" data-q="2" aria-pressed="false">People say my writing is useful. It earns almost nothing.</button></li>
+        <li><button type="button" data-q="3" aria-pressed="false">I don’t have time. I already have a job.</button></li>
+        <li><button type="button" data-q="4" aria-pressed="false">I’m not a salesperson. I hate selling.</button></li>
+        <li><button type="button" data-q="5" aria-pressed="false">I’ve bought courses before and nothing changed.</button></li>
+      </ul>
+    </div>
+    <div class="dm-ph" data-r>
+      <div class="dm-dev">
+        <div class="dm-scr">
+          <div class="dm-top"><span class="dm-back" aria-hidden="true">‹</span><img src="../img/real/ana-real-b.webp" alt="" width="40" height="40"><span><b>Ana Calin</b><small>How We Grow</small></span><i class="dm-dot" aria-hidden="true"></i></div>
+          <div class="dm-th" aria-live="polite">
+            <span class="dm-day">Today</span>
+            <div class="dm-me"><p data-me>I know my subject. I just don’t know what anyone would pay for.</p><small>Read</small></div>
+            <div class="dm-typ" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="dm-ana">
+              <p><b data-h>You’re missing the order, not an idea.</b> <span data-p>What people already ask you for is usually what they’ll pay for. You’ve heard it for years and filed it under “being helpful”. Week 2, What to Sell, turns it into one offer with a price, a page and a checkout, by January 18.</span></p>
+              <span class="dm-fix" data-fix>Fixed in Week 2: one offer, priced to fit your Exit Number.</span>
+            </div>
+          </div>
+          <div class="dm-comp" aria-hidden="true"><span>Message Ana</span><i>↑</i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 4 · is this for you (v6 has it early): one notebook page -->
+<section class="x-fit" id="fit">
+  <div class="wrap">
+    <div class="nb8" data-r>
+      <div class="nb8-h"><span class="eyebrow">Is this for you?</span><h2><span class="l">Who The Exit Lab</span> <span class="l"><em>is for.</em></span></h2></div>
+      <div class="nb8-c">
+        <div><h3>Join if you</h3><ul class="yes"><li>are good at what you do, and want income of your own alongside it</li><li>will give it 30 to 60 minutes a day in January and follow the plan, task by task</li><li>are ready to put a real offer in front of real people, even if it feels scary</li><li>would rather have a date, a plan and someone checking your work than a course to watch alone</li></ul></div>
+        <div><h3>Don’t join if you</h3><ul class="no"><li>want results without doing the tasks</li><li>want a guaranteed income number. I can’t promise one, and nobody honest can</li><li>want someone to build it for you while you watch</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 5 · "Why listen to me on this." (v6) -->
+{{INC:v6-hinge}}
+
+<!-- 3 · the wall of love: three results big, then the moving wall -->
+<section class="x-wall" id="results">
+  <div class="wrap">
+    <div class="wl-h" data-r>
+      <span class="wl-stars" aria-hidden="true"><img src="../img/vip/paint/star-a.webp" alt=""><img src="../img/vip/paint/star-b.webp" alt=""><img src="../img/vip/paint/star-c.webp" alt=""><img src="../img/vip/paint/star-a.webp" alt=""><img src="../img/vip/paint/star-b.webp" alt=""></span>
+      <span class="eyebrow">Real people, real numbers</span>
+      <h2><span class="l">People like you,</span> <span class="l"><em>getting paid.</em></span></h2>
+      <p class="tip">Coaches, authors, podcasters and teachers, with small lists, in niches you wouldn’t expect.</p>
+    </div>
+    <div class="wl-3" data-r>
+      <figure><img src="../img/lab/lab-mic.webp" alt="" width="120" height="120"><b>$1,500</b><span>in a month, from under 400 subscribers</span><figcaption>Jill Hart · podcast host</figcaption></figure>
+      <figure><img src="../img/lab/lab-knight.webp" alt="" width="120" height="120"><b>$3,500</b><span>in paid subscriptions, from one post</span><figcaption>Nate Solon · writes about chess</figcaption></figure>
+      <figure><img src="../img/lab/lab-cups.webp" alt="" width="120" height="120"><b>$11k</b><span>a 1:1 client, who replied to one of her posts</span><figcaption>Marni Battista · coach</figcaption></figure>
+    </div>
+  </div>
+  <div class="wl-rows" aria-label="From Ana’s Wall of Love and past programs">
+    <div class="wl-row" data-dir="l"><div class="wl-track">{{WALL1}}</div></div>
+    <div class="wl-row" data-dir="r"><div class="wl-track">{{WALL2}}</div></div>
+  </div>
+  <div class="wrap wl-f">
+    <p class="wl-src">From my Wall of Love and past programs, word for word. Individual results vary and are not typical or guaranteed.</p>
+    <div class="cta2"><a class="btn" href="#price" data-join data-cta="wall"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">I want my first sale</span><svg class="ar"><use href="#arr"/></svg></a><small>$1,500 or 2 × $850 · First Sale Guarantee</small></div>
+  </div>
+</section>
+
+
+
+<!-- 7 · "Everything inside The Exit Lab." (v6, Sean: "chef's kiss"), its method as the three-step road -->
+{{INC:v6-inside}}
+
+<!-- 8 · January, the month moving sideways, one frame per week (v6) -->
+{{INC:v6-dec-h}}
+{{INC:v6-dec}}
+{{INC:v6-dec-end}}
+
+<!-- 9 · the hours (v6) -->
+{{INC:v6-eve}}
+
+<!-- 10 · a letter from Ana (v6) -->
+{{INC:v6-ana}}
+
+<!-- 11 · three ways January can go (v6) -->
+{{INC:v6-cross}}
+
+<!-- 9 · the math: the Exit Number, as sales you can count -->
+<section class="x-math" id="math">
+  <div class="wrap mt-g">
+    <div class="mt-t" data-r>
+      <span class="eyebrow">Your Exit Number</span>
+      <h2><span class="l">How many sales</span> <span class="l"><em>would it take?</em></span></h2>
+      <p class="tip">Most people never do this math. It’s shorter than you think.</p>
+      <div class="mt-sums"><p><b>$50 a day</b> for 30 days of tasks, daily feedback and four live reviews with me.</p><p><b>6 sales</b> of a $297 offer cover the whole Lab.</p><p><b>1 sale</b> or every penny back, with the First Sale Guarantee.</p></div>
+    </div>
+    <div class="mt-c" data-calc data-r>
+      <label for="goal">The monthly income that would give me a choice</label>
+      <div class="mt-in">$<input id="goal" inputmode="numeric" value="3,000" aria-label="Monthly income"></div>
+      <label>What I could charge for one thing</label>
+      <div class="mt-chips"><button type="button" class="chip" data-p="47">$47</button><button type="button" class="chip" data-p="97">$97</button><button type="button" class="chip" data-p="297" aria-pressed="true">$297</button><button type="button" class="chip" data-p="497">$497</button><button type="button" class="chip" data-p="1500">$1,500</button></div>
+      <div class="mt-out"><b data-out>11</b><span data-per>sales a month at $297</span></div>
+      <div class="mt-tags" data-tags aria-hidden="true"></div>
+      <p class="mt-note">A planning tool, not a promise.</p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 13 · the price: the ruler and the receipt (v6) -->
+{{INC:v6-price}}
+
+<!-- 11 · three bonuses, three formats -->
+<section class="x-bonus" id="bonuses">
+  <div class="wrap">
+    <div class="bn-h" data-r><span class="eyebrow">Included</span><h2><span class="l">Plus three bonuses,</span> <span class="l"><em>yours on day 1.</em></span></h2></div>
+    <article class="bn b1" data-r>
+      <div class="bn-p"><img class="bn-box" src="../img/vip/paint/dk-box.webp" alt="" loading="lazy">
+        <ul class="bn-fold" aria-hidden="true"><li>Your First $1K After Corporate</li><li>Six AI prompt packs</li><li>Pricing</li><li>Workshops that convert</li></ul></div>
+      <div class="bn-t"><span class="bn-k">Bonus 1</span><h3>The Bonus Vault</h3><p>15 extra lessons, workshops and prompt packs, including my full workshop <b>Your First $1K After Corporate</b>, six AI prompt packs, pricing, and workshops that convert.</p><span class="bn-tag">Yours on day 1</span></div>
+    </article>
+    <article class="bn b2" data-r>
+      <div class="bn-t"><span class="bn-k">Bonus 2</span><h3>The Exit Plan recordings</h3><p>All three days of the live event: your people, what to sell, and from first sale to steady income. <b>Go back to any part, any time.</b></p><span class="bn-tag">Rewatch any time</span></div>
+      <div class="bn-p"><div class="rp"><div class="rp-v"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span class="rp-play" aria-hidden="true"></span><div class="rp-bar"><i></i></div></div>
+        <ol class="rp-l"><li class="on"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span><b>Day 1</b>Your people</span></li><li><img src="../img/slides/s4.webp" alt="" loading="lazy"><span><b>Day 2</b>What to sell</span></li><li><img src="../img/slides/s6.webp" alt="" loading="lazy"><span><b>Day 3</b>From first sale to steady income</span></li></ol></div></div>
+    </article>
+    <article class="bn b3" data-r>
+      <div class="bn-p"><div class="wb" aria-hidden="true"><div class="wb-l"><small>The offer builder</small><b>Who it’s for</b><i></i><b>What they get</b><i></i><i></i><b>The price</b><i class="s"></i></div><div class="wb-r"><small>In this pack</small><span>Your Exit Number</span><span>The working page</span><span>The offer builder</span><span>Pricing</span><span>5 launch email templates</span><span>Objection scripts</span><span>Trust templates</span></div></div></div>
+      <div class="bn-t"><span class="bn-k">Bonus 3</span><h3>The worksheet pack</h3><p>A worksheet for every step: your Exit Number, the working page, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates. <b>Fill in and go, no blank pages.</b></p><span class="bn-tag">No blank pages</span></div>
+    </article>
+  </div>
+</section>
+
+
+
+<!-- 12 · the First Sale Guarantee, signed -->
+<section class="x-gq" id="guarantee">
+  <div class="wrap">
+    <div class="gq8" data-r>
+      <img class="gq8-seal" src="../img/vip/paint/seal.webp" alt="" loading="lazy">
+      <span class="eyebrow">My First Sale Guarantee</span>
+      <h2><span class="l">Your first sale,</span> <span class="l"><em>or every penny back.</em></span></h2>
+      <ol class="gq8-c"><li><i></i>Complete the 30 daily tasks</li><li><i></i>Join at least 3 of the 4 live review calls</li><li><i></i>Send your sales email to at least 10 real people</li></ol>
+      <p class="gq8-r">If you’ve done those three things and haven’t made a single sale by <b>February 28, 2027</b>, email me your work and get every penny back. On either payment option.</p>
+      <div class="gq8-s"><p>You bring the work.<br>I carry the risk.</p><figure class="hwg-cap">{{INC:sig}}<figcaption>Ana Calin · How We Grow</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- 16 · questions beside a reader's quote (v6), answers open -->
+{{INC:v6-faq}}
+
+<!-- 17 · doors close: the December calendar (v6) -->
+{{INC:v6-fin}}
+</main>
+
+<footer class="has-vil">
+  {{VIL}}
+  <div class="wrap">
+    <div class="top"><div class="brand"><img src="../img/o/mark.webp" alt="" width="50" height="50" loading="lazy">how we grow</div><div class="links"><span>@ANACALIN</span><a href="https://substack.com/privacy" rel="noopener">privacy</a><a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></div></div>
+    <p class="src">$1.4M and reader count: Ana’s own published figures. Results on this page are from Ana’s Wall of Love and past programs; individual results vary and are not typical or guaranteed. The screens are examples. The First Sale Guarantee applies on its terms.</p>
+  </div>
+</footer>
+
+<div class="mbar lab-mbar" id="mbar"><span class="mcd"><span class="ld"><i></i><b class="md"><span class="mx">The Exit Lab · </span>doors close Dec 24</b></span><b class="md mcd-t">$1,500 or 2 × $850</b></span><a class="btn" href="#price" data-join data-cta="mbar"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">Join <small class="bq">$850 today</small></span><svg class="ar"><use href="#arr"/></svg></a></div>
+
+<script src="../assets/busy.js?v=1"></script>
+<script src="../assets/exitlab.js?v=8"></script>
+<script src="../assets/offer-sun.js"></script>
+<script src="../assets/lab8.js?v=1"></script>
+</body>
+</html>

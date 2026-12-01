@@ -55,6 +55,37 @@ is Ana's. No scolding, no fake urgency: the real deadline (Thu Dec 24, 11:59 pm 
 | 15 | **Questions** | Her 11 questions as **worry and answer pairs**, all open, two columns, grouped (time, money, "it's too early", "will you see my work", "can I make money"). | objections in pairs | white |
 | 16 | **The close** | The recap card: the three steps all ticked (exposure 3), what you get, the total, the price small, one button, her signature; footer with the painted village. Phone buy bar after the hero. | his CTA layout | yellow footer |
 
+## Sean, Dec 2 (later): keep the v6 structure, every section, and fix the design
+
+"Go back to the old offer page ... all of the sections here are really great ideas that I want to keep them all, like
+the concept of them, especially the 'everything inside the Exit Lab.' This layout is just chef's kiss, but we just have
+to really fix the design." And: "not just the CSS, but the actual look of the page itself: the right amount of visuals,
+the right placement of the text, the creativity per section, uniqueness per section."
+
+So v8 follows v6's order and concepts (`/program-v6/`), with Ana's new facts, lifted to the VIP and registration
+finish, and Sean's Dec 2 asks placed inside that structure:
+
+| # | v6 section (kept) | v8 |
+|---|---|---|
+| 0 | sticky bar | the registration glass header: the three steps, the time until doors close, the button |
+| 1 | hero: the newsletter post | kept |
+| 2 | hook: "My most-liked post made $0." two posts side by side | kept, lifted |
+| 3 | (new) | "Which one sounds like you?" as their message and Ana's reply |
+| 4 | fit: "Is this for you?" | kept early, Ana's new list, on one notebook page |
+| 5 | hinge: "Why listen to me on this." | kept, her real numbers ($1.4M · 80,000 readers · 0 sales calls) |
+| 6 | (new) | the wall of love, a painted object per person |
+| 7 | inside: "Everything inside The Exit Lab." (chef's kiss) | the same layout, the title bigger, the parts new (30 days, four live review calls, the coach, three bonuses, the guarantee); its method card becomes the three-step roadmap with "the usual way" against the Lab |
+| 8 | dec: "Your January", the month moving sideways, a calendar filling | kept as the roadmap for the weeks: one frame per week with all its tasks open, the live call, the win; no toggles |
+| 9 | dec-end: "That's the month" | kept, the new outcomes |
+| 10 | eve: the hours | kept |
+| 11 | ana: "I spent five years not asking." | kept |
+| 12 | cross: three ways January can go | kept |
+| 13 | (new) | the math, as sales you can count |
+| 14 | price: ruler + receipt | kept |
+| 15 | (new) | three bonuses, three formats; the First Sale Guarantee, signed |
+| 16 | faq: questions beside a reader's quote and the button | kept, answers open |
+| 17 | fin: the December calendar, doors close | kept, Thu Dec 24 |
+
 ## Needed from Ana or Sean (none block the build)
 
 - The Exit Lab logo (Sean: later). Until then her mark + the name in Instrument Serif.
