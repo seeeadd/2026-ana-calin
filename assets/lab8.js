@@ -193,13 +193,13 @@
 
   /* ---- the hours calendar: a small painted object beside every event, and the red "now" line creeping down */
   (function () {
-    var ICONS = [[/dinner|lunch/i, 'dk-dish'], [/exit lab/i, '../mark'], [/coach/i, 'mini-wa'], [/client|call/i, 'laptop'], [/email/i, 'env'], [/school/i, 'sticky'], [/list|question/i, 'notes5']];
+    var ICONS = [[/dinner|lunch/i, 'dk-dish', 'k-meal'], [/exit lab/i, 'dk-sunflower', 'k-lab'], [/coach/i, 'mini-wa', 'k-coach'], [/client|call/i, 'laptop', 'k-work'], [/email/i, 'env', 'k-mail'], [/school/i, 'sticky', 'k-life'], [/list|question/i, 'notes5', 'k-task']];
     d.querySelectorAll('.v6 .eve .cv-e').forEach(function (e) {
       var b = e.querySelector('b'); if (!b || e.querySelector('.cv-ic')) return;
       for (var k = 0; k < ICONS.length; k++) if (ICONS[k][0].test(b.textContent)) {
         var im = d.createElement('img'); im.className = 'cv-ic'; im.alt = ''; im.loading = 'lazy';
         im.src = ICONS[k][1].indexOf('../') === 0 ? '../img/' + ICONS[k][1].slice(3) + '.png' : '../img/vip/paint/' + ICONS[k][1] + '.webp';
-        e.insertBefore(im, e.firstChild); e.classList.add('has-ic'); break;
+        e.insertBefore(im, e.firstChild); e.classList.add('has-ic', ICONS[k][2]); break;
       }
     });
   })();

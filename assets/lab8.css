@@ -860,3 +860,19 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .nb8{background-image:none!important;background-color:#FFFEFA!important}
 .nb8 li+li{border-top:1px dashed rgba(27,99,169,.18)}
 .nb8 .no li:last-child .nb8-ic{transform:scale(2.2);transform-origin:center 60%}
+
+/* cycle 5 · the hours calendar: the painted object fills each block's background, each kind of block its own tint */
+.v6 .eve .cv-e.has-ic{padding-left:12px!important;overflow:hidden;isolation:isolate}
+.v6 .eve .cv-e .cv-ic{left:auto!important;right:-6px;top:50%;width:auto!important;height:170%!important;max-height:110px;margin-top:0!important;transform:translateY(-50%) rotate(-8deg);opacity:.85;z-index:-1;filter:none}
+.v6 .eve .cv-e:hover .cv-ic{transform:translateY(-50%) rotate(-2deg) scale(1.05)}
+.v6 .eve .cv-e.k-meal{background:#F6EEE2!important}
+.v6 .eve .cv-e.k-lab{background:linear-gradient(90deg,#FFF1B3 55%,#FFE780)!important;box-shadow:inset 3px 0 0 #E0B400}
+.v6 .eve .cv-e.k-task{background:#FDF6E3!important;box-shadow:inset 3px 0 0 #E8C55A}
+.v6 .eve .cv-e.k-coach{background:#E8F2F9!important;box-shadow:inset 3px 0 0 #1b63a9}
+.v6 .eve .cv-e.k-work{background:#EEF0F2!important}
+.v6 .eve .cv-e.k-mail{background:#FCE9F3!important}
+.v6 .eve .cv-e b{position:relative;max-width:72%}
+/* the note beside the calendar, pinned like hers */
+.v6 .eve .ev-pp{position:relative;margin-top:18px;padding:22px 24px 20px;border-radius:4px;background:#FFF8E1;box-shadow:0 2px 2px rgba(60,40,20,.12),0 22px 30px -22px rgba(60,40,20,.5);transform:rotate(-.8deg)}
+.v6 .eve .ev-pp:before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#FFD400 45%,#B98900);box-shadow:0 3px 4px rgba(0,0,0,.35)}
+.v6 .eve .ev-pp h3,.v6 .eve .ev-pp b:first-child{font-family:var(--serif)!important;font-weight:400;font-size:26px!important;line-height:1.1}
