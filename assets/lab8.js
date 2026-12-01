@@ -132,16 +132,22 @@
       if (lab) lab.textContent = LABS[i] || '';
       setStep(i === 0 ? 1 : i === 4 ? 4 : i);
     }
+    var cx = [];                                   /* where each frame's centre sits on the track */
+    function measure() { var tr = track.getBoundingClientRect(); cx = frs.map(function (f) { var r = f.getBoundingClientRect(); return r.left - tr.left + r.width / 2 }) }
     function move() {
-      if (!pin) return;
+      if (!pin || !cx.length) return;
       var r = dec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
-      track.style.transform = 'translate3d(' + (-p * span).toFixed(1) + 'px,0,0)';
-      light(Math.round(p * (frs.length - 1)));
+      var f = p * (frs.length - 1), i0 = Math.floor(f), i1 = Math.min(frs.length - 1, i0 + 1), t = f - i0;
+      var s = Math.min(1, Math.max(0, (t - .3) / .4)); s = s * s * (3 - 2 * s);   /* each week rests in the middle, then glides */
+      var x = (cx[i0] + (cx[i1] - cx[i0]) * s) - innerWidth / 2;
+      track.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+      light(s > .5 ? i1 : i0);
     }
     function size() {
       pin = mq.matches && !reduce; dec.classList.toggle('is-pin', pin);
       if (!pin) { dec.style.height = ''; track.style.transform = ''; frs.forEach(function (f) { f.classList.add('on') }); last = -1; return }
-      span = track.scrollWidth - innerWidth; dec.style.height = (span + innerHeight * 1.15) + 'px'; last = -1; move();
+      track.style.transform = ''; measure();
+      dec.style.height = (frs.length * innerHeight * .9 + innerHeight) + 'px'; last = -1; move();
     }
     size(); addEventListener('resize', size); addEventListener('scroll', move, { passive: true });
     var dots = dec.querySelectorAll('.dec-dots i');

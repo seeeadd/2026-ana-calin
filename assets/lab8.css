@@ -744,3 +744,21 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 @media (max-width:900px){.v6 .inside .px-l{grid-template-columns:1fr 1fr}.v6 .inside .px-l>div:nth-child(-n+4){border-top:1px dashed rgba(255,248,238,.18)}.v6 .inside .px-l>div:nth-child(-n+2){border-top:0}}
 @media (max-width:560px){.v6 .inside .px{padding:26px 22px}.v6 .inside .px-l{grid-template-columns:1fr}.v6 .inside .px-l>div:nth-child(2){border-top:1px dashed rgba(255,248,238,.18)}}
 .v6 .inside .px-l>div:nth-child(7){grid-column:span 2}
+
+/* ---------- cycle 4 · January: each week a page-sized card, the screen beside its week, resting in the middle ---------- */
+.v6 .dec.is-pin .dec-track{gap:48px;padding:0 8vw;align-items:center}
+.v6 .dec.is-pin .fr{flex:0 0 min(1140px,84vw);display:grid!important;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:40px 44px;border-radius:28px;
+  background:#FFFDF8;box-shadow:0 0 0 1px var(--line),0 50px 80px -50px rgba(60,40,20,.55);opacity:.32;transform:scale(.94);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.v6 .dec.is-pin .fr.on{opacity:1;transform:none}
+.v6 .dec.is-pin .fr .fr-s{order:-1}
+.v6 .dec .fr{position:relative;overflow:hidden}
+.v6 .dec .fr:before{content:"";position:absolute;left:0;top:0;right:0;height:8px;background:var(--wk,var(--sun))}
+.v6 .dec .fr:nth-child(2){--wk:#1b63a9}.v6 .dec .fr:nth-child(3){--wk:#FFD400}.v6 .dec .fr:nth-child(4){--wk:#DF098A}.v6 .dec .fr:nth-child(5){--wk:#5E7F3A}
+.v6 .dec .fr-when{display:flex;align-items:baseline;gap:12px}
+.v6 .dec .fr-when b{font-size:30px!important}
+.v6 .dec .fr-t h3{font-size:clamp(34px,3vw,46px)!important;line-height:1!important;margin:8px 0 6px}
+.v6 .dec .fr-days{grid-template-columns:1fr 1fr;gap:5px 8px}
+.v6 .dec .fr-days li{grid-template-columns:58px 1fr;background:#F7F2EA}
+.v6 .dec .fr-call{background:var(--wk,#1b63a9);color:#fff}
+.v6 .dec .fr:nth-child(3) .fr-call{color:var(--ink)}.v6 .dec .fr:nth-child(3) .fr-call small{color:rgba(26,20,18,.65)}
+.v6 .dec .keep{margin-top:12px}
