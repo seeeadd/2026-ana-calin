@@ -57,7 +57,7 @@
     var rs = d.querySelectorAll('[data-r]');
     if (!('IntersectionObserver' in window) || reduce) { rs.forEach(function (x) { x.classList.add('in') }); return }
     d.documentElement.classList.add('anim-on');
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .2, rootMargin: '0px 0px -60px 0px' });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && (e.intersectionRatio >= .2 || e.intersectionRect.height >= Math.min(180, innerHeight * .22))) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: [0, .02, .05, .1, .2], rootMargin: '0px 0px -60px 0px' });   /* a block taller than the screen counts as seen once a good slice is in view (Winnow 5: the FAQ stayed blank) */
     rs.forEach(function (x) { io.observe(x) });
     setTimeout(function () { rs.forEach(function (x) { if (x.getBoundingClientRect().top < innerHeight * .5) x.classList.add('in') }) }, 1500);
   })();
@@ -294,7 +294,7 @@
     if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) }
     if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2); e.classList.add('ev-pblive') });
     if (ph === 'last') d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = 'Last day · doors close tonight'; e.classList.add('ev-pblive') });
-    if (OPEN > t) d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = 'Doors open live · Wed Dec 9, about 12:55 pm New York' });
+    if (OPEN > t) d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = 'Doors open live · Wed Dec 9, 12:55 pm New York' });
     var fill = d.querySelector('[data-ev-fill]'); if (fill) fill.style.width = (Math.max(0, Math.min(4, k - 1)) / 4 * 100) + '%';
     /* the timeline: days gone crossed off, today marked, a marker where we are */
     var tl = d.querySelector('[data-ev-tl]');

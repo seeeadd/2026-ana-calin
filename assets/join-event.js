@@ -37,7 +37,7 @@
     live3:    ['Live right now: Day 3. Bring your questions.', 'Live · Day 3 · From first sale to steady income', 'Live now · Day 3'],
     post:     ['The workshop is over. The Lab isn’t.', 'As offered live on Day 2 · Doors close Thu Dec 24', 'Doors open'],
     last:     ['Last day. Doors close tonight, 11:59\u00a0pm New York.', 'Doors close tonight · 11:59 pm New York', 'Last day'],
-    closed:   ['Doors are closed. Thank you for being there.', 'Doors closed Thu Dec 24, 11:59 pm New York. Thank you for being there.', 'Closed']
+    closed:   ['Doors are closed. Thank you for being there.', 'Doors closed · Thu Dec 24', 'Closed']
   };
 
   /* ---- the tab: a red dot and LIVE while she's live, the time left on the doors */
@@ -71,7 +71,7 @@
     tab(t, ph, live);
     if (ph === cur) return; cur = ph;
     html.dataset.ev = ph; html.classList.toggle('ev-live', live);
-    put('[data-ev-kick]', T[0]); put('[data-ev-tkline]', live ? '' : T[1]); set('[data-ev-tkk]', T[2]);
+    q('[data-ev-kick]').forEach(function (e) { var h = '<span>' + nw(T[0]) + '</span>'; if (e.innerHTML !== h) e.innerHTML = h });   /* one span: the kicker is a flex row, so loose pieces became columns (Winnow 5) */ put('[data-ev-tkline]', live ? '' : T[1]); set('[data-ev-tkk]', T[2]);
     /* the header: the red pill only while she's live; the thin line fills through the three days */
     q('[data-ev-air]').forEach(function (e) { e.hidden = !live });
     put('[data-ev-airtxt]', 'Live now · Day ' + day);

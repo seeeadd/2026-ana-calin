@@ -302,3 +302,15 @@ no-br,[data-btnp],[data-total],[data-ctaline]{white-space:nowrap}
 /* the four January pages: the dates keep to one line in the narrowest card ("26 to Feb 1"), all four at the same size */
 .pg{container-type:inline-size}
 .pg-d{font-size:min(29px,28cqi)}
+/* Winnow round 5: mockups judged at the size they show. Phones get the Day 1 task as one readable crop instead of the
+   shrunken laptop and phone; the January screens crop at a readable size, the coach phone showing its thread. */
+.j-bm{display:none}
+@media (max-width:760px){
+  .j-bm{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 6px}
+  .u-sc.u-bundle{display:none!important}
+  .v6 .dec .u-sc,.dec .u-sc{font-size:10.5px!important}
+  .v6 .dec .u,.dec .u{overflow:hidden}
+  .dec .dec-track{align-items:flex-start!important}
+  .dec .u-coach .u-ph{top:auto!important;bottom:-2.4em!important}
+  .dec .u-coach .u-card{display:none!important}
+}

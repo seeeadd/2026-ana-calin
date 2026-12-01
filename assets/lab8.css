@@ -1680,3 +1680,51 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .ib-pic{box-shadow:none!important;border-radius:0!important;background:none!important;overflow:visible!important}
 .ib-pic picture,.ib-pic img{display:block;width:100%;height:auto}
 .ib-pic img{border-radius:10px}
+
+/* ===== Winnow round 5 (Dec 2) ===== */
+/* 2 January on phones: each card as tall as its content; the coach phone shows its thread, not its empty top */
+@media (max-width:760px){
+  .v6 .dec .dec-track{align-items:flex-start!important}
+  .v6 .dec .u-coach .u-ph{top:auto!important;bottom:-2.4em!important}
+  .v6 .dec .u-coach .u-card{display:none!important}
+}
+/* 4 the promise note keeps its side room up to 1100 */
+@media (max-width:1100px){.x-promise .wrap.pr-g{max-width:calc(100% - 64px)!important;margin:0 auto!important;padding:0!important}}
+@media (max-width:760px){.x-promise .wrap.pr-g{max-width:calc(100% - 40px)!important}}
+/* 5 why listen at mid widths: the painting in its corner, the number beside it */
+@media (min-width:761px) and (max-width:1100px){.why-cards .ic-o{position:absolute!important;width:60px!important;height:60px!important;top:12px!important;right:12px!important}.why-cards .ic b{display:block;max-width:calc(100% - 76px)}}
+/* 6 the hours: titles wrap to two lines, never cut with dots; the time on its own line */
+.v6 .eve .cv-e b{white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-overflow:clip!important;line-height:1.25}
+.v6 .eve .cv-e b+span,.v6 .eve .cv-e small{display:block!important}
+.v6 .eve .cv-e{min-height:52px;box-sizing:border-box}
+/* 7 the wall: two columns at every width, a taller window */
+.wl-cols{grid-template-columns:1fr 1fr!important;height:620px!important}
+.wl-col{display:block!important}
+/* 8 the receipt fits a 320 phone */
+.rcpt,.rc-paper{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+.rc-t{table-layout:fixed;width:100%}.rc-t th.a,.rc-t td.a{width:64px}.rc-t th.q,.rc-t td.q{width:30px}
+/* 9 the month's ticks on their first line */
+.v6 .dec-end .de-list{padding-left:0!important}
+.v6 .dec-end .de-list li{padding-left:0!important}
+.v6 .dec-end .de-list li::before,.v6 .dec-end .de-list li:before{position:static!important;left:auto!important;top:auto!important;margin-top:.15em!important;width:22px!important;height:22px!important}
+/* 11 every sale is her painted sunflower, not a muddy coin */
+.x-math .mt-tags i{width:30px!important;height:30px!important;background-image:url(../img/vip/paint/dk-sunflower.webp)!important;background-size:contain!important;transform:rotate(calc(var(--i) * 17deg))!important}
+/* 12 three ways between 901 and 1100: the outcome in its own right column, the stops in two columns */
+@media (min-width:901px) and (max-width:1100px){
+  .v6 .cross .t3-lane{grid-template-columns:1fr 280px!important}
+  .v6 .cross .t3-lab{grid-column:1!important;grid-row:1}
+  .v6 .cross .t3-end{grid-column:2!important;grid-row:1 / span 2}
+  .v6 .cross .t3-track{grid-column:1!important;grid-row:2;display:grid!important;grid-template-columns:1fr 1fr;gap:6px 18px}
+}
+/* 13 January at 1024: a wider mock column */
+@media (min-width:901px) and (max-width:1100px){.v6 .fr{grid-template-columns:1fr 420px!important}}
+/* 14 the left messages on phones: the first chip fully on screen */
+@media (max-width:760px){.dm-left{padding-inline:20px!important;scroll-padding-inline:20px}}
+/* 15 the usual way: room for the painting beside the title only; the list full width */
+.v6 .in-board .ow-c ol{padding-right:0!important}
+.v6 .in-board .ow-c b{padding-right:120px!important}
+/* 16 three ways at 1440: titles balanced */
+.v6 .cross .t3-lab b{text-wrap:balance}
+/* 19 the band pictures feathered into the page */
+.ib-pic img{border-radius:0!important;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.ev-stamp{white-space:normal!important;max-width:100%;box-sizing:border-box;line-height:1.35}

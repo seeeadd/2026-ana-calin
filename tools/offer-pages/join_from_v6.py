@@ -370,6 +370,9 @@ s = head + '<body>' + ''.join(parts)
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
     assert old not in s, old
+# phones: the hero's laptop and phone become one readable crop of the Day 1 task (Winnow 5: words under 11 px on phones)
+s = s.replace('<div class="u-sc u-bundle"', '<img class="j-bm" src="../img/lab/band-01-m.webp" alt="" width="952" height="830" loading="lazy"><div class="u-sc u-bundle"', 1)
+assert 'class="j-bm"' in s
 import hashlib, os
 def _ver(m):   # every asset link carries a hash of the file, so a CDN never serves a stale copy (as on /program)
     f = os.path.join('assets', m.group(1))
