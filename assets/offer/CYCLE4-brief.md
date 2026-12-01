@@ -31,3 +31,18 @@ close to his words:
 Standards that still hold: the VIP page is the bar; each section its own idea; Ana's painted world (paint engine,
 no AI pictures by Claude, Gemini only through Sean); her facts only; no em dashes; sans for numbers; no pops, pulses
 or slides beyond the header's live dot.
+
+## Progress (branch claude/quirky-franklin-etidvi; not live until Sean says push)
+
+- Done 1, 2: the header's own countdown (`.lcd`): black split-flap tiles, red seconds, pulsing red dot, red plate on the
+  last day; fits at every width; the step track shows numbers, the current step named.
+- Done 3, 4: "Before you decide" is an iPhone (`.ip`) with Messages, branded to Ana (avatar ringed in sunflower, sent
+  bubbles in her Greek blue, replies on cream with the first line in serif) and an iOS keyboard whose suggestion chips
+  (`.im-sg[data-q]`) are the six messages; tap → typed into the field → sent → Ana types → answers; thread scrolls.
+- Done 5: "Why listen to me" (`parts/why8.html`, `.x-why`): Ana's real First Class photo, "Everything I'll show you,
+  I sold in writing.", four index cards pinned to a dark textured board with painted objects, count-up.
+- Next 6: the method as an **island-hopping ferry route seen from an Airbnb terrace** (Ana's Greece, a different
+  part): the terrace parapet and bougainvillea in the foreground (start: "You, now"), the sea, three islands as the
+  three stops, each with its own specific painted object (Your People: ten invitation letters tied with string; What
+  to Sell: one wrapped product with its price tag; Sell It in Writing: a sealed letter going into the blue mailbox), a
+  harbour flag "First sale" at the end; the dotted route draws itself. Then 7 to 13.
