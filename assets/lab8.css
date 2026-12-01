@@ -915,3 +915,8 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .dec-end .de-list li{background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.2);border-radius:0!important;padding:12px 8px 12px 40px!important}
 .v6 .dec-end .de-list li:before{left:4px!important}
 .v6 .dec-end .de-list{gap:0 24px!important}
+/* Sean's Gemini images for Is this for you, one per column (in the style of Ana's avatar); the line pictures step back */
+.nb8-col{display:block;width:100%;max-width:300px;margin:0 auto 14px;border-radius:14px}
+.nb8-c>div:has(.nb8-col) .nb8-ic{display:none}
+.nb8-c>div:has(.nb8-col) li{grid-template-columns:1fr}
+.nb8-c>div:has(.nb8-col) li:after{display:none}
