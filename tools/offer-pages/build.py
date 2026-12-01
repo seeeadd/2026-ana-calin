@@ -122,7 +122,7 @@ src = src.replace('{{FAQ}}', open(os.path.join(P, 'parts', 'faq-pairs.html')).re
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
-for img in sorted(set(re.findall(r'src="\.\./(img/[^"]+)"', src))):
+for img in sorted(set(re.findall(r'src="\.\./(img/[^"?]+)', src))):
     assert os.path.exists(os.path.join(R, img)), 'missing ' + img
 import hashlib
 def ver(m):   # every asset link carries a hash of the file, so a change is never hidden by a cached copy
