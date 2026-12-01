@@ -897,3 +897,21 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .tk:nth-child(8) b{color:#C81E2C}
 @media (max-width:1060px){.px-t{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.px-t{grid-template-columns:1fr}}
+
+/* cycle 5 · Three ways January can go: numbered, each way its own ground, the third the only one in colour */
+.v6 .cross .t3{counter-reset:way}
+.v6 .cross .t3-lane{counter-increment:way;border-radius:16px;margin:8px 0;padding-top:6px;padding-bottom:6px}
+.v6 .cross .t3-lab{position:relative;padding-left:64px!important}
+.v6 .cross .t3-lab:before{content:counter(way);position:absolute;left:4px;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:28px;line-height:1;color:#fff;background:#B9AFA5}
+.v6 .cross .t3-lane:nth-child(2){background:#F3F0EB!important}
+.v6 .cross .t3-lane:nth-child(2) .t3-lab:before{background:#B9AFA5}
+.v6 .cross .t3-lane:nth-child(3){background:#EEF2F6!important}
+.v6 .cross .t3-lane:nth-child(3) .t3-lab:before{background:#8BA3B9}
+.v6 .cross .t3-lane:nth-child(4) .t3-lab:before{background:var(--sun);color:var(--ink);box-shadow:0 0 0 3px var(--ink)}
+.v6 .cross .t3-lane:nth-child(2) .t3-track,.v6 .cross .t3-lane:nth-child(3) .t3-track{filter:grayscale(.6);opacity:.8}
+
+/* cycle 5 · That's the month: calmer (no FEB 1 watermark, lighter tiles), her Greek view rising faintly behind */
+.v6 .dec-end:after{content:""!important;inset:auto 0 0 0;height:55%;background:url(../img/lab/lab-view.webp?v=2) center 70%/cover no-repeat;opacity:.22;mix-blend-mode:luminosity;font-size:0;right:0;bottom:0}
+.v6 .dec-end .de-list li{background:transparent!important;box-shadow:none!important;border-bottom:1px solid rgba(255,255,255,.2);border-radius:0!important;padding:12px 8px 12px 40px!important}
+.v6 .dec-end .de-list li:before{left:4px!important}
+.v6 .dec-end .de-list{gap:0 24px!important}
