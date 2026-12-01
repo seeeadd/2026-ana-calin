@@ -74,9 +74,10 @@
     ];
     var bs = box.querySelectorAll('[data-q]'), th = box.querySelector('.dm-th'), me = box.querySelector('[data-me]'), h = box.querySelector('[data-h]'), p = box.querySelector('[data-p]'), fx = box.querySelector('[data-fix]'), ty = box.querySelector('[data-typing]'), bar = box.querySelector('.im-bar'), timer = 0, tt = 0;
     function show(i, quick) {
-      bs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i) });
-      var row = bs[i].parentNode; row.scrollTo({ left: bs[i].offsetLeft - 10, behavior: reduce ? 'auto' : 'smooth' });
-      var msg = bs[i].textContent;
+      bs.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.q === i) });
+      var chip = box.querySelector('.im-sg[data-q="' + i + '"]') || bs[i];
+      if (chip.parentNode && chip.parentNode.scrollTo) chip.parentNode.scrollTo({ left: chip.offsetLeft - 10, behavior: reduce ? 'auto' : 'smooth' });
+      var msg = chip.textContent;
       h.textContent = A[i][0]; p.textContent = ' ' + A[i][1]; fx.textContent = A[i][2];
       clearTimeout(timer); clearInterval(tt);
       if (quick || reduce) { me.textContent = msg; ty.textContent = ''; bar.classList.remove('on'); th.className = 'dm-th im-th s3'; return }
@@ -90,7 +91,7 @@
               timer = setTimeout(function () { th.className = 'dm-th im-th s3'; th.scrollTop = th.scrollHeight }, 1200); th.scrollTop = th.scrollHeight }, 600); th.scrollTop = th.scrollHeight }, 350) }
       }, 28);
     }
-    bs.forEach(function (b, i) { b.addEventListener('click', function () { show(i) }) });
+    bs.forEach(function (b) { b.addEventListener('click', function () { show(+b.dataset.q) }) });
     show(0, true);
     if ('IntersectionObserver' in window && !reduce) {
       th.className = 'dm-th im-th s0';

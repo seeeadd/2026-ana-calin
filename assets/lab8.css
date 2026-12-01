@@ -814,3 +814,10 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .u-ph .u-b.ai{margin-left:0!important}
 .v6 .u-ph .u-stat{padding-left:1.5em!important;padding-right:1.3em!important}
 .v6 .u-ph .u-b{padding-left:.8em!important;padding-right:.8em!important;box-sizing:border-box}
+
+/* cycle 5 · Before you decide: the messages also on the left (tap there or on the keyboard), Ana's replies bigger */
+.dm-left{margin-top:26px}
+.dm-left button{font-size:16px}
+.x-dm .dm-ana p{font-size:15.5px!important;line-height:1.38}
+.x-dm .dm-ana p b{font-size:21px!important}
+@media (max-width:760px){.x-dm .dm-ana p{font-size:15px!important}}
