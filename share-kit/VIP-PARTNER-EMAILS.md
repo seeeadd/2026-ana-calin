@@ -20,6 +20,91 @@ Before the first send:
 2. Decide the thank-you (the commission) or delete that line.
 3. Optional: paste the new `tools/survey-sheet.gs` into the Sheet's Apps Script (Deploy > Manage deployments > edit > New version) for the Partners tab. Until then, sign-ups land in the VIP review tab.
 
+## The four emails, ready for Kit
+
+The link in every email (paste it as the button's URL, it fills in their name on the page):
+`https://exitplan.howwegrowtoday.com/partner/?n={{ subscriber.first_name }}`
+
+Fill in or delete **[THANK-YOU]** before sending (the commission is still Ana's call).
+
+### 1. Partner invite · Wed Dec 2 · 9 am New York · broadcast to `ep_vip`
+
+Picture: `share-kit/images/vip-going.png` after the first paragraph, linked like the button.
+
+**Subject:** Who would you bring?
+
+**Preview:** Your own link, ready in a minute.
+
+> You're coming to The Exit Plan as a VIP. Thank you.
+>
+> I have one small ask before Tuesday. Is there someone you'd like to bring?
+>
+> I made you a page with your own link, pictures with your name on them, and messages you can send as they are.
+>
+> [Make my link!]
+>
+> It takes a minute. Anyone who saves a free seat through your link is counted as yours. [THANK-YOU]
+>
+> What works best is the simplest thing: send your link to one friend who keeps saying they want something of their own. A real message, not a post.
+>
+> For them it's free: three live sessions on Zoom, Dec 8, 9 and 10 at noon New York time.
+>
+> Ana
+
+### 2. Partner invite for new VIPs · automation: tag added `ep_vip` → wait 1 day · turn off Mon Dec 7, 9 am New York
+
+Picture: `share-kit/images/vip-going.png` after the first paragraph.
+
+**Subject:** Bring someone with you
+
+**Preview:** Your link for a friend, ready in a minute.
+
+> You joined The Exit Plan as a VIP yesterday. I'm so glad you're coming.
+>
+> If there's someone you'd like next to you on Tuesday, I made you a page for that: your own link, a picture with your name on it, and messages ready to send.
+>
+> [Make my link!]
+>
+> It takes a minute. Anyone who saves a free seat through your link is counted as yours. [THANK-YOU]
+>
+> Their seat is free: three live sessions on Zoom, Dec 8 to 10 at noon New York time.
+>
+> Ana
+
+### 3. Nudge · Fri Dec 4 · 9 am New York · broadcast to `ep_vip` · plain
+
+**Subject:** Who are you bringing on Tuesday?
+
+**Preview:** One message to one friend.
+
+> Who are you bringing on Tuesday?
+>
+> One message to one friend is enough. Your link and the words are ready for you here.
+>
+> [Get my link!]
+>
+> If you've already sent it, thank you.
+>
+> Ana
+
+### 4. Last call · Mon Dec 7 · 9 am New York · broadcast to `ep_vip` · plain
+
+**Subject:** Tomorrow at noon
+
+**Preview:** One more message, if you have a minute today.
+
+> We go live tomorrow at noon New York time.
+>
+> If you sent your link to someone, send them a quick "see you tomorrow" today. A message from a friend is often the reminder that gets people there.
+>
+> Haven't sent it yet? There's still time.
+>
+> [Get my link!]
+>
+> See you tomorrow,
+>
+> Ana
+
 ## The prompt for ChatGPT
 
 Copy everything in the box.
