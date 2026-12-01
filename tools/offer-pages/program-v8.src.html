@@ -50,12 +50,18 @@
 
 <!-- 1 · hero: her newsletter post (v6) -->
 {{INC:v6-hero}}
+<script>/* first paint: the timer and the kicker are filled before the page shows, never "00" or an empty pill (Winnow G7) */
+(function(){try{var q=new URLSearchParams(location.search).get('now'),t=q?Date.parse(q):Date.now(),U=function(m,d,h,mi){return Date.UTC(2026,m,d,h,mi||0)},OP=U(11,9,17,55),CL=U(11,25,4,59),x=Math.max(0,(t<OP?OP:CL)-t),p=function(n){return(n<10?'0':'')+n},v={d:String(Math.floor(x/864e5)),h:p(Math.floor(x/36e5)%24),m:p(Math.floor(x/6e4)%60),s:p(Math.floor(x/1e3)%60)};
+document.querySelectorAll('[data-cd]').forEach(function(e){var k=e.getAttribute('data-cd');if(v[k]!=null)e.textContent=v[k]});
+var D1=U(11,8,17),D2=U(11,9,17),D3=U(11,10,17),L=54e5,k=t<D1?'Doors open live on Day 2 of The Exit Plan, Wed Dec 9.':t<D1+L?'Live right now: Day 1. Doors open live on Day 2.':t<D2?'Day 1 is done. Doors open live tomorrow, on Day 2.':t<OP?'Live right now: Day 2. Doors open in a few minutes.':t<D2+L?'Doors just opened, live on Day 2.':t<D3?'You heard me make this offer live, on Day 2.':t<D3+L?'Live right now: Day 3. Bring your questions.':t<U(11,24,5)?'The workshop is over. The Lab isn’t.':t<CL?'Last day. Doors close tonight, 11:59 pm New York.':'Doors are closed. Thank you for being there.';
+document.querySelectorAll('[data-ev-kick]').forEach(function(e){e.textContent=k})}catch(e){}})();
+</script>
 
 <!-- what I promise, and what I can't (Jeremy Haynes' disclaimer under the first button, in Ana's words from this page) -->
 <section class="x-promise" aria-label="What I promise, and what I can’t">
   <div class="wrap pr-g">
     <div class="pr-c yes"><span class="eyebrow">What I promise</span><ul><li>A task every day for 30 days, 30 to 60 minutes, in the order I’d do it myself.</li><li>Four live review calls with me, 60 minutes each.</li><li>Feedback from Ana AI Coach, every day.</li><li>Every penny back if you do the work and make no sale by February 28, 2027.</li></ul></div>
-    <div class="pr-c no"><span class="eyebrow">What I can’t promise</span><p>An income number. What you earn depends on what you sell, who you reach and the work you put in. Nobody honest can promise you one.</p></div>
+    <div class="pr-c no"><span class="eyebrow">What I can’t promise</span><p>An income number. What you earn depends on what you sell, who you reach and the work you put in. Nobody honest can promise you one.</p><figure class="hwg-cap pr-sig">{{INC:sig}}</figure></div>
   </div>
 </section>
 
@@ -69,12 +75,13 @@
       <h2><span class="l">Join in</span> <span class="l"><em>two minutes.</em></span></h2>
       <ul class="or-ticks"><li>A secure checkout. Pay in full, or in 2 payments of $850.</li><li>Everything below is included. Nothing to add later.</li><li>Backed by my First Sale Guarantee.</li></ul>
       <p class="or-more">Still deciding? Everything you get is just below.</p>
+      <div class="or-me"><img class="or-ph" src="../img/real/ana-studio.webp" alt="Ana Calin" width="64" height="64" loading="lazy"><div><p>See you on Tue Jan 5.</p><figure class="hwg-cap">{{INC:sig}}</figure></div></div>
     </div>
     <div class="or-card">
       <div class="or-h"><b>The Exit Lab</b><span>Tue Jan 5 to Mon Feb 1, 2027</span></div>
       <p class="ev-stamp" data-ev-stamp>Doors opened live · Wed Dec 9, 12:55 pm New York</p>
       <ul class="or-l"><li><span>30 days, one task a day</span><em>Included</em></li><li><span>Four live review calls with me</span><em>Included</em></li><li><span>Ana AI Coach, every day</span><em>Included</em></li><li><span>The Bonus Vault</span><em>Bonus</em></li><li><span>The Exit Plan recordings</span><em>Bonus</em></li><li><span>The worksheet pack</span><em>Bonus</em></li><li><span>My First Sale Guarantee</span><em>Included</em></li></ul>
-      <div class="or-p"><div><small>Pay in full</small><b>$1,500</b></div><div><small>Or 2 payments</small><b>$850</b><small>today, then in a month</small></div></div>
+      <div class="or-p"><div><small>Pay in full</small><b>$1,500</b><small class="or-sv">one payment, save $200</small></div><div><small>Or 2 payments</small><b>$850</b><small>today, then in a month</small></div></div>
       <div class="cta2"><a class="btn" href="#price" data-join data-cta="order"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">Yes, I want my first sale</span><svg class="ar"><use href="#arr"/></svg></a><small>Doors close Thu Dec 24, 11:59 pm New York</small></div>
     </div>
   </div>
@@ -92,6 +99,29 @@
 
 <!-- 7 · "Everything inside The Exit Lab." (v6, Sean: "chef's kiss"), its method as the three-step road -->
 {{INC:v6-inside}}
+
+<!-- 04 to 06 · the three bonuses, right after the parts (Winnow 3) -->
+<section class="x-bonus" id="bonuses">
+  <div class="wrap">
+    <div class="bn-h" data-r><span class="eyebrow">Included</span><h2><span class="l">Plus three bonuses,</span> <span class="l"><em>yours on day 1.</em></span></h2></div>
+    <article class="bn b1" data-r>
+      <div class="bn-p"><img class="bn-box" src="../img/vip/paint/dk-box.webp" alt="" loading="lazy">
+        <ul class="bn-fold" aria-hidden="true"><li>Your First $1K After Corporate</li><li>Six AI prompt packs</li><li>Pricing</li><li>Workshops that convert</li></ul></div>
+      <div class="bn-t"><span class="bn-k">04 · Bonus</span><h3>The Bonus Vault</h3><p>15 extra lessons, workshops and prompt packs, including my full workshop <b>Your First $1K After Corporate</b>, six AI prompt packs, pricing, and workshops that convert.</p><span class="bn-tag">Yours on day 1</span></div>
+    </article>
+    <article class="bn b2" data-r>
+      <div class="bn-t"><span class="bn-k">05 · Bonus</span><h3>The Exit Plan recordings</h3><p>All three days of the live event: your people, what to sell, and from first sale to steady income. <b>Go back to any part, any time.</b></p><span class="bn-tag">Rewatch any time</span></div>
+      <div class="bn-p"><div class="rp"><div class="rp-v"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span class="rp-play" aria-hidden="true"></span><div class="rp-bar"><i></i></div></div>
+        <ol class="rp-l"><li class="on"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span><b>Day 1</b>Your people</span></li><li><img src="../img/slides/s4.webp" alt="" loading="lazy"><span><b>Day 2</b>What to sell</span></li><li><img src="../img/slides/s6.webp" alt="" loading="lazy"><span><b>Day 3</b>From first sale to steady income</span></li></ol></div></div>
+    </article>
+    <article class="bn b3" data-r>
+      <div class="bn-p"><div class="wb" aria-hidden="true"><div class="wb-l"><small>The offer builder</small><b>Who it’s for</b><i></i><b>What they get</b><i></i><i></i><b>The price</b><i class="s"></i></div><div class="wb-r"><small>In this pack</small><span>Your Exit Number</span><span>The working page</span><span>The offer builder</span><span>Pricing</span><span>5 launch email templates</span><span>Objection scripts</span><span>Trust templates</span></div></div></div>
+      <div class="bn-t"><span class="bn-k">06 · Bonus</span><h3>The worksheet pack</h3><p>A worksheet for every step: your Exit Number, the working page, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates. <b>Fill in and go, no blank pages.</b></p><span class="bn-tag">No blank pages</span></div>
+    </article>
+  </div>
+</section>
+
+{{INC:v6-inside-b}}
 
 <!-- 8 · January, the month moving sideways, one frame per week (v6) -->
 {{INC:v6-dec-h}}
@@ -139,27 +169,6 @@
 
 <!-- 13 · the price: the ruler and the receipt (v6) -->
 {{INC:v6-price}}
-
-<!-- 11 · three bonuses, three formats -->
-<section class="x-bonus" id="bonuses">
-  <div class="wrap">
-    <div class="bn-h" data-r><span class="eyebrow">Included</span><h2><span class="l">Plus three bonuses,</span> <span class="l"><em>yours on day 1.</em></span></h2></div>
-    <article class="bn b1" data-r>
-      <div class="bn-p"><img class="bn-box" src="../img/vip/paint/dk-box.webp" alt="" loading="lazy">
-        <ul class="bn-fold" aria-hidden="true"><li>Your First $1K After Corporate</li><li>Six AI prompt packs</li><li>Pricing</li><li>Workshops that convert</li></ul></div>
-      <div class="bn-t"><span class="bn-k">Bonus 1</span><h3>The Bonus Vault</h3><p>15 extra lessons, workshops and prompt packs, including my full workshop <b>Your First $1K After Corporate</b>, six AI prompt packs, pricing, and workshops that convert.</p><span class="bn-tag">Yours on day 1</span></div>
-    </article>
-    <article class="bn b2" data-r>
-      <div class="bn-t"><span class="bn-k">Bonus 2</span><h3>The Exit Plan recordings</h3><p>All three days of the live event: your people, what to sell, and from first sale to steady income. <b>Go back to any part, any time.</b></p><span class="bn-tag">Rewatch any time</span></div>
-      <div class="bn-p"><div class="rp"><div class="rp-v"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span class="rp-play" aria-hidden="true"></span><div class="rp-bar"><i></i></div></div>
-        <ol class="rp-l"><li class="on"><img src="../img/o/slides/s1.webp" alt="" loading="lazy"><span><b>Day 1</b>Your people</span></li><li><img src="../img/slides/s4.webp" alt="" loading="lazy"><span><b>Day 2</b>What to sell</span></li><li><img src="../img/slides/s6.webp" alt="" loading="lazy"><span><b>Day 3</b>From first sale to steady income</span></li></ol></div></div>
-    </article>
-    <article class="bn b3" data-r>
-      <div class="bn-p"><div class="wb" aria-hidden="true"><div class="wb-l"><small>The offer builder</small><b>Who it’s for</b><i></i><b>What they get</b><i></i><i></i><b>The price</b><i class="s"></i></div><div class="wb-r"><small>In this pack</small><span>Your Exit Number</span><span>The working page</span><span>The offer builder</span><span>Pricing</span><span>5 launch email templates</span><span>Objection scripts</span><span>Trust templates</span></div></div></div>
-      <div class="bn-t"><span class="bn-k">Bonus 3</span><h3>The worksheet pack</h3><p>A worksheet for every step: your Exit Number, the working page, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates. <b>Fill in and go, no blank pages.</b></p><span class="bn-tag">No blank pages</span></div>
-    </article>
-  </div>
-</section>
 
 <!-- 9 · the math: the Exit Number, as sales you can count -->
 <section class="x-math" id="math">

@@ -1,0 +1,92 @@
+/* The Exit Lab product mockups (flat designs for Gemini). Ana Calin's brand, from the live pages' own tokens.
+   Each mock-0N.html has a .board (the composition Sean reviews, 1600 x 900) and .raw pieces (each screen or page at
+   full size, exported on its own at 2x so Gemini gets the exact pixels). render.js writes out/ and out/pieces/. */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
+@font-face{font-family:'Hand';font-style:normal;font-weight:400;src:url(/assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2) format('woff2')}
+:root{
+  --sun:#FFD400;--sun-d:#E8BF00;--sun-ink:#8A6A00;--ysoft:#FFF1B3;--ytint:#FFF8D6;
+  --pink:#F72585;--pink-ink:#DF098A;--pink-d:#C2185B;--psoft:#FFE1EE;
+  --blue:#1B63A9;--blue-d:#134A7D;--bsoft:#E8F2F9;--btint:#BFD7EC;
+  --ink:#1A1412;--ink2:#3D332E;--ink3:#7A6A60;--ink4:#A89A8E;
+  --line:#ECE3D6;--line2:#E2D6C4;--cream:#FFFCF7;--paper:#FFF8EE;--card:#FFFFFF;--sand:#F7F1E7;
+  --esp:#2B1F12;--esp2:#3D2C18;--esp3:#523B20;--esp-hi:#F6E7C1;
+  --green:#2F9E5F;--red:#E0263C;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif;--hand:'Hand',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#E9E2D6}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+img{display:block}
+svg.i{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- the board (what Sean reviews; Gemini's layout reference) ---------- */
+.board{position:relative;width:1600px;height:900px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 40%,#FBF7F0 0%,#F2EBDF 70%,#EDE4D6 100%)}
+.board::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:600px;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+.board>*{position:absolute}
+.raw{display:flex;flex-wrap:wrap;gap:60px;padding:60px;align-items:flex-start}
+.piece{position:relative;overflow:hidden;flex:none}
+
+/* devices on the board: thin modern bezels, nothing fake-3D (Gemini makes them physical) */
+.dev .scr{position:relative;overflow:hidden;background:#000}
+.dev .scr>.clone{position:absolute;left:0;top:0}
+.laptop .lid{background:#0E0E10;border-radius:22px;padding:13px 13px 15px;box-shadow:0 0 0 1.5px #3a3a3e inset,0 40px 60px -34px rgba(60,40,20,.55),0 12px 24px -16px rgba(60,40,20,.35)}
+.laptop .lid .scr{border-radius:6px}
+.laptop .lcam{position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#26262a}
+.laptop .base{height:18px;margin:0 -7%;background:linear-gradient(#E4E4E6,#C9C9CD 55%,#A9A9AE);border-radius:2px 2px 16px 16px;position:relative;box-shadow:0 22px 30px -18px rgba(60,40,20,.5)}
+.laptop .base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:7px;margin-left:-8%;background:linear-gradient(#bdbdc2,#d6d6da);border-radius:0 0 10px 10px}
+.phone .body{background:#121214;border-radius:56px;padding:11px;box-shadow:0 0 0 2px #4a4a50 inset,0 0 0 3.5px #1c1c1f,0 40px 60px -30px rgba(60,40,20,.6),0 14px 24px -14px rgba(60,40,20,.4)}
+.phone .scr{border-radius:46px}
+.phone .island{position:absolute;left:50%;top:22px;width:30%;height:30px;margin-left:-15%;background:#000;border-radius:20px;z-index:5}
+.tablet .body{background:#141416;border-radius:34px;padding:18px;box-shadow:0 0 0 2px #46464c inset,0 40px 60px -30px rgba(60,40,20,.55),0 14px 24px -14px rgba(60,40,20,.38)}
+.tablet .scr{border-radius:16px}
+.monitor .lid{background:#0E0E10;border-radius:18px;padding:16px;box-shadow:0 0 0 2px #3a3a3e inset,0 40px 60px -34px rgba(60,40,20,.5)}
+.monitor .lid .scr{border-radius:4px}
+.monitor .neck{width:22%;height:90px;margin:0 auto;background:linear-gradient(90deg,#B9B9BE,#E1E1E4 45%,#C4C4C8);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%)}
+.monitor .foot{width:34%;height:14px;margin:0 auto;background:linear-gradient(#E3E3E6,#B5B5BA);border-radius:4px 4px 8px 8px;box-shadow:0 18px 26px -14px rgba(60,40,20,.45)}
+.sheet{box-shadow:0 2px 3px rgba(60,40,20,.12),0 30px 50px -28px rgba(60,40,20,.5)}
+
+/* ---------- shared product UI: The Exit Lab web app ---------- */
+.win{background:var(--cream);height:100%;display:flex;flex-direction:column;position:relative}
+.chrome{height:40px;flex:none;display:flex;align-items:flex-end;gap:14px;padding:0 16px;background:#EEE8DE;border-bottom:1px solid #DDD3C4}
+.chrome .tl{display:flex;gap:8px;align-self:center}
+.chrome .tl i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.chrome .tl i:nth-child(2){background:#FEBC2E}.chrome .tl i:nth-child(3){background:#28C840}
+.chrome .tab{height:32px;display:flex;align-items:center;gap:8px;padding:0 16px;background:var(--cream);border-radius:9px 9px 0 0;font:600 13px var(--sans);color:var(--ink2);margin-left:10px;min-width:250px}
+.chrome .tab svg{width:16px;height:16px}
+.chrome .tab2{height:32px;display:flex;align-items:center;padding:0 14px;font:500 13px var(--sans);color:var(--ink3)}
+.appbar{height:66px;flex:none;display:flex;align-items:center;gap:30px;padding:0 34px;background:#FFFDF9;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:400 27px/1 var(--serif);letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand svg{width:34px;height:34px}
+.nav{display:flex;gap:6px;margin-left:18px}
+.nav a{position:relative;font:600 15px var(--sans);color:var(--ink3);padding:10px 14px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.nav a.on{color:var(--ink);background:var(--ytint)}
+.nav a.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--sun)}
+.nav a small{font:700 11px var(--sans);color:var(--ink3);background:var(--sand);border-radius:20px;padding:2px 7px;margin-left:6px}
+.appbar .right{margin-left:auto;display:flex;align-items:center;gap:16px}
+.av{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--sans);color:#fff;flex:none}
+.av.bw{background:#2E6E8E}
+.dayof{font:700 14px var(--sans);color:var(--ink2);display:flex;align-items:center;gap:10px}
+.dayof b{font-weight:800;color:var(--ink)}
+.dots30{display:flex;gap:3px}.dots30 i{width:5px;height:14px;border-radius:2px;background:#E6DCCD}.dots30 i.on{background:var(--sun-d)}
+
+.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 22px 0 8px;border-radius:14px;font:800 16px var(--sans);color:var(--ink);background:var(--sun);box-shadow:0 2px 0 var(--sun-d),0 10px 18px -10px rgba(140,100,0,.55);white-space:nowrap}
+.btn .sfb{width:36px;height:36px;border-radius:10px;background:#fff6c2;display:grid;place-items:center}
+.btn .sfb svg{width:28px;height:28px}
+.btn.ghost{background:#fff;box-shadow:0 0 0 1.5px var(--line2) inset;padding:0 20px;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;font:700 13.5px var(--sans);color:var(--ink2);background:#fff;box-shadow:0 0 0 1px var(--line2) inset;white-space:nowrap}
+.chip.y{background:var(--ysoft);box-shadow:none;color:#5C4600}
+.chip.k{background:var(--esp);color:var(--esp-hi);box-shadow:none}
+.chip.p{background:var(--psoft);color:var(--pink-d);box-shadow:none}
+.chip.b{background:var(--bsoft);color:var(--blue-d);box-shadow:none}
+.chip .i{font-size:16px}
+.hl{background:linear-gradient(transparent 58%,rgba(255,212,0,.55) 58%,rgba(255,212,0,.55) 92%,transparent 92%);padding:0 .05em}
+.serif{font-family:var(--serif);font-weight:400}
+.hand{font-family:var(--hand);color:#2a2320}
+.grain{position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:520px;opacity:.10;mix-blend-mode:multiply;pointer-events:none;z-index:40}
+
+/* iOS status bar (pieces draw their own; the phone frame adds the island) */
+.ios-sb{position:absolute;left:0;right:0;top:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 46px;font:700 17px var(--sans);z-index:4}
+.ios-sb .r{display:flex;gap:6px;align-items:center}
+.ios-sb .r svg{height:12px;width:auto}

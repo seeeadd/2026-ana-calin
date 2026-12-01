@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock 02 · Four live review calls with Ana</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* ---- the call: a real video-call window (original icons, no app logo), Ana reviewing a member's offer page live ---- */
+[data-p=call]{width:1440px;height:900px;background:#1A1A1A;color:#fff;font-family:var(--sans)}
+.ct{height:38px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#242424;border-bottom:1px solid #2f2f2f;font:600 13px var(--sans);color:#d8d8d8}
+.ct .tl{display:flex;gap:8px}.ct .tl i{width:12px;height:12px;border-radius:50%;background:#FF5F57}.ct .tl i:nth-child(2){background:#FEBC2E}.ct .tl i:nth-child(3){background:#28C840}
+.ct .sh{width:16px;height:18px;color:#3ccf6e;margin-left:8px}
+.ct .ttl{color:#fff;font-weight:700}
+.ct .rt{margin-left:auto;display:flex;gap:16px;align-items:center;color:#cfcfcf}
+.ct .rt span{display:flex;gap:6px;align-items:center}
+.stage{position:absolute;left:0;top:38px;right:372px;bottom:72px;background:#111;display:flex;flex-direction:column}
+.vbar{height:36px;flex:none;display:flex;align-items:center;justify-content:center;gap:12px;font:700 13.5px var(--sans);color:#fff}
+.vbar .g{display:flex;align-items:center;gap:8px;background:#1f7a46;padding:5px 12px 5px 10px;border-radius:7px}
+.vbar .g i{width:8px;height:8px;border-radius:50%;background:#7CF0A8}
+.vbar .vo{color:#bdbdbd;font-weight:600;display:flex;gap:6px;align-items:center}
+.share{flex:1;margin:0 18px 16px;border-radius:6px;overflow:hidden;position:relative;background:#fff;box-shadow:0 0 0 2px #3ccf6e}
+/* Ana's browser, shared: the member's offer page */
+.sb{height:40px;background:#F1F0EE;border-bottom:1px solid #ddd;display:flex;align-items:center;gap:10px;padding:0 14px}
+.sb .tl{display:flex;gap:7px}.sb .tl i{width:11px;height:11px;border-radius:50%;background:#FF5F57}.sb .tl i:nth-child(2){background:#FEBC2E}.sb .tl i:nth-child(3){background:#28C840}
+.sb .url{margin:0 auto;width:420px;height:26px;border-radius:7px;background:#fff;box-shadow:0 0 0 1px #e1e0dd inset;display:flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px var(--sans);color:#555}
+.sb .url svg{width:12px;height:12px}
+.op{position:absolute;top:40px;left:0;right:0;bottom:0;background:#FBFAF7;color:#1d2326;font-family:var(--sans)}
+.op .nl{display:flex;align-items:center;gap:12px;padding:20px 64px;border-bottom:1px solid #ecebe7}
+.op .nl .lg{width:36px;height:36px;border-radius:9px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:800 19px var(--sans)}
+.op .nl b{font:800 19px var(--sans)}
+.op .nl nav{margin-left:auto;display:flex;gap:26px;font:600 14.5px var(--sans);color:#555}
+.op .nl nav .sub{background:#2E6E8E;color:#fff;padding:8px 16px;border-radius:8px}
+.op .in{display:grid;grid-template-columns:1fr 340px;gap:44px;padding:54px 64px 0}
+.op .k{font:800 15px var(--sans);color:#2E6E8E;letter-spacing:.02em}
+.op h2{font:800 56px/1.04 var(--sans);letter-spacing:-.035em;margin:12px 0 18px;color:#16202a}
+.op p.s{font:500 21px/1.48 var(--sans);color:#4a5258;max-width:560px}
+.op ul{list-style:none;margin-top:30px;display:flex;flex-direction:column;gap:16px}
+.op li{display:flex;gap:14px;align-items:center;font:700 21px var(--sans);color:#1d2326}
+.op li i{width:28px;height:28px;border-radius:50%;background:#E2EEF3;color:#2E6E8E;display:grid;place-items:center;font-size:15px;flex:none}
+.op .card{border-radius:16px;background:#fff;box-shadow:0 0 0 1px #e8e6e1 inset,0 18px 36px -24px rgba(0,0,0,.35);padding:30px;align-self:start;margin-top:96px}
+.op .card .nm{font:800 24px var(--sans)}
+.op .card .pr{font:800 64px/1 var(--sans);letter-spacing:-.03em;margin:14px 0 4px}
+.op .card .pp{font:600 17px var(--sans);color:#6b7378}
+.op .card .bt{margin-top:24px;height:58px;border-radius:10px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:800 19px var(--sans)}
+.op .card .fn{margin-top:12px;font:600 13px var(--sans);color:#8a9196;text-align:center}
+/* Ana's live annotation (pen strokes + typed labels, the way the call app draws them) */
+.ann{position:absolute;inset:0;pointer-events:none}
+.ann svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ann path{fill:none;stroke:#E8197A;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.ann .tx{position:absolute;font:800 21px var(--sans);color:#E8197A;white-space:nowrap}
+.ann .by{position:absolute;display:flex;align-items:center;gap:6px;font:700 12px var(--sans);color:#fff;background:#E8197A;border-radius:5px;padding:3px 8px 3px 4px}
+.ann .by svg{position:static;width:16px;height:16px}
+
+/* right column: speakers + chat */
+.side{position:absolute;top:38px;right:0;width:372px;bottom:72px;background:#1A1A1A;border-left:1px solid #2a2a2a;display:flex;flex-direction:column}
+.tiles{padding:12px 12px 0;display:flex;flex-direction:column;gap:8px}
+.tile{position:relative;height:196px;border-radius:8px;overflow:hidden;background:#2a2a2a}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.tile.spk{box-shadow:0 0 0 3px #3ccf6e}
+.tile .nm{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.55);padding:4px 9px 4px 7px;border-radius:5px;font:700 13px var(--sans)}
+.tile .nm svg{font-size:14px}
+.tile.off{height:112px;display:grid;place-items:center;background:#262626}
+.tile.off .bw{width:58px;height:58px;border-radius:50%;background:#2E6E8E;display:grid;place-items:center;font:800 20px var(--sans)}
+.tile.off .nm svg{color:#ff5b5b}
+.chat{flex:1;margin-top:12px;border-top:1px solid #2a2a2a;display:flex;flex-direction:column;background:#202020}
+.chat .hd{height:42px;display:flex;align-items:center;justify-content:center;font:700 14px var(--sans);color:#eee;border-bottom:1px solid #2c2c2c;position:relative}
+.pin{margin:12px;border-radius:10px;background:#2a2a2a;padding:13px 14px 12px;box-shadow:0 0 0 1px #343434 inset}
+.pin .pb{display:flex;align-items:center;gap:7px;font:700 12px var(--sans);color:#a9a9a9;margin-bottom:8px}
+.pin .pb svg{font-size:14px;color:#FFD400}
+.pin .who{display:flex;align-items:center;gap:8px;font:800 14px var(--sans);margin-bottom:9px}
+.pin .who img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.pin .who small{font:600 12px var(--sans);color:#9a9a9a}
+.pin p{font:600 14px/1.4 var(--sans);color:#e8e8e8;margin-bottom:10px}
+.q{list-style:none;display:flex;flex-direction:column;gap:6px}
+.q li{display:grid;grid-template-columns:24px 1fr;gap:9px;align-items:start;padding:8px 9px;border-radius:8px;background:#232323;font:600 13.5px/1.35 var(--sans);color:#d9d9d9}
+.q li i{width:24px;height:24px;border-radius:50%;background:#353535;display:grid;place-items:center;font:800 12px var(--sans);font-style:normal;color:#fff}
+.q li b{color:#fff;font-weight:800;display:block}
+.q li.now{background:#3a3216;box-shadow:0 0 0 1.5px #FFD400 inset}
+.q li.now i{background:#FFD400;color:#1A1412}
+.q li.now em{display:inline-block;margin-top:4px;font:800 11.5px var(--sans);font-style:normal;color:#1A1412;background:#FFD400;border-radius:4px;padding:2px 6px}
+.pin .f{font:600 12.5px/1.4 var(--sans);color:#a9a9a9;margin-top:10px}
+.sys{margin:2px 14px;font:600 12.5px var(--sans);color:#8f8f8f;text-align:center}
+.comp{margin-top:auto;padding:10px 12px 12px;border-top:1px solid #2c2c2c}
+.comp .to{font:600 12px var(--sans);color:#9a9a9a;margin-bottom:7px}
+.comp .to b{color:#d0d0d0;background:#333;border-radius:4px;padding:2px 7px;margin-left:4px}
+.comp .bx{height:40px;border-radius:8px;background:#2a2a2a;box-shadow:0 0 0 1px #3a3a3a inset;display:flex;align-items:center;padding:0 12px;font:500 13.5px var(--sans);color:#8a8a8a}
+/* toolbar */
+.tb{position:absolute;left:0;right:0;bottom:0;height:72px;background:#1F1F1F;border-top:1px solid #2c2c2c;display:flex;align-items:center;padding:0 22px;gap:6px}
+.tb .b{width:84px;display:flex;flex-direction:column;align-items:center;gap:5px;font:600 11.5px var(--sans);color:#d6d6d6}
+.tb .b svg{font-size:24px}
+.tb .b.mute svg{color:#ff5b5b}
+.tb .mid{margin:0 auto;display:flex;gap:6px}
+.tb .b.on{color:#fff}
+.tb .b.shr svg{color:#3ccf6e}
+.tb .b.hand svg{color:#FFD400}
+.tb .leave{height:36px;padding:0 18px;border-radius:9px;background:#E0263C;color:#fff;display:grid;place-items:center;font:800 14px var(--sans)}
+
+/* ---- the notebook page: what you wrote down on the call ---- */
+[data-p=notes]{width:720px;height:960px;background:#FFFDF6;color:#2a2320}
+[data-p=notes]::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.55;mix-blend-mode:multiply}
+[data-p=notes] .lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 51px,#C9D9E8 51px 53px);background-position:0 138px;opacity:.9}
+[data-p=notes] .mg{position:absolute;top:0;bottom:0;left:96px;width:2.5px;background:#F28BB5;opacity:.75}
+[data-p=notes] .holes{position:absolute;left:28px;top:70px;bottom:70px;display:flex;flex-direction:column;justify-content:space-between}
+[data-p=notes] .holes i{width:28px;height:28px;border-radius:50%;background:#E3DBCD;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)}
+[data-p=notes] .w{position:absolute;left:124px;right:40px;top:0;font-family:var(--hand);color:#28211d}
+.nt{position:absolute;white-space:nowrap}
+.nt.h{top:62px;font-size:44px;color:#1B63A9}
+.nt.d{top:128px;font:700 15px var(--sans);color:#8a7c70;letter-spacing:.01em}
+.nl1,.nl2,.nl3,.nl4,.nl5,.nl6{font-size:32px;line-height:53px}
+.nl1{top:150px}.nl2{top:203px}.nl3{top:256px}.nl4{top:362px}.nl5{top:415px}.nl6{top:521px}.nl7{top:627px;font-size:32px;line-height:53px}.nl8{top:680px;font-size:32px;line-height:53px}
+.mkr{background:linear-gradient(transparent 22%,rgba(255,212,0,.62) 22%,rgba(255,212,0,.62) 86%,transparent 86%);padding:0 6px;margin:0 -6px}
+.pk{color:#D3197A}
+.cw{position:relative;display:inline-block}
+.cw svg{position:absolute;left:-16px;top:2px;width:calc(100% + 32px);height:48px;overflow:visible}
+.cw path{fill:none;stroke:#D3197A;stroke-width:3.2;stroke-linecap:round}
+.star{color:#D3197A}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev monitor" data-src="p-call" style="left:46px;top:52px;width:1050px"><div class="lid"><div class="scr"></div></div><div class="neck"></div><div class="foot"></div></div>
+  <div class="sheet" data-src="p-notes" style="left:1128px;top:286px;width:420px;transform:rotate(4deg)"><div class="scr"></div></div>
+</main>
+
+<section class="raw">
+<div class="piece" id="p-call" data-p="call">
+  <div class="ct"><span class="tl"><i></i><i></i><i></i></span><svg class="i sh" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z" fill="currentColor" stroke="none"/><path d="m9 12 2.2 2.2L15.5 10" stroke="#1A1A1A" stroke-width="2"/></svg><span class="ttl">The Exit Lab · Live review call 2 · What to Sell</span><span class="rt"><span><svg class="i"><use href="#i-users"/></svg>View</span></span></div>
+  <div class="stage">
+    <div class="vbar"><span class="g"><i></i>You are viewing Ana Calin’s screen</span><span class="vo">View options</span></div>
+    <div class="share">
+      <div class="sb"><span class="tl"><i></i><i></i><i></i></span><span class="url"><svg class="i"><use href="#i-lock"/></svg>Back to Work · The Return</span></div>
+      <div class="op">
+        <div class="nl"><span class="lg">B</span><b>Back to Work</b><nav><span>Posts</span><span>About</span><span class="sub">Subscribe</span></nav></div>
+        <div class="in">
+          <div>
+            <div class="k">THE RETURN</div>
+            <h2>Your first paid role after a career break.</h2>
+            <p class="s">The Return is a six-week program for mothers going back after one to five years out.</p>
+            <ul><li><i><svg class="i"><use href="#i-check"/></svg></i>Your CV rewritten for the role you want</li><li><i><svg class="i"><use href="#i-check"/></svg></i>Ten applications, sent with feedback</li><li><i><svg class="i"><use href="#i-check"/></svg></i>Two practice interviews</li></ul>
+          </div>
+          <div class="card"><div class="nm">The Return</div><div class="pr">$149</div><div class="pp">Six weeks, one payment</div><div class="bt">Join The Return · $149</div><div class="fn">Secure checkout</div></div>
+        </div>
+      </div>
+      <div class="ann" id="ann">
+        <svg viewBox="0 0 1032 738" preserveAspectRatio="none"><path id="a-circ" d=""/><path id="a-arr" d=""/><path id="a-head" d=""/><path id="a-chk" d=""/></svg>
+        <span class="tx" id="a-t1">Lead with this</span>
+        <span class="tx" id="a-t2">Keep $149</span>
+        <span class="by" id="a-by"><svg><use href="#sf"/></svg>Ana Calin</span>
+      </div>
+    </div>
+  </div>
+  <div class="side">
+    <div class="tiles">
+      <div class="tile spk"><img src="/img/real/ana-studio.webp" alt=""><span class="nm"><svg class="i"><use href="#i-mic"/></svg>Ana Calin</span></div>
+      <div class="tile off"><span class="bw">BW</span><span class="nm"><svg class="i"><use href="#i-mic"/></svg>You · Back to Work</span></div>
+    </div>
+    <div class="chat">
+      <div class="hd">Chat</div>
+      <div class="pin">
+        <div class="pb"><svg class="i"><use href="#i-pin"/></svg>Pinned by Ana Calin</div>
+        <p>Your offers, in this order:</p>
+        <ol class="q">
+          <li class="now"><i>1</i><span><b>Back to Work</b>The Return, $149<br><em>On screen now</em></span></li>
+          <li><i>2</i><span><b>A newsletter for new teachers</b>First offer</span></li>
+          <li><i>3</i><span><b>A parenting newsletter</b>First offer</span></li>
+          <li><i>4</i><span><b>A health coaching newsletter</b>First offer</span></li>
+        </ol>
+        <div class="f">3 to 5 reviews on every call.</div>
+      </div>
+      <div class="sys">Ana Calin started sharing her screen</div>
+      <div class="comp"><div class="to">To:<b>Everyone</b></div><div class="bx">Type message here…</div></div>
+    </div>
+  </div>
+  <div class="tb">
+    <span class="b mute"><svg class="i"><use href="#i-mic"/></svg>Unmute</span>
+    <span class="b"><svg class="i"><use href="#i-video"/></svg>Start video</span>
+    <span class="mid">
+      <span class="b"><svg class="i"><use href="#i-users"/></svg>Participants</span>
+      <span class="b on"><svg class="i"><use href="#i-chat"/></svg>Chat</span>
+      <span class="b shr"><svg class="i"><use href="#i-share"/></svg>Share</span>
+      <span class="b"><svg class="i"><use href="#i-smile"/></svg>Reactions</span>
+      <span class="b hand"><svg class="i"><use href="#i-hand"/></svg>Raise hand</span>
+    </span>
+    <span class="leave">Leave</span>
+  </div>
+</div>
+
+<div class="piece" id="p-notes" data-p="notes">
+  <i class="lines"></i><i class="mg"></i>
+  <span class="holes"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <div class="w">
+    <span class="nt h">Call 2 · my offer</span>
+    <span class="nt nl1">Ana reviewed The Return live!</span>
+    <span class="nt nl2">→ <span class="mkr">lead with the CV feedback</span></span>
+    <span class="nt nl3 pk">(Sam asked for it, Day 8)</span>
+    <span class="nt nl4">→ price stays <span class="cw">$149<svg viewBox="0 0 120 60" preserveAspectRatio="none"><path d="M16 32 C 10 10, 62 4, 100 10 C 124 15, 118 48, 86 54 C 54 60, 14 54, 12 36"/></svg></span> ✓</span>
+    <span class="nt nl5">→ ask the coach to read the page</span>
+    <span class="nt nl6"><span class="star">★</span> next: Call 3 = my sales email</span>
+    
+  </div>
+</div>
+</section>
+<script>
+// place Ana's annotation strokes on the shared page from the real layout (runs before the pieces are cloned)
+(()=>{const sh=document.querySelector('#p-call .share');const R=sh.getBoundingClientRect();
+const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-R.left,y:b.top-R.top,w:b.width,h:b.height}};
+const svg=sh.querySelector('.ann svg');svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+const lis=sh.querySelectorAll('.op li');const li=r(lis[0]);const last=r(lis[lis.length-1]);
+const x0=li.x-22,x1=li.x+li.w+30,y0=li.y-14,y1=li.y+li.h+12,cy=(y0+y1)/2;
+document.getElementById('a-circ').setAttribute('d',`M${x0+30} ${y1-2} C ${x0-6} ${y1-4}, ${x0-10} ${y0+6}, ${x0+60} ${y0} C ${x0+200} ${y0-8}, ${x1-10} ${y0-6}, ${x1} ${cy-2} C ${x1+6} ${y1+2}, ${x1-150} ${y1+6}, ${x0+10} ${y1+1}`);
+const lx=last.x+18,ly=last.y+last.h+70;
+const t1=document.getElementById('a-t1');t1.style.left=(lx+40)+'px';t1.style.top=(ly-12)+'px';
+document.getElementById('a-arr').setAttribute('d',`M${lx+30} ${ly+2} C ${x0-30} ${ly+6}, ${x0-44} ${y1+40}, ${x0+2} ${y1+4}`);
+document.getElementById('a-head').setAttribute('d',`M${x0-18} ${y1+4} L ${x0+2} ${y1+4} L ${x0-6} ${y1+24}`);
+const by=document.getElementById('a-by');by.style.left=(lx+40)+'px';by.style.top=(ly+24)+'px';
+const pe=sh.querySelector('.op .pr');const rg=document.createRange();rg.selectNodeContents(pe);const pb=rg.getBoundingClientRect();
+const px=pb.right-R.left+16,py=pb.top-R.top+pb.height*.55;
+document.getElementById('a-chk').setAttribute('d',`M${px} ${py} C ${px+8} ${py+10}, ${px+12} ${py+18}, ${px+16} ${py+24} C ${px+30} ${py-6}, ${px+48} ${py-30}, ${px+74} ${py-50}`);
+const cd=r(sh.querySelector('.op .card'));const t2=document.getElementById('a-t2');t2.style.left=(px+30)+'px';t2.style.top=(py-88)+'px';
+})();
+</script>
+<script src="mock.js"></script>
+</body></html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock 04 · The Bonus Vault</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+[data-p=vault]{width:1366px;height:1024px}
+.ipsb{height:30px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font:700 14px var(--sans);color:var(--ink);background:#FFFDF9}
+.ipsb .r{display:flex;gap:6px;align-items:center}
+.vb{flex:1;padding:30px 44px 0;position:relative;overflow:hidden}
+.vh{display:flex;align-items:flex-end;gap:24px}
+.vh h1{font:400 76px/.95 var(--serif);letter-spacing:-.022em}
+.vh p{font:500 19px/1.4 var(--sans);color:var(--ink2);margin-top:10px}
+.vh .rt{margin-left:auto;display:flex;gap:8px;padding-bottom:6px}
+.flt{display:flex;align-items:center;gap:8px;margin:24px 0 20px}
+.flt span{height:40px;padding:0 16px;border-radius:999px;display:flex;align-items:center;gap:8px;font:700 15px var(--sans);color:var(--ink2);background:#fff;box-shadow:0 0 0 1px var(--line2) inset}
+.flt span b{font:800 12px var(--sans);background:var(--sand);border-radius:20px;padding:2px 8px;color:var(--ink2)}
+.flt span.on{background:var(--esp);color:#fff;box-shadow:none}
+.flt span.on b{background:var(--esp3);color:var(--sun)}
+.flt .sr{margin-left:auto;width:300px;color:var(--ink4);font-weight:500}
+.flt .sr svg{font-size:18px;color:var(--ink3)}
+.g1{display:grid;grid-template-columns:1fr 360px;gap:18px;height:388px}
+.feat{position:relative;border-radius:22px;overflow:hidden;background:#2B1F12;box-shadow:0 24px 40px -30px rgba(40,25,10,.7)}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,18,8,.86) 0%,rgba(28,18,8,.62) 38%,rgba(28,18,8,0) 70%)}
+.feat .tx{position:absolute;left:36px;top:34px;bottom:32px;width:430px;z-index:2;display:flex;flex-direction:column;color:#fff}
+.feat .tg{display:flex;gap:8px}
+.feat .tg span{height:30px;padding:0 12px;border-radius:8px;display:flex;align-items:center;font:800 13px var(--sans);background:rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(6px)}
+.feat .tg span.y{background:var(--sun);color:var(--ink)}
+.feat h2{font:400 60px/.98 var(--serif);letter-spacing:-.02em;margin-top:auto}
+.feat h2 em{font-style:italic;color:var(--sun)}
+.feat p{font:600 17px/1.45 var(--sans);color:rgba(255,255,255,.86);margin:12px 0 20px}
+.feat .pl{display:flex;align-items:center;gap:12px;font:800 16px var(--sans)}
+.feat .pl i{width:52px;height:52px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:22px}
+.side2{display:flex;flex-direction:column;gap:18px}
+.les{flex:1;border-radius:20px;position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 132px;align-items:center;padding:0 18px 0 24px;box-shadow:0 0 0 1px var(--line) inset,0 18px 30px -26px rgba(60,40,20,.55)}
+.les.a{background:#FFF3C4}.les.b{background:#FFE4EF}
+.les small{font:800 12.5px var(--sans);color:var(--ink3)}
+.les b{display:block;font:400 40px/1 var(--serif);letter-spacing:-.015em;margin:8px 0 10px}
+.les span.m{font:700 14px var(--sans);color:var(--ink2);display:flex;align-items:center;gap:6px}
+.les img{width:132px;height:132px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(60,40,20,.2))}
+.rowh{display:flex;align-items:baseline;gap:12px;margin:26px 0 14px}
+.rowh h3{font:400 36px var(--serif);letter-spacing:-.01em}
+.rowh span{font:600 15px var(--sans);color:var(--ink3)}
+.rowh a{margin-left:auto;font:800 14.5px var(--sans);color:var(--ink2)}
+.packs{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.pk{border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line) inset,0 14px 26px -22px rgba(60,40,20,.55);overflow:hidden}
+.pk .cv{height:132px;position:relative;display:grid;place-items:center}
+.pk .cv img{height:104px;width:auto;filter:drop-shadow(0 8px 8px rgba(60,40,20,.18))}
+.pk .cv .n{position:absolute;left:12px;top:10px;font:400 30px/1 var(--serif);color:rgba(26,20,18,.75)}
+.pk .t{padding:12px 14px 14px}
+.pk .t small{font:800 11.5px var(--sans);color:var(--ink3)}
+.pk .t b{display:block;font:800 15.5px/1.25 var(--sans);margin-top:3px}
+.pk .t span{display:flex;align-items:center;gap:5px;margin-top:8px;font:700 12.5px var(--sans);color:var(--green)}
+.c1{background:#FFF1B3}.c2{background:#FFE1EE}.c3{background:#DDEBF6}.c4{background:#E3EED9}.c5{background:#F1E6D4}.c6{background:#F6E7C1}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev tablet" data-src="p-vault" style="left:236px;top:22px;width:1128px"><div class="body"><div class="scr"></div></div></div>
+</main>
+
+<section class="raw">
+<div class="piece" id="p-vault" data-p="vault"><div class="win">
+  <div class="ipsb"><span>Tue Jan 5</span><span class="r"><svg style="width:17px;height:12px"><use href="#i-wifi"/></svg><svg style="width:27px;height:13px"><use href="#i-bat"/></svg></span></div>
+  <div class="appbar">
+    <span class="brand"><svg><use href="#sf"/></svg>The Exit Lab</span>
+    <nav class="nav"><a>Today</a><a>Your 30 days</a><a>Live calls</a><a>Coach</a><a class="on">Bonuses</a></nav>
+    <span class="right"><span class="av bw">BW</span></span>
+  </div>
+  <div class="vb">
+    <div class="vh">
+      <div><h1>The Bonus Vault</h1><p>15 extra lessons, workshops and prompt packs.</p></div>
+      <div class="rt"><span class="chip y"><svg class="i"><use href="#i-gift"/></svg>Bonus 1</span><span class="chip"><svg class="i"><use href="#i-unlock"/></svg>Yours on day 1</span></div>
+    </div>
+    <div class="flt"><span class="on">All <b>15</b></span><span>Workshops</span><span>Prompt packs <b>6</b></span><span>Lessons</span><span class="sr"><svg class="i"><use href="#i-search"/></svg>Search the vault</span></div>
+    <div class="g1">
+      <div class="feat"><img src="/img/real/ana-cabin-real.webp" alt="">
+        <div class="tx"><div class="tg"><span class="y">My full workshop</span><span>Workshop</span></div>
+          <h2>Your First $1K <em>After Corporate</em></h2>
+          <p>The whole workshop, in the vault from day 1.</p>
+          <span class="pl"><i><svg class="i"><use href="#i-play"/></svg></i>Watch the workshop</span></div></div>
+      <div class="side2">
+        <div class="les a"><div><small>Lesson</small><b>Pricing</b><span class="m"><svg class="i"><use href="#i-play"/></svg>Watch</span></div><img src="/img/lab/lab-offer.webp" alt=""></div>
+        <div class="les b"><div><small>Workshop</small><b>Workshops that convert</b><span class="m"><svg class="i"><use href="#i-play"/></svg>Watch</span></div><img src="/img/lab/lab-mic.webp" alt=""></div>
+      </div>
+    </div>
+    <div class="rowh"><h3>Six AI prompt packs</h3><span>Part of the 15, yours on day 1</span><a>See all</a></div>
+    <div class="packs">
+      <div class="pk"><div class="cv c1"><span class="n">01</span><img src="/img/lab/lab-book.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 1</b><span><svg class="i"><use href="#i-check"/></svg>Opened</span></div></div>
+      <div class="pk"><div class="cv c2"><span class="n">02</span><img src="/img/lab/lab-cups.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 2</b></div></div>
+      <div class="pk"><div class="cv c3"><span class="n">03</span><img src="/img/lab/lab-mirror.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 3</b></div></div>
+      <div class="pk"><div class="cv c4"><span class="n">04</span><img src="/img/lab/lab-knight.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 4</b></div></div>
+      <div class="pk"><div class="cv c5"><span class="n">05</span><img src="/img/lab/lab-parcel.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 5</b></div></div>
+      <div class="pk"><div class="cv c6"><span class="n">06</span><img src="/img/lab/lab-hourglass.webp" alt=""></div><div class="t"><small>AI prompt pack</small><b>Prompt pack 6</b></div></div>
+    </div>
+  </div>
+  <i class="grain"></i>
+</div></div>
+</section>
+<script src="mock.js"></script>
+</body></html>

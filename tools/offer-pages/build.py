@@ -58,10 +58,14 @@ PHOTO = {'Jill Hart': 'jill', 'Nate Solon': 'nate', 'Neera Mahajan': 'neera', 'A
 STARS = '<span class="wc-st" aria-label="5 stars">' + '<i></i>' * 5 + '</span>'
 
 
+def AV(n):   # Jessy's photo isn't public: her painted hourglass stands in (Dec 2 rule)
+    return 'lab-hourglass' if n == 'Jessy' else 'people/' + PHOTO[n]
+
+
 def res(r):   # their real photo (Sean confirmed the people, Dec 2), the painted object kept as a sticker
     o, line, q, n, w = r
     return (f'<figure class="wc wr"><img class="wc-o" src="../img/lab/lab-{o}.webp" alt="" width="84" height="84" loading="lazy">'
-            f'{STARS}<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><img class="wc-ph" src="../img/lab/people/{PHOTO[n]}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{n}</b>{w}</span></figcaption></figure>')
+            f'{STARS}<p class="wc-r">{line}</p><blockquote>{q}</blockquote><figcaption><img class="wc-ph" src="../img/lab/{AV(n)}.webp" alt="" width="44" height="44" loading="lazy"><span><b>{n}</b>{w}</span></figcaption></figure>')
 
 
 def shot(s):
@@ -78,7 +82,7 @@ def note(n):
 
 # Winnow 3 (Dec 2): the moving wall keeps typed words (named results and readers' notes); every screenshot lives once,
 # in "Word for word" below, so nothing shows twice
-row1 = [res(RES[0]), note(NOTES[0]), res(RES[1]), note(NOTES[1]), res(RES[2]), note(NOTES[2]), res(RES[3])]
+row1 = [res(RES[0]), note(NOTES[0]), res(RES[1]), note(NOTES[2]), res(RES[2]), res(RES[3])]   # Gustavo's words live once, under That's the month (Winnow 22.2)
 row2 = [note(NOTES[3]), res(RES[4]), note(NOTES[4]), res(RES[5]), note(NOTES[5]), res(RES[6])]
 
 
@@ -128,7 +132,7 @@ cards = row1 + row2   # the wall of love: three columns drifting up and down in 
 cols = [cards[k::3] for k in range(3)]
 wallcols = ''.join(f'<div class="wl-col" data-dir="{"up" if k != 1 else "down"}"><div class="wl-colt"><div class="wl-set">' + ''.join(c) + '</div><div class="wl-set" aria-hidden="true">' + ''.join(c) + '</div></div></div>' for k, c in enumerate(cols))
 src = src.replace('{{WALLCOLS}}', wallcols)
-PX = '<div class="px-t"><div class="tk"><img src="../img/vip/paint/planner.webp" alt="" loading="lazy"><small>Starts</small><b>Tue Jan 5</b><span>ends Mon Feb 1, 2027</span></div><div class="tk"><img src="../img/lab/lab-hourglass.webp" alt="" loading="lazy"><small>Each day</small><b>30 to 60 min</b><span>one task, unlocked each morning</span></div><div class="tk"><img src="../img/vip/paint/mini-rev.webp" alt="" loading="lazy"><small>Live review calls</small><b>4 × 60 min</b><span>one a week, 3 to 5 reviews each</span></div><div class="tk"><img src="../img/vip/paint/mini-wa.webp" alt="" loading="lazy"><small>Ana AI Coach</small><b>Every day</b><span>feedback between calls</span></div><div class="tk"><img src="../img/vip/paint/dk-box.webp" alt="" loading="lazy"><small>Bonuses</small><b>3 on day 1</b><span>Vault, recordings, worksheets</span></div><div class="tk"><img src="../img/vip/paint/seal.webp" alt="" loading="lazy"><small>Guarantee</small><b>First sale</b><span>or every penny back by Feb 28, 2027</span></div><div class="tk"><img src="../img/vip/paint/dk-coin.webp" alt="" loading="lazy"><small>Price</small><b>$1,500</b><span>or 2 × $850</span></div><div class="tk"><img src="../img/vip/paint/clocks.webp" alt="" loading="lazy"><small>Doors close</small><b>Thu Dec 24</b><span>11:59 pm New York</span></div></div>'   # the practical details as eight admission tickets (Sean, cycle 5: skimmable, fun)
+PX = '<div class="px-t"><div class="tk"><img src="../img/vip/paint/planner.webp" alt="" loading="lazy"><small>Starts</small><b>Tue Jan 5</b><span>ends Mon Feb 1, 2027</span></div><div class="tk"><img src="../img/lab/lab-hourglass.webp" alt="" loading="lazy"><small>Each day</small><b>30 to 60 min</b><span>one task, unlocked each morning</span></div><div class="tk"><img src="../img/vip/paint/mini-rev.webp" alt="" loading="lazy"><small>Live review calls</small><b>4 × 60 min</b><span>one a week, 3 to 5 reviews each</span></div><div class="tk"><img src="../img/vip/paint/mini-wa.webp" alt="" loading="lazy"><small>Ana AI Coach</small><b>Every day</b><span>feedback between calls</span></div><div class="tk"><img src="../img/vip/paint/dk-box.webp" alt="" loading="lazy"><small>Bonuses</small><b>3 on day 1</b><span>Vault, recordings, worksheets</span></div><div class="tk"><img src="../img/vip/paint/seal.webp" alt="" loading="lazy"><small>Guarantee</small><b>First sale</b><span>or every penny back by Feb 28, 2027</span></div><div class="tk tk-p"><img src="../img/vip/paint/dk-coin.webp" alt="" loading="lazy"><small>Price</small><b>$1,500</b><span>or 2 × $850</span></div><div class="tk"><img src="../img/vip/paint/clocks.webp" alt="" loading="lazy"><small>Doors close</small><b>Thu Dec 24</b><span>11:59 pm New York</span></div></div>'   # the practical details as eight admission tickets (Sean, cycle 5: skimmable, fun)
 src = re.sub(r'<dl class="px-l">.*?</dl>', PX, src, flags=re.S)
 for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’t join if you</h3>')):   # Sean's Gemini images, one per column, once they exist
     f = next((x for x in ('webp', 'png') if os.path.exists(os.path.join(R, 'img/lab/fit-' + side + '.' + x))), None)
@@ -136,15 +140,24 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
 PROOF = [('lab-jessy', 'Jessy'), ('highticket', 'The High-Ticket Closer'), ('lab-marni', 'Marni Battista'), ('suzanne', 'Suzanne Harrison'), ('asteria', 'Asteria Rose'), ('lab-juliana', 'Juliana S.'), ('kwame', 'Kwame Twumasi-Ankrah'), ('jessica', 'Jessica Donovan'), ('jenna', 'Jenna Garagiola'), ('andrea', 'Andrea Dell'), ('stephanie', 'Stephanie Frank'), ('malinda', 'Malinda Zarate')]   # all 12, once (Winnow 3)
 TAG = {x[0]: x[1] for x in SHOTS}
-src = src.replace('{{PROOFGRID}}', ''.join(f'<button type="button" class="pf"><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" loading="lazy"><span>{w}</span></button>' for n, w in PROOF))
+DIM = {x[0]: (x[3], x[4]) for x in SHOTS}
+def pf(n, w):
+    return f'<button type="button" class="pf"><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
+cols, hts = [[], [], []], [0, 0, 0]   # balanced columns: each card goes to the shortest one (Winnow 23.1)
+for n, w in PROOF:
+    k = hts.index(min(hts)); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
+src = src.replace('{{PROOFGRID}}', ''.join('<div class="pf-c">' + ''.join(c) + '</div>' for c in cols))
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
 for when, n in CHIPS.items():
     src = re.sub(r'(<b>' + when + r'</b>[^<]*</span><h3>.*?</h3>)', lambda m: m.group(1) + '<p class="fr-chips"><span>' + n + '</span><span>1 live review</span><span>a worksheet each</span></p>', src, count=1, flags=re.S)
 src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone.</span>', 1)
-for price, art in (('$67', 'vip/paint/mini-wa'), ('$197', 'vip/paint/mini-spr'), ('$1,000', 'lab/lab-cups')):   # the price ruler, more visual (cycle 5)
+for price, art in (('$67', 'vip/paint/mini-wa'), ('$197', 'vip/paint/mini-spr'), ('$1,000', 'lab/chair')):   # the price ruler, more visual (cycle 5)
     src = src.replace('<i></i><b>' + price + '</b>', '<img class="rl-art" src="../img/' + art + '.webp" alt="" loading="lazy"><i></i><b>' + price + '</b>', 1)
 src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-kick" data-ev-kick></p>\n', 1) if '<div class="ed-doc">\n' in src else src.replace('<div class="ed-doc">', '<div class="ed-doc"><p class="ev-kick" data-ev-kick></p>', 1)
-src = src.replace('<span class="ev-bg" aria-hidden="true"></span>', '<span class="ev-bg" aria-hidden="true"></span><span class="ev-rec" aria-hidden="true"><i></i>REC</span><span class="ev-chy" data-ev-chy><b class="ev-chy-l">LIVE</b><span data-ev-chytxt>The Exit Plan · Day 2</span><em data-ev-nyclock></em></span>', 1)
+# (the hero chyron now lives in parts/v6-hero.html, inside the Zoom laptop)
+for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
+    if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
+        src = src.replace('src="../img/lab/flat-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
@@ -155,6 +168,6 @@ def ver(m):   # every asset link carries a hash of the file, so a change is neve
     f = os.path.join(R, 'assets', m.group(1))
     return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')
 src = re.sub(r'\.\./assets/([\w./-]+\.(?:css|js))(?:\?v=[\w]+)?', ver, src)
-src = src.replace('$850 today, or $1,500 in full.', '<span data-payline>$850 today, or $1,500 in full.</span>')   # pay in full updates these (Winnow B8)
+src = src.replace('$850 today, or $1,500 in full.', '<span data-payline>$1,500, or 2 payments of $850.</span>')   # one price phrase everywhere (Winnow G10); pay in full updates it (B8)   # pay in full updates these (Winnow B8)
 open(os.path.join(R, 'program/index.html'), 'w').write(src)
 print('built program/index.html', len(src))

@@ -64,3 +64,212 @@
   .fq summary{font-size:21px}
   .fq details p{padding-right:4px}
 }
+
+/* =====================================================================================================================
+   The live event (Sean, Dec 2: "make the sales page more connected to the 3-day event, with more urgency ... like live
+   selling"; "tiny design details that, when you put them together, they would be in your subconscious: 'Oh, this is
+   live'"; "the dark colors ... a very, very dark brown, yellowish brown"; "fix the sticky header ... it looks random").
+   /program's header, phone bar and event layer (assets/lab8.css), sized for the short page and kept in /join's own
+   files so the two pages can't break each other. The clock: assets/join-event.js. One brand dark: espresso.
+   ===================================================================================================================== */
+:root{--esp:#2B1F12;--esp2:#3D2C18;--esp3:#523B20;--live:#C8231E;--jx-ease:cubic-bezier(.2,.8,.2,1)}
+@keyframes evBlink{50%{opacity:.15}}
+
+/* ---- the header: one cream bar; her mark and the name, the time and the ticket as an espresso pair ---- */
+.hx{position:fixed;top:0;left:0;right:0;z-index:120;padding:10px 12px 0;pointer-events:none;transition:padding .3s var(--jx-ease)}
+.hx-bar{pointer-events:auto;position:relative;display:flex;align-items:center;gap:16px;width:min(1180px,100%);height:62px;margin:0 auto;padding:0 8px 0 14px;
+  border:1px solid rgba(43,31,18,.12);border-radius:12px;background:rgba(255,252,246,.985);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 10px 30px -18px rgba(43,31,18,.45);transition:height .3s var(--jx-ease),width .3s var(--jx-ease),border-radius .3s}
+.hx-id{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;color:var(--ink);text-decoration:none}
+.hx-id img{width:34px;height:34px;flex:none;transition:width .3s,height .3s}
+.hx-id span{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.hx-id b{font-family:var(--font-display);font-weight:400;font-size:23px;letter-spacing:-.01em;white-space:nowrap}
+.hx-id small{margin-top:3px;font-size:11.5px;font-weight:600;color:#7A6A55;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the red pill, only while Ana is live */
+.hx-live{flex:none;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--live);color:#fff;font-size:12px;line-height:1.6;letter-spacing:.02em;white-space:nowrap}
+.hx-live b{font-weight:800}
+.hx-live i{width:7px;height:7px;flex:none;border-radius:50%;background:#fff;animation:evBlink 1.2s steps(1) infinite}
+/* the time: espresso plate, split-flap digits, the seconds in red */
+.lcd{flex:none;display:flex;align-items:center;gap:3px;height:46px;margin-left:auto;padding:0 12px;border-radius:9px;background:var(--esp);box-shadow:inset 0 0 0 1px rgba(246,231,193,.08);transition:height .3s,background .4s}
+.lcd-k{display:flex;align-items:center;gap:7px;margin-right:8px;font-weight:800;font-size:9.5px;line-height:1.6;letter-spacing:.16em;text-transform:uppercase;color:#F2B9A0;white-space:nowrap}
+.lcd-k i{width:8px;height:8px;flex:none;border-radius:50%;background:#E8503A;animation:lcdPing 1.4s ease-out infinite}
+@keyframes lcdPing{0%{box-shadow:0 0 0 0 rgba(255,59,63,.7)}80%,100%{box-shadow:0 0 0 8px rgba(255,59,63,0)}}
+.lcd-u{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.lcd-u b{position:relative;display:block;min-width:32px;padding:4px 4px 3px;border-radius:5px;text-align:center;font-family:var(--font-text);font-weight:800;font-size:18px;line-height:1;letter-spacing:-.02em;
+  color:#FFF4DC;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--esp3) 0 49%,var(--esp2) 51% 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 rgba(0,0,0,.45)}
+.lcd-u b:after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.6)}
+.lcd-u small{font-size:7.5px;font-weight:800;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,244,220,.5)}
+.lcd-u.s b{color:#FF8A70}
+.lcd-u b.flip{animation:lcdFlip .42s cubic-bezier(.3,1.3,.5,1)}
+@keyframes lcdFlip{0%{transform:rotateX(70deg);opacity:.2}100%{transform:none;opacity:1}}
+.lcd-c{align-self:flex-start;margin-top:4px;font-weight:800;font-size:16px;line-height:1.6;color:rgba(255,244,220,.3)}
+/* the last 24 hours: the plate turns red */
+.lcd.last{background:#7A0E14}
+.lcd.last .lcd-u b{background:linear-gradient(180deg,#9E1A22 0 49%,#86131A 51% 100%)}
+.lcd.last .lcd-k{color:#FFD7D8}
+.lcd.last .lcd-u.s b{color:#FFB4A6}
+/* closed: a quiet plate in place of the time */
+.hx-shut{flex:none;display:inline-flex;align-items:center;gap:8px;height:46px;margin-left:auto;padding:0 16px;border-radius:9px;background:#EFE7DA;color:#6E6253;font-weight:800;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:height .3s}
+.hx-shut i{width:8px;height:8px;flex:none;border-radius:50%;background:#B5A893}
+.hx-shut b{font-weight:800;color:var(--ink)}
+/* the ticket: espresso, notched at both ends, a perforated stub with her sunflower, the words in sunflower yellow */
+.btn{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin-left:auto;padding:0 22px 0 78px;border:0;border-radius:7px;cursor:pointer;
+  text-decoration:none;white-space:nowrap;background:var(--esp) url(../img/vip/paint/tx-grain.webp) center/220px;color:#FFE27A;font-family:var(--font-text);font-weight:800;font-size:15px;line-height:1;letter-spacing:-.005em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);transition:transform .25s var(--jx-ease),filter .25s;
+  -webkit-mask:radial-gradient(circle 8px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 8px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 8px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.btn:focus-visible{outline:0;box-shadow:inset 0 0 0 3px var(--sun)}
+.btn:focus-visible .bt{text-decoration:underline;text-underline-offset:3px}
+.btn .sf-b{position:absolute;left:0;top:0;bottom:0;width:62px;display:grid;place-items:center;background:var(--sun);border-right:2px dashed rgba(26,20,18,.55)}
+.btn .sf-b svg{width:34px;height:34px;transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover .sf-b svg{transform:rotate(-14deg) scale(1.08)}
+.btn .bt{color:#FFE27A;font-size:16.5px;line-height:1.2;padding:15px 0}
+.btn .bq{margin-left:4px;font-size:.8em;font-weight:700;color:rgba(255,226,122,.72)}
+.btn svg.ar{width:14px;height:14px;flex:none;color:#FFE27A;transition:transform .25s var(--jx-ease)}
+.btn:hover svg.ar{transform:translate(2px,-2px)}
+.btn.sm{height:46px;min-height:46px;padding:0 16px 0 58px}
+.btn.sm .sf-b{width:46px}
+.btn.sm .sf-b svg{width:26px;height:26px}
+.btn.sm .bt{font-size:14.5px;padding:10px 0}
+.btn.is-going{filter:brightness(.9)}
+/* the thin event line, only while The Exit Plan runs (Dec 8 to 10) */
+.hx-prog{display:none;position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:rgba(43,31,18,.08);overflow:hidden}
+.hx-prog i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:linear-gradient(90deg,#E8B400,#FFD400);transition:width .8s var(--jx-ease)}
+html[data-ev^=live] .hx-prog,html[data-ev=d1] .hx-prog,html[data-ev=d2] .hx-prog{display:block}
+/* scrolled: the same bar, a little shorter; nothing jumps */
+.hx.min{padding-top:6px}
+.hx.min .hx-bar{height:52px;width:min(1080px,100%);border-radius:10px}
+.hx.min .hx-id img{width:28px;height:28px}
+.hx.min .hx-id b{font-size:20px}
+.hx.min .hx-id small,.hx.min .lcd-k,.hx.min .lcd-u small{display:none}
+.hx.min .lcd,.hx.min .hx-shut{height:38px}
+.hx.min .lcd-u b{font-size:15px;min-width:26px}
+.hx.min .lcd-c{margin-top:2px;font-size:13px}
+.hx.min .btn.sm{height:38px;min-height:38px;padding-left:54px}
+.hx.min .btn.sm .sf-b{width:42px}
+.hx.min .btn.sm .sf-b svg{width:24px;height:24px}
+.hx.min .btn.sm .bt{padding:8px 0}
+@media (max-width:1100px){.lcd-k span{display:none}.lcd-k{margin-right:4px}}
+@media (max-width:900px){.lcd-u small,.hx-id small{display:none}.hx-bar{gap:12px}}
+@media (max-width:760px){.hx{display:none}}
+
+/* ---- phones: the phone bar on top (/program's), the ticket at the bottom once the order card has gone by ---- */
+.lab-pbar,.jbar{display:none}
+@media (max-width:760px){
+  body{padding-top:64px}
+  html{scroll-padding-top:78px}
+  .lab-pbar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;top:0;z-index:120;padding:calc(7px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 7px max(14px,env(safe-area-inset-left));
+    border-bottom:1px solid rgba(43,31,18,.12);border-radius:0 0 10px 10px;background:rgba(255,252,246,.96);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+    box-shadow:0 6px 18px -12px rgba(26,20,18,.35);font-family:var(--font-text)}
+  .pb-ic{flex:none;width:38px;height:38px;border-radius:8px;background:var(--sun);box-shadow:0 0 0 2px var(--sun)}
+  .pb-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.15}
+  .pb-t small{display:block;min-width:0;font-size:12.5px;font-weight:700;color:#7A6A60;white-space:nowrap;overflow:hidden}
+  .pb-t small.ev-pblive{color:#C8102E;font-weight:800}
+  html.ev-live .pb-t small.ev-pblive:before{content:"";display:inline-block;width:7px;height:7px;margin:0 6px 1px 0;border-radius:50%;background:#E3242B;vertical-align:middle;animation:evBlink 1.2s steps(1) infinite}
+  .pb-t b{font-size:15.5px;font-weight:800;color:var(--ink);white-space:nowrap}
+  .pb-cd{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:66px;height:40px;padding:0 10px;border-radius:12px;background:var(--esp);line-height:1;transition:background .4s}
+  .pb-cd small{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#F2B9A0;white-space:nowrap}
+  .pb-cd b{font-size:15px;font-weight:800;color:#FFF4DC;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .pb-cd.last{background:#7A0E14}.pb-cd.last small{color:#FFD7D8}
+  .jbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:110;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+    background:rgba(255,252,246,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid rgba(43,31,18,.12);transform:translateY(110%);transition:transform .35s var(--jx-ease)}
+  body.mb-on .jbar{transform:none}
+  body.is-closed .jbar{display:none}
+  .jbar .btn{flex:1 1 auto;width:100%;max-width:520px;height:52px;min-height:52px;margin:0 auto}
+  .jbar .btn .bt{font-size:16px}
+  body.mb-on .demo{bottom:86px}
+}
+@media (max-width:379px){.pb-x{display:none}.pb-cd{padding:0 8px}}
+@media (max-width:400px){.jbar .btn .bq{display:none}}
+@media (prefers-reduced-motion:reduce){.lab-pbar,.jbar{transition:none}}
+
+/* ---- the facts ticker: a news crawl of real lines under the brand line; it stops under the pointer (or a tap) ---- */
+.brandhead{border-bottom:0}
+.ev-tick{position:relative;display:flex;align-items:stretch;height:38px;background:var(--esp);color:#FFF8EE;overflow:hidden}
+.ev-tk-k{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:#E3242B;color:#fff;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;z-index:1}
+html:not(.ev-live) .ev-tk-k{background:var(--sun);color:var(--ink)}
+html[data-ev=last] .ev-tk-k{background:#B3121D;color:#fff}
+html[data-ev=closed] .ev-tk-k{background:#6E6253;color:#fff}
+.ev-tk-k i{width:7px;height:7px;flex:none;border-radius:50%;background:currentColor;animation:evBlink 1.2s steps(1) infinite}
+.ev-tk-v{flex:1;min-width:0;overflow:hidden;display:flex;align-items:center}
+.ev-tk-t{display:flex;width:max-content;animation:evTick 60s linear infinite}
+.ev-tk-t span{position:relative;padding:0 22px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.ev-tk-t span:after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun)}
+.ev-tk-t .ev-hot{color:var(--sun)}
+.ev-tick:hover .ev-tk-t,.ev-tick.paused .ev-tk-t{animation-play-state:paused}
+@keyframes evTick{to{transform:translateX(-50%)}}
+/* closed: no crawl and no prices, one still line */
+html[data-ev=closed] .ev-tick{height:auto;min-height:38px}
+html[data-ev=closed] .ev-tk-k i{animation:none;opacity:.6}
+html[data-ev=closed] .ev-tk-t{animation:none;width:auto}
+html[data-ev=closed] .ev-tk-t span{display:none}
+html[data-ev=closed] .ev-tk-t span:first-child{display:block;padding:9px 18px;white-space:normal;line-height:1.35;color:rgba(255,248,238,.82)}
+html[data-ev=closed] .ev-tk-t span:after{display:none}
+@media (max-width:560px){.ev-tick{height:34px}.ev-tk-k{padding:0 11px;font-size:10px;letter-spacing:.1em}.ev-tk-t span{font-size:12px;padding:0 16px}html[data-ev=closed] .ev-tick{min-height:34px}html[data-ev=closed] .ev-tk-t span:first-child{padding:8px 14px}}
+@media (prefers-reduced-motion:reduce){.ev-tk-t{animation:none}.ev-tk-k i,.hx-live i,.lcd-k i{animation:none}}
+
+/* ---- the note's kicker follows the day; the order card carries the time the doors opened, live ---- */
+.ev-kick{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:0 0 18px;padding:5px 13px 5px 10px;border-radius:16px;background:var(--esp);color:#FFF8EE;font-weight:800;font-size:13px;line-height:1.35;letter-spacing:.01em}
+.ev-kick:empty{display:none}
+.ev-kick:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:#E3242B;box-shadow:0 0 0 3px rgba(227,36,43,.25)}
+html.ev-live .ev-kick:before{animation:evBlink 1.2s steps(1) infinite}
+html[data-ev=last] .ev-kick{background:#B3121D}
+html[data-ev=last] .ev-kick:before{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+html[data-ev=closed] .ev-kick{background:#EFE7DA;color:#6E6253}
+html[data-ev=closed] .ev-kick:before{background:#B5A893;box-shadow:none}
+@media (max-width:420px){.ev-kick{font-size:12.5px;letter-spacing:0;padding:5px 11px 5px 9px;gap:7px}}
+.ev-stamp{display:inline-block;margin:12px 0 4px;padding:4px 10px;border:1.5px dashed rgba(200,16,46,.55);border-radius:6px;color:#B3121D;font-weight:800;font-size:11.5px;line-height:1.4;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-1.2deg);transform-origin:left center}
+.ev-stamp:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#E3242B;vertical-align:middle}
+.ev-stamp.shut{border-color:rgba(110,98,83,.45);color:#6E6253}
+.ev-stamp.shut:before{background:#B5A893}
+/* the stamp keeps to one line: the time drops off when the order card is narrow (a container query, so it follows the card, not the screen) */
+.co-card{container-type:inline-size}
+@container (max-width:420px){.ev-stamp .st-t{display:none}}
+@media (max-width:440px){.ev-stamp .st-t{display:none}}
+/* closed: the order card reads as closed (no price), the close no longer offers both options */
+body.is-closed .co-card .tg,body.is-closed .co-card .rl-sum,body.is-closed .co-card .total,body.is-closed .co-card .rl-h b,body.is-closed .secured,body.is-closed .sign-fine{display:none}
+
+/* ---- one brand dark (Sean, Dec 2): espresso in place of the near-black on surfaces, borders, offset shadows, the
+   ticket and the time; the ink stays for words. The devices in the example screens stay black (they're phones). ---- */
+.card{border-color:var(--esp);box-shadow:6px 6px 0 var(--esp)}
+.co-card{box-shadow:6px 6px 0 var(--acc)}
+.tg button[aria-pressed=true]{border-color:var(--esp)}
+.total,.host,.band{background:var(--esp)}
+.host,.band{border-color:var(--esp)}
+.host img{border-right-color:var(--esp)}
+.cta{border-color:var(--esp);box-shadow:5px 5px 0 var(--esp)}
+.cta:hover{box-shadow:7px 7px 0 var(--esp)}
+.cta:active{box-shadow:0 0 0 var(--esp)}
+.cta.cta-buy{box-shadow:5px 5px 0 var(--esp),0 12px 30px -12px rgba(242,194,0,.7)}
+.cta.cta-buy:hover{box-shadow:7px 7px 0 var(--esp),0 16px 42px -8px rgba(242,194,0,.9)}
+.rl{border-top-color:var(--esp)}
+.by img{border-color:var(--esp)}
+.pg{border-color:var(--esp);box-shadow:3px 3px 0 var(--esp)}
+.pg::before{background:var(--esp)}
+.phz .ph.now{border-color:var(--esp);background:var(--esp)}
+.phz .ph.now::after{border-color:var(--esp)}
+.perks .phz .ph.now{box-shadow:0 0 0 2px var(--esp),0 16px 26px -20px rgba(40,25,15,.45)}
+.dcal-h{border-bottom-color:var(--esp)}
+.dc.start{box-shadow:0 0 0 2px var(--esp)}
+.sign{background:var(--esp)}
+.wr{border-color:var(--esp);box-shadow:5px 5px 0 var(--esp)}
+.wr:last-child .wr-k{background:var(--esp)}
+.wr-s{border-color:var(--esp);background:radial-gradient(60% 55% at 18% 8%,rgba(255,212,0,.14),rgba(255,212,0,0) 70%),linear-gradient(140deg,var(--esp),var(--esp2))}
+.aw-c,.aw-more{border-color:var(--esp)}
+.gq-seal span,.gq-c li i{background:var(--esp)}
+.fq{border-top-color:var(--esp)}
+.demo{background:var(--esp)}
+@media (max-width:760px){.wr{box-shadow:4px 4px 0 var(--esp)}}
+@media (max-width:560px){.card{box-shadow:5px 5px 0 var(--esp)}}
+/* the smallest phones (320): Ana's numbers card fits the order card's width (it pushed the page 33px sideways) */
+@media (max-width:380px){.host img{width:78px}.host-text{padding:14px 12px}.host-stats{gap:10px}.host-stats b{font-size:19px}.host-stats span{font-size:10.5px}}
+/* Winnow's detail review on /program, mirrored here so the two offer pages match (Dec 2):
+   no unlabelled line under the header; the kicker a cream pill with a white-ringed red dot; the stamp inked, not dashed */
+.hx-prog{display:none!important}
+.ev-kick{background:#FFF8EE;color:var(--ink,#1A1412);box-shadow:inset 0 0 0 1px rgba(43,31,18,.15);font-weight:700}
+.ev-kick:before{background:#FF4D4D;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(227,36,43,.35)}
+html[data-ev=last] .ev-kick{color:#fff;box-shadow:none}
+.ev-stamp{border:2px solid rgba(223,9,138,.85);color:#C40F78;transform:rotate(-2deg);-webkit-mask:url(../img/vip/paint/tx-grain.webp) center/180px;mask:url(../img/vip/paint/tx-grain.webp) center/180px}
+.ev-stamp:before{background:#DF098A}
+.hx-live i{background:#FF4D4D!important;box-shadow:0 0 0 2px #fff}

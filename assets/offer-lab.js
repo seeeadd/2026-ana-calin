@@ -1,5 +1,7 @@
 /* Ana Calin, /join: the offer short (v6 design) with Ana's Exit Lab offer (Dec 2). A copy of assets/offer.js, so the
-   old pages that load offer.js stay as they were. Settings: assets/lab-settings.js. Checkout: ThriveCart. */
+   old pages that load offer.js stay as they were. Settings: assets/lab-settings.js. Checkout: ThriveCart.
+   Dec 2: every Join button carries data-cta (utm_content = button_plan); the header, the phone bars and the live event
+   layer are in assets/join-event.js. */
 (function(){
   var C = window.OFFER || {};
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -15,7 +17,11 @@
     LAST_DAY: Date.UTC(2026, 11, 24, 5, 0),   // Thu Dec 24, 12:00 am (the phase tiles only)
     CLOSES:   Date.UTC(2026, 11, 25, 4, 59)   // Thu Dec 24, 11:59 pm. Buttons go to the subscribe page after that minute.
   };
-  var now = qs.get('now') ? Date.parse(qs.get('now')) : Date.now();   // ?now=2026-12-10T12:00:00Z tests a moment
+  window.OFFER_TIMES = T;   // the live event layer (assets/join-event.js) reads the same two times
+  var Q = qs.get('now') ? Date.parse(qs.get('now')) : NaN, T0 = Date.now();
+  function clock(){ return isNaN(Q) ? Date.now() : Q + (Date.now() - T0) }   // ?now=2026-12-10T12:00:00Z tests a moment (and keeps ticking from it)
+  function phaseAt(t){ return t >= T.CLOSES ? 'closed' : t < T.OPENS ? 'soon' : 'open' }
+  var now = clock();
 
   /* settings into the page */
   var NAME = C.PROGRAM || 'The Exit Lab';
@@ -61,8 +67,8 @@
   });
 
   /* where we are in the week */
-  var b = document.body, phase = now >= T.CLOSES ? 'closed' : now < T.OPENS ? 'soon' : 'open';
-  b.classList.add(phase === 'closed' ? 'is-closed' : phase === 'soon' ? 'is-soon' : 'is-open');
+  var b = document.body, phase = phaseAt(now);
+  b.classList.add('is-' + phase);
 
   var MSG = {
     soon:   'Doors open Wed Dec 9, live on Day 2',
@@ -76,12 +82,7 @@
     e.classList.add(n === cur ? 'now' : n < cur ? 'past' : 'next');
   });
 
-  /* the sticky pill: a short label and the deadline as date tiles (nothing ticks) */
-  var SHORT = {soon: ['Doors open', 'Wed', 'Dec 9', '12:55'], open: ['Doors close', 'Thu', 'Dec 24', '11:59'], closed: ['Doors are closed', '', '', '']};
-  var sh = SHORT[phase];
-  document.querySelectorAll('[data-barshort]').forEach(function(e){ e.textContent = sh[0] });
-  [1, 2, 3].forEach(function(i){ document.querySelectorAll('[data-t' + i + ']').forEach(function(e){ e.textContent = sh[i] }) });
-
+  /* (the old sticky pill's date tiles are gone: the header's ticking time is in assets/join-event.js) */
   document.querySelectorAll('[data-barmsg]').forEach(function(e){ e.textContent = MSG[phase] });
 
   /* two payments or pay in full: every order box and button on the page moves together. Opens on the payment plan (SOP 3C). */
@@ -94,6 +95,7 @@
     document.querySelectorAll('[data-full]').forEach(function(e){ e.hidden = p !== 'full' });
     document.querySelectorAll('[data-btnp]').forEach(function(e){ e.textContent = p === 'full' ? '$1,500' : '$850 today' });
     document.querySelectorAll('[data-ctaline]').forEach(function(e){ e.textContent = p === 'full' ? 'or 2 payments of $850' : 'or $1,500 in full' });
+    hrefs();
   }
   document.querySelectorAll('.tg button,.tiers button').forEach(function(x){ x.addEventListener('click', function(){ setPlan(x.getAttribute('data-plan')) }) });
   setPlan('plan');
@@ -104,22 +106,44 @@
   function say(t){ toast.textContent = t; toast.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(function(){ toast.classList.remove('on') }, 2600) }
   function track(n){ try { (window.dataLayer = window.dataLayer || []).push({event: n}); if (window.fbq) fbq('track', 'InitiateCheckout', {value: plan === 'full' ? 1500 : 850, currency: 'USD'}) } catch (e) {} }
   var first = (qs.get('first') || reg.first || '').trim();
+  /* utm_content: the button (data-cta: header, order, mbar, close), then the plan picked on the page (plan or full) */
+  function checkoutUrl(a){
+    var u = C.CHECKOUT, p = [], cta = a.getAttribute('data-cta');
+    if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
+    if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
+    if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
+    p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + encodeURIComponent((cta ? cta + '_' : '') + plan));
+    return u + (u.indexOf('?') < 0 ? '?' : '&') + p.join('&');
+  }
+  /* once doors are open each button carries its real checkout link (hover shows it, a new tab works) */
+  function hrefs(){
+    if (!C.CHECKOUT || phaseAt(clock()) !== 'open') return;
+    document.querySelectorAll('[data-join]').forEach(function(a){ a.href = checkoutUrl(a) });
+  }
+  function shut(a){
+    a.href = C.CLOSED_URL;
+    var t = a.querySelector('.cta-tx,.bt,:scope > span:last-child'); if (t) t.textContent = a.getAttribute('data-closed-text') || 'Doors are closed. Get on the list';
+  }
   document.querySelectorAll('[data-join]').forEach(function(a){
-    if (phase === 'closed') { a.href = C.CLOSED_URL; var t = a.querySelector('.cta-tx,span:last-child'); if (t) t.textContent = 'Doors are closed. Get on the list'; return }
+    if (phase === 'closed') { shut(a); return }
     a.addEventListener('click', function(e){
+      var ph = phaseAt(clock());                     /* the moment of the click: the doors may have opened (or closed) while the page was open */
+      if (ph === 'closed') { shut(a); return }       // the subscribe page, by the link itself
       e.preventDefault();
-      if (phase === 'soon') { say('Doors open Wed Dec 9, live on Day 2.'); return }   // the buttons stay live; before doors open they say when
+      if (ph === 'soon') { say('Doors open Wed Dec 9, live on Day 2.'); return }   // the buttons stay live; before doors open they say when
       track('offer_checkout_' + plan);
-      var u = C.CHECKOUT, p = [];
-      if (!u) { say('Checkout link not set yet.'); return }
-      if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
-      if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
-      if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
-      p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + plan);
+      if (!C.CHECKOUT) { say('Checkout link not set yet.'); return }
       a.classList.add('is-going');
-      location.href = u + (u.indexOf('?') < 0 ? '?' : '&') + p.join('&');
+      location.href = checkoutUrl(a);
     });
   });
+  hrefs();
+  /* the page left open across a door: the classes follow (the price box, the notes), the links too */
+  setInterval(function(){
+    var p = phaseAt(clock()); if (p === phase) return;
+    b.classList.remove('is-' + phase); b.classList.add('is-' + p); phase = p;
+    if (p === 'closed') document.querySelectorAll('[data-join]').forEach(shut); else hrefs();
+  }, 2000);
   /* the bar's button goes to the nearest order box */
   document.querySelectorAll('[data-toorder]').forEach(function(a){
     a.addEventListener('click', function(e){
@@ -154,16 +178,18 @@
     addEventListener('scroll', spy, {passive: true}); spy();
   }
 
-  /* the phone buy bar: shows once the first screen is gone, hides while an order box is on screen */
-  var hero = document.querySelector('.hero,.hx,.ck-h'), seen = [], past = false;
-  function mb(){ b.classList.toggle('mb-on', past && !seen.length) }
-  if (hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function(es){ past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; mb() }).observe(hero);
+  /* the phone ticket (#jbar): comes up once the order card has gone by, steps aside while an order box is on screen and
+     from the signed close (its own button) to the end */
+  var firstOb = document.querySelector('.ob'), sign = document.querySelector('.sign'), seen = [], past = false, end = false;
+  function mb(){ b.classList.toggle('mb-on', past && !end && !seen.length) }
+  if (firstOb && document.getElementById('jbar') && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ past = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; mb() }).observe(firstOb);
     var oio = new IntersectionObserver(function(es){
       es.forEach(function(e){ var i = seen.indexOf(e.target); if (e.isIntersecting && i < 0) seen.push(e.target); if (!e.isIntersecting && i >= 0) seen.splice(i, 1) });
       mb();
     });
-    document.querySelectorAll('.ob').forEach(function(o){ if (o.offsetParent) oio.observe(o) });
+    document.querySelectorAll('.ob').forEach(function(o){ oio.observe(o) });
+    if (sign) new IntersectionObserver(function(es){ end = es[0].isIntersecting || es[0].boundingClientRect.top < 0; mb() }).observe(sign);
   }
 
   /* the full build: the row in the middle of the screen lights up */

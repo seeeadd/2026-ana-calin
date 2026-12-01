@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock 06 · The worksheet pack</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+.pg{position:absolute;background:#FFFDF7;overflow:hidden;color:var(--ink)}
+.pg::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.42;mix-blend-mode:multiply;pointer-events:none;z-index:9}
+/* ---- cover ---- */
+[data-p=cover]{width:840px;height:1188px;background:#FFFBF0}
+[data-p=cover] .pg{inset:0;background:#FFFBF0}
+.cv-top{position:absolute;left:64px;right:64px;top:58px;display:flex;align-items:center;gap:12px;font:800 17px var(--sans);color:var(--ink2)}
+.cv-top svg{width:44px;height:44px}
+.cv-top span{margin-left:auto;font:700 15px var(--sans);color:var(--ink3)}
+.cv-art{position:absolute;left:64px;right:64px;top:140px;height:470px;border-radius:26px;overflow:hidden;background:linear-gradient(#D7E8F5,#EEF5FA 70%)}
+.cv-art .sea{position:absolute;left:-30%;width:160%;bottom:70px}
+.cv-art .sill{position:absolute;left:0;right:0;bottom:0;height:96px;background:#F3ECE0 url(/img/vip/paint/tx-stucco.webp) center/360px;box-shadow:0 -4px 0 #E3D6C2}
+.cv-art .shl{position:absolute;left:-190px;top:-20px;height:430px}
+.cv-art .shr{position:absolute;right:-190px;top:-20px;height:430px}
+.cv-art .bou{position:absolute;left:100px;top:-70px;width:520px;transform:rotate(-3deg)}
+.cv-art .pot{position:absolute;left:300px;bottom:34px;height:250px;filter:drop-shadow(0 14px 10px rgba(60,40,20,.22))}
+.cv-art .cup{position:absolute;right:150px;bottom:40px;height:120px;filter:drop-shadow(0 10px 8px rgba(60,40,20,.22))}
+.cv-k{position:absolute;left:64px;top:650px;font:800 16px var(--sans);color:var(--pink-ink)}
+.cv-h{position:absolute;left:60px;right:40px;top:680px;font:400 110px/.9 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.cv-h em{font-style:italic;color:var(--blue)}
+.cv-s{position:absolute;left:64px;right:64px;top:836px;font:500 22px/1.45 var(--sans);color:var(--ink2)}
+.cv-s b{font-weight:800;color:var(--ink)}
+.cv-list{position:absolute;left:64px;right:64px;top:944px;display:flex;flex-wrap:wrap;gap:8px}
+.cv-list span{height:34px;padding:0 13px;border-radius:999px;display:flex;align-items:center;font:700 14.5px var(--sans);color:var(--ink2);background:#fff;box-shadow:0 0 0 1px var(--line2) inset}
+.cv-own{position:absolute;left:64px;right:64px;bottom:66px;display:flex;align-items:flex-end;gap:14px;font:700 16px var(--sans);color:var(--ink3)}
+.cv-own .ln{flex:1;border-bottom:2px solid #CDBFAA;height:44px;position:relative}
+.cv-own .ln span{position:absolute;left:14px;bottom:2px;font:400 40px/1 var(--hand);color:#1B63A9}
+.cv-own .dt{margin-left:18px;white-space:nowrap}
+/* ---- spread ---- */
+[data-p=spread]{width:1680px;height:1188px;background:transparent}
+.L{left:0;top:0;width:840px;height:1188px}
+.R{left:840px;top:0;width:840px;height:1188px}
+.L::after,.R::after{content:"";position:absolute;top:0;bottom:0;width:70px;z-index:10;pointer-events:none}
+.L::after{right:0;background:linear-gradient(90deg,transparent,rgba(90,70,40,.13))}
+.R::after{left:0;background:linear-gradient(270deg,transparent,rgba(90,70,40,.13))}
+.hd{position:absolute;left:70px;right:70px;top:54px;display:flex;align-items:center;gap:10px;font:700 14.5px var(--sans);color:var(--ink3)}
+.hd svg{width:30px;height:30px}
+.hd .tg{margin-left:auto;font:800 13px var(--sans);background:var(--esp);color:var(--sun);border-radius:7px;padding:5px 10px}
+.ph{position:absolute;left:70px;right:70px;top:110px;font:400 76px/.95 var(--serif);letter-spacing:-.022em}
+.ph em{font-style:italic;color:var(--blue)}
+.pi{position:absolute;left:72px;right:90px;top:200px;font:500 19px/1.45 var(--sans);color:var(--ink2)}
+.fld{position:absolute;left:70px;right:70px}
+.fld .lb{display:flex;align-items:center;gap:12px;font:800 22px var(--sans)}
+.fld .lb i{width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font:800 16px var(--sans);font-style:normal}
+.fld .hint{font:500 16px var(--sans);color:var(--ink3);margin:4px 0 0 46px}
+.fld .lines{margin-top:12px;background:repeating-linear-gradient(transparent 0 54px,#CFC2AE 54px 56px);position:relative}
+.fld .hw{position:absolute;left:12px;right:0;top:0;font:400 36px/56px var(--hand);color:#1d3f73}
+.fld .hw .y{background:linear-gradient(transparent 28%,rgba(255,212,0,.6) 28%,rgba(255,212,0,.6) 84%,transparent 84%);padding:0 6px;margin:0 -6px}
+.box{border:2px solid var(--ink);border-radius:16px;height:110px;margin-top:14px;display:flex;align-items:center;padding:0 26px;gap:18px;background:#fff}
+.box .hw2{font:400 58px/1 var(--hand);color:#1d3f73}
+.box small{font:600 17px var(--sans);color:var(--ink3)}
+.chs{display:flex;gap:12px;margin-top:14px;position:relative}
+.chs span{height:58px;padding:0 22px;border-radius:999px;border:2px solid #CDBFAA;display:grid;place-items:center;font:800 22px var(--sans);color:var(--ink2);background:#fff}
+.chs .circ{position:absolute;pointer-events:none}
+.chs .circ path{fill:none;stroke:#D3197A;stroke-width:3.6;stroke-linecap:round}
+.res{display:flex;align-items:center;gap:24px;margin-top:14px;padding:26px 28px;border-radius:18px;background:var(--esp);color:#fff}
+.res .big{font:800 96px/1 var(--sans);letter-spacing:-.04em;color:var(--sun)}
+.res .t{font:700 24px/1.3 var(--sans)}
+.res .t small{display:block;font:500 16px var(--sans);color:var(--esp-hi);margin-top:6px}
+.ft{position:absolute;left:70px;right:70px;bottom:46px;display:flex;justify-content:space-between;font:600 14px var(--sans);color:var(--ink4)}
+.note{position:absolute;font:400 30px/1.15 var(--hand);color:#C2185B;transform:rotate(-4deg)}
+.tick path{fill:none;stroke:#C2185B;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="sheet" data-src="p-cover" style="left:78px;top:170px;width:460px;transform:rotate(-5deg)"><div class="scr"></div></div>
+  <div class="sheet" data-src="p-spread" style="left:458px;top:84px;width:1060px;transform:rotate(1.5deg);box-shadow:none;filter:drop-shadow(0 30px 34px rgba(60,40,20,.38)) drop-shadow(0 2px 3px rgba(60,40,20,.15))"><div class="scr"></div></div>
+</main>
+
+<section class="raw">
+<!-- ===== cover ===== -->
+<div class="piece" id="p-cover" data-p="cover"><div class="pg">
+  <div class="cv-top"><svg><use href="#sf"/></svg>The Exit Lab<span>Ana Calin · How We Grow</span></div>
+  <div class="cv-art">
+    <img class="sea" src="/img/lab/lab-view.webp" alt="">
+    <img class="shl" src="/img/vip/paint/shut-l-y.webp" alt=""><img class="shr" src="/img/vip/paint/shut-r-y.webp" alt="">
+    <i class="sill"></i>
+    <img class="bou" src="/img/lab/bou.webp" alt="">
+    <img class="pot" src="/img/vip/paint/dk-sunflower.webp" alt="">
+    <img class="cup" src="/img/vip/paint/coffee.webp" alt="">
+  </div>
+  <div class="cv-k">BONUS 3</div>
+  <div class="cv-h">The worksheet <em>pack</em></div>
+  <div class="cv-s">A worksheet for every step: your Exit Number, the working page, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates. <b>Fill in and go, no blank pages.</b></div>
+  <div class="cv-own"><span>This pack belongs to</span><span class="ln"><span>Back to Work</span></span><span class="dt">Jan 5 to Feb 1, 2027</span></div>
+</div></div>
+
+<!-- ===== open spread ===== -->
+<div class="piece" id="p-spread" data-p="spread">
+  <div class="pg L">
+    <div class="hd"><svg><use href="#sf"/></svg>The Exit Lab · The worksheet pack<span class="tg">Week 2 · What to Sell</span></div>
+    <div class="ph">The offer <em>builder</em></div>
+    <div class="fld" style="top:250px"><div class="lb"><i>1</i>Who it’s for</div><div class="lines" style="height:112px"><div class="hw">mothers going back after <span class="y">1 to 5 years</span></div></div></div>
+    <div class="fld" style="top:440px"><div class="lb"><i>2</i>What they get</div><div class="lines" style="height:168px"><div class="hw"><span class="y">my CV rewrite for the role they want</span><br>ten applications, sent with feedback<br>two practice interviews</div></div></div>
+    <div class="fld" style="top:690px"><div class="lb"><i>3</i>The price</div><div class="box"><span class="hw2">$149</span><small>six weeks, one payment</small></div></div>
+    <span class="note" style="left:556px;top:132px;font-size:40px;color:#1d3f73;transform:rotate(-5deg)">The Return</span>
+    <span class="note" style="left:590px;top:184px;font-size:26px">Lena named it!</span>
+    <div class="fld" style="top:902px"><div class="lb" style="font-size:18px;color:var(--ink3)"><svg class="i" style="font-size:22px"><use href="#i-video"/></svg>Notes from live review call 2</div><div class="lines" style="height:168px"><div class="hw" style="font-size:33px">Ana: <span class="y">lead with the CV feedback</span><br>price stays. Next: Day 12, check it</div></div></div>
+    <div class="ft"><span>The offer builder</span><span>Ana Calin · How We Grow</span></div>
+  </div>
+  <div class="pg R">
+    <div class="hd"><svg><use href="#sf"/></svg>The Exit Lab · The worksheet pack<span class="tg">Day 1</span></div>
+    <div class="ph">Your Exit <em>Number</em></div>
+    <div class="pi">The income that would give you a choice, and what it takes to get there.</div>
+    <div class="fld" style="top:300px"><div class="lb"><i>1</i>The monthly income that would give me a choice</div><div class="box"><span class="hw2">$3,000</span><small>a month</small></div></div>
+    <div class="fld" style="top:500px"><div class="lb"><i>2</i>What I could charge for one thing</div>
+      <div class="chs"><span>$47</span><span>$97</span><span>$297</span><span>$497</span><span>$1,500</span>
+        <svg class="circ" style="left:176px;top:-12px" width="150" height="84" viewBox="0 0 150 84"><path d="M22 44 C 14 14, 80 4, 124 14 C 150 22, 146 64, 104 74 C 62 82, 16 72, 14 48"/></svg></div></div>
+    <div class="fld" style="top:680px"><div class="lb"><i>3</i>What it takes to get there</div>
+      <div class="res"><span class="big">11</span><span class="t">sales a month at $297<small>A planning tool, not a promise.</small></span></div></div>
+    <span class="note" style="left:540px;top:930px">shorter than I thought</span>
+    <svg class="tick" style="position:absolute;left:468px;top:918px" width="60" height="50" viewBox="0 0 60 50"><path d="M6 26 C 12 32, 18 40, 22 46 C 32 28, 44 14, 56 4"/></svg>
+    <div class="ft"><span>Your Exit Number</span><span>Ana Calin · How We Grow</span></div>
+  </div>
+</div>
+</section>
+<script src="mock.js"></script>
+</body></html>

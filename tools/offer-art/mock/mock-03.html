@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Mock 03 · Ana AI Coach, every day</title>
+<link rel="stylesheet" href="mock.css">
+<style>
+/* ---- phone: the coach at 10 pm ---- */
+[data-p=coach]{width:393px;height:852px;background:#FBF6EE;color:var(--ink)}
+.wp{position:absolute;inset:0;opacity:.9}
+.cn{position:absolute;left:0;right:0;top:54px;height:64px;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;background:rgba(255,252,247,.94);border-bottom:1px solid var(--line);z-index:3}
+.cn .bk{font-size:26px;color:var(--ink)}
+.cn .ava{width:40px;height:40px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none}
+.cn .ava svg{width:34px;height:34px}
+.cn b{display:block;font:800 17px var(--sans)}
+.cn small{display:block;font:600 12.5px var(--sans);color:var(--ink3);margin-top:1px}
+.cn .mo{margin-left:auto;font-size:24px;color:var(--ink2)}
+.thr{position:absolute;left:0;right:0;top:118px;bottom:150px;padding:14px 14px 0;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.ctx{align-self:center;display:flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line2) inset;font:700 12.5px var(--sans);color:var(--ink2);margin-bottom:6px}
+.ctx svg{font-size:15px;color:var(--pink-ink)}
+.tm{align-self:center;font:700 12px var(--sans);color:var(--ink3);margin:2px 0 4px}
+.bb{max-width:80%;padding:11px 15px;border-radius:20px;font:500 16.5px/1.38 var(--sans)}
+.bb.me{align-self:flex-end;background:var(--sun);color:var(--ink);border-bottom-right-radius:6px;font-weight:600}
+.bb.ai{align-self:flex-start;background:#fff;box-shadow:0 0 0 1px var(--line) inset,0 6px 14px -10px rgba(60,40,20,.35);border-bottom-left-radius:6px}
+.bb.ai b{font-weight:800}
+.row{display:flex;gap:8px;align-items:flex-end}
+.row .mini{width:26px;height:26px;border-radius:50%;background:var(--sun);display:grid;place-items:center;flex:none;margin-bottom:2px}
+.row .mini svg{width:22px;height:22px}
+.row.sp .mini{visibility:hidden}
+.rd{align-self:flex-end;font:600 11.5px var(--sans);color:var(--ink3);margin:-3px 4px 2px}
+.saved{align-self:flex-start;margin-left:34px;width:78%;border-radius:18px;background:#FFFCF5;box-shadow:0 0 0 1px #E9DCC4 inset,0 10px 20px -14px rgba(60,40,20,.45);overflow:hidden}
+.saved .sh{display:flex;align-items:center;gap:7px;padding:9px 13px;background:var(--ytint);font:800 12px var(--sans);color:#6b5200;border-bottom:1px solid #F1E3B0}
+.saved .sh svg{font-size:14px}
+.saved .sb2{padding:12px 14px 13px}
+.saved .q{font:400 25px/1.08 var(--serif);letter-spacing:-.01em}
+.saved .f{font:600 13px var(--sans);color:var(--ink3);margin-top:8px}
+.sug{position:absolute;left:0;right:0;bottom:94px;display:flex;gap:8px;padding:0 14px;overflow:hidden}
+.sug span{flex:none;height:38px;padding:0 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line2) inset;display:flex;align-items:center;font:700 14px var(--sans);color:var(--ink2)}
+.cmp{position:absolute;left:0;right:0;bottom:0;height:90px;padding:10px 12px 0;background:rgba(255,252,247,.96);border-top:1px solid var(--line);display:flex;gap:9px;align-items:flex-start}
+.cmp .pl{width:38px;height:38px;border-radius:50%;background:var(--sand);display:grid;place-items:center;font-size:20px;color:var(--ink2);flex:none}
+.cmp .fd{flex:1;height:40px;border-radius:20px;box-shadow:0 0 0 1px var(--line2) inset;background:#fff;display:flex;align-items:center;padding:0 6px 0 15px;font:500 15.5px var(--sans);color:var(--ink4)}
+.cmp .fd i{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--esp);color:var(--sun);display:grid;place-items:center;font-size:17px}
+.cmp .home{position:absolute;bottom:8px;left:50%;width:136px;height:5px;margin-left:-68px;border-radius:3px;background:var(--ink)}
+[data-p=coach] .ios-sb{color:var(--ink)}
+
+/* ---- laptop: the coach reads your draft as you write ---- */
+[data-p=draft]{width:1440px;height:900px}
+.dw{flex:1;display:grid;grid-template-columns:1fr 430px;min-height:0}
+.ed{padding:28px 56px 0;position:relative;overflow:hidden}
+.ed .crumbs{display:flex;align-items:center;gap:10px;font:700 14px var(--sans);color:var(--ink3)}
+.ed .crumbs b{color:var(--ink)}
+.ed .crumbs .st{margin-left:auto;display:flex;gap:8px}
+.mail{margin-top:18px;background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line) inset,0 18px 36px -28px rgba(60,40,20,.5);overflow:hidden}
+.mail .hd{padding:20px 34px;border-bottom:1px solid #F1E9DC;display:grid;grid-template-columns:84px 1fr;row-gap:10px;font:600 15px var(--sans);color:var(--ink3)}
+.mail .hd span:nth-child(even){color:var(--ink);font-weight:700}
+.mail .hd{font-size:16px}
+.mail .bd{padding:32px 34px 36px;font:500 21px/1.6 var(--sans);color:var(--ink2)}
+.mail .bd h2{font:800 44px/1.1 var(--sans);letter-spacing:-.025em;color:var(--ink);margin-bottom:14px}
+.mail .bd ul{list-style:none;margin:20px 0 28px;display:flex;flex-direction:column;gap:12px}
+.mail .bd li{display:flex;gap:12px;align-items:center;font-weight:700;color:var(--ink)}
+.mail .bd li i{width:8px;height:8px;border-radius:50%;background:#2E6E8E;flex:none}
+.mark1{background:rgba(255,212,0,.42);box-shadow:0 2px 0 var(--sun-d);border-radius:3px;padding:1px 3px;margin:0 -3px}
+.mail .bd .cta{display:inline-flex;height:58px;align-items:center;padding:0 28px;border-radius:10px;background:#2E6E8E;color:#fff;font:800 19px var(--sans)}
+.mail .bd .cur{display:inline-block;width:2px;height:26px;background:var(--ink);vertical-align:-5px;margin-left:2px}
+.cp{background:#FFFDF9;border-left:1px solid var(--line);padding:24px 26px;display:flex;flex-direction:column;gap:14px;position:relative}
+.cp .ch{display:flex;align-items:center;gap:12px}
+.cp .ch .ava{width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.cp .ch .ava svg{width:38px;height:38px}
+.cp .ch b{font:800 17px var(--sans);display:block}
+.cp .ch small{font:600 13px var(--sans);color:var(--ink3)}
+.cmt{border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line) inset,0 10px 22px -18px rgba(60,40,20,.5);padding:16px 18px;position:relative}
+.cmt::before{content:"";position:absolute;left:-1px;top:16px;bottom:16px;width:4px;border-radius:0 3px 3px 0;background:var(--sun)}
+.cmt.ok::before{background:var(--green)}
+.cmt .k{font:800 12.5px var(--sans);color:var(--ink3);display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.cmt p{font:600 18.5px/1.42 var(--sans);color:var(--ink)}
+.cmt .ac{display:flex;gap:8px;margin-top:12px}
+.cmt .ac span{height:34px;padding:0 13px;border-radius:9px;display:grid;place-items:center;font:800 13.5px var(--sans);background:var(--sand);color:var(--ink2)}
+.cmt .ac span.y{background:var(--sun);color:var(--ink)}
+.ls{margin-top:6px}
+.cp .ask{margin-top:auto;height:46px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line2) inset;display:flex;align-items:center;padding:0 8px 0 16px;font:500 15px var(--sans);color:var(--ink4)}
+.cp .ask i{margin-left:auto;width:32px;height:32px;border-radius:50%;background:var(--esp);color:var(--sun);display:grid;place-items:center;font-size:17px}
+.ls h5{font:800 13px var(--sans);color:var(--ink3);margin-bottom:8px}
+.ls .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-top:1px solid #F1E9DC;font:700 15px var(--sans)}
+.ls .r small{grid-column:1;font:600 13px var(--sans);color:var(--ink3)}
+.ls .r .s{grid-row:1/3;grid-column:2;align-self:center}
+
+/* ---- the index card on the desk ---- */
+[data-p=card]{width:760px;height:456px;background:#FFFEFA}
+[data-p=card]::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.4;mix-blend-mode:multiply}
+[data-p=card] .rl{position:absolute;left:0;right:0;top:92px;height:3px;background:#EE8AAE}
+[data-p=card] .bl{position:absolute;left:0;right:0;top:100px;bottom:0;background:repeating-linear-gradient(transparent 0 54px,#B9D0E6 54px 56px)}
+[data-p=card] .h{position:absolute;left:40px;top:34px;font:400 34px var(--hand);color:#1B63A9}
+[data-p=card] .t{position:absolute;left:40px;right:36px;top:112px;font:400 52px/56px var(--hand);color:#221c19}
+[data-p=card] .f{position:absolute;left:40px;top:330px;font:400 31px/56px var(--hand);color:#C2185B}
+[data-p=card] .hlm{background:linear-gradient(transparent 26%,rgba(255,212,0,.6) 26%,rgba(255,212,0,.6) 84%,transparent 84%);padding:0 6px;margin:0 -6px}
+[data-p=card] .ck{position:absolute;right:40px;top:26px;width:70px;height:56px}
+[data-p=card] .ck path{fill:none;stroke:#1B63A9;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev laptop" data-src="p-draft" style="left:600px;top:84px;width:930px"><div class="lid"><i class="lcam"></i><div class="scr"></div></div><div class="base"></div></div>
+  <div class="dev phone" data-src="p-coach" style="left:96px;top:40px;width:384px;transform:rotate(-3deg)"><div class="body"><i class="island"></i><div class="scr"></div></div></div>
+  <div class="sheet" data-src="p-card" style="left:640px;top:612px;width:350px;transform:rotate(-4deg)"><div class="scr"></div></div>
+</main>
+
+<section class="raw">
+<!-- ===== phone ===== -->
+<div class="piece" id="p-coach" data-p="coach">
+  <svg class="wp" width="393" height="852" aria-hidden="true"><defs><pattern id="dood" width="120" height="120" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+    <g fill="none" stroke="#EADBC6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="22" cy="22" r="6"/><path d="M22 10v-4M22 38v-4M10 22h-4M38 22h-4M13.5 13.5l-3-3M33.5 33.5l-3-3M30.5 13.5l3-3M13.5 30.5l-3 3"/>
+      <rect x="66" y="12" width="30" height="21" rx="2"/><path d="m66 14 15 10 15-10"/>
+      <path d="M18 78l26-26 6 6-26 26-8 2z"/>
+      <path d="M74 70c6-8 18-8 22 0 4 8-6 16-11 20-5-4-15-12-11-20z"/>
+      <path d="M82 104h22M86 98h14"/>
+    </g></pattern></defs><rect width="393" height="852" fill="url(#dood)"/></svg>
+  <div class="ios-sb"><span>10:02</span><span class="r"><svg style="width:18px"><use href="#i-sig"/></svg><svg style="width:17px"><use href="#i-wifi"/></svg><svg style="width:27px"><use href="#i-bat"/></svg></span></div>
+  <div class="cn"><svg class="i bk"><use href="#i-back"/></svg><span class="ava"><svg><use href="#sf"/></svg></span><span><b>Ana AI Coach</b><small>Trained on how Ana built How We Grow</small></span><svg class="i mo"><use href="#i-more"/></svg></div>
+  <div class="thr">
+    <span class="ctx"><svg class="i"><use href="#i-sheet"/></svg>Day 1 · the sentence</span>
+    <span class="tm">Today 10:01 pm</span>
+    <div class="bb me">Is this clear? “I help mothers back from a career break get hired again.”</div>
+    <div class="row sp"><span class="mini"><svg><use href="#sf"/></svg></span><div class="bb ai"><b>Nearly.</b> Say what they get.</div></div>
+    <div class="row"><span class="mini"><svg><use href="#sf"/></svg></span><div class="bb ai">Try: “Your first paid role after a career break.” Then ask your list tonight.</div></div>
+    <div class="bb me">Sending it now.</div>
+    <span class="rd">Read 10:02 pm</span>
+    <div class="saved"><div class="sh"><svg class="i"><use href="#i-check"/></svg>Saved to your Day 1 worksheet</div><div class="sb2"><div class="q">Your first paid role after a career break.</div><div class="f">For: mothers going back after 1 to 5 years</div></div></div>
+  </div>
+  <div class="sug"><span>Which one would people pay for?</span><span>Check my welcome email</span></div>
+  <div class="cmp"><span class="pl"><svg class="i"><use href="#i-plus"/></svg></span><span class="fd">Message Ana AI Coach<i><svg class="i"><use href="#i-up"/></svg></i></span><i class="home"></i></div>
+</div>
+
+<!-- ===== laptop ===== -->
+<div class="piece" id="p-draft" data-p="draft"><div class="win">
+  <div class="chrome"><span class="tl"><i></i><i></i><i></i></span><span class="tab"><svg><use href="#sf"/></svg>Launch emails · The Exit Lab</span><span class="tab2">Back to Work</span></div>
+  <div class="appbar">
+    <span class="brand"><svg><use href="#sf"/></svg>The Exit Lab</span>
+    <nav class="nav"><a>Today</a><a>Your 30 days</a><a>Live review calls</a><a class="on">Ana AI Coach</a><a>Bonuses<small>3</small></a></nav>
+    <span class="right"><span class="dayof"><span><b>Day 18</b> of 30</span></span><span class="av bw">BW</span></span>
+  </div>
+  <div class="dw">
+    <div class="ed">
+      <div class="crumbs"><span>Week 3 · Sell It in Writing</span><span>›</span><b>Day 18 · Launch emails</b><span class="st"><span class="chip y"><svg class="i"><use href="#i-chat"/></svg>Coach is reading</span></span></div>
+      <div class="mail">
+        <div class="hd"><span>From</span><span>Back to Work</span><span>Subject</span><span>It’s open</span><span>Sends</span><span>Launch day, 8:00 am</span></div>
+        <div class="bd">
+          <h2>Your first paid role after a career break.</h2>
+          The Return is a six-week program for mothers going back after one to five years out.
+          <ul><li><i></i><span class="mark1">Your CV rewritten for the role you want</span></li><li><i></i>Ten applications, sent with feedback</li><li><i></i>Two practice interviews</li></ul>
+          <span class="cta">Join The Return · $149</span><span class="cur"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cp">
+      <div class="ch"><span class="ava"><svg><use href="#sf"/></svg></span><span><b>Ana AI Coach</b><small>Read your draft just now</small></span></div>
+      <div class="cmt"><div class="k"><svg class="i"><use href="#i-chat"/></svg>On “Your CV rewritten…”</div><p>Lead with the CV feedback. It’s what your readers asked about.</p><div class="ac"><span class="y">Move it up</span><span>Ask why</span></div></div>
+      <div class="cmt ok"><div class="k"><svg class="i"><use href="#i-check"/></svg>Price</div><p>$149, six weeks, one payment. Clear.</p></div>
+      <div class="ls"><h5>Your launch emails · The Return</h5>
+        <div class="r">It’s open<small>Launch day, 8:00 am</small><span class="s chip y">Coach read it</span></div>
+        <div class="r">Your questions, answered<small>Day 2, 8:00 am</small><span class="s chip">Draft</span></div>
+        <div class="r">Last call<small>Last day, 6:00 pm</small><span class="s chip">Draft</span></div>
+      </div>
+      <div class="ask">Ask about this draft<i><svg class="i"><use href="#i-up"/></svg></i></div>
+    </div>
+  </div>
+  <i class="grain"></i>
+</div></div>
+
+<!-- ===== index card ===== -->
+<div class="piece" id="p-card" data-p="card">
+  <i class="bl"></i><i class="rl"></i>
+  <span class="h">Day 1 · the sentence</span>
+  <svg class="ck" viewBox="0 0 70 56"><path d="M8 30 C 14 36, 20 44, 24 50 C 36 30, 50 16, 66 6"/></svg>
+  <div class="t"><span class="hlm">Your first paid role</span> after a career break.</div>
+  <div class="f">for: mothers going back after 1 to 5 years</div>
+</div>
+</section>
+<script src="mock.js"></script>
+</body></html>

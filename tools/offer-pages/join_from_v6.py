@@ -269,8 +269,69 @@ rep('<a href="mailto:sean@theafterharvest.com">sean@theafterharvest.com</a></spa
 rep('The quotes are word for word; the highlighting is Ana\'s. No refunds outside Ana\'s promise.</p>',
     'The quotes are word for word; the highlighting is Ana\'s. The results are from Ana\'s Wall of Love and past programs; individual results vary and are not typical or guaranteed. Refunds follow Ana\'s First Sale Guarantee.</p>')
 
+# ---- the live event (Sean, Dec 2: "make the sales page more connected to the 3-day event, with more urgency ... like
+# live selling", "tiny design details that, when you put them together ... 'Oh, this is live'", "the dark colors ...
+# a very, very dark brown", "fix the sticky header ... it looks random"). /program's header, phone bar and event layer,
+# sized for the short page. Styles: assets/join-lab.css (the end). Clock: assets/join-event.js (a copy of /program's).
+EYES = re.search(r'<path class="sf-eyes" d="([^"]+)"', s).group(1)
+MOUTH = re.search(r'<path class="sf-mouth" d="([^"]+)"', s).group(1)
+rep('</g></defs></svg>\n<div class="sticky-wrap">',
+    '</g><g id="sf-face"><use href="#hwg-head"/><path d="' + EYES + '" fill="#1A1412"/><path d="' + MOUTH + '" fill="#1A1412"/></g></defs></svg>\n<div class="sticky-wrap">')
+SFB = '<span class="sf-b" aria-hidden="true"><svg viewBox="282 107 708 708"><use href="#sf-face"/></svg></span>'
+ARR = '<svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+CDU = ''.join('<span class="lcd-u' + (' s' if k == 's' else '') + '"><b data-cd="' + k + '">00</b><small>' + w + '</small></span>' + ('' if k == 's' else '<span class="lcd-c" aria-hidden="true">:</span>')
+              for k, w in (('d', 'days'), ('h', 'hrs'), ('m', 'min'), ('s', 'sec')))
+HX = ('<!-- the header (/program\'s): one cream bar, her mark and the name, the time and the ticket as an espresso pair; the red pill only while '
+      'Ana is live, the thin event line only during the event -->\n'
+      '<header class="hx" id="hx">\n  <div class="hx-bar">\n'
+      '    <a class="hx-id" href="#top" aria-label="The Exit Lab with Ana Calin, to the top"><img src="../img/mark.png" alt="" width="34" height="34">'
+      '<span><b>The Exit Lab</b><small data-local-close>with Ana Calin · Jan 5 to Feb 1</small></span></a>\n'
+      '    <span class="hx-live" data-ev-air hidden><i></i><b data-ev-airtxt>Live now · Day 2</b></span>\n'
+      '    <div class="lcd hx-cd" role="timer" aria-label="Time until doors close"><span class="lcd-k"><i></i><span data-cd-label>Doors close in</span></span>' + CDU + '</div>\n'
+      '    <span class="hx-shut" data-ev-shut hidden><i></i>Doors closed <b>Thu Dec 24</b></span>\n'
+      '    <a class="btn sm" href="#checkout" data-join data-cta="header" data-closed-text="Get on the list">' + SFB
+      + '<span class="bt">Join <small class="bq" data-btnp>$850 today</small></span>' + ARR + '</a>\n'
+      '    <span class="hx-prog" aria-hidden="true"><i data-ev-fill></i></span>\n'
+      '  </div>\n</header>\n'
+      '<div class="pbar lab-pbar" id="pbar" role="region" aria-label="The Exit Lab, doors close">\n'
+      '  <img class="pb-ic" src="../img/mark.png" alt="" width="38" height="38">\n'
+      '  <span class="pb-t"><small data-pb-note><span>The Exit Lab</span><span class="pb-x"> · with Ana Calin</span></small><b class="pb-d">Jan 5 to Feb 1</b></span>\n'
+      '  <span class="pb-cd"><small data-cd-label>Doors close in</small><b data-pb-cd>00d 00h</b></span>\n'
+      '</div>\n')
+sub(r'<div class="sticky-wrap">.*?<a class="sticky-cta"[^>]*>[^<]*</a>\n</div></div>\n', HX)
+# the brand line and the facts ticker under it (a news crawl of real lines; it stops under the pointer)
+rep('<header class="brandhead">', '<header class="brandhead" id="top">')
+rep('Jan 5 to Feb 1: <b>2 payments of $850, or $1,500</b></div></header>',
+    'Jan 5 to Feb 1: <b data-ev-price>2 payments of $850, or $1,500</b></div></header>')
+FACTS = ['Doors close Thu Dec 24, 11:59 pm New York', 'Everyone starts together Tue Jan 5', 'First Sale Guarantee: your first sale, or every penny back',
+         '$1,500, or 2 payments of $850', '4 live review calls with Ana', 'Ana AI Coach, every day']
+TICK = ('<div class="ev-tick" role="marquee" aria-label="The facts, in one line"><b class="ev-tk-k"><i></i><span data-ev-tkk>The Exit Plan</span></b>'
+        '<div class="ev-tk-v"><div class="ev-tk-t"><span data-ev-tkline class="ev-hot"></span>' + ''.join('<span>' + f + '</span>' for f in FACTS)
+        + '<span data-ev-tkline class="ev-hot" aria-hidden="true"></span>' + ''.join('<span aria-hidden="true">' + f + '</span>' for f in FACTS) + '</div></div></div>\n')
+rep('or $1,500</b></div></header>\n', 'or $1,500</b></div></header>\n' + TICK)
+# the hero's kicker follows the day; the order card carries the time the doors opened, live
+rep('<p class="by"><img src="../img/real/ana-real-b.webp" alt="">', '<p class="ev-kick" data-ev-kick></p>\n        <p class="by"><img src="../img/real/ana-real-b.webp" alt="">')
+sub(r'(<div class="rl-h"><span><span data-prog>The Exit Lab</span><small>Tue Jan 5 to Mon Feb 1, 2027</small></span><b>\$1,500</b></div>)',
+    r'\1\n          <p class="ev-stamp" data-ev-stamp><span>Doors opened live · Wed Dec 9</span><span class="st-t">, 12:55 pm New York</span></p>')
+# every Join button says where it is (utm_content at checkout: the button, then the plan)
+rep('<a class="cta cta-buy join has-sf" href="#" data-join>', '<a class="cta cta-buy join has-sf" href="#" data-join data-cta="order">')
+rep('<a class="sbtn join has-sf" href="#" data-join>', '<a class="sbtn join has-sf" href="#" data-join data-cta="close">')
+# phones: the ticket at the bottom once the order card has gone by (the old pill's button)
+JBAR = ('<div class="jbar" id="jbar"><a class="btn" href="#checkout" data-join data-cta="mbar" data-closed-text="Get on the list">' + SFB
+        + '<span class="bt">Join The Exit Lab <small class="bq" data-btnp>$850 today</small></span>' + ARR + '</a></div>\n')
+rep('<script>window.OFFER_PAGE = \'join\';</script>', JBAR + '<script>window.OFFER_PAGE = \'join\';</script>')
+rep('<script src="../assets/offer-lab.js"></script>', '<script src="../assets/offer-lab.js"></script>\n<script src="../assets/join-event.js"></script>')
+rep('Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). -->',
+    'Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). The live event layer and the header (/program\'s, '
+    'Dec 2): ../assets/join-event.js and the end of ../assets/join-lab.css. -->')
+
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
     assert old not in s, old
+import hashlib, os
+def _ver(m):   # every asset link carries a hash of the file, so a CDN never serves a stale copy (as on /program)
+    f = os.path.join('assets', m.group(1))
+    return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')
+s = re.sub(r'\.\./assets/([\w./-]+\.(?:css|js))(?:\?v=[\w]+)?', _ver, s)
 open('join/index.html', 'w').write(s)
 print('join/index.html', len(s))

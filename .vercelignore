@@ -5,3 +5,5 @@ tools/paint/
 # the playbook and Claude instructions (internal)
 playbook/
 CLAUDE.md
+# the offer mockups, logo options and share card sources (Claude designs for Sean and Gemini, Dec 2)
+tools/offer-art/

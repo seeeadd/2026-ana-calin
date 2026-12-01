@@ -1209,3 +1209,294 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
   .v6 .price .rc-buy .o-tot b{font-size:30px!important;white-space:nowrap}
   .v6 .price .rc-buy .btn{flex:1 1 auto;min-width:0;justify-content:center;white-space:nowrap;font-size:16px}
 }
+
+/* ===== Winnow detail review (Dec 2): the hero becomes the event ===== */
+/* 2.2 Ana in her painted Zoom laptop: her tile, six faceless attendees, reactions rising */
+.v6 .zm{position:relative;width:calc(100% + 80px);max-width:none;margin:30px -40px 10px}
+.zm-lap{position:relative;aspect-ratio:1200/840}
+.zm-frame{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.zm-scr{position:absolute;left:12%;top:7.14%;width:75.92%;height:66.07%;z-index:1;display:grid;grid-template-columns:44% 1fr;gap:1.2%;padding:1.2%;background:#1C1816;overflow:hidden}
+.zm-spk{position:relative;overflow:hidden;border-radius:6px;background:#2B1F12}
+.zm-spk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.zm-badge{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;background:rgba(28,24,22,.78);color:#fff;font:800 11px/1.3 var(--sans);letter-spacing:.02em;white-space:nowrap}
+.zm-badge i{width:7px;height:7px;border-radius:50%;background:#FF4D4D;box-shadow:0 0 0 2px #fff}
+html.ev-live .zm-badge{background:#E3242B}html.ev-live .zm-badge i{background:#fff;box-shadow:none;animation:evBlink 1.2s steps(1) infinite}
+.zm-name{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:5px;background:rgba(28,24,22,.72);color:#fff;font:700 11.5px/1.4 var(--sans)}
+.zm-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:4%}
+.zm-grid span{position:relative;border-radius:5px;overflow:hidden;background:var(--c) url(../img/vip/paint/tx-grain.webp) center/160px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.zm-grid svg{position:absolute;left:50%;bottom:0;width:62%;transform:translateX(-50%)}
+.v6 .zm .ev-chy{left:1.2%;right:1.2%;bottom:1.2%;border-radius:4px}
+.zm-rx{position:absolute;right:-2px;top:6%;bottom:30%;width:46px;z-index:3;pointer-events:none}
+.zm-rx span{position:absolute;left:0;bottom:0;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 14px rgba(40,25,15,.18);font-size:19px;opacity:0;animation:zmUp 7s linear infinite}
+.zm-rx span:nth-child(2){animation-delay:1.4s;left:4px}.zm-rx span:nth-child(3){animation-delay:2.8s}.zm-rx span:nth-child(4){animation-delay:4.2s;left:6px}.zm-rx span:nth-child(5){animation-delay:5.6s}
+@keyframes zmUp{0%{transform:translateY(0) scale(.7);opacity:0}10%{opacity:1;transform:translateY(-12%) scale(1)}80%{opacity:1}100%{transform:translateY(-330%);opacity:0}}
+@media (prefers-reduced-motion:reduce){.zm-rx span{animation:none;opacity:1}.zm-rx span:nth-child(1){bottom:0}.zm-rx span:nth-child(2){bottom:48px}.zm-rx span:nth-child(3){bottom:96px}.zm-rx span:nth-child(n+4){display:none}}
+.v6 .zm figcaption{margin:2px 40px 0;font-size:15px;color:var(--ink2);text-align:center}
+@media (max-width:760px){.v6 .zm{width:100%;margin:22px 0 6px}.zm-badge,.zm-name{font-size:9.5px;left:5px;padding:2px 6px}.zm-badge{top:5px}.zm-name{bottom:5px}.zm-rx{width:30px;right:-6px}.zm-rx span{width:28px;height:28px;font-size:14px}.v6 .zm figcaption{margin:2px 0 0;text-align:left}.v6 .zm .ev-chy span{font-size:9px!important;padding:4px 6px}.v6 .zm .ev-chy-l{font-size:9px;padding:4px 6px}}
+/* 2.1 the labelled timeline in the hero card, not sticky */
+.v6 .ev-tl.hero-tl{display:flex!important;width:auto;margin:22px 32px 0;padding:14px 18px 10px;border-radius:10px;background:#FBF6EC;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(43,31,18,.08)}
+.v6 .hero-tl li{background:#FBF6EC;font-size:13px;color:var(--ink3);text-align:center}
+.v6 .hero-tl li b{font-size:13px}
+.v6 .hero-tl li.past b,.v6 .hero-tl li.past span{text-decoration-color:rgba(223,9,138,.6)}
+.v6 .hero-tl .ev-you{font-size:10.5px;top:-10px;box-shadow:0 2px 6px rgba(120,90,0,.25)}
+@media (max-width:900px){.v6 .ev-tl.hero-tl{margin:16px 0 0;padding:14px 12px 10px;overflow-x:auto;justify-content:flex-start;gap:6px;scroll-snap-type:x mandatory;scrollbar-width:none}.v6 .hero-tl li{flex:none;scroll-snap-align:center;font-size:12px}.v6 .hero-tl:before{left:12px;right:12px}}
+/* 2.6 the kicker: a cream pill, ink text, the red dot ringed in white; red fill on the last day only */
+.v6 .ev-kick{background:#FFF8EE!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(43,31,18,.15);font-size:13.5px!important;font-weight:700!important}
+.v6 .ev-kick:before{background:#FF4D4D!important;box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(227,36,43,.35)!important}
+html[data-ev=last] .v6 .ev-kick{background:#B3121D!important;color:#fff!important;box-shadow:none}
+.v6 .ev-kick:empty{display:none}
+/* G6: every live dot on a red or dark pill is a bright red with a white ring */
+.hx-live i{background:#FF4D4D!important;box-shadow:0 0 0 2px #fff}
+/* 2.5 her sunflower beside the headline, smaller */
+@media (min-width:761px){.v6 .hero .sun-big{width:96px!important;top:auto!important;right:48px!important;top:200px!important}}
+@media (max-width:760px){.v6 .hero .sun-big{width:56px!important;top:96px!important;right:14px!important;-webkit-mask-image:none!important;mask-image:none!important}}
+/* 2.7 tighter: the card's bottom, and the gap to the promise note */
+.v6 .hero .ed-doc{padding-bottom:48px!important}
+.v6 .hero{padding-bottom:40px!important}
+/* 1.3 no unlabelled line under the header */
+.hx-prog{display:none!important}
+.zm-scr{z-index:3!important;border-radius:2px}
+@media (max-width:900px){.v6 .ev-tl.hero-tl{padding-top:22px}.v6 .hero-tl .ev-you{top:2px}}
+@media (max-width:760px){.v6 .hero .sun-big{top:150px!important;width:52px!important}}
+
+/* ===== Winnow detail review: global ===== */
+/* G1: hairline paper instead of thick ink borders, with the VIP lift */
+.x-promise .pr-c.yes,.or-card,.rd2-card,.ow-c.new,.v6 .cross .t3-lane:nth-child(4){border:1px solid rgba(43,31,18,.12)!important;border-radius:6px!important;box-shadow:0 1px 2px rgba(43,31,18,.06),0 10px 28px rgba(43,31,18,.08)!important;outline:0!important}
+/* G3: no big yellow-cream grounds; yellow stays in marks, ticks, stubs and highlights */
+.v6 .eve,.v6 .cross{background:#FBF7F0!important}
+.v6 .cross .t3-lane:nth-child(4){background:#FFFDF9!important;border-left:4px solid var(--sun)!important}
+.v6 .cross .t3-lane:nth-child(4) [class*=res],.v6 .cross .t3-lane:nth-child(4) .t3-end b{color:var(--ink)!important}
+.v6 .eve .cv-e.k-lab{background:linear-gradient(90deg,#FFF8E0 55%,#FFEFB8)!important}
+/* 9.1 the step 3 folder in kraft */
+.rd-ex,.rd-exk{background:#EFE3CC url(../img/vip/paint/tx-linen.webp) center/360px!important;background-blend-mode:multiply}
+.rd-ex{box-shadow:0 0 0 1px rgba(120,90,40,.2),0 30px 50px -34px rgba(60,40,20,.45)!important}
+.rd-exk{color:#5C4422!important}
+/* 18.4 the right and wrong person on paper, with a rule */
+.mt-r,.mt-w{background:#FFFDF9!important;box-shadow:0 0 0 1px rgba(43,31,18,.1)!important;color:var(--ink2)!important}
+.mt-r{border-left:3px solid var(--sun)}.mt-w{border-left:3px solid var(--ink3)}
+.mt-r b,.mt-w b{color:var(--ink)}
+
+/* 16.1 What it costs: light linen, ink type (Sean #56: fewer dark sections) */
+.v6 .price{background:linear-gradient(rgba(243,235,221,.72),rgba(243,235,221,.72)),url(../img/vip/paint/tx-linen.webp) center/420px,#F3EBDD!important;color:var(--ink)!important}
+.v6 .price::before{display:none!important}
+.v6 .price h2,.v6 .price h3,.v6 .price .pc-h h2{color:var(--ink)!important}
+.v6 .price .pc-h p{color:var(--ink2)!important}
+.v6 .price .ruler{border-top-color:rgba(43,31,18,.4)!important}
+.v6 .price .rl-t{stroke:rgba(43,31,18,.35)!important}
+.v6 .price .rl-mj{color:var(--ink3)!important}
+.v6 .price .rl-p i{background:var(--ink)!important;box-shadow:0 0 0 4px #F3EBDD!important}
+.v6 .price .rl-p b,.v6 .price .rl-me b{color:var(--ink)!important}
+.v6 .price .rl-p small,.v6 .price .rl-me small{color:var(--ink2)!important}
+.v6 .price .pc-next ol::before{background:rgba(43,31,18,.2)!important}
+.v6 .price .pc-next li b,.v6 .price .pc-n b,.v6 .price .pc-promise h3{color:var(--ink)!important}
+.v6 .price .pc-next li>span,.v6 .price .pc-promise p,.v6 .price .pc-n{color:var(--ink2)!important}
+.v6 .price .pc-n{border-top-color:rgba(43,31,18,.14)!important}
+.v6 .price .pc-next li:before,.v6 .price .pc-next li::marker{border-color:var(--ink)!important}
+
+@media (max-width:760px){.v6 .price .rl-p,.v6 .price .rl-me{border-top-color:rgba(43,31,18,.14)!important}}
+/* 16.3 the ruler's paintings bigger */
+.v6 .price .rl-art{width:72px!important;height:72px!important}
+@media (max-width:760px){.v6 .price .rl-art{width:56px!important;height:56px!important}}
+.v6 .price .rcpt{filter:drop-shadow(0 24px 30px rgba(60,40,20,.16)) drop-shadow(0 3px 6px rgba(60,40,20,.1))!important}
+.v6 .price .rl-art[src*="chair"]{object-fit:contain}
+
+/* ===== Winnow detail review: section by section ===== */
+/* 3 the promise as one paper note */
+.x-promise{padding:56px 0!important}
+.x-promise .pr-g{display:grid!important;grid-template-columns:60% 40%!important;gap:0!important;max-width:1000px;margin:0 auto;background:#FFFDF9;border:1px solid rgba(43,31,18,.12);border-radius:4px;transform:rotate(-.4deg);box-shadow:0 1px 2px rgba(43,31,18,.06),0 10px 28px rgba(43,31,18,.08)}
+.x-promise .pr-c,.x-promise .pr-c.yes{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:30px 34px!important}
+.x-promise .pr-c.no{border-left:1.5px dashed rgba(43,31,18,.22)!important;position:relative;padding-bottom:84px!important}
+.x-promise .pr-sig{position:absolute;right:26px;bottom:14px;width:120px;margin:0}
+@media (max-width:760px){.x-promise .pr-g{grid-template-columns:1fr!important;transform:none}.x-promise .pr-c.no{border-left:0!important;border-top:1.5px dashed rgba(43,31,18,.22)!important}}
+/* 4 the ticker: bigger text, her sunflower between facts */
+.ev-tk-t span{font-size:12.5px!important}
+.ev-tk-t span:after{width:12px!important;height:12px!important;margin-top:-6px!important;right:-6px!important;border-radius:0!important;background:url(../img/vip/paint/dk-sunflower.webp) center/contain no-repeat!important}
+/* 5 the order card: a person beside the number; equal price boxes; a rubber stamp; quiet labels */
+.or-me{display:flex;align-items:center;gap:14px;margin-top:26px}
+.or-me img.or-ph{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 25%;box-shadow:0 0 0 3px #fff,0 6px 14px rgba(43,31,18,.18)}
+.or-me p{margin:0;font-weight:600;font-size:17px;color:var(--ink)}
+.or-me .hwg-cap{width:110px;margin:2px 0 0}
+.or-p small.or-sv{display:block;margin-top:2px;font-size:13px;color:var(--ink3)}
+.ev-stamp{border:2px solid rgba(223,9,138,.85)!important;color:#C40F78!important;transform:rotate(-2deg);border-radius:6px!important;white-space:nowrap;font-weight:800!important;letter-spacing:.02em;-webkit-mask:url(../img/vip/paint/tx-grain.webp) center/180px;mask:url(../img/vip/paint/tx-grain.webp) center/180px;background:none!important}
+.ev-stamp:before{background:#DF098A!important}
+.or-l em{font-style:normal;font-size:12.5px!important;font-weight:600!important;color:var(--ink3)!important;letter-spacing:0!important;text-transform:none!important}
+.or-l li:nth-child(4) em,.or-l li:nth-child(5) em,.or-l li:nth-child(6) em{color:#DF098A!important}
+@media (min-width:900px) and (max-width:1100px){.or-g{grid-template-columns:1fr 400px!important;gap:36px!important}}
+/* 6 the page chips: bigger pictures, no box around the strip */
+.later{background:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+.later img{width:44px!important;height:44px!important}
+.later a{font-size:15px!important}
+/* 7 everything inside: no tape; bigger list pictures; the 07 highlight on the words only; badges above titles on phones; the eyebrow */
+.v6 .inside .u-tape{display:none!important}
+.v6 .inside .in-stack li{padding-left:98px!important;min-height:92px!important}
+.v6 .inside .in-stack li:before{width:80px!important;height:80px!important;margin-top:-40px!important}
+.v6 .inside .in-stack li.g{background:none!important}
+.v6 .inside .in-stack li.g b{display:inline;background:linear-gradient(transparent 58%,#FFE27A 58% 92%,transparent 92%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:760px){.v6 .inside .in-stack li{padding-left:76px!important}.v6 .inside .in-stack li:before{width:60px!important;height:60px!important;margin-top:-30px!important}.v6 .inside .in-stack li:after{position:static!important;display:block;width:max-content;margin:0 0 6px!important;transform:none!important}}
+.in-kick{text-wrap:balance}
+/* 8 the method: the start is her job laptop and notebook; no per-card bars; cards on paper, equal heights */
+.rd2-bar{display:none!important}
+.rd2-row{align-items:stretch!important}.rd2-card{height:100%;box-sizing:border-box}
+/* 9 the step 3 folder: no loading bars */
+.rd-ex .pss i,.rd-ex .ps-bar,.rd-ex [class*=skel]{display:none!important}
+/* 10 the usual way vs The Exit Lab, at full size */
+.v6 .in-board .ow{gap:22px!important}
+.v6 .in-board .ow-c{position:relative;min-height:300px;padding:34px 34px 30px!important;border-radius:6px!important}
+.v6 .in-board .ow-c b{font-size:44px!important;line-height:1;margin-bottom:22px!important;padding-right:120px}
+.v6 .in-board .ow-c ol{gap:14px!important}.v6 .in-board .ow-c li{font-size:21px!important;line-height:1.35}
+.v6 .in-board .ow-c:after{content:"";position:absolute;right:22px;top:18px;width:120px;height:120px;background:center/contain no-repeat}
+.v6 .in-board .ow-c.old:after{background-image:url(../img/vip/paint/dk-box.webp);filter:grayscale(.85) opacity(.75)}
+.v6 .in-board .ow-c.new:after{background-image:url(../img/lab/lab-invites.webp)}
+.v6 .in-board .ow-c.new{transform:none!important}
+.v6 .in-board .in-k{color:#DF098A!important;font-size:13.5px!important;font-weight:800!important;letter-spacing:.16em!important;text-transform:uppercase}
+@media (max-width:760px){.v6 .in-board .ow-c{min-height:0}.v6 .in-board .ow-c b{font-size:34px!important;padding-right:84px}.v6 .in-board .ow-c:after{width:80px;height:80px}.v6 .in-board .ow-c li{font-size:18px!important}}
+/* 11 the practical details: paper tickets with a perforated stub that holds the painting */
+.tk{position:relative;display:grid!important;grid-template-columns:64px 1fr!important;column-gap:16px!important;align-items:center;padding:14px 16px 14px 0!important;background:#FFFDF9!important;border:0!important;border-radius:8px!important;box-shadow:0 0 0 1px rgba(43,31,18,.1),0 10px 22px -16px rgba(43,31,18,.3)!important;overflow:hidden}
+.tk:before{display:none!important}
+.tk img{grid-row:1/span 3;grid-column:1;width:64px!important;height:100%!important;min-height:76px;padding:8px;box-sizing:border-box;background:#E8F2F9;border-right:2px dashed rgba(43,31,18,.2);object-fit:contain;filter:none!important;align-self:stretch}
+.tk:nth-child(even) img{background:#FFE1EE}
+.tk small{grid-column:2;font-size:12px!important}
+.tk b{grid-column:2;font-size:26px!important}
+.tk span{grid-column:2;font-size:14px!important;color:var(--ink2)}
+.tk.tk-p img{background:#FFD400!important}
+.tk.tk-p,.tk.tk-p b,.tk.tk-p small,.tk.tk-p span{background-color:#FFFDF9!important;color:var(--ink)!important}
+/* 12 January: dates in ink, the strip's active week outlined, past days pale yellow, bigger digits */
+.v6 .dec .fr-when b,.v6 .dec [class*=when] b{color:var(--ink)!important}
+/* 13 the month's list: a real check in her yellow circle */
+.v6 .de-list li::before{left:0!important;top:.15em!important;width:20px!important;height:20px!important;border:0!important;border-radius:50%;transform:none!important;background:#FFD400 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat!important}
+/* 14 which one sounds like you: her reply bigger; the suggestions read as a scroll; no jump */
+.x-dm .im-ai,.x-dm .dm-a p,.x-dm [class*=reply] p{font-size:17px!important;line-height:1.5}
+.x-dm .im-ai b:first-child,.x-dm [class*=reply] b:first-child{font-size:22px!important}
+.x-dm .im-sgs,.x-dm .im-sg-row{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.dm-left button[data-q],.dm-left button[data-q][aria-pressed=true]{transform:none!important}
+/* 15 the hours: paintings as the block's background under a fade of its own colour; her note on paper; painted options */
+.v6 .eve .cv-e .cv-ic{right:0!important;height:160%!important;max-height:none!important;transform:translateY(-50%)!important;opacity:1!important;z-index:-2!important}
+.v6 .eve .cv-e.has-ic:before{content:"";position:absolute;inset:0;z-index:-1;background:inherit;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 75%);mask:linear-gradient(90deg,#000 45%,transparent 75%);pointer-events:none}
+.v6 .eve .ev-pp{background:#FFFDF9 url(../img/vip/paint/note-p.webp) center/cover!important;box-shadow:0 2px 3px rgba(60,40,20,.08),0 18px 30px -20px rgba(60,40,20,.35)!important;color:var(--ink)!important}
+.v6 .eve .ev-pp:before{display:none!important}
+.v6 .eve .ev-pp:after{content:"Ana";position:absolute;right:18px;bottom:10px;font-family:'Nothing You Could Do',cursive;font-size:20px;color:#DF098A}
+.v6 .ev-sw button{padding:8px 14px 8px 8px!important}
+.v6 .ev-sw button::before{display:none!important}
+.v6 .ev-sw button img{width:56px;height:56px;object-fit:contain;border-radius:10px;background:#FBF6EC;flex:none}
+.v6 .ev-sw button[aria-pressed=true]{box-shadow:0 0 0 2px #1b63a9!important;border-color:transparent!important;color:var(--ink)!important;background:#fff!important}
+/* 17 bonuses: cream slips with a coloured top edge; a light player; painted rings */
+.bn-fold li{background:#FFFDF9!important;box-shadow:inset 0 6px 0 var(--c,#FFD400),0 0 0 1px rgba(43,31,18,.1),0 8px 12px -10px rgba(60,40,20,.45)!important;padding-top:16px!important;font-size:15px!important;border-radius:2px 2px 8px 8px!important}
+.bn-fold li:nth-child(1){--c:#FFD400}.bn-fold li:nth-child(2){--c:#DF098A}.bn-fold li:nth-child(3){--c:#1B63A9}.bn-fold li:nth-child(4){--c:#C9A46A}
+.rp{background:#FFFDF9!important;box-shadow:0 0 0 1px rgba(43,31,18,.1),0 20px 40px -26px rgba(43,31,18,.4)!important}
+.rp-l li{color:var(--ink)!important}
+.rp-l li.on{background:#FFF8E0!important;box-shadow:inset 0 0 0 2px var(--sun)!important}
+/* 18 the math: a cream ground; the facts as a ledger; the first coin is her first sale; chips on one row on phones */
+.x-math{background:#FFF8EE!important}
+.mt-sums{gap:0!important}
+.mt-sums p{display:grid;grid-template-columns:90px 1fr;align-items:baseline;gap:8px;padding:14px 0!important;border-radius:0!important;background:none!important;border-top:1px solid rgba(43,31,18,.12);font-size:16px!important}
+.mt-sums p:last-child{border-bottom:1px solid rgba(43,31,18,.12)}
+.mt-sums b{font-size:36px!important;line-height:1;margin:0!important}
+.x-math .mt-tags i{width:34px!important;height:34px!important}
+.x-math .mt-tags i:first-child{background-image:url(../img/vip/paint/dk-sunflower.webp)!important;transform:none}
+@media (max-width:420px){.mt-chips{flex-wrap:nowrap!important;gap:6px!important}.mt-chips .chip{padding:8px 10px!important;font-size:13px!important}}
+/* 19 three ways: the outcome column fixed, the painting above the words, never over them; wider titles; hand-ticked lines */
+.v6 .cross .t3-lane{grid-template-columns:250px 1fr 230px!important}
+.v6 .cross .t3-end{display:flex!important;flex-direction:column;justify-content:center;padding-top:72px!important;width:230px;box-sizing:border-box}
+.v6 .cross .t3-lane .t3-end:after{top:4px!important;right:auto!important;left:0;margin:0!important;width:64px!important;height:64px!important}
+.v6 .cross .t3-track{overflow:hidden}
+.v6 .nod-l button{background:none!important;box-shadow:none!important;border-bottom:1px dashed rgba(43,31,18,.2)!important;border-radius:0!important;padding:12px 4px!important}
+.v6 .nod-l button i{border:0!important;background:none!important;width:26px!important;height:26px!important}
+.v6 .nod-l button[aria-pressed=true] i{color:#1b63a9!important}
+/* 20 who it's for: no tape; bigger pictures */
+.nb8:after{display:none!important}
+.nb8 .nb8-ic{width:72px!important;height:72px!important}
+/* 21 why listen: the call art, Forbes in sans, a gentler photo radius */
+.ic-call img{transform:rotate(180deg) scaleX(-1);filter:brightness(.92)}
+.ic-call i{border:0!important;border-radius:0!important;background:none!important}
+.ic-call i:before,.ic-call i:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:5px;margin:-2.5px 0 0 -32px;border-radius:3px;background:#DF098A;opacity:.9}
+.ic-call i:before{transform:rotate(38deg)}.ic-call i:after{transform:rotate(-38deg)}
+.ic b.ic-w{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:-.02em!important}
+.why-ph{border-radius:6px!important}
+/* 22 the wall: bigger objects on the result cards */
+.wc.wr .wc-o{width:90px!important;height:90px!important}
+/* 23 Word for word: real columns; one column on phones */
+.pf-g{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:18px!important;columns:auto!important;align-items:start}
+.pf-c{display:grid;gap:18px}.pf-c .pf{margin:0!important}
+@media (max-width:760px){.pf-g{grid-template-columns:1fr!important}}
+/* 24 the letter in her sans, the drop cap in pink, a plain photo */
+.v6 .lt-body p{font-family:var(--sans)!important;font-size:18.5px!important;line-height:1.7!important}
+.v6 .lt-body p:first-child::first-letter{color:#DF098A!important}
+.v6 .lt-photo.lt8{padding:0!important;background:none!important;border-radius:6px;overflow:hidden;transform:rotate(-2deg)!important;box-shadow:0 2px 4px rgba(30,20,10,.08),0 24px 40px -20px rgba(30,20,10,.35)!important}
+.v6 .lt-photo.lt8:before,.v6 .lt-photo.lt8:after{display:none!important}
+.v6 .lt-photo.lt8 img{display:block;aspect-ratio:3/4;object-position:50% 25%}
+.v6 .lt-sig{width:150px;margin:18px 0 6px}
+/* 25 the guarantee: certificate lines, a bigger blue postmark */
+.gq8-c{gap:0!important}
+.gq8-c li{background:none!important;box-shadow:none!important;border-radius:0!important;border-bottom:1.5px dotted rgba(43,31,18,.3);padding:14px 4px!important;font-weight:600!important;font-size:19px!important}
+.gq8-c i{box-shadow:none!important;width:26px!important;height:26px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b63a9' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 13l5 5L20 6'/%3E%3C/svg%3E") center/22px no-repeat!important}
+.ev-pm{width:140px!important;height:140px!important;border:2px solid rgba(27,99,169,.8)!important;color:rgba(27,99,169,.85)!important;-webkit-mask:url(../img/vip/paint/tx-grain.webp) center/160px;mask:url(../img/vip/paint/tx-grain.webp) center/160px}
+/* 26 questions: one answer size; the left column travels */
+.v6 .faq .fq-l dd,.v6 .faq .fq-l p,.v6 .faq .qa8 dd{font-size:17px!important;color:#3D332E!important;line-height:1.6}
+@media (min-width:900px){.v6 .fq-h{position:sticky;top:110px}}
+/* 27 doors close: her pencil circle on the 24th, the three live days marked */
+.v6 .nov-g i[data-n="24"]{font-weight:800}
+.nov-c{position:absolute;inset:-8px -10px;width:calc(100% + 20px);height:calc(100% + 16px);pointer-events:none;overflow:visible}
+.nov-c path{fill:none;stroke:#DF098A;stroke-width:3;stroke-linecap:round;stroke-dasharray:260;stroke-dashoffset:260;transition:stroke-dashoffset 1s cubic-bezier(.5,0,.2,1)}
+.nov.nov-seen .nov-c path,.nov-c.on path{stroke-dashoffset:0}
+.nov-t{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font:700 10.5px/1.2 var(--sans);color:#C40F78;margin-top:2px}
+.nov-dd{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;font:800 9.5px/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.nov-dd:before{content:"";width:6px;height:6px;border-radius:50%;background:#FFD400;box-shadow:0 0 0 1px rgba(150,110,0,.4)}
+/* 28 the footer links in ink */
+footer a{color:var(--ink)!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+/* G2: the step chips light */
+.ev-day{background:#FFF8EE!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px rgba(43,31,18,.15);font-size:12px!important}
+/* G4: no reading text under 15px, no caps label under 12px */
+.v6 .rd-sub,.v6 .fr-sub,.x-wall .wc blockquote{font-size:max(15px,1em)}
+.px-t .tk small,.ev-day,.eyebrow{font-size:max(12px,1em)}
+.mbar.fin-on{transform:translateY(130%)!important;opacity:0;pointer-events:none;transition:transform .3s,opacity .3s}
+@media (prefers-reduced-motion:reduce){.nov-c path{transition:none;stroke-dashoffset:0}}
+/* 7.1 Everything inside: a still life on her table (VIP §8): the painted laptop with today's task, the painted phone with
+   the coach, her reader written on a sheet, a pencil. Real words at 12 px and up. */
+.v6 .inside .in-top{align-items:start!important}
+.v6 .inside .in-shot.sl{position:sticky;top:110px;width:min(620px,100%);aspect-ratio:620/500;margin:0 auto}
+.sl>*{position:absolute}
+.sl-f{display:block;width:100%;height:auto;position:relative;z-index:1;pointer-events:none}
+.sl-lap{left:0;top:0;width:78%}
+.sl-scr{position:absolute;z-index:2;left:12%;top:7.14%;width:75.92%;height:66.07%;padding:10px 14px;box-sizing:border-box;background:#FFFDF9;font-family:var(--sans);color:var(--ink);overflow:hidden}
+.sl-bar{display:flex;align-items:center;gap:6px;margin:-10px -14px 10px;padding:7px 12px;border-bottom:1px solid rgba(43,31,18,.1);font-size:12px}
+.sl-bar img{width:16px;height:16px}.sl-bar b{font-weight:800}.sl-bar em{margin-left:auto;padding:1px 8px;border-radius:999px;background:#FFF1B3;font-style:normal;font-weight:800;font-size:11px}
+.sl-scr>small{display:block;font-size:12px;font-weight:700;color:#C40F78}
+.sl-t{display:block;margin:2px 0 8px;font-family:var(--serif);font-weight:400;font-size:clamp(18px,2vw,26px);line-height:1.05}
+.sl-scr ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+.sl-scr li{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.25}
+.sl-scr li:before{content:"";flex:none;width:13px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(43,31,18,.45)}
+.sl-scr li.d:before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:none}
+.sl-btn{display:inline-block;padding:5px 12px;border-radius:6px;background:var(--sun);font-weight:800;font-size:12px}
+.sl-ph{right:0;top:20%;width:29%;z-index:3}
+.sl-ps{position:absolute;z-index:2;left:11.92%;top:4.2%;width:75.96%;height:91.5%;padding:30px 7px 8px;box-sizing:border-box;border-radius:14px;background:#FFFDF9;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;font-family:var(--sans)}
+.sl-ph-h{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:5px;padding:12px 8px 6px;border-bottom:1px solid rgba(43,31,18,.08);font-size:11px}
+.sl-ph-h img{width:15px;height:15px}.sl-ph-h b{font-weight:800}
+.sl-ps span{max-width:92%;padding:6px 8px;border-radius:12px;font-size:12px;line-height:1.3}
+.sl-ps .me{align-self:flex-end;background:#1B63A9;color:#fff;border-bottom-right-radius:4px}
+.sl-ps .ai{align-self:flex-start;background:#F1ECE4;color:var(--ink);border-bottom-left-radius:4px}
+.sl-sheet{left:30%;top:64%;width:36%;z-index:2;transform:rotate(-4deg);filter:drop-shadow(0 10px 14px rgba(60,40,20,.18))}
+.sl-sheet img{display:block;width:100%;height:auto}
+.sl-sheet p{position:absolute;left:12%;right:10%;top:16%;margin:0;font-family:'Nothing You Could Do',cursive;font-size:clamp(14px,1.4vw,19px);line-height:1.35;color:#1B3F6B}
+.sl-sheet p small{display:block;margin-bottom:4px;font-family:var(--sans);font-weight:800;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#C40F78}
+.sl-pen{left:2%;bottom:1%;width:44%;transform:rotate(-9deg);z-index:2;filter:drop-shadow(0 6px 6px rgba(60,40,20,.15))}
+@media (max-width:900px){.v6 .inside .in-shot.sl{position:relative;top:auto;margin-bottom:24px}}
+@media (max-width:520px){.sl-scr li{font-size:11px}.sl-scr ul{gap:3px}.sl-bar{font-size:10.5px}.sl-ps span{font-size:10.5px;padding:4px 6px}.sl-ps{padding-top:24px}.sl-ph-h{font-size:9.5px;padding:8px 6px 4px}.sl-sheet p{font-size:12.5px}}
+.sl-pen{left:56%!important;bottom:0!important;width:40%!important;transform:rotate(-12deg)!important}
+.v6 .inside .in-stack li b{text-wrap:balance}
+.v6 .inside .in-stack li.g b{padding-right:0!important}
+.sl-ph-h{background:#FFFDF9;z-index:2;border-radius:14px 14px 0 0}
+@media (max-width:520px){.sl-scr li:nth-child(3),.sl-btn{display:none}.sl-scr li{white-space:nowrap}.sl-t{font-size:17px!important;margin-bottom:5px}.sl-ps .ai{display:none}.sl-ph{top:14%}}
+/* Winnow 3 row 5: each main part in its own band, shown working (the mockups Claude designed; Sean's Gemini versions,
+   img/lab/mock-0N.webp, take their place when they exist) */
+.ib-list{display:grid;gap:96px;margin:110px 0 30px}
+.ib{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:56px;align-items:center}
+.ib.rev{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr)}.ib.rev .ib-pic{order:2}
+.ib-pic{margin:0;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(43,31,18,.06),0 30px 60px -34px rgba(43,31,18,.45)}
+.ib-pic img{display:block;width:100%;height:auto}
+.ib-n{display:inline-block;margin-bottom:10px;font:800 14px/1 var(--sans);letter-spacing:.12em;color:#C40F78}
+.ib-t h3{margin:0 0 14px;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1.02;letter-spacing:-.01em;text-wrap:balance}
+.ib-t p{margin:0 0 18px;font-size:18px;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.ib-c{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ib-c li{padding:6px 12px;border-radius:999px;background:#FFFDF9;box-shadow:inset 0 0 0 1px rgba(43,31,18,.14);font-weight:700;font-size:14px}
+@media (max-width:900px){.ib,.ib.rev{grid-template-columns:1fr;gap:22px}.ib.rev .ib-pic{order:0}.ib-list{gap:64px;margin-top:70px}}
+.in-b{padding-top:20px!important}
