@@ -165,7 +165,7 @@ h1 em{color:var(--blue);white-space:nowrap}
       <h3>“I’m going”</h3><p>For your Substack Notes, an Instagram post or a newsletter.</p>
       <div class="row"><a class="dl" id="d1" download="im-going-the-exit-plan.png">Download</a><button class="cp" type="button" data-share="1" hidden>Share</button></div></div>
     <div class="pic"><img id="i2" alt="I saved you a seat, from you to a friend" width="1200" height="900">
-      <h3>“I saved you a seat”</h3><p>For one friend. Add their name if you like.</p>
+      <h3>“I saved you a seat”</h3><p>For one friend. Add their name and it’s written at the top.</p>
       <div class="row"><input type="text" id="for" placeholder="Your friend’s name" maxlength="24" aria-label="Your friend’s name"><a class="dl" id="d2" download="i-saved-you-a-seat.png">Download</a><button class="cp" type="button" data-share="2" hidden>Share</button></div></div>
     <div class="pic wide"><img id="i3" alt="Email signature banner: I'll be at The Exit Plan, join me" width="1200" height="240">
       <h3>Email signature</h3><p>Add it under your name in Gmail or Outlook, then link it to your link above. Every email you send this week invites someone.</p>
@@ -239,7 +239,7 @@ function ready(){
             new FontFace('MR', 'url(../assets/fonts/g/manrope-normal-b222d8.woff2)', { weight: '200 800' }),
             new FontFace('HD', 'url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)')];
   fontsReady = Promise.all(fs.map(function(f){ return f.load().then(function(l){ document.fonts.add(l) }) }).concat(
-    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=4').then(function(i){ plates[k] = i }) }),
+    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=8').then(function(i){ plates[k] = i }) }),
     [loadImg('img/head.png?v=1').then(function(i){ plates.head = i })]));
   return fontsReady;
 }
@@ -263,14 +263,29 @@ function show(cv, img, a, name){
 function going(){
   var cv = canvas(1080, 1350), c = cv.getContext('2d');
   c.drawImage(plates.going, 0, 0, 1080, 1350);
-  face(c, 230, 250, 140); name(c, 420, 330, 128, 560);
-  cta(c, 96, 1196, 34);
+  sticker(c, 862, 262, 300, 360, .07);
+  cta(c, 76, 1138, 34);
   return cv;
 }
 // a short button, and the link on its own line under it (the full link in one pill was too long)
 function cta(c, x, y, size){
   pill(c, x, y, 'Save your free seat →', size, 900);
   var u = me.link.replace('https://', ''); c.fillStyle = '#1B63A9'; fit(c, u, '800 $px MR', Math.round(size * .78), 880); c.fillText(u, x + 4, y + size + 34 + 50);
+}
+// the VIP as a white sticker: their photo (or a sunflower), their name, "is going"
+function sticker(c, cx, cy, w, h, rot){
+  c.save(); c.translate(cx, cy); c.rotate(rot);
+  c.shadowColor = 'rgba(26,20,18,.35)'; c.shadowBlur = 30; c.shadowOffsetY = 12;
+  c.fillStyle = '#FFFDF7'; c.beginPath(); c.roundRect(-w / 2, -h / 2, w, h, 30); c.fill(); c.shadowColor = 'transparent';
+  c.lineWidth = 5; c.strokeStyle = '#1A1412'; c.stroke();
+  var r = w * .34, fy = -h / 2 + 26 + r;
+  c.save(); c.beginPath(); c.arc(0, fy, r, 0, Math.PI * 2); c.clip();
+  if (photo) cover(c, photo, 0, fy, r);
+  else { c.fillStyle = '#FFE680'; c.fillRect(-r, fy - r, 2 * r, 2 * r); var hs = 2 * r * .92; c.drawImage(plates.head, -hs / 2, fy - hs / 2, hs, hs * plates.head.height / plates.head.width) }
+  c.restore(); c.beginPath(); c.arc(0, fy, r, 0, Math.PI * 2); c.lineWidth = 4; c.strokeStyle = '#1A1412'; c.stroke();
+  c.textAlign = 'center'; c.fillStyle = '#1B63A9'; fit(c, me.first, '400 $px HD', 70, w - 40); c.fillText(me.first, 0, h / 2 - 66);
+  c.fillStyle = '#F72585'; c.font = '800 22px MR'; c.letterSpacing = '3px'; c.fillText('IS GOING', 0, h / 2 - 26); c.letterSpacing = '0px';
+  c.restore();
 }
 function name(c, x, y, size, max){ c.save(); c.translate(x, y); c.rotate(-.06); fit(c, me.first, '400 $px HD', size, max); c.fillStyle = '#1B63A9'; c.fillText(me.first, 0, 0); c.restore() }
 function face(c, cx, cy, r){
@@ -285,27 +300,23 @@ function face(c, cx, cy, r){
 function story(){
   var cv = canvas(1080, 1920), c = cv.getContext('2d');
   c.drawImage(plates.story, 0, 0, 1080, 1920);
-  face(c, 236, 370, 120); name(c, 400, 420, 120, 600);
-  cta(c, 96, 1566, 36);
+  sticker(c, 880, 380, 300, 360, .06);
+  cta(c, 110, 1490, 36);
   return cv;
 }
 function seat(){
   var cv = canvas(1200, 900), c = cv.getContext('2d');
   c.drawImage(plates.seat, 0, 0, 1200, 900);
-  var f = ($('for').value || '').trim() || 'you';
-  c.save(); c.translate(712, 230); c.rotate(5 * Math.PI / 180); c.fillStyle = '#1A1412';
-  c.font = '400 50px HD'; c.fillText('for:', 0, 0); c.fillText('from:', 0, 78);
-  var s1 = fit(c, f, '400 $px HD', 58, 250); c.fillStyle = '#1B63A9'; c.fillText(f, 120, 0);
-  fit(c, me.first, '400 $px HD', 58, 230); c.fillText(me.first, 150, 78);
-  c.fillStyle = '#3D332E'; c.font = '800 19px MR'; c.fillText('your free seat:', 0, 170);
-  fit(c, me.link.replace('https://', ''), '800 $px MR', 21, 380); c.fillStyle = '#1B63A9'; c.fillText(me.link.replace('https://', ''), 0, 198);
-  c.restore();
+  var f = ($('for').value || '').trim();
+  c.save(); c.translate(96, 136); c.rotate(-.05); c.fillStyle = '#1B63A9'; fit(c, (f || 'Hey you') + ',', '400 $px HD', 64, 460); c.fillText((f || 'Hey you') + ',', 0, 0); c.restore();
+  c.save(); c.translate(640, 690); c.rotate(-.04); c.fillStyle = '#1B63A9'; fit(c, 'love, ' + me.first, '400 $px HD', 60, 480); c.fillText('love, ' + me.first, 0, 0); c.restore();
+  cta(c, 96, 566, 30);
   return cv;
 }
 function sig(){
   var cv = canvas(1200, 240), c = cv.getContext('2d');
   c.drawImage(plates.sig, 0, 0, 1200, 240);
-  c.fillStyle = '#1A1412'; fit(c, 'I’ll be at The Exit Plan', '400 $px IS', 62, 560); c.fillText('I’ll be at The Exit Plan', 336, 124);
+  c.fillStyle = '#1A1412'; fit(c, 'I’ll be at The Exit Plan', '400 $px IS', 62, 560); c.fillText('I’ll be at The Exit Plan', 340, 118);
   return cv;
 }
 function draw(){ return ready().then(function(){
