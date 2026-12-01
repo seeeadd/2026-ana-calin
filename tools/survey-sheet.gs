@@ -1,5 +1,5 @@
 /*
-  Ana Calin, The Exit Plan: sign-ups, the survey answers, exit numbers, VIP review submissions and sales, into one Google Sheet.
+  Ana Calin, The Exit Plan: sign-ups, the survey answers, exit numbers, VIP review submissions, VIP partner sign-ups and sales, into one Google Sheet.
 
   Set up once (about 5 minutes):
   1. Make a new Google Sheet, for example "The Exit Plan · survey".
@@ -12,7 +12,7 @@
        SURVEY_SHEET_KEY = the same secret word as KEY
      Then redeploy (a changed variable only reaches the site on the next deployment).
 
-  The tabs "Registrants", "Survey", "Exit numbers", "VIP review", "Sales", "Exit Plan Waitlist" and "Summary" make themselves on the first row.
+  The tabs "Registrants", "Survey", "Exit numbers", "VIP review", "Partners", "Sales", "Exit Plan Waitlist" and "Summary" make themselves on the first row.
   If you change this script later: Deploy > Manage deployments > edit > Version: New version (the URL stays the same).
 */
 var KEY = 'change-me';
@@ -39,6 +39,11 @@ var TABS = {
     name: 'VIP review',
     head: ['Time', 'Page', 'First name', 'Email they bought with', 'Ref', 'Time zone', 'What they are working on and want help deciding', 'Link', 'OK to show on screen'],
     keys: ['work', 'link', 'show']
+  },
+  partner: {  // from /partner/ (api/ana-survey.js, kind "partner"): a VIP takes a code; every sign-up and sale with that code has it in "Ref (partner)"
+    name: 'Partners',
+    head: ['Time', 'Page', 'First name', 'Email they bought with', 'Code', 'Time zone', 'Code', 'Their link'],
+    keys: ['code', 'link']
   },
   sale: {  // from api/stripe-webhook.js, one row per payment
     name: 'Sales',

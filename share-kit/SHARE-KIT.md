@@ -21,7 +21,7 @@ Outlook shows only the first frame, so the key words are on frame 1 of every GIF
 |---|---|---|
 | `countdown-7-days` … `countdown-1-day`, `countdown-today` | Her sunflower grows a little more each day and blooms on Dec 8 | The top of each countdown email, one a day; the daily Note |
 | `save-the-date` | A red pencil circles Dec 8, 9 and 10 on her painted calendar | The first email; "save the date" Notes |
-| `newsletter-math` | "$3,000 a month ÷ $500 workshop" is typed, "= 6 sales", then six sunflowers sit at one table: "one dinner table" | The newsletter-math email; VIP blurbs |
+| `newsletter-math` | "$3,000 a month ÷ $500 workshop" is typed, "= 6 sales", then six sunflowers sit at one table | The newsletter-math email; VIP blurbs |
 | `one-workshop-every-month` | Notes float out of a live call and land on a pile: 1 sale, 2 sales … 6 sales. "Example, not a promise" | The day-2 "what we'll do" email; anything about selling a workshop |
 | `small-lists-real-results` | Three result cards slide in and count up: $3K, $3,200, $2,400 | The proof email (results vary) |
 | `seat-saved` | A pink "SEAT SAVED" stamp lands on her ticket | Confirmation and reminder emails; for VIPs to send a friend |
@@ -187,6 +187,9 @@ On Notes, short lines with one real number get restacked. Each Note has one line
 ---
 
 ## 5. The VIP affiliate kit
+
+**Self-serve page:** `/partner/` gives each VIP their link, pictures with their name and photo, and these messages
+with their link inside. The email and WhatsApp messages that send VIPs there are in `VIP-PARTNERS.md`.
 
 ### 5a. Ana's invite email to her VIPs
 

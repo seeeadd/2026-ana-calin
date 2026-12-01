@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Bring a friend · The Exit Plan with Ana Calin</title>
+<!-- Ana Calin, the VIP partner page (/partner/). A VIP types their name and the email they bought with, takes a ref
+     code, and gets at once: their own link (exitplan.howwegrowtoday.com/?ref=CODE, which the registration page and
+     Stripe already record), three pictures with their name (and photo, if they add one) drawn on a canvas right here,
+     the email buttons, and messages to copy with their link inside. The sign-up goes to the Sheet's Partners tab through
+     api/ana-survey.js (kind "partner"). The photo never leaves their device. Pictures: partner/img/plate-*.jpg, made in
+     the share-kit scratch tools (partner.py). COMMISSION below stays empty until Ana decides; the line then appears. -->
+<meta name="theme-color" content="#FFF8EE">
+<link rel="icon" href="../img/fav/vip-favicon.ico?v=dc986e96" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../img/fav/vip-favicon-32.png?v=dc986e96">
+<link rel="apple-touch-icon" href="../img/fav/vip-apple-touch-icon.png?v=dc986e96">
+<style>
+@font-face{font-family:IS;src:url(../assets/fonts/g/instrument-serif-normal-c008db.woff2) format("woff2");font-display:swap}
+@font-face{font-family:IS;font-style:italic;src:url(../assets/fonts/g/instrument-serif-italic-26082c.woff2) format("woff2");font-display:swap}
+@font-face{font-family:MR;src:url(../assets/fonts/g/manrope-normal-b222d8.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:HD;src:url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2) format("woff2");font-display:swap}
+:root{--ink:#1A1412;--ink2:#3D332E;--mute:#7A6A60;--cream:#FFF8EE;--paper:#FFFDF7;--y:#FFD400;--ysoft:#FFF1B3;--blue:#1B63A9;--lblue:#E6EFF9;--pink:#F72585;--line:rgba(26,20,18,.14)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:500 17px/1.55 MR,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+.top{padding:18px 0}.top .wrap{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.top img{width:40px;height:40px;border-radius:50%}
+.vip{margin-left:auto;display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:34px 0 18px;text-align:center}
+.lbl{display:inline-block;background:var(--pink);color:#fff;font:800 12px/1 MR;letter-spacing:.16em;text-transform:uppercase;padding:9px 12px;border-radius:6px;transform:rotate(-2deg)}
+h1{font:400 clamp(46px,7vw,86px)/.95 IS;letter-spacing:-.01em;margin:16px auto 0;max-width:820px}
+h1 em{color:var(--blue);white-space:nowrap}
+.lead{max-width:600px;margin:16px auto 0;font-size:18.5px;color:var(--ink2)}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:22px;box-shadow:8px 8px 0 var(--ink);padding:28px}
+.form{max-width:620px;margin:26px auto 0;text-align:left}
+.f{display:block;margin-top:16px}.f:first-child{margin-top:0}
+.f span{display:block;font-weight:800;font-size:14px;letter-spacing:.02em;margin-bottom:6px}
+.f small{font-weight:600;color:var(--mute);font-size:13px;letter-spacing:0}
+.f input[type=text],.f input[type=email]{width:100%;height:52px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font:600 17px MR;background:#fff;color:var(--ink)}
+.f input:focus{outline:3px solid var(--y);outline-offset:1px}
+.code{display:flex;align-items:center;border:2px solid var(--ink);border-radius:12px;background:#fff;overflow:hidden}
+.code b{flex:none;padding:0 2px 0 14px;font-weight:600;color:var(--mute);font-size:15px;white-space:nowrap}
+.code input{border:0!important;height:48px!important;padding:0 14px 0 0!important;min-width:0;flex:1;outline:0}
+.code:focus-within{outline:3px solid var(--y);outline-offset:1px}
+.photo{display:flex;align-items:center;gap:14px}
+.photo .pv{flex:none;width:64px;height:64px;border-radius:50%;background:var(--ysoft) center/cover no-repeat;border:2px solid var(--ink)}
+.photo label{display:inline-flex;align-items:center;height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.photo input{position:absolute;width:1px;height:1px;opacity:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border:2.5px solid var(--ink);border-radius:999px;background:var(--y);color:var(--ink);font:800 19px/1 MR;box-shadow:5px 5px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.go{width:100%;margin-top:22px}
+.err{margin-top:12px;color:#B3123F;font-weight:700;font-size:15px}.err:empty{display:none}
+.priv{margin-top:12px;font-size:13.5px;color:var(--mute);text-align:center}
+#out[hidden]{display:none}
+.sec{padding:44px 0 0}
+.sec h2{font:400 clamp(34px,4.6vw,52px)/1 IS;margin:10px 0 6px}
+.sec h2 em{color:var(--blue)}
+.sec .sub{color:var(--ink2);max-width:640px}
+.n{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--y);font-weight:800;font-size:15px}
+.link{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.link code{flex:1;min-width:0;font:800 clamp(16px,2.4vw,21px)/1.3 MR;background:#fff;border:2px dashed var(--ink);border-radius:14px;padding:16px 18px;word-break:break-all;color:var(--blue)}
+.cp{display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;font:800 15px MR;color:var(--ink);cursor:pointer;white-space:nowrap}
+.cp.ok{background:#DDF5E5;border-color:#1f7a45;color:#1f7a45}
+.counted{margin-top:12px;font-size:15.5px;color:var(--ink2)}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px;align-items:start}
+.pic{background:var(--paper);border:2px solid var(--ink);border-radius:18px;padding:14px;box-shadow:5px 5px 0 var(--ink)}
+.pic img{display:block;width:100%;height:auto;border-radius:10px;background:var(--lblue)}
+.pic h3{font:800 16px/1.3 MR;margin:12px 2px 2px}
+.pic p{font-size:14px;color:var(--mute);margin:0 2px 10px}
+.pic .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pic .row input{flex:1;min-width:120px;height:44px;border:2px solid var(--ink);border-radius:999px;padding:0 14px;font:600 15px MR}
+.dl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:var(--ink);color:#fff;font:800 15px MR;text-decoration:none;border:0;cursor:pointer}
+.wide{grid-column:1/-1}
+.btns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.btns a{display:block;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--ink2);text-align:center}
+.btns img{display:block;width:100%;height:auto;margin-bottom:6px}
+.msgs{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.msgs>*,.pics>*{min-width:0}
+.msg{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.msg .k{font:800 11.5px/1 MR;letter-spacing:.14em;text-transform:uppercase;color:var(--pink)}
+.msg h3{font:800 18px/1.25 MR;margin:8px 0 10px}
+.msg pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 15.5px/1.55 MR;color:var(--ink);background:var(--cream);border-radius:12px;padding:14px;flex:1}
+.msg .cp{margin-top:12px;align-self:flex-start}
+.qs{margin-top:20px;background:var(--lblue);border-radius:22px;padding:24px 26px}
+.qs ol{margin:10px 0 0;padding-left:22px;font-size:18px;font-weight:700}
+.qs li{margin-top:6px}
+.qs p{color:var(--ink2);margin-top:12px}
+.hand{font:400 26px/1.1 HD;color:var(--blue)}
+.foot{padding:56px 0 60px;text-align:center;color:var(--mute);font-size:14px}
+.foot .hand{display:block;margin-bottom:8px}
+@media (max-width:760px){
+ .card{padding:20px;box-shadow:5px 5px 0 var(--ink)}
+ .pics,.msgs{grid-template-columns:1fr}
+ .btns{grid-template-columns:1fr 1fr}
+ .link .cp{width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="../img/fav/vip-favicon-192.png" alt="">The Exit Plan<span class="vip">VIP partners</span></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <span class="lbl">For Ana’s VIPs</span>
+  <h1>Bring a friend to <em>The Exit Plan</em></h1>
+  <p class="lead">Get your own link, pictures with your name on them, and a few messages ready to send. It takes a minute.</p>
+
+  <form class="card form" id="f" novalidate>
+    <label class="f"><span>Your first name</span><input type="text" id="first" autocomplete="given-name" maxlength="40" required></label>
+    <label class="f"><span>The email you bought VIP with <small>so Ana knows it’s you</small></span><input type="email" id="email" autocomplete="email" inputmode="email" maxlength="254" required></label>
+    <label class="f"><span>Your code <small>letters and numbers, it goes at the end of your link</small></span>
+      <div class="code"><b>…/?ref=</b><input type="text" id="code" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="20" required></div></label>
+    <div class="f"><span>Your photo <small>optional, for your pictures. It stays on your device</small></span>
+      <div class="photo"><div class="pv" id="pv"></div><label for="ph">Add a photo</label><input type="file" id="ph" accept="image/*"></div></div>
+    <button class="btn go" id="go" type="submit"><span class="bt">Make my link and pictures</span></button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="priv">Your name, email and code go to Ana, so she can see who your link brought.</p>
+</div></section>
+
+<div id="out" hidden>
+<section class="sec"><div class="wrap">
+  <span class="n">1</span>
+  <h2>Your <em>link</em></h2>
+  <p class="sub">Anyone who saves a free seat through this link is counted as yours.</p>
+  <div class="link"><code id="lk"></code><button class="cp" data-copy="lk" type="button">Copy link</button></div>
+  <p class="counted" id="comm" hidden></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="n">2</span>
+  <h2>Your <em>pictures</em></h2>
+  <p class="sub">Post the first one, send the second to one friend, put the third under your emails. On a phone, press and hold a picture to save it.</p>
+  <div class="pics">
+    <div class="pic"><img id="i1" alt="I'm going to The Exit Plan, with your name and photo" width="1080" height="1350">
+      <h3>“I’m going”</h3><p>For your Substack Notes, Instagram or WhatsApp status.</p>
+      <div class="row"><a class="dl" id="d1" download="im-going-the-exit-plan.png">Download</a></div></div>
+    <div class="pic"><img id="i2" alt="I saved you a seat, from you to a friend" width="1200" height="900">
+      <h3>“I saved you a seat”</h3><p>For one friend. Add their name if you like.</p>
+      <div class="row"><input type="text" id="for" placeholder="Your friend’s name" maxlength="24" aria-label="Your friend’s name"><a class="dl" id="d2" download="i-saved-you-a-seat.png">Download</a></div></div>
+    <div class="pic wide"><img id="i3" alt="Email signature banner: I'll be at The Exit Plan, join me" width="1200" height="240">
+      <h3>Email signature</h3><p>Add it under your name in Gmail or Outlook, then link it to your link above. Every email you send this week invites someone.</p>
+      <div class="row"><a class="dl" id="d3" download="exit-plan-signature.png">Download</a></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="n">3</span>
+  <h2>Buttons for <em>emails and Substack</em></h2>
+  <p class="sub">Add one as an image in your newsletter or email, then set the image’s link to your link. The moving ones work in most inboxes.</p>
+  <div class="btns">
+    <a href="../share-kit/buttons/btn-vip.gif" download><img src="../share-kit/buttons/btn-vip.gif" alt="Come with me button" loading="lazy">Come with me (moving)</a>
+    <a href="../share-kit/buttons/btn-seat.gif" download><img src="../share-kit/buttons/btn-seat.gif" alt="Save my free seat button" loading="lazy">Save my free seat (moving)</a>
+    <a href="../share-kit/buttons/btn-ticket.png" download><img src="../share-kit/buttons/btn-ticket.png" alt="Ticket button" loading="lazy">The ticket</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <span class="n">4</span>
+  <h2>Messages <em>ready to send</em></h2>
+  <p class="sub">Your link is already in each one. A real message to one person works better than any post.</p>
+  <div class="msgs" id="msgs"></div>
+  <div class="qs">
+    <span class="hand">or say it your way</span>
+    <ol><li>What have you been good at for years?</li><li>Why did you say yes to The Exit Plan?</li><li>What do you want to have by Dec 10?</li></ol>
+    <p>Answer these three in a Note, a story or a message, then add your link. It sounds like you, which is why it works.</p>
+  </div>
+</div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap"><span class="hand">thank you for bringing someone</span>The Exit Plan with Ana Calin · free · live on Zoom · Dec 8 to 10 · 12 pm New York</div></footer>
+
+<script src="../assets/busy.js?v=1"></script>
+<script>
+(function(){
+var COMMISSION = '';   // Ana's thank-you per sale, e.g. "If they upgrade, you get ...". Empty: the line stays hidden.
+var SITE = 'https://exitplan.howwegrowtoday.com/';
+var $ = function(id){ return document.getElementById(id) };
+var store = { get: function(){ try { return JSON.parse(localStorage.getItem('ep_partner') || 'null') } catch(e) { return null } },
+              set: function(v){ try { localStorage.setItem('ep_partner', JSON.stringify(v)) } catch(e) {} } };
+function slug(s){ return String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20) }
+var touched = false, photo = null, me = null;
+
+var q = new URLSearchParams(location.search), saved = store.get();
+$('first').value = q.get('n') || (saved && saved.first) || '';
+$('email').value = (saved && saved.email) || '';
+$('code').value = (saved && saved.code) || slug($('first').value);
+$('first').addEventListener('input', function(){ if (!touched) $('code').value = slug(this.value) });
+$('code').addEventListener('input', function(){ touched = true; var p = this.selectionStart, v = slug(this.value); if (v !== this.value) { this.value = v; try { this.setSelectionRange(p - 1, p - 1) } catch(e) {} } });
+
+$('ph').addEventListener('change', function(){
+  var f = this.files && this.files[0]; if (!f) return;
+  var url = URL.createObjectURL(f), im = new Image();
+  im.onload = function(){ photo = im; $('pv').style.backgroundImage = 'url(' + url + ')'; if (me) draw() };
+  im.src = url;
+});
+
+// ---- pictures
+var plates = {}, fontsReady = null;
+function loadImg(src){ return new Promise(function(ok, no){ var i = new Image(); i.onload = function(){ ok(i) }; i.onerror = no; i.src = src }) }
+function ready(){
+  if (fontsReady) return fontsReady;
+  var fs = [new FontFace('IS', 'url(../assets/fonts/g/instrument-serif-normal-c008db.woff2)'),
+            new FontFace('MR', 'url(../assets/fonts/g/manrope-normal-b222d8.woff2)', { weight: '200 800' }),
+            new FontFace('HD', 'url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)')];
+  fontsReady = Promise.all(fs.map(function(f){ return f.load().then(function(l){ document.fonts.add(l) }) }).concat(
+    ['going', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=1').then(function(i){ plates[k] = i }) }),
+    [loadImg('img/head.png?v=1').then(function(i){ plates.head = i })]));
+  return fontsReady;
+}
+function fit(c, text, font, size, max){ do { c.font = font.replace('$', size) } while (c.measureText(text).width > max && --size > 10); return size }
+function pill(c, x, y, text, size, maxW){
+  size = fit(c, text, '800 $px MR', size, maxW - 56);
+  var w = c.measureText(text).width + 56, h = size + 34, r = h / 2;
+  function shape(dx, dy){ c.beginPath(); c.moveTo(x + r + dx, y + dy); c.arcTo(x + w + dx, y + dy, x + w + dx, y + h + dy, r); c.arcTo(x + w + dx, y + h + dy, x + dx, y + h + dy, r); c.arcTo(x + dx, y + h + dy, x + dx, y + dy, r); c.arcTo(x + dx, y + dy, x + w + dx, y + dy, r); c.closePath() }
+  c.fillStyle = '#1A1412'; shape(8, 8); c.fill();
+  c.fillStyle = '#FFD400'; shape(0, 0); c.fill(); c.lineWidth = 4; c.strokeStyle = '#1A1412'; c.stroke();
+  c.fillStyle = '#1A1412'; c.textBaseline = 'middle'; c.fillText(text, x + 28, y + h / 2 + 1); c.textBaseline = 'alphabetic';
+}
+function cover(c, im, cx, cy, r){
+  var s = Math.max(2 * r / im.width, 2 * r / im.height), w = im.width * s, h = im.height * s;
+  c.drawImage(im, cx - w / 2, cy - h / 2 - (h > w ? (h - w) * .12 : 0), w, h);
+}
+function canvas(w, h){ var c = document.createElement('canvas'); c.width = w; c.height = h; return c }
+function show(cv, img, a, name){
+  cv.toBlob(function(b){ if (!b) return; if (img._u) URL.revokeObjectURL(img._u); img._u = URL.createObjectURL(b); img.src = img._u; a.href = img._u; a.download = name }, 'image/png');
+}
+function going(){
+  var cv = canvas(1080, 1350), c = cv.getContext('2d');
+  c.drawImage(plates.going, 0, 0, 1080, 1350);
+  var cx = 280, cy = 300, r = 170;
+  c.save(); c.translate(cx, cy); c.rotate(-.05); c.translate(-cx, -cy);
+  c.shadowColor = 'rgba(30,30,60,.28)'; c.shadowBlur = 26; c.shadowOffsetY = 10;
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, cy, r + 14, 0, Math.PI * 2); c.fill();
+  c.shadowColor = 'transparent';
+  c.save(); c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.clip();
+  if (photo) cover(c, photo, cx, cy, r);
+  else { c.fillStyle = '#FFE680'; c.fillRect(cx - r, cy - r, 2 * r, 2 * r); var hs = 2 * r * .92; c.drawImage(plates.head, cx - hs / 2, cy - hs / 2, hs, hs * plates.head.height / plates.head.width) }
+  c.restore(); c.restore();
+  c.save(); c.translate(500, 330); c.rotate(-.06);
+  var n = me.first; fit(c, n, '400 $px HD', 128, 500); c.fillStyle = '#1B63A9'; c.fillText(n, 0, 0); c.restore();
+  pill(c, 104, 1206, 'come with me: ' + me.link.replace('https://', ''), 30, 880);
+  return cv;
+}
+function seat(){
+  var cv = canvas(1200, 900), c = cv.getContext('2d');
+  c.drawImage(plates.seat, 0, 0, 1200, 900);
+  var f = ($('for').value || '').trim() || 'you';
+  c.save(); c.translate(712, 230); c.rotate(5 * Math.PI / 180); c.fillStyle = '#1A1412';
+  c.font = '400 50px HD'; c.fillText('for:', 0, 0); c.fillText('from:', 0, 78);
+  var s1 = fit(c, f, '400 $px HD', 58, 250); c.fillStyle = '#1B63A9'; c.fillText(f, 120, 0);
+  fit(c, me.first, '400 $px HD', 58, 230); c.fillText(me.first, 150, 78);
+  c.fillStyle = '#3D332E'; c.font = '800 19px MR'; c.fillText('your free seat:', 0, 170);
+  fit(c, me.link.replace('https://', ''), '800 $px MR', 21, 380); c.fillStyle = '#1B63A9'; c.fillText(me.link.replace('https://', ''), 0, 198);
+  c.restore();
+  return cv;
+}
+function sig(){
+  var cv = canvas(1200, 240), c = cv.getContext('2d');
+  c.drawImage(plates.sig, 0, 0, 1200, 240);
+  c.fillStyle = '#1A1412'; fit(c, 'I’ll be at The Exit Plan', '400 $px IS', 66, 630); c.fillText('I’ll be at The Exit Plan', 236, 130);
+  return cv;
+}
+function draw(){ return ready().then(function(){
+  show(going(), $('i1'), $('d1'), 'im-going-the-exit-plan-' + me.code + '.png');
+  show(seat(), $('i2'), $('d2'), 'i-saved-you-a-seat-' + me.code + '.png');
+  show(sig(), $('i3'), $('d3'), 'exit-plan-signature-' + me.code + '.png');
+}) }
+var ft; $('for').addEventListener('input', function(){ clearTimeout(ft); ft = setTimeout(function(){ if (me) ready().then(function(){ show(seat(), $('i2'), $('d2'), 'i-saved-you-a-seat-' + me.code + '.png') }) }, 250) });
+
+// ---- messages (no numbers beyond what Ana's pages say)
+function messages(L){ return [
+  ['WhatsApp or text', 'To one friend', 'You keep saying you want something of your own. This is free and it’s exactly that, 3 live sessions next week. Come with me?\n' + L],
+  ['WhatsApp or text', 'To a friend with a skill', 'You’re so good at [their thing]. Ana Calin is showing how she turned what she knew into a newsletter business. Free, live, Dec 8 to 10. I saved you the link:\n' + L],
+  ['Email', 'A short note to forward', 'Subject: thought of you\n\nI’m doing this next week and thought of you straight away. Free, live, 3 days, Dec 8 to 10. Ana went from 12 subscribers to a newsletter business that has made $1.4M.\n\n' + L],
+  ['Substack Note', 'With your “I’m going” picture', 'Next week I’m spending three days live with Ana Calin. Free, live, Dec 8 to 10, 12 pm New York. She’s showing how she’d build a newsletter business again, from the first readers to the first sale.\n\nCome with me: ' + L],
+  ['Newsletter', 'A P.S. for your next issue', 'P.S. I’m doing Ana Calin’s free 3-day workshop, Dec 8 to 10. Her newsletter went from 12 subscribers to $1.4M, with no sales calls. Come with me: ' + L],
+  ['Instagram story', 'A poll sticker', 'I’m doing a 3-day live workshop with Ana Calin next week. Should I bring someone?\n(Poll: yes, me! / not this time)\n\nThen send your link to everyone who says yes:\n' + L]
+] }
+function renderMsgs(){
+  $('msgs').innerHTML = '';
+  messages(me.link).forEach(function(m, i){
+    var d = document.createElement('div'); d.className = 'msg';
+    d.innerHTML = '<span class="k"></span><h3></h3><pre id="m' + i + '"></pre><button class="cp" type="button" data-copy="m' + i + '">Copy</button>';
+    d.querySelector('.k').textContent = m[0]; d.querySelector('h3').textContent = m[1]; d.querySelector('pre').textContent = m[2];
+    $('msgs').appendChild(d);
+  });
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-copy]'); if (!b) return;
+  var t = $(b.getAttribute('data-copy')).textContent, done = function(){ var o = b.textContent; b.textContent = 'Copied'; b.classList.add('ok'); setTimeout(function(){ b.textContent = o; b.classList.remove('ok') }, 1600) };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ fallback(t); done() }); else { fallback(t); done() }
+});
+function fallback(t){ var a = document.createElement('textarea'); a.value = t; a.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy') } catch(e) {} a.remove() }
+
+function open(){
+  $('lk').textContent = me.link; renderMsgs();
+  if (COMMISSION) { $('comm').textContent = COMMISSION; $('comm').hidden = false }
+  $('out').hidden = false; draw();
+}
+$('f').addEventListener('submit', function(e){
+  e.preventDefault(); $('err').textContent = '';
+  var first = $('first').value.trim(), email = $('email').value.trim().toLowerCase(), code = slug($('code').value);
+  if (!first) { $('err').textContent = 'Add your first name.'; $('first').focus(); return }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $('err').textContent = 'Check your email address.'; $('email').focus(); return }
+  if (code.length < 2) { $('err').textContent = 'Your code needs at least 2 letters or numbers.'; $('code').focus(); return }
+  first = first.charAt(0).toUpperCase() + first.slice(1);
+  var link = SITE + '?ref=' + code, again = saved && saved.code === code && saved.email === email;
+  me = { first: first, email: email, code: code, link: link };
+  var btn = $('go'); if (window.AnaBusy) AnaBusy.on(btn, 'Making your link', 'Drawing your pictures');
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch(x) {}
+  var send = again ? Promise.resolve() : fetch('../api/ana-survey', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind: 'partner', page: 'partner', first: first, email: email, ref: code, tz: tz, answers: { code: code, link: link } }) }).catch(function(){});
+  Promise.all([send, ready().catch(function(){})]).then(function(){
+    store.set(me); saved = me; if (window.AnaBusy) AnaBusy.off(btn); open();
+    setTimeout(function(){ $('out').scrollIntoView({ behavior: 'smooth', block: 'start' }) }, 60);
+  });
+});
+if (saved && saved.code) { me = saved; open() }
+})();
+</script>
+</body>
+</html>

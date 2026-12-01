@@ -12,7 +12,8 @@ var ORIGINS = /^https:\/\/(2026-ana-calin[a-z0-9-]*\.vercel\.app|exitplan\.howwe
 var KEYS = {
   survey: ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'],
   exit: ['goal_month', 'price', 'buyers_month', 'buyers_year', 'sub_price', 'subs_needed', 'free_needed'],
-  review: ['work', 'link', 'show']   // the VIP confirmation's "What would you like me to look at?" form: the Sheet only
+  review: ['work', 'link', 'show'],  // the VIP confirmation's "What would you like me to look at?" form: the Sheet only
+  partner: ['code', 'link']          // /partner/: a VIP takes a ref code (Partners tab). the Sheet only
 };
 
 var KIT = 'https://api.kit.com/v4';
@@ -102,18 +103,26 @@ module.exports = async function handler(req, res) {
 
   var plain = {};   // the answers as they are, for Kit (the Sheet gets the formula-safe cells above)
   KEYS[kind].forEach(function (k) { if (a[k] != null) plain[k] = String(a[k]).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 300) });
-  var sheet = (url && key) ? fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ key: key, row: row }),
-    redirect: 'follow'
-  }).then(function (r) {
-    if (!r.ok) return 'sheet_' + r.status;
-    // the script answers 200 even when it refuses a row: read what it said ({ok:true}, or {ok:false, error:"key"})
-    return r.text().then(function (t) {
-      try { var j = JSON.parse(t); return j && j.ok ? 'ok' : 'sheet_' + ((j && j.error) || 'refused') } catch (e) { return 'sheet_not_json' }
-    });
-  }, function () { return 'sheet_unreachable' }) : Promise.resolve('skipped');
+  function post(r0) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ key: key, row: r0 }),
+      redirect: 'follow'
+    }).then(function (r) {
+      if (!r.ok) return 'sheet_' + r.status;
+      // the script answers 200 even when it refuses a row: read what it said ({ok:true}, or {ok:false, error:"key"})
+      return r.text().then(function (t) {
+        try { var j = JSON.parse(t); return j && j.ok ? 'ok' : 'sheet_' + ((j && j.error) || 'refused') } catch (e) { return 'sheet_not_json' }
+      });
+    }, function () { return 'sheet_unreachable' });
+  }
+  var sheet = (url && key) ? post(row).then(function (s) {
+    // a Sheet script from before the Partners tab refuses kind "partner": keep the sign-up anyway, in the VIP review tab
+    if (s !== 'sheet_kind' || kind !== 'partner') return s;
+    return post({ kind: 'review', page: 'partner', first: row.first, email: row.email, ref: row.ref, tz: row.tz,
+                  work: cell('PARTNER SIGN-UP. Code: ' + row.code + ' · link: ' + row.link, 2000), link: row.link, show: '' });
+  }) : Promise.resolve('skipped');
   var kit = toKit(kind, email, plain, row.page).catch(function (e) { return String(e.message || e) });
   var out = await Promise.all([sheet, kit]);
   var ok = out[0] === 'ok' || out[1] === 'ok' || out[1] === 'not_in_kit';
