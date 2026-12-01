@@ -876,3 +876,24 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .eve .ev-pp{position:relative;margin-top:18px;padding:22px 24px 20px;border-radius:4px;background:#FFF8E1;box-shadow:0 2px 2px rgba(60,40,20,.12),0 22px 30px -22px rgba(60,40,20,.5);transform:rotate(-.8deg)}
 .v6 .eve .ev-pp:before{content:"";position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7c9,#FFD400 45%,#B98900);box-shadow:0 3px 4px rgba(0,0,0,.35)}
 .v6 .eve .ev-pp h3,.v6 .eve .ev-pp b:first-child{font-family:var(--serif)!important;font-weight:400;font-size:26px!important;line-height:1.1}
+
+/* cycle 5 · the practical details as eight admission tickets: a painted icon, the value big, one line under it */
+.v6 .inside .px{background:none!important;color:var(--ink)!important;box-shadow:none!important;padding:0!important}
+.v6 .inside .px:before,.v6 .inside .px:after{display:none}
+.v6 .inside .px h3{text-align:center;color:var(--pink-ink)!important;margin-bottom:22px!important}
+.px-t{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tk{position:relative;display:grid;grid-template-columns:54px 1fr;grid-template-rows:auto auto auto;column-gap:14px;align-items:center;padding:18px 16px 16px 18px;border-radius:12px;background:#FFFDF6;
+  box-shadow:0 0 0 1px rgba(26,20,18,.1),0 16px 26px -20px rgba(60,40,20,.55);transition:transform .3s var(--ease),box-shadow .3s;
+  -webkit-mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 9px at 0 50%,#0000 97%,#000) left/51% 100% no-repeat,radial-gradient(circle 9px at 100% 50%,#0000 97%,#000) right/51% 100% no-repeat}
+.tk:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--tc,var(--sun))}
+.tk:nth-child(1){--tc:#1b63a9}.tk:nth-child(2){--tc:#FFD400}.tk:nth-child(3){--tc:#DF098A}.tk:nth-child(4){--tc:#1b63a9}.tk:nth-child(5){--tc:#5E7F3A}.tk:nth-child(6){--tc:#DF098A}.tk:nth-child(7){--tc:#1A1412}.tk:nth-child(8){--tc:#E0263C}
+.tk:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tk img{grid-row:1/span 3;width:54px;height:54px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(60,40,20,.2))}
+.tk small{font-weight:800;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.tk b{font-family:var(--sans);font-weight:800;font-size:22px;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.tk span{font-size:13px;line-height:1.35;color:var(--ink2)}
+.tk:nth-child(7){background:#1F1714}.tk:nth-child(7) b{color:#FFE27A;font-size:26px}.tk:nth-child(7) small,.tk:nth-child(7) span{color:rgba(255,248,238,.7)}
+.tk:nth-child(8) b{color:#C81E2C}
+@media (max-width:1060px){.px-t{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.px-t{grid-template-columns:1fr}}
