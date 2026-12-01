@@ -165,6 +165,7 @@ p.sub(r'<div class="fq-l">.*?</div>\s*(?=</div>\s*</section>)', '<div class="fq-
 p.save('faq')
 
 p = Part(sec('fin'))
+p.sub(r'<img class="bdg bdg-lock" src="\.\./img/badges/doors-close\.webp"[^>]*>\s*', '')   # the painted badge says Dec 21
 p.rep('<i data-n="21" class="rd" style="--i:21">21</i>', '<i data-n="21" style="--i:21">21</i>').rep('<i data-n="24" style="--i:24">24</i>', '<i data-n="24" class="rd" style="--i:24">24</i>')
 p.rep('Doors close on the 21st at 11:59 pm New York. Round 1 starts Mon Jan 4.', 'Doors close on the 24th at 11:59 pm New York. The Exit Lab starts Tue Jan 5.')
 p.rep('<h2>Doors close Monday, December 21.</h2>', '<h2>Doors close Thursday, <em>December 24.</em></h2>')

@@ -12,8 +12,8 @@ Add a component: one line in COMPONENTS (source, name, selector regex). Then use
 import re
 
 SOURCES = {
-    'reg': ('index.html', ['assets/wins.css', 'assets/registration-theme.css']),
-    'vip': ('vip/index.html', ['assets/vip-theme.css']),
+    'reg': ('index.html', ['assets/wins.css', 'assets/registration-theme.css', 'assets/reg-mobile.css']),
+    'vip': ('vip/index.html', ['assets/vip-theme.css', 'assets/vip-mobile.css']),
 }
 C = r'(^|[\s,>+~(])'          # a class starts the selector or follows a combinator
 E = r'(?![\w-])'              # and ends there

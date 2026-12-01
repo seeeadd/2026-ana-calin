@@ -1,0 +1,182 @@
+/* The Exit Lab offer long (/program), v8. Runs after assets/exitlab.js (window.LAB: checkout, the dates, the phases).
+   The header's time and slimming come from the registration page's own script; the month moving sideways and the
+   December calendar from the v6 page (assets/offer.js); the rest is this page's. Reduced motion: everything final. */
+(function () {
+  var d = document, L = window.LAB || {}, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var qs = new URLSearchParams(location.search), now = function () { return qs.get('now') ? Date.parse(qs.get('now')) + (Date.now() - T0) : Date.now() }, T0 = Date.now();
+  var phase = d.documentElement.dataset.phase || 'open';
+
+  /* ---- the time until doors open (before Day 2) or close (Thu Dec 24, 11:59 pm New York), in every time zone */
+  (function () {
+    var target = phase === 'pre' ? L.OPENS : L.CLOSES, els = {};
+    d.querySelectorAll('[data-cd-label]').forEach(function (e) { e.textContent = phase === 'pre' ? 'Doors open in' : phase === 'closed' ? 'Doors are closed' : 'Doors close in' });
+    if (phase === 'closed') { d.querySelectorAll('.fb-cd,.pb-cd').forEach(function (e) { e.hidden = true }); return }
+    ['d', 'h', 'm', 's'].forEach(function (k) { els[k] = d.querySelectorAll('[data-cd="' + k + '"]') });
+    function pad(n) { return (n < 10 ? '0' : '') + n }
+    function tick() {
+      var t = Math.max(0, target - now()), v = { d: String(Math.floor(t / 864e5)), h: pad(Math.floor(t / 36e5) % 24), m: pad(Math.floor(t / 6e4) % 60), s: pad(Math.floor(t / 1e3) % 60) };
+      Object.keys(v).forEach(function (k) { els[k].forEach(function (e) { if (e.textContent !== v[k]) { e.textContent = v[k]; if (e.tagName === 'B' && !reduce) { e.classList.remove('flip'); void e.offsetWidth; e.classList.add('flip') } } }) });
+    }
+    tick(); setInterval(tick, 1000);
+    /* the closing time in their own city, under the name */
+    var lc = d.querySelector('[data-local-close]');
+    try {
+      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      if (lc && tz && !/New_York|Detroit|Toronto/.test(tz)) {
+        var t = new Date(L.CLOSES).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(' AM', ' am').replace(' PM', ' pm');
+        lc.textContent = 'Doors close ' + t + ' · ' + tz.split('/').pop().replace(/_/g, ' ');
+      }
+    } catch (e) {}
+  })();
+
+  /* ---- the header slims once you scroll; the phone bars come in after the hero */
+  (function () {
+    var fb = d.querySelector('.fb'), on = false, q = false, pbar = d.getElementById('pbar'), hero = d.querySelector('[data-hero]'), fin = d.getElementById('finalBtn') || d.querySelector('.fin .btn');
+    function upd() {
+      q = false; var y = scrollY;
+      if (fb) { if (!on && y > 160) { on = true; fb.classList.add('min') } else if (on && y < 90) { on = false; fb.classList.remove('min') } }
+      var past = hero ? hero.getBoundingClientRect().bottom < 0 : y > 600;
+      if (pbar) pbar.classList.toggle('on', past);
+    }
+    addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(upd) } }, { passive: true }); upd();
+  })();
+
+  /* ---- the three steps in the header light up as the page reaches each one (the road's stops, then the weeks) */
+  (function () {
+    var lis = d.querySelectorAll('.lt li'); if (!lis.length || !('IntersectionObserver' in window)) return;
+    function set(n) { lis.forEach(function (li) { var k = +li.dataset.lt; li.classList.toggle('now', k === n); li.classList.toggle('done', k < n) }) }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.step) });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    d.querySelectorAll('[data-stop]').forEach(function (s) { s.dataset.step = s.dataset.stop; io.observe(s) });
+    d.querySelectorAll('.dec .fr').forEach(function (f, i) { if (i > 0) { f.dataset.step = Math.min(3, i); io.observe(f) } });
+  })();
+
+  /* ---- reveal on scroll (the registration page's: CSS hides only once this runs) */
+  (function () {
+    var rs = d.querySelectorAll('[data-r]');
+    if (!('IntersectionObserver' in window) || reduce) { rs.forEach(function (x) { x.classList.add('in') }); return }
+    d.documentElement.classList.add('anim-on');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .2, rootMargin: '0px 0px -60px 0px' });
+    rs.forEach(function (x) { io.observe(x) });
+    setTimeout(function () { rs.forEach(function (x) { if (x.getBoundingClientRect().top < innerHeight * .5) x.classList.add('in') }) }, 1500);
+  })();
+
+  /* ---- "Which one sounds like you?": their message goes out, Ana types, her answer comes back */
+  (function () {
+    var box = d.querySelector('.x-dm'); if (!box) return;
+    var A = [
+      ['You’re missing the order, not an idea.', 'What people already ask you for is usually what they’ll pay for. You’ve heard it for years and filed it under “being helpful”. Week 2, What to Sell, turns it into one offer with a price, a page and a checkout, by January 18.', 'Fixed in Week 2: one offer, priced to fit your Exit Number.'],
+      ['You need ten real people, not an audience.', 'I started with 12 subscribers. Jill made $1,500 in a month from under 400 subscribers after building her money map. Week 1, Your People, picks your reader and your topic. By day 7 you’ve invited 10 real people, in your own words.', 'Fixed in Week 1: 10 real people by day 7.'],
+      ['Useful with nothing to buy is a hobby with a mailing list.', 'The gap is rarely the writing. Amaya had an 8,000-reader newsletter that made a few hundred dollars in a year. Then she did more in three days toward real revenue than in the previous 13 months. Weeks 2 and 3 give your readers something to buy, and a sales email that asks them to buy it.', 'Fixed in Weeks 2 and 3: an offer, and the email that sells it.'],
+      ['Then it’s for you.', 'One task a day, 30 to 60 minutes, unlocked each morning. Every task comes with a worksheet, and Ana AI Coach gives you feedback the same day. You don’t need a free weekend. You need the next small step, and someone checking it.', 'Built for the hour before work, or after the kids are asleep.'],
+      ['Good. You don’t need to be.', 'I’ve made $1.4M without a single sales call. You sell in writing, to people who already trust you. If you can write a good email to a friend, you can do this. Week 3, Sell It in Writing: your sales email, subject lines, objections and launch emails, reviewed live by me.', 'Fixed in Week 3: you sell by email. No calls.'],
+      ['Most courses hand you videos and leave you alone.', 'This one has a date, a task every day, four live review calls, feedback every day, and real people seeing your offer in January. And it comes with the First Sale Guarantee, so you’re not the only one taking the risk.', 'A date, a daily task, live reviews and a guarantee.']
+    ];
+    var bs = box.querySelectorAll('[data-q]'), th = box.querySelector('.dm-th'), me = box.querySelector('[data-me]'), h = box.querySelector('[data-h]'), p = box.querySelector('[data-p]'), fx = box.querySelector('[data-fix]'), timer = 0;
+    function show(i, quick) {
+      bs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i) });
+      me.textContent = bs[i].textContent; h.textContent = A[i][0]; p.textContent = ' ' + A[i][1]; fx.textContent = A[i][2];
+      clearTimeout(timer);
+      if (quick || reduce) { th.className = 'dm-th s3'; return }
+      th.className = 'dm-th s0'; void th.offsetWidth;
+      th.className = 'dm-th s1';                                   /* their message goes out */
+      timer = setTimeout(function () { th.className = 'dm-th s2';  /* Ana is typing */
+        timer = setTimeout(function () { th.className = 'dm-th s3' }, 1100) }, 650);
+    }
+    bs.forEach(function (b, i) { b.addEventListener('click', function () { show(i) }) });
+    show(0, true);
+    if ('IntersectionObserver' in window && !reduce) {
+      th.className = 'dm-th s0';
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); show(0) } }, { threshold: .5 }); io.observe(th);
+    }
+  })();
+
+  /* ---- the road: it draws itself as you scroll, each stop lights when the line reaches it */
+  (function () {
+    var map = d.querySelector('[data-road]'); if (!map) return;
+    var ink = map.querySelector('.rd-ink'), stops = map.querySelectorAll('.rd-stop'), end = map.querySelector('.rd-end'), len = ink.getTotalLength();
+    var at = [.27, .5, .78, .98];
+    ink.style.strokeDasharray = len + ' ' + len;
+    function upd() {
+      var r = map.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .25)));
+      ink.style.strokeDashoffset = len * (1 - p);
+      stops.forEach(function (s, i) { s.classList.toggle('lit', p >= at[i]) });
+      if (end) end.classList.toggle('lit', p >= at[3]);
+    }
+    addEventListener('scroll', function () { requestAnimationFrame(upd) }, { passive: true }); addEventListener('resize', upd); upd();
+  })();
+
+  /* ---- January, moving sideways (v6): on a laptop the month is pinned and the frame in the middle is lit, the
+     calendar under it fills to the end of that stretch; on a phone it's a swipe with dots */
+  (function () {
+    var dec = d.querySelector('[data-dec]'); if (!dec) return;
+    var track = dec.querySelector('.dec-track'), frs = [].slice.call(dec.querySelectorAll('.fr')), cells = dec.querySelectorAll('[data-day]'), lab = dec.querySelector('[data-daylab]');
+    var mq = matchMedia('(min-width: 1101px) and (min-height: 620px)'), pin = false, span = 0, last = -1;
+    var LABS = ['Tue Jan 5', 'Jan 5 to 11', 'Jan 12 to 18', 'Jan 19 to 25', 'Jan 26 to Feb 1'];
+    function light(i) {
+      if (i === last) return; last = i;
+      frs.forEach(function (f, k) { f.classList.toggle('on', k === i) });
+      var a = +frs[i].dataset.from, z = +frs[i].dataset.to;
+      cells.forEach(function (c) { var n = +c.dataset.day; c.classList.toggle('done', n <= z); c.classList.toggle('cur', n >= a && n <= z) });
+      if (lab) lab.textContent = LABS[i] || '';
+    }
+    function move() {
+      if (!pin) return;
+      var r = dec.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+      track.style.transform = 'translate3d(' + (-p * span).toFixed(1) + 'px,0,0)';
+      light(Math.round(p * (frs.length - 1)));
+    }
+    function size() {
+      pin = mq.matches && !reduce; dec.classList.toggle('is-pin', pin);
+      if (!pin) { dec.style.height = ''; track.style.transform = ''; frs.forEach(function (f) { f.classList.add('on') }); last = -1; return }
+      span = track.scrollWidth - innerWidth; dec.style.height = (span + innerHeight * 1.15) + 'px'; last = -1; move();
+    }
+    size(); addEventListener('resize', size); addEventListener('scroll', move, { passive: true });
+    var dots = dec.querySelectorAll('.dec-dots i');
+    track.addEventListener('scroll', function () {
+      if (pin || !frs.length) return;
+      var k = Math.round(track.scrollLeft / (frs[0].getBoundingClientRect().width + 14));
+      dots.forEach(function (x, j) { x.classList.toggle('on', j === k) });
+    }, { passive: true });
+    if (d.fonts) d.fonts.ready.then(size);
+  })();
+
+  /* ---- the December calendar (v6): the days gone in New York crossed off, today marked, the 24th circled */
+  d.querySelectorAll('[data-nov]').forEach(function (cal) {
+    var g = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(new Date(now())).forEach(function (x) { g[x.type] = +x.value });
+    var M = +(cal.dataset.month || 12), today = g.year > 2026 || (g.year === 2026 && g.month > M) ? 32 : (g.year === 2026 && g.month === M ? g.day : 0);
+    cal.querySelectorAll('[data-n]').forEach(function (c) { var n = +c.dataset.n; c.classList.toggle('x', n < today); c.classList.toggle('today', n === today) });
+    function place() {
+      var box = cal.getBoundingClientRect(), rd = cal.querySelector('.rd'), ring = cal.querySelector('.nov-ring'); if (!rd || !ring) return;
+      var r = rd.getBoundingClientRect(), q = ring.getBoundingClientRect();
+      ring.style.left = (r.left - box.left + r.width / 2 - q.width / 2) + 'px'; ring.style.top = (r.top - box.top + r.height / 2 - q.height / 2) + 'px';
+    }
+    place(); addEventListener('resize', place); if (d.fonts) d.fonts.ready.then(place);
+  });
+
+  /* ---- the math: the sales it takes, as SOLD tags you can count */
+  (function () {
+    var out = d.querySelector('.x-math [data-out]'), tags = d.querySelector('[data-tags]'); if (!out || !tags) return;
+    function draw() { var n = parseInt(out.textContent, 10) || 0, k = Math.min(n, 40), h = '';
+      for (var i = 0; i < k; i++) h += '<i style="--i:' + i + '"></i>';
+      tags.innerHTML = h + (n > 40 ? '<b>+' + (n - 40) + '</b>' : '') }
+    new MutationObserver(draw).observe(out, { childList: true, characterData: true, subtree: true }); draw();
+  })();
+
+  /* ---- her signature writes itself (the registration page's pen) */
+  (function () {
+    var svg = d.querySelector('.hwg-cap svg.sig'); if (!svg || reduce || !('IntersectionObserver' in window)) return;
+    var ps = [].slice.call(svg.querySelectorAll('.sp')), nib = svg.querySelector('.nib'), lens = ps.map(function (p) { return p.getTotalLength() });
+    ps.forEach(function (p, i) { p.style.strokeDasharray = (lens[i] + 2) + ' ' + (lens[i] + 2); p.style.strokeDashoffset = lens[i] + 2 });
+    svg.classList.add('wet');
+    var T = 1150, tot = lens.reduce(function (a, b) { return a + b }, 0), segs = [], t = 0;
+    lens.forEach(function (l, i) { var du = Math.max(45, T * l / tot); segs.push({ i: i, s: t, d: du }); t += du + (l < 40 ? 8 : 28) }); var end = t;
+    function ease(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2 }
+    function frame(t0) { return function (n) { var e = n - t0;
+      segs.forEach(function (g) { var k = Math.min(1, Math.max(0, (e - g.s) / g.d)), l = lens[g.i], v = ease(k); ps[g.i].style.strokeDashoffset = (l + 2) * (1 - v);
+        if (nib && k > 0 && k < 1) { var pt = ps[g.i].getPointAtLength(l * v); nib.setAttribute('cx', pt.x); nib.setAttribute('cy', pt.y); nib.setAttribute('opacity', '1') } });
+      if (e < end) requestAnimationFrame(frame(t0)); else { if (nib) nib.setAttribute('opacity', '0'); setTimeout(function () { svg.classList.remove('wet') }, 150) } } }
+    var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { requestAnimationFrame(function (n) { frame(n)(n) }) }, 250) } }, { threshold: .6 }); io.observe(svg);
+  })();
+})();

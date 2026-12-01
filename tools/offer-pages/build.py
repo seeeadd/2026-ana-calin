@@ -109,5 +109,10 @@ left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
 for img in sorted(set(re.findall(r'src="\.\./(img/[^"]+)"', src))):
     assert os.path.exists(os.path.join(R, img)), 'missing ' + img
+import hashlib
+def ver(m):   # every asset link carries a hash of the file, so a change is never hidden by a cached copy
+    f = os.path.join(R, 'assets', m.group(1))
+    return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')
+src = re.sub(r'\.\./assets/([\w./-]+\.(?:css|js))(?:\?v=[\w]+)?', ver, src)
 open(os.path.join(R, 'program/index.html'), 'w').write(src)
 print('built program/index.html', len(src))
