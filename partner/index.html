@@ -239,7 +239,7 @@ function ready(){
             new FontFace('MR', 'url(../assets/fonts/g/manrope-normal-b222d8.woff2)', { weight: '200 800' }),
             new FontFace('HD', 'url(../assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)')];
   fontsReady = Promise.all(fs.map(function(f){ return f.load().then(function(l){ document.fonts.add(l) }) }).concat(
-    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=8').then(function(i){ plates[k] = i }) }),
+    ['going', 'story', 'seat', 'sig'].map(function(k){ return loadImg('img/plate-' + k + '.jpg?v=9').then(function(i){ plates[k] = i }) }),
     [loadImg('img/head.png?v=1').then(function(i){ plates.head = i })]));
   return fontsReady;
 }
