@@ -157,7 +157,7 @@ src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-
 # (the hero chyron now lives in parts/v6-hero.html, inside the Zoom laptop)
 for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
-        src = src.replace('src="../img/lab/flat-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
+        src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left

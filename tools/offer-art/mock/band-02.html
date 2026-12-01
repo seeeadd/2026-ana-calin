@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Band 02 · Four live review calls with Ana</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="band.css">
+<style>
+/* enlarged crop of mock-02's call: Ana's video tile and the line she circled on the member's offer page.
+   Every word is 16 px or more before the zoom. */
+.z{width:576px;height:351px;background:#1A1A1A;color:#fff;font-family:var(--sans);position:relative}
+.z .ct{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#242424;border-bottom:1px solid #2f2f2f;font:700 18px var(--sans);color:#e8e8e8;white-space:nowrap}
+.z .ct .tl{display:flex;gap:5px}.z .ct .tl i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.z .ct .tl i:nth-child(2){background:#FEBC2E}.z .ct .tl i:nth-child(3){background:#28C840}
+.z .ct .lv{margin-left:auto;display:flex;align-items:center;gap:6px;color:#fff}
+.z .ct .lv i{width:8px;height:8px;border-radius:50%;background:#3ccf6e}
+.z .sh{position:absolute;left:8px;top:38px;width:352px;bottom:44px;border-radius:5px;background:#FBFAF7;box-shadow:0 0 0 2.5px #3ccf6e;overflow:hidden;color:#1d2326}
+.z .sh .nl{display:flex;align-items:center;gap:7px;padding:8px 14px;border-bottom:1px solid #ecebe7;font:800 18px var(--sans)}
+.z .sh .nl .lg{width:24px;height:24px;border-radius:6px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:800 18px var(--sans)}
+.z .sh .nl span:last-child{margin-left:auto;font:700 18px var(--sans);color:#fff;background:#2E6E8E;border-radius:6px;padding:3px 8px}
+.z .sh h2{font:800 26px/1.08 var(--sans);letter-spacing:-.03em;margin:12px 14px 10px;color:#16202a}
+.z .sh ul{list-style:none;margin:0 14px;display:flex;flex-direction:column;gap:8px}
+.z .sh li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;font:700 18px/1.22 var(--sans)}
+.z .sh li i{width:20px;height:20px;border-radius:50%;background:#E2EEF3;color:#2E6E8E;display:grid;place-items:center;font-size:13px;margin-top:1px}
+.z .sh li.c{font-size:19px;font-weight:800;padding-right:34px}
+.z .ann{position:absolute;inset:0;pointer-events:none}
+.z .ann svg{position:absolute;left:0;top:0;overflow:visible}
+.z .ann path{fill:none;stroke:#E8197A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.z .ann .tx{position:absolute;font:800 19px var(--sans);color:#E8197A;white-space:nowrap}
+.z .ann .by{position:absolute;display:flex;align-items:center;gap:4px;font:800 18px var(--sans);color:#fff;background:#E8197A;border-radius:5px;padding:2px 7px 2px 3px}
+.z .ann .by svg{position:static;width:16px;height:16px}
+.z .sd{position:absolute;right:8px;top:38px;width:200px;bottom:44px;display:flex;flex-direction:column;gap:7px}
+.z .tile{position:relative;height:126px;flex:none;border-radius:7px;overflow:hidden;box-shadow:0 0 0 2.5px #3ccf6e}
+.z .tile img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.z .tile span{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);border-radius:4px;padding:2px 7px 2px 5px;font:700 18px var(--sans)}
+.z .tile span svg{font-size:14px}
+.z .pin{flex:1;border-radius:8px;background:#262626;box-shadow:0 0 0 1px #343434 inset;padding:7px 8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.z .pin .h{display:flex;align-items:center;gap:5px;font:700 18px var(--sans);color:#bdbdbd}
+.z .pin .h svg{color:#FFD400;font-size:15px}
+.z .q{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:start;font:700 18px/1.2 var(--sans);color:#e2e2e2;padding:5px 6px;border-radius:6px;background:#2d2d2d}
+.z .q i{width:24px;height:24px;border-radius:50%;background:#444;display:grid;place-items:center;font:800 18px var(--sans);font-style:normal}
+.z .q.now{background:#3a3216;box-shadow:inset 0 0 0 1.5px #FFD400}
+.z .q.now i{background:#FFD400;color:#1A1412}
+.z .q em{font-style:normal;color:#FFD400;display:block}
+.z .tb{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1F1F1F;border-top:1px solid #2c2c2c;display:flex;align-items:center;padding:0 14px;gap:18px;color:#d6d6d6;font-size:20px}
+.z .tb .mu{color:#ff5b5b}.z .tb .gr{color:#3ccf6e}.z .tb .hd{color:#FFD400}
+.z .tb .lv{margin-left:auto;font:800 18px var(--sans);color:#fff;background:#E0263C;border-radius:6px;padding:4px 12px}
+/* the notebook page beside the laptop */
+.nb{left:50px;top:250px;width:430px;height:560px;transform:rotate(-5deg);background:#FFFDF6;overflow:hidden}
+.nb::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.55;mix-blend-mode:multiply}
+.nb .ln{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 46px,#C9D9E8 46px 48px);background-position:0 29px}
+.nb .mg{position:absolute;top:0;bottom:0;left:58px;width:2.5px;background:#F28BB5;opacity:.75}
+.nb .w{position:absolute;left:76px;right:18px;top:40px;font:400 30px/48px var(--hand);color:#28211d}
+.nb .w .h{color:#1B63A9;font-size:36px}
+.nb .w .y{background:linear-gradient(transparent 22%,rgba(255,212,0,.62) 22%,rgba(255,212,0,.62) 86%,transparent 86%);padding:0 5px;margin:0 -5px}
+.nb .w .p{color:#D3197A}
+</style></head>
+<body>
+<div class="band" id="band" data-m="527,40,918,900">
+  <i class="shade"></i>
+  <div class="nb prop"><i class="ln"></i><i class="mg"></i><div class="w"><span class="h">Call 2 · my offer</span><br>Ana reviewed it live!<br>→ <span class="y">lead with the CV</span><br><span class="y">feedback</span><br><span class="p">(Sam asked for it)</span><br>→ price stays $149 ✓<br>next: my sales email</div></div>
+  <img class="prop" src="/img/vip/paint/pencil.webp" alt="" style="left:110px;top:828px;width:360px;transform:rotate(-10deg)">
+  <div class="pdev lap" style="left:392px;top:110px;width:1190px"><img class="dv" src="/img/vip/paint/laptop.webp" alt=""><div class="scr"><div class="zoom">
+    <div class="z" id="z">
+      <div class="ct"><span class="tl"><i></i><i></i><i></i></span>Live review call 2 · What to Sell<span class="lv"><i></i>Ana’s screen</span></div>
+      <div class="sh" id="sh">
+        <div class="nl"><span class="lg">B</span>Back to Work<span>Subscribe</span></div>
+        <h2>Your first paid role after a career break.</h2>
+        <ul><li class="c" id="cl"><i><svg class="i"><use href="#i-check"/></svg></i><span id="clt">Your CV rewritten for the role you want</span></li><li><i><svg class="i"><use href="#i-check"/></svg></i><span>Two practice interviews</span></li></ul>
+      </div>
+      <div class="sd">
+        <div class="tile"><img src="/img/real/ana-studio.webp" alt=""><span><svg class="i"><use href="#i-mic"/></svg>Ana Calin</span></div>
+        <div class="pin"><div class="h"><svg class="i"><use href="#i-pin"/></svg>Review order</div>
+          <div class="q now"><i>1</i><span>Back to Work<em>On screen now</em></span></div>
+          <div class="q"><i>2</i><span>New teachers</span></div>
+        </div>
+      </div>
+      <div class="ann" id="ann"><svg id="as"><path id="a1"/><path id="a2"/><path id="a3"/></svg><span class="tx" id="t1">Lead with this</span><span class="by" id="by"><svg><use href="#sf"/></svg>Ana Calin</span></div>
+      <div class="tb"><svg class="i mu"><use href="#i-mic"/></svg><svg class="i"><use href="#i-video"/></svg><svg class="i"><use href="#i-users"/></svg><svg class="i"><use href="#i-chat"/></svg><svg class="i gr"><use href="#i-share"/></svg><svg class="i hd"><use href="#i-hand"/></svg><span class="lv">Leave</span></div>
+    </div>
+  </div></div></div>
+</div>
+<script>
+// Ana's pen strokes on the shared page, placed from the layout (before the zoom is applied)
+window.beforeZoom=()=>{const z=document.getElementById('z'),Z=z.getBoundingClientRect();const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-Z.left,y:b.top-Z.top,w:b.width,h:b.height}};
+const sv=document.getElementById('as');sv.setAttribute('width',Z.width);sv.setAttribute('height',Z.height);sv.setAttribute('viewBox',`0 0 ${Z.width} ${Z.height}`);
+const c=r(document.getElementById('cl'));const ct=r(document.getElementById('clt'));const x0=c.x-8,x1=ct.x+ct.w+14,y0=c.y-7,y1=c.y+c.h+6,cy=(y0+y1)/2;
+document.getElementById('a1').setAttribute('d',`M${x0+22} ${y1} C ${x0-6} ${y1-2}, ${x0-8} ${y0+6}, ${x0+40} ${y0} C ${x0+140} ${y0-6}, ${x1-6} ${y0-4}, ${x1} ${cy-2} C ${x1+4} ${y1+3}, ${x1-110} ${y1+5}, ${x0+8} ${y1+1}`);
+const sh=r(document.getElementById('sh'));const lx=sh.x+44,ly=sh.y+sh.h-38;
+const t=document.getElementById('t1');t.style.left=lx+'px';t.style.top=ly+'px';
+document.getElementById('a2').setAttribute('d',`M${lx-6} ${ly+12} C ${sh.x+6} ${ly+12}, ${sh.x+3} ${y1+34}, ${x0+4} ${y1+4}`);
+document.getElementById('a3').setAttribute('d',`M${x0-6} ${y1+16} L ${x0+4} ${y1+3} L ${x0+16} ${y1+12}`);
+const by=document.getElementById('by');by.style.left=(lx+150)+'px';by.style.top=(ly+1)+'px';
+};
+</script>
+<script src="band.js"></script>
+</body></html>

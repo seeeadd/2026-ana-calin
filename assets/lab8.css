@@ -1676,3 +1676,7 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 /* B16 the six attendees, painted at home in the evening (zoom-t1..6) */
 .zm-grid span{background-image:none!important}
 .zm-grid span img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* bands 01 to 03: her painted devices on linen, readable (Winnow round 4) */
+.ib-pic{box-shadow:none!important;border-radius:0!important;background:none!important;overflow:visible!important}
+.ib-pic picture,.ib-pic img{display:block;width:100%;height:auto}
+.ib-pic img{border-radius:10px}

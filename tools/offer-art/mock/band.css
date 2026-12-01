@@ -1,0 +1,20 @@
+/* Band pictures for "Everything inside" (bands 01 to 03): a tight, enlarged crop of each mockup screen set inside
+   Ana's painted laptop or phone on her linen. 1600 x 1000. render-bands.js writes img/lab/band-0N.webp and a
+   tighter phone crop band-0N-m.webp (800 x 1000) so the words still read on a 390 px screen. */
+html,body{background:#EFE6D8}
+.band{position:relative;width:1600px;height:1000px;overflow:hidden;background:#F2EADC}
+.band::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-linen.webp);background-size:256px;opacity:1;mix-blend-mode:multiply}
+.band::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:600px;opacity:.14;mix-blend-mode:multiply;pointer-events:none}
+.band>*{position:absolute;z-index:2}
+.band .shade{position:absolute;inset:0;background:radial-gradient(90% 80% at 45% 45%,rgba(255,252,246,.55),rgba(255,252,246,0) 70%);z-index:1}
+/* the painted device; the screen sits exactly on the painted screen area */
+.pdev{filter:drop-shadow(0 22px 22px rgba(70,50,30,.22)) drop-shadow(0 4px 5px rgba(70,50,30,.16))}
+.pdev>img.dv{display:block;width:100%;height:auto;position:relative;z-index:1}
+.pdev .scr{position:absolute;z-index:2;overflow:hidden;background:#FFFCF7}
+.pdev.lap .scr{left:12%;top:7.14%;width:75.92%;height:66.07%;border-radius:3px}
+.pdev.ph .scr{left:11.92%;top:4.2%;width:75.96%;height:91.5%;border-radius:9% / 4.2%}
+.pdev .scr>.zoom{position:absolute;left:0;top:0;transform-origin:0 0}
+.pdev .scr::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
+.prop{filter:drop-shadow(0 14px 14px rgba(70,50,30,.2)) drop-shadow(0 3px 3px rgba(70,50,30,.14))}
+.handnote{background:#FFFDF6;padding:0;overflow:hidden}
+.handnote::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.5;mix-blend-mode:multiply}
