@@ -1666,3 +1666,10 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .tk>span{grid-column:2;font-size:14px!important;color:var(--ink2)}
 .tk b .nw,.tk span .nw{font-size:inherit!important}
 @media (max-width:760px){.ev-stamp{white-space:normal!important;max-width:100%;box-sizing:border-box;line-height:1.35}}
+/* B16 the hero's world: her golden-hour view behind the top of the hero, the post card laid over it; her painted sunflower */
+.v6 .hero{background:none!important;position:relative;isolation:isolate}
+.v6 .hero:before{content:"";position:absolute;left:0;right:0;top:0;height:640px;z-index:-1;background:url(../img/lab/lab-view-v3.webp) center 42%/cover no-repeat;opacity:.85;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.v6 .hero .ed-wrap{position:relative;padding-top:120px}
+.v6 .hero .sun-p{width:140px!important;height:auto!important}
+.v6 .hero .sun-p img{display:block;width:100%;height:auto;transform:rotate(var(--hr,0deg)) translate(var(--hx,0),var(--hy,0));transition:transform .6s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 10px 12px rgba(60,40,20,.2))}
+@media (max-width:760px){.v6 .hero:before{height:220px;opacity:.9}.v6 .hero .ed-wrap{padding-top:96px}}
