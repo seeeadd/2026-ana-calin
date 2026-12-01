@@ -176,15 +176,15 @@ The post's job: be useful enough to forward. People share a post that teaches, n
 
 ## 4. Seven Substack Notes (one a day, with an image)
 
-On Notes, short lines with one real number get restacked. Each Note has one line, one image and the link.
+On Notes, short lines with one real number get restacked. Each Note has one line, one image (1200 × 800, the live strip and “Save your free seat” on it) and the link.
 
-1. **Dec 1:** My first workshop sold two copies. For three days next week, I’ll show you what I changed. Free, live, Dec 8 to 10. *(note-save-the-date)*
-2. **Dec 2:** $3,000 a month is 6 sales of a $500 workshop. One dinner table. *(note-newsletter-math)*
+1. **Dec 1:** My first workshop sold two copies. For three days next week, I’ll show you what I changed. Free, live, Dec 8 to 10. *(cards/note-dec1-two-copies.png)*
+2. **Dec 2:** $3,000 a month is 6 sales of a $500 workshop. *(cards/note-dec2-newsletter-math.png)*
 3. **Dec 3:** If you could only fix one thing in your newsletter business this month, what would it be? I’ll answer the most common one live next week. *(no image: it's a question, so replies are the point)*
-4. **Dec 4:** $3K from about 300 readers. $3,200 from 547. $2,400 from 198. None of them had a big list. (From my past challenge. Results vary.) *(note-small-lists)*
-5. **Dec 5:** 12 subscribers to $1.4M, and 0 sales calls. I’ll show you where the selling actually happens. *(note-countdown)*
-6. **Dec 6:** Two days. If you’ve been good at your job for years, that experience is the start of a product. *(note-one-workshop)*
-7. **Dec 7:** Tomorrow, 12 pm New York. Your seat is saved if you want it. *(note-seat-saved)*
+4. **Dec 4:** $3K from about 300 readers. $3,200 from 547. $2,400 from 198. None of them had a big list. (From my past challenge. Results vary.) *(cards/note-dec4-small-lists.png, only once Jill and the two others say yes)*
+5. **Dec 5:** 12 subscribers to $1.4M, and 0 sales calls. I’ll show you where the selling actually happens. *(cards/note-dec5-12-subscribers.png)*
+6. **Dec 6:** Two days. If you’ve been good at your job for years, that experience is the start of a product. *(cards/note-dec6-two-days.png)*
+7. **Dec 7:** Tomorrow, 12 pm New York. Your seat is saved if you want it. *(cards/note-dec7-seat-saved.png)*
 
 **Every day:**
 - Ana restacks one reader's Note with a line of her own.
