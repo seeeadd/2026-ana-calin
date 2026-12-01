@@ -92,17 +92,17 @@
     }
   })();
 
-  /* ---- the road: it draws itself as you scroll, each stop lights when the line reaches it */
+  /* ---- the road: it draws itself as you scroll; each stop (its picture on the road and its card) lights when the
+     line reaches it */
   (function () {
     var map = d.querySelector('[data-road]'); if (!map) return;
-    var ink = map.querySelector('.rd-ink'), stops = map.querySelectorAll('.rd-stop'), end = map.querySelector('.rd-end'), len = ink.getTotalLength();
-    var at = [.27, .5, .78, .98];
+    var ink = map.querySelector('.rd-ink'), end = map.querySelector('.rd-end'), len = ink.getTotalLength(), at = { 1: .26, 2: .5, 3: .74 };
     ink.style.strokeDasharray = len + ' ' + len;
     function upd() {
-      var r = map.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .25)));
+      var r = map.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height * .9)));
       ink.style.strokeDashoffset = len * (1 - p);
-      stops.forEach(function (s, i) { s.classList.toggle('lit', p >= at[i]) });
-      if (end) end.classList.toggle('lit', p >= at[3]);
+      map.querySelectorAll('[data-stop]').forEach(function (s) { s.classList.toggle('lit', p >= at[s.dataset.stop]) });
+      if (end) end.classList.toggle('lit', p >= .96);
     }
     addEventListener('scroll', function () { requestAnimationFrame(upd) }, { passive: true }); addEventListener('resize', upd); upd();
   })();
