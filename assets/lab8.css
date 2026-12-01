@@ -762,3 +762,41 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .dec .fr-call{background:var(--wk,#1b63a9);color:#fff}
 .v6 .dec .fr:nth-child(3) .fr-call{color:var(--ink)}.v6 .dec .fr:nth-child(3) .fr-call small{color:rgba(26,20,18,.65)}
 .v6 .dec .keep{margin-top:12px}
+
+/* ---------- cycle 4 · the hours calendar: a painted object on every event, more life ---------- */
+.v6 .eve .cv-e.has-ic{padding-left:46px!important;position:relative}
+.v6 .eve .cv-ic{position:absolute;left:8px;top:50%;width:30px;height:30px;margin-top:-15px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(60,40,20,.25));transition:transform .4s var(--ease)}
+.v6 .eve .cv-e:hover .cv-ic{transform:rotate(-8deg) scale(1.12)}
+.v6 .eve .cv-now{animation:cvNow 6s ease-in-out infinite alternate}
+@keyframes cvNow{to{transform:translateY(18px)}}
+@media (prefers-reduced-motion:reduce){.v6 .eve .cv-now{animation:none}}
+
+/* ---------- cycle 4 · That's the month: the energy of the top, a Greek blue finish line ---------- */
+.v6 .dec-end{position:relative;isolation:isolate;padding:96px 0 104px!important;background:linear-gradient(160deg,#2373BE 0%,#1B63A9 45%,#134A7D 100%)!important;color:#fff;overflow:hidden}
+.v6 .dec-end:before{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/vip/paint/tx-linen.webp) 0 0/520px;opacity:.12;mix-blend-mode:screen}
+.v6 .dec-end:after{content:"FEB 1";position:absolute;right:-20px;bottom:-60px;z-index:-1;font-family:var(--sans);font-weight:800;font-size:260px;letter-spacing:-.06em;color:rgba(255,255,255,.07);line-height:1}
+.v6 .dec-end h3{font-family:var(--serif)!important;font-weight:400;font-size:clamp(46px,5.4vw,80px)!important;line-height:.95!important;color:#fff;margin-bottom:10px}
+.v6 .dec-end .de-after{color:var(--sun);font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:13px}
+.v6 .dec-end .de-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 28px;padding:0;list-style:none}
+.v6 .dec-end .de-list li{position:relative;padding:14px 16px 14px 48px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:16px}
+.v6 .dec-end .de-list li:before{content:"";position:absolute;left:14px;top:50%;width:24px;height:24px;margin-top:-12px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.2 4.2L19 7'/%3E%3C/svg%3E") center/13px no-repeat}
+.v6 .dec-end .de-list li:last-child{grid-column:span 2}
+.v6 .dec-end .alt,.v6 .dec-end .trust{color:rgba(255,255,255,.75)}.v6 .dec-end .alt a{color:#fff}
+.v6 .dec-end .q{background:#FFFDF7;color:var(--ink);border-radius:16px;padding:22px;transform:rotate(1.2deg);box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
+@media (max-width:760px){.v6 .dec-end .de-list{grid-template-columns:1fr}.v6 .dec-end .de-list li:last-child{grid-column:auto}.v6 .dec-end:after{font-size:140px}}
+
+/* ---------- cycle 4 · Three ways January can go: each lane ends on its own painted outcome ---------- */
+.v6 .cross .t3-lane{position:relative}
+.v6 .cross .t3-end{position:relative}
+.v6 .cross .t3-lane .t3-end:after{content:"";position:absolute;right:-6px;top:50%;width:72px;height:72px;margin-top:-36px;background:center/contain no-repeat;filter:drop-shadow(0 6px 8px rgba(60,40,20,.25));opacity:.95}
+.v6 .cross .t3-lane:nth-child(1) .t3-end:after{background-image:url(../img/vip/paint/sticky.webp)}
+.v6 .cross .t3-lane:nth-child(2) .t3-end:after{background-image:url(../img/vip/paint/notes5.webp)}
+.v6 .cross .t3-lane:nth-child(3) .t3-end:after{background-image:url(../img/vip/paint/dk-soldtag.webp);width:90px;height:90px;margin-top:-45px;transform:rotate(-10deg)}
+.v6 .cross .t3-lane:nth-child(3){background:linear-gradient(90deg,#FFF8E1,#FFFDF5)!important;box-shadow:0 0 0 2px var(--ink),0 30px 50px -36px rgba(60,40,20,.55);border-radius:16px}
+/* the lanes sit after the axis in .t3, so the first lane is the 2nd child */
+.v6 .cross .t3-lane:nth-child(n) .t3-end:after{background-image:none}
+.v6 .cross .t3-lane:nth-child(2) .t3-end:after{background-image:url(../img/vip/paint/notes5.webp)}
+.v6 .cross .t3-lane:nth-child(3) .t3-end:after{background-image:url(../img/vip/paint/planner.webp);width:80px;height:60px;margin-top:-30px;transform:none}
+.v6 .cross .t3-lane:nth-child(3){background:none!important;box-shadow:none!important}
+.v6 .cross .t3-lane:nth-child(4) .t3-end:after{background-image:url(../img/vip/paint/dk-soldtag.webp);width:92px;height:92px;margin-top:-46px;transform:rotate(-10deg)}
+.v6 .cross .t3-lane:nth-child(4){background:linear-gradient(90deg,#FFF8E1,#FFFDF5)!important;box-shadow:0 0 0 2px var(--ink),0 30px 50px -36px rgba(60,40,20,.55);border-radius:16px}
