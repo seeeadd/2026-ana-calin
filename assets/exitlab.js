@@ -18,22 +18,23 @@ window.LAB = {
   var page = d.body.dataset.page || 'offer';
 
   /* the checkout link: their name and email filled in when we know them, the partner code carried through */
-  function checkout() {
+  function checkout(cta) {
     var p = [], email = (qs.get('email') || reg.email || '').trim(), first = (qs.get('first') || reg.first || '').trim(), ref = (qs.get('ref') || reg.ref || '').trim();
     if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
     if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
     if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref));
     p.push('utm_source=exitplan', 'utm_medium=' + page);
+    if (cta) p.push('utm_content=' + encodeURIComponent(cta));
     return L.CHECKOUT + (L.CHECKOUT.indexOf('?') < 0 ? '?' : '&') + p.join('&');
   }
   var msg = d.createElement('p'); msg.className = 'small'; msg.setAttribute('role', 'status');
   d.querySelectorAll('[data-join]').forEach(function (a) {
     if (phase === 'closed') {
       a.href = L.CLOSED_URL; a.removeAttribute('target');
-      var t = a.querySelector('.bt'); if (t) t.textContent = 'Doors are closed. Get on the list';
+      var t = a.querySelector('.bt') || a.querySelector(':scope > span:last-child'); if (t) t.textContent = 'Doors are closed. Get on the list';
       return;
     }
-    a.href = checkout(); a.target = '_blank'; a.rel = 'noopener';
+    a.href = checkout(a.dataset.cta); a.target = '_blank'; a.rel = 'noopener';
     a.addEventListener('click', function (e) {
       if (phase === 'pre') {
         e.preventDefault();

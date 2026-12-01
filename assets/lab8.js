@@ -41,16 +41,13 @@
     addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(upd) } }, { passive: true }); upd();
   })();
 
-  /* ---- the three steps in the header light up as the page reaches each one (the road's stops, then the weeks) */
-  (function () {
-    var lis = d.querySelectorAll('.lt li'); if (!lis.length || !('IntersectionObserver' in window)) return;
-    function set(n) { lis.forEach(function (li) { var k = +li.dataset.lt; li.classList.toggle('now', k === n); li.classList.toggle('done', k < n) }) }
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) set(+e.target.dataset.step) });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    d.querySelectorAll('[data-stop]').forEach(function (s) { s.dataset.step = s.dataset.stop; io.observe(s) });
-    d.querySelectorAll('.dec .fr').forEach(function (f, i) { if (i > 0) { f.dataset.step = Math.min(3, i); io.observe(f) } });
-  })();
+  /* ---- the three steps in the header: set by what the visitor is reading (the road's lit stop, the January frame in
+     the middle), never by something just peeking in */
+  var lts = d.querySelectorAll('.lt li'), stepNow = 0;
+  function setStep(n) {
+    if (n === stepNow) return; stepNow = n;
+    lts.forEach(function (li) { var k = +li.dataset.lt; li.classList.toggle('now', k === n); li.classList.toggle('done', k < n) });
+  }
 
   /* ---- reveal on scroll (the registration page's: CSS hides only once this runs) */
   (function () {
@@ -92,6 +89,8 @@
     }
   })();
 
+  d.querySelectorAll('.wl-row').forEach(function (r) { r.addEventListener('click', function () { r.classList.toggle('paused') }) });
+
   /* ---- the road: it draws itself as you scroll; each stop (its picture on the road and its card) lights when the
      line reaches it */
   (function () {
@@ -101,7 +100,9 @@
     function upd() {
       var r = map.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height * .9)));
       ink.style.strokeDashoffset = len * (1 - p);
-      map.querySelectorAll('[data-stop]').forEach(function (s) { s.classList.toggle('lit', p >= at[s.dataset.stop]) });
+      var last = 0;
+      map.querySelectorAll('[data-stop]').forEach(function (s) { var on = p >= at[s.dataset.stop]; s.classList.toggle('lit', on); if (on) last = Math.max(last, +s.dataset.stop) });
+      var rr = map.getBoundingClientRect(); if (rr.top < innerHeight * .6 && rr.bottom > innerHeight * .3) setStep(last || 1);
       if (end) end.classList.toggle('lit', p >= .96);
     }
     addEventListener('scroll', function () { requestAnimationFrame(upd) }, { passive: true }); addEventListener('resize', upd); upd();
@@ -120,6 +121,7 @@
       var a = +frs[i].dataset.from, z = +frs[i].dataset.to;
       cells.forEach(function (c) { var n = +c.dataset.day; c.classList.toggle('done', n <= z); c.classList.toggle('cur', n >= a && n <= z) });
       if (lab) lab.textContent = LABS[i] || '';
+      setStep(i === 0 ? 1 : i === 4 ? 4 : i);
     }
     function move() {
       if (!pin) return;
@@ -138,6 +140,7 @@
       if (pin || !frs.length) return;
       var k = Math.round(track.scrollLeft / (frs[0].getBoundingClientRect().width + 14));
       dots.forEach(function (x, j) { x.classList.toggle('on', j === k) });
+      setStep(k === 0 ? 1 : k === 4 ? 4 : k);
     }, { passive: true });
     if (d.fonts) d.fonts.ready.then(size);
   })();

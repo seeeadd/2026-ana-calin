@@ -319,7 +319,7 @@ main .wrap{max-width:1200px!important;margin-left:auto!important;margin-right:au
 .rd-h em{color:var(--blue)}
 .rd2{position:relative;text-align:left}
 .rd2-band{position:relative;height:300px;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#DCEBF6 0%,#EEF5FA 46%,#FBF6EC 100%)}
-.rd2-band:before{content:"";position:absolute;left:0;right:0;bottom:44px;height:150px;background:url(../img/vip/paint/vhill.webp) center bottom/auto 100% repeat-x;opacity:.55}
+.rd2-band:before{content:"";position:absolute;left:0;right:0;bottom:44px;height:150px;background:url(../img/lab/hill.webp) center bottom/auto 100% repeat-x;opacity:.55}
 .rd2-band:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(180deg,rgba(251,246,236,0),#F3E9D6)}
 .rd2-svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:120px;z-index:2}
 .rd2-svg .rd-bed{fill:none;stroke:#E6D6B8;stroke-width:30;stroke-linecap:round}
@@ -484,3 +484,33 @@ body[data-page=program] .v6 .btn.join .sf{position:absolute;left:0;top:0;bottom:
 /* no "Example" or "Illustration" stamps on the recreated screens (the footer says they are examples) */
 body[data-page=program] .u-ex{display:none!important}
 .v6 .hinge .hg-n>div:not(:last-child) b{font-size:clamp(40px,4.2vw,58px)!important}
+
+/* =====================================================================================================================
+   Winnow's check (Dec 2), the fixes
+   ===================================================================================================================== */
+/* the deadline line in the header is never cut */
+.lab-fb .fb-t{min-width:300px}
+@media (max-width:1320px){.lt li span{display:none}.lt li.now span{display:inline}}
+/* phones: nothing a few pixels wider than the screen */
+.x-dm{overflow-x:clip}
+footer .links{flex-wrap:wrap;gap:8px 16px}
+/* line breaks: week dates never split, short lines balanced */
+.v6 .fr-when b{white-space:nowrap}
+.wc-r,.wc blockquote,.v6 .keep,.btn .bt,.rd2-card p,.dm-ana p{text-wrap:balance}
+/* numbers and prices in her sans (Sean's rule) */
+.v6 .rl-p b,.v6 .rl-pin b,.v6 .rl-me b,.v6 .fr-when b,.v6 .nov-g i,.v6 .cross [class*=res] b,.v6 .cross .cr-n,.v6 .t-p{font-family:var(--sans)!important;font-weight:800!important;letter-spacing:-.02em}
+/* phones: the price ruler reads low to high ($1,500 last) */
+@media (max-width:760px){.v6 .rl-me{order:9!important}}
+/* before doors open, the phone bar's note sits above the bar, the bar's width */
+.mbar [role=status]{position:absolute;left:0;right:0;bottom:calc(100% + 8px);margin:0;padding:10px 14px;border-radius:14px;background:var(--ink);color:#fff;font-size:13.5px;line-height:1.4;text-align:center}
+/* the wall: a tapped row stops so a thumb can read it */
+.wl-row.paused .wl-track{animation-play-state:paused}
+/* closed: no 00 timer, no "doors close" lines; the hero caption about the recording only before Day 2 */
+.fb-cd[hidden],.pb-cd[hidden]{display:none!important}
+html[data-phase=closed] p.alt,html[data-phase=closed] .cta2>small,html[data-phase=closed] .ft-close{display:none!important}
+html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
+/* January frame 0: the coach's phone keeps its bubbles inside the screen */
+.v6 .fr .u-coach .u-thread{padding-left:8px;padding-right:8px}
+.v6 .fr .u-coach .u-stat{padding-left:14px;padding-right:14px}
+/* the hours calendar on phones: events grow to their text */
+@media (max-width:760px){.v6 .cv-e{height:auto!important;min-height:0}.v6 .cv-e b,.v6 .cv-e small{white-space:normal}}

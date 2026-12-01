@@ -107,8 +107,17 @@ def week(w):
 board = ''.join(week(w) for w in WEEKS)
 
 src = open(os.path.join(P, 'program-v8.src.html')).read()
+def inc(name):   # a part; its v6 buttons say which section they're in (utm_content at checkout)
+    h = open(os.path.join(P, 'parts', name + '.html')).read()
+    if name.startswith('v6-'):
+        h = re.sub(r'data-join(?! data-cta)>', 'data-join data-cta="' + name[3:] + '">', h)
+    return h
+
+
 for _ in range(3):   # parts can include parts (the road sits inside "Everything inside")
-    src = re.sub(r'\{\{INC:([\w-]+)\}\}', lambda m: open(os.path.join(P, 'parts', m.group(1) + '.html')).read(), src)
+    src = re.sub(r'\{\{INC:([\w-]+)\}\}', lambda m: inc(m.group(1)), src)
+src = src.replace('<section class="inside">', '<section class="inside" id="everything">').replace('<section class="dec" data-dec>', '<section class="dec" id="weeks" data-dec>')
+sprite = re.sub(r'<symbol id="tk".*?</symbol>', '', sprite, flags=re.S)
 src = src.replace('{{FAQ}}', open(os.path.join(P, 'parts', 'faq-pairs.html')).read())
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
