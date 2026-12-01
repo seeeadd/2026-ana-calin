@@ -204,6 +204,14 @@
     });
   })();
 
+  /* ---- word for word: tap a screenshot to read it big */
+  d.querySelectorAll('.pf').forEach(function (b) { b.addEventListener('click', function () {
+    var z = d.createElement('div'); z.className = 'pf-zoom'; z.setAttribute('role', 'dialog'); z.innerHTML = '<img alt="">';
+    z.firstChild.src = b.querySelector('img').src; z.firstChild.alt = b.querySelector('img').alt;
+    z.addEventListener('click', function () { z.remove() }); d.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { z.remove(); d.removeEventListener('keydown', k) } });
+    d.body.appendChild(z);
+  }) });
+
   /* ---- the math: the sales it takes, as SOLD tags you can count */
   (function () {
     var out = d.querySelector('.x-math [data-out]'), tags = d.querySelector('[data-tags]'); if (!out || !tags) return;

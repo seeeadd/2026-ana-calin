@@ -132,6 +132,12 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
     f = next((x for x in ('webp', 'png') if os.path.exists(os.path.join(R, 'img/lab/fit-' + side + '.' + x))), None)
     if f:
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
+PROOF = [('lab-jessy', 'Jessy'), ('lab-marni', 'Marni Battista'), ('lab-juliana', 'Juliana S.'), ('highticket', 'The High-Ticket Closer'), ('suzanne', 'Suzanne Harrison'), ('kwame', 'Kwame Twumasi-Ankrah')]
+src = src.replace('{{PROOFGRID}}', ''.join(f'<button type="button" class="pf"><img src="../img/wins/{n}.webp" alt="A message from {w}" loading="lazy"><span>{w}</span></button>' for n, w in PROOF))
+CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
+for when, n in CHIPS.items():
+    src = re.sub(r'(<b>' + when + r'</b>[^<]*</span><h3>.*?</h3>)', lambda m: m.group(1) + '<p class="fr-chips"><span>' + n + '</span><span>1 live review</span><span>a worksheet each</span></p>', src, count=1, flags=re.S)
+src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone.</span>', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
