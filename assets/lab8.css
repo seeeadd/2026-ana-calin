@@ -800,3 +800,17 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .v6 .cross .t3-lane:nth-child(3){background:none!important;box-shadow:none!important}
 .v6 .cross .t3-lane:nth-child(4) .t3-end:after{background-image:url(../img/vip/paint/dk-soldtag.webp);width:92px;height:92px;margin-top:-46px;transform:rotate(-10deg)}
 .v6 .cross .t3-lane:nth-child(4){background:linear-gradient(90deg,#FFF8E1,#FFFDF5)!important;box-shadow:0 0 0 2px var(--ink),0 30px 50px -36px rgba(60,40,20,.55);border-radius:16px}
+
+/* Winnow's bugs (cycle 4 ideas pass) */
+/* phones: no empty band above the hero (its old top padding made room for a bar this page doesn't show there) */
+@media (max-width:767px){.v6 .hero{padding-top:14px!important}}
+/* the flip only turns the digits; they never fade, so no tile ever reads dim */
+@keyframes lcdFlip{0%{transform:perspective(200px) rotateX(-75deg)}60%{transform:perspective(200px) rotateX(8deg)}100%{transform:none}}
+.lcd-u b{opacity:1!important}
+/* the coach phones (Everything inside, January week 0) keep their bubbles inside the screen */
+.v6 .u-ph .u-thread{padding-left:.7em!important;padding-right:.7em!important;overflow:hidden}
+.v6 .u-ph .u-b{max-width:84%!important;word-break:break-word}
+.v6 .u-ph .u-b.me{margin-right:0!important}
+.v6 .u-ph .u-b.ai{margin-left:0!important}
+.v6 .u-ph .u-stat{padding-left:1.5em!important;padding-right:1.3em!important}
+.v6 .u-ph .u-b{padding-left:.8em!important;padding-right:.8em!important;box-sizing:border-box}
