@@ -435,3 +435,10 @@ body[data-page=program] .v6 .btn.join span:last-child{color:#FFE27A}
 .wl-set{align-items:flex-start}
 .wc.ws img{max-height:430px;width:auto;max-width:100%;margin:0 auto;display:block}
 .wc.wn,.wc.wr{min-height:0}
+
+/* the $0 post, now inside the method as step 3 in practice (Sean, Dec 2: the reorder) */
+.rd-ex{margin:34px 0 0;padding:26px 0 0;border-top:1px dashed var(--line);text-align:left}
+.rd-exk{display:block;text-align:center;color:var(--pink-ink);margin-bottom:6px}
+.rd-ex .v6 .hook{padding:20px 0 6px!important;background:none!important}
+.rd-ex .v6 .hook .wrap{padding-left:0!important;padding-right:0!important}
+.rd-ex .v6 .hook h2{font-size:clamp(40px,4.2vw,62px)!important}
