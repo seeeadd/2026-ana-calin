@@ -995,3 +995,71 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .or-card .cta2{display:flex;flex-direction:column;align-items:stretch;gap:8px;text-align:center}
 .or-card .cta2 small{font-size:12.5px;color:var(--ink3)}
 @media (max-width:1060px){.or-g{grid-template-columns:1fr;gap:28px}.or-card{max-width:520px}}
+
+/* =====================================================================================================================
+   The live event layer (Sean, Dec 2: "an event sales page, not just a website ... tiny details that, together, say:
+   this is live, this is not an offer you get every day"). Everything follows the real schedule (assets/lab8.js).
+   ===================================================================================================================== */
+/* ON AIR, while she's live */
+.ev-air{pointer-events:auto;display:flex;align-items:center;justify-content:center;gap:12px;width:min(1240px,100%);margin:0 auto 6px;padding:6px 14px;border-radius:8px;background:#1C1513;color:#FFF8EE;font-size:13px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.ev-air[hidden]{display:none}
+.ev-sign{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:4px;background:#E3242B;color:#fff;font-weight:800;font-size:11px;letter-spacing:.16em;box-shadow:0 0 0 2px rgba(227,36,43,.35),0 0 16px rgba(227,36,43,.65)}
+.ev-sign i{width:7px;height:7px;border-radius:50%;background:#fff;animation:evBlink 1.2s steps(1) infinite}
+@keyframes evBlink{50%{opacity:.15}}
+.ev-air b{font-weight:800}.ev-airnote{color:rgba(255,248,238,.6)}
+/* the event timeline, under the header (full header only) */
+.ev-tl{pointer-events:auto;position:relative;display:flex;justify-content:space-between;width:min(1000px,calc(100% - 32px));margin:8px auto 0;padding:7px 18px 6px;list-style:none;border-radius:8px;background:rgba(255,253,249,.92);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line);transition:opacity .35s,transform .35s}
+.ev-tl:before{content:"";position:absolute;left:30px;right:30px;top:50%;height:2px;background:repeating-linear-gradient(90deg,#CFC6BA 0 6px,transparent 6px 11px)}
+.ev-tl li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 8px;background:rgba(255,253,249,.96);font-size:10.5px;line-height:1.2;color:var(--ink3)}
+.ev-tl li b{font-weight:800;font-size:11px;color:var(--ink2)}
+.ev-tl li.past b,.ev-tl li.past span{text-decoration:line-through;text-decoration-color:rgba(223,9,138,.6);color:var(--ink3)}
+.ev-tl li.now b{color:#C8102E}.ev-tl li.now b:after{content:" · Today";font-weight:800}
+.ev-tl li:nth-child(2) b{color:var(--ink)}
+.ev-you{position:absolute;top:-9px;z-index:2;transform:translateX(-50%);padding:1px 7px;border-radius:999px;background:var(--sun);font-style:normal;font-weight:800;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .6s var(--ease)}
+.fb.min .ev-tl{opacity:0;transform:translateY(-6px);pointer-events:none;height:0;padding:0;margin:0;overflow:hidden}
+@media (max-width:900px){.ev-tl{display:none}}
+/* the hero: a kicker that follows the day, a broadcast chyron and REC on the video, a faint scanline */
+.v6 .ev-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:5px 12px 5px 10px;border-radius:999px;background:#1C1513;color:#FFF8EE;font-weight:800;font-size:13px;letter-spacing:.01em}
+.v6 .ev-kick:before{content:"";width:8px;height:8px;border-radius:50%;background:#E3242B;box-shadow:0 0 0 3px rgba(227,36,43,.25)}
+html.ev-live .v6 .ev-kick:before{animation:evBlink 1.2s steps(1) infinite}
+html[data-ev=last] .v6 .ev-kick{background:#B3121D}
+html[data-ev=closed] .v6 .ev-kick{background:var(--ink3)}
+.v6 .ed-video .scr{position:relative}
+.v6 .ed-video .scr:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.ev-rec{position:absolute;right:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,.55);color:#fff;font:800 10.5px/1 var(--sans);letter-spacing:.12em}
+.ev-rec i{width:7px;height:7px;border-radius:50%;background:#E3242B;animation:evBlink 1.2s steps(1) infinite}
+.ev-chy{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:stretch;overflow:hidden;border-radius:4px;box-shadow:0 6px 16px -6px rgba(0,0,0,.6);font-family:var(--sans);text-align:left}
+.ev-chy-l{display:flex;align-items:center;padding:6px 10px;background:#E3242B;color:#fff;font-weight:800;font-size:11px;letter-spacing:.16em}
+html:not(.ev-live) .ev-chy-l{background:#1C1513}
+html[data-ev=last] .ev-chy-l{background:#B3121D}
+.ev-chy span{flex:1;display:flex;align-items:center;padding:6px 10px;background:rgba(255,253,247,.95);color:var(--ink);font-weight:800;font-size:12px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-chy em{display:flex;align-items:center;padding:6px 10px;background:#1C1513;color:var(--sun);font-style:normal;font-weight:800;font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:640px){.ev-chy span{font-size:10.5px}.ev-chy em{display:none}}
+/* the facts ticker: a news crawl of real lines */
+.ev-tick{display:flex;align-items:stretch;height:38px;margin:22px 0 0;background:#1C1513;color:#FFF8EE;overflow:hidden}
+.ev-tk-k{flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;background:#E3242B;font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#fff;z-index:1}
+html:not(.ev-live) .ev-tk-k{background:var(--sun);color:var(--ink)}
+html[data-ev=last] .ev-tk-k{background:#B3121D;color:#fff}
+.ev-tk-k i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:evBlink 1.2s steps(1) infinite}
+.ev-tk-v{flex:1;overflow:hidden;display:flex;align-items:center}
+.ev-tk-t{display:flex;width:max-content;animation:evTick 60s linear infinite}
+.ev-tk-t span{padding:0 22px;font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;position:relative}
+.ev-tk-t span:after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:var(--sun)}
+.ev-tk-t .ev-hot{color:var(--sun)}
+.ev-tick:hover .ev-tk-t{animation-play-state:paused}
+@keyframes evTick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ev-tk-t{animation:none}.ev-sign i,.ev-rec i,.ev-tk-k i{animation:none}}
+/* stamps: the order card's time stamp, the guarantee's postmark, the steps' day chips */
+.ev-stamp{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:4px 10px;border:1.5px dashed rgba(200,16,46,.55);border-radius:6px;color:#B3121D;font-weight:800;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;transform:rotate(-1.2deg)}
+.ev-stamp:before{content:"";width:7px;height:7px;border-radius:50%;background:#E3242B}
+.ev-pm{position:absolute;left:46px;top:-34px;width:120px;height:120px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2.5px solid rgba(27,99,169,.55);color:rgba(27,99,169,.8);transform:rotate(-14deg);font-family:var(--sans);text-align:center;background:radial-gradient(circle,transparent 58%,rgba(27,99,169,.06) 59%)}
+.ev-pm b{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ev-pm i{font-style:normal;font-weight:700;font-size:10px;letter-spacing:.06em}
+@media (max-width:760px){.ev-pm{left:14px;top:-40px;width:96px;height:96px}}
+.ev-day{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;background:#1C1513;color:var(--sun);font-weight:800;font-size:10px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+/* the ticket stubs, printed with the event */
+body[data-page=program] .btn .sf-b:after{content:"THE EXIT PLAN · DEC 8 TO 10";display:block!important;position:absolute;left:50%;bottom:3px;transform:translateX(-50%);width:max-content;font:800 5.5px/1 var(--sans);letter-spacing:.12em;color:rgba(26,20,18,.55);border:0!important;animation:none!important;background:none!important;width:auto;height:auto;inset:auto auto 3px 50%}
+body[data-page=program] .btn.sm .sf-b:after{display:none!important}
+/* the last day: the page's accents turn urgent red */
+html[data-ev=last] .lcd{background:#7A0E14}
+.lab-pbar .pb-t small.ev-pblive{color:#C8102E!important;font-weight:800}

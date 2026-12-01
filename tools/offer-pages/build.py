@@ -140,6 +140,8 @@ for when, n in CHIPS.items():
 src = src.replace('<div class="in-h">', '<div class="in-h"><span class="in-kick">Not another course to watch alone.</span>', 1)
 for price, art in (('$67', 'vip/paint/mini-wa'), ('$197', 'vip/paint/mini-spr'), ('$1,000', 'lab/lab-cups')):   # the price ruler, more visual (cycle 5)
     src = src.replace('<i></i><b>' + price + '</b>', '<img class="rl-art" src="../img/' + art + '.webp" alt="" loading="lazy"><i></i><b>' + price + '</b>', 1)
+src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-kick" data-ev-kick></p>\n', 1) if '<div class="ed-doc">\n' in src else src.replace('<div class="ed-doc">', '<div class="ed-doc"><p class="ev-kick" data-ev-kick></p>', 1)
+src = src.replace('<span class="ev-bg" aria-hidden="true"></span>', '<span class="ev-bg" aria-hidden="true"></span><span class="ev-rec" aria-hidden="true"><i></i>REC</span><span class="ev-chy" data-ev-chy><b class="ev-chy-l">LIVE</b><span data-ev-chytxt>The Exit Plan · Day 2</span><em data-ev-nyclock></em></span>', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left

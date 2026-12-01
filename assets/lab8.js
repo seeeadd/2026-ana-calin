@@ -238,4 +238,75 @@
       if (e < end) requestAnimationFrame(frame(t0)); else { if (nib) nib.setAttribute('opacity', '0'); setTimeout(function () { svg.classList.remove('wet') }, 150) } } }
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { requestAnimationFrame(function (n) { frame(n)(n) }) }, 250) } }, { threshold: .6 }); io.observe(svg);
   })();
+
+  /* ---- the event clock (Sean, Dec 2: "this is an event sales page, rooted in the live event"): one state per moment
+     of The Exit Plan's real schedule (Dec 8 to 10, 12:00 pm New York, about 90 minutes; doors open live on Day 2 at
+     about 12:55 pm; close Thu Dec 24, 11:59 pm New York). Every word and stamp below follows the real time. */
+  (function () {
+    var U = function (m, dd, h, mi) { return Date.UTC(2026, m, dd, h, mi || 0) };
+    var D1 = U(11, 8, 17), D2 = U(11, 9, 17), D3 = U(11, 10, 17), LEN = 90 * 6e4, OPEN = L.OPENS || U(11, 9, 17, 55), LAST = U(11, 24, 5), CLOSE = L.CLOSES || U(11, 25, 4, 59);
+    var t = now(), ph, k;
+    if (t < D1) { ph = 'pre'; k = 0 }
+    else if (t < D1 + LEN) { ph = 'live1'; k = 1 }
+    else if (t < D2) { ph = 'd1'; k = 1.5 }
+    else if (t < OPEN) { ph = 'live2pre'; k = 2 }
+    else if (t < D2 + LEN) { ph = 'live2'; k = 2 }
+    else if (t < D3) { ph = 'd2'; k = 2.5 }
+    else if (t < D3 + LEN) { ph = 'live3'; k = 3 }
+    else if (t < LAST) { ph = 'post'; k = 3.5 }
+    else if (t < CLOSE) { ph = 'last'; k = 4 }
+    else { ph = 'closed'; k = 4.6 }
+    var live = /^live/.test(ph), day = ph.charAt(4) || (ph.charAt(1) === '1' ? '1' : '');
+    d.documentElement.dataset.ev = ph; if (live) d.documentElement.classList.add('ev-live');
+    var T = {
+      pre:      ['Doors open live on Day 2 of The Exit Plan, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
+      live1:    ['Live right now: Day 1. Doors open live on Day 2.', 'Live · Day 1 · Your people', 'Live now · Day 1'],
+      d1:       ['Day 1 is done. Doors open live tomorrow, on Day 2.', 'Tomorrow · Day 2 · 12:00 pm New York · doors open live', 'Day 2 tomorrow'],
+      live2pre: ['Live right now: Day 2. Doors open in a few minutes.', 'Live · Day 2 · What to sell', 'Live now · Day 2'],
+      live2:    ['Doors just opened, live on Day 2.', 'Live · Day 2 · Doors are open', 'Live now · Doors open'],
+      d2:       ['You heard me make this offer live, on Day 2.', 'As offered live on Day 2 · Day 3 tomorrow, 12:00 pm New York', 'Day 3 tomorrow'],
+      live3:    ['Live right now: Day 3. Bring your questions.', 'Live · Day 3 · From first sale to steady income', 'Live now · Day 3'],
+      post:     ['The workshop is over. The Lab isn’t.', 'As offered live on Day 2 · Doors close Thu Dec 24', 'Doors open'],
+      last:     ['Last day. Doors close tonight, 11:59 pm New York.', 'Last day · Doors close tonight · 11:59 pm New York', 'Last day'],
+      closed:   ['Doors are closed. Thank you for being there.', 'The Exit Plan · Dec 8 to 10, 2026', 'Closed']
+    }[ph];
+    d.querySelectorAll('[data-ev-kick]').forEach(function (e) { e.textContent = T[0] });
+    d.querySelectorAll('[data-ev-chytxt]').forEach(function (e) { e.textContent = T[1] });
+    d.querySelectorAll('[data-ev-tkk]').forEach(function (e) { e.textContent = T[2] });
+    d.querySelectorAll('[data-ev-tkline]').forEach(function (e) { e.textContent = T[1] });
+    d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : 'REPLAY' });
+    var air = d.querySelector('[data-ev-air]');
+    if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' of The Exit Plan' + (ph === 'live2' ? ' · doors just opened' : '') }
+    if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' of The Exit Plan'; e.classList.add('ev-pblive') });
+    if (ph === 'last') d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = 'Last day · doors close tonight'; e.classList.add('ev-pblive') });
+    if (OPEN > t) d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = 'Doors open live · Wed Dec 9, about 12:55 pm New York' });
+    /* the timeline: days gone crossed off, today marked, a marker where we are */
+    var tl = d.querySelector('[data-ev-tl]');
+    if (tl) {
+      var lis = tl.querySelectorAll('li');
+      lis.forEach(function (li) { var n = +li.dataset.k; li.classList.toggle('past', n < k); li.classList.toggle('now', Math.abs(n - k) < .01) });
+      var you = tl.querySelector('.ev-you'), place = function () {
+        var a = lis[Math.max(0, Math.min(lis.length - 1, Math.floor(k) - 1))], bb = lis[Math.max(0, Math.min(lis.length - 1, Math.ceil(k) - 1))];
+        var ra = a.getBoundingClientRect(), rb = bb.getBoundingClientRect(), rt = tl.getBoundingClientRect(), f = k - Math.floor(k);
+        var x = k < 1 ? ra.left - rt.left - 8 : (ra.left + ra.width / 2) + ((rb.left + rb.width / 2) - (ra.left + ra.width / 2)) * f - rt.left;
+        you.style.left = x + 'px';
+      };
+      place(); addEventListener('resize', place); if (d.fonts) d.fonts.ready.then(place);
+    }
+    /* New York's clock, ticking in the hero's caption */
+    var ny = d.querySelectorAll('[data-ev-nyclock]');
+    function clock() { var s = new Date(now()).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).replace(' AM', ' am').replace(' PM', ' pm'); ny.forEach(function (e) { e.textContent = s + ' New York' }) }
+    if (ny.length) { clock(); setInterval(clock, 15000) }
+    /* the tab: a red dot while live, the time left on the doors */
+    var base = d.title;
+    function tab() { if (ph === 'closed') { d.title = base; return } var ms = CLOSE - now(), dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24;
+      d.title = (live ? '● LIVE · ' : '') + (ph === 'last' ? 'Last day · ' : dd > 0 ? 'Doors close in ' + dd + 'd · ' : 'Doors close in ' + hh + 'h · ') + base }
+    tab(); setInterval(tab, 60000);
+    if (live) {   /* the favicon gets a small red dot while she's live */
+      try { var c = d.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), im = new Image();
+        im.onload = function () { x.drawImage(im, 0, 0, 64, 64); x.fillStyle = '#E3242B'; x.beginPath(); x.arc(50, 14, 12, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke();
+          d.querySelectorAll('link[rel~=icon]').forEach(function (l) { l.href = c.toDataURL() }) };
+        im.src = '../img/fav/favicon-192.png' } catch (e) {}
+    }
+  })();
 })();
