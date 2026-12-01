@@ -26,3 +26,10 @@
 - Done 3: Is this for you: a painted picture beside every line, a blue tick or a grey cross on its corner.
 - Next: 4 method landscape + motion, 5 practical details, 6 That's the month background, 7 hours blocks with painted
   backgrounds + the note, 8 three ways, 10 the price more visual, 11 Jeremy's structure (helper teardown), 12 Winnow.
+- Done 4: the method's caique sails the route with the scroll; glints; ends inside the shutters.
+- Done 5: practical details as eight tickets. Done 6: That's the month calmer, her view faint behind.
+- Done 7: calendar blocks with painted backgrounds; the note pinned. Done 8: three ways numbered, own grounds.
+- Done 10: price ruler with painted objects. Done 11: Jeremy's pieces (promise note, numbered parts + kicker, week
+  chips, price objection headline, two FAQ answers, word-for-word proof wall). Gemini prompts for the fit images:
+  assets/offer/GEMINI-fit-prompts.md (img/lab/fit-yes|fit-no slot in when they exist).
+- Running 12: Winnow judges the whole page (winnow3/).
