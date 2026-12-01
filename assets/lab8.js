@@ -72,21 +72,28 @@
       ['Good. You don’t need to be.', 'I’ve made $1.4M without a single sales call. You sell in writing, to people who already trust you. If you can write a good email to a friend, you can do this. Week 3, Sell It in Writing: your sales email, subject lines, objections and launch emails, reviewed live by me.', 'Fixed in Week 3: you sell by email. No calls.'],
       ['Most courses hand you videos and leave you alone.', 'This one has a date, a task every day, four live review calls, feedback every day, and real people seeing your offer in January. And it comes with the First Sale Guarantee, so you’re not the only one taking the risk.', 'A date, a daily task, live reviews and a guarantee.']
     ];
-    var bs = box.querySelectorAll('[data-q]'), th = box.querySelector('.dm-th'), me = box.querySelector('[data-me]'), h = box.querySelector('[data-h]'), p = box.querySelector('[data-p]'), fx = box.querySelector('[data-fix]'), timer = 0;
+    var bs = box.querySelectorAll('[data-q]'), th = box.querySelector('.dm-th'), me = box.querySelector('[data-me]'), h = box.querySelector('[data-h]'), p = box.querySelector('[data-p]'), fx = box.querySelector('[data-fix]'), ty = box.querySelector('[data-typing]'), bar = box.querySelector('.im-bar'), timer = 0, tt = 0;
     function show(i, quick) {
       bs.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i) });
-      me.textContent = bs[i].textContent; h.textContent = A[i][0]; p.textContent = ' ' + A[i][1]; fx.textContent = A[i][2];
-      clearTimeout(timer);
-      if (quick || reduce) { th.className = 'dm-th s3'; return }
-      th.className = 'dm-th s0'; void th.offsetWidth;
-      th.className = 'dm-th s1';                                   /* their message goes out */
-      timer = setTimeout(function () { th.className = 'dm-th s2';  /* Ana is typing */
-        timer = setTimeout(function () { th.className = 'dm-th s3' }, 1100) }, 650);
+      var row = bs[i].parentNode; row.scrollTo({ left: bs[i].offsetLeft - 10, behavior: reduce ? 'auto' : 'smooth' });
+      var msg = bs[i].textContent;
+      h.textContent = A[i][0]; p.textContent = ' ' + A[i][1]; fx.textContent = A[i][2];
+      clearTimeout(timer); clearInterval(tt);
+      if (quick || reduce) { me.textContent = msg; ty.textContent = ''; bar.classList.remove('on'); th.className = 'dm-th im-th s3'; return }
+      th.className = 'dm-th im-th s0'; bar.classList.add('on'); ty.textContent = '';
+      var n = 0; tt = setInterval(function () {               /* the suggestion types itself into the field */
+        n += 3; ty.textContent = msg.slice(0, n);
+        if (n >= msg.length) { clearInterval(tt);
+          timer = setTimeout(function () {                        /* sent */
+            me.textContent = msg; ty.textContent = ''; bar.classList.remove('on'); th.className = 'dm-th im-th s1';
+            timer = setTimeout(function () { th.className = 'dm-th im-th s2';   /* Ana is typing */
+              timer = setTimeout(function () { th.className = 'dm-th im-th s3'; th.scrollTop = th.scrollHeight }, 1200); th.scrollTop = th.scrollHeight }, 600); th.scrollTop = th.scrollHeight }, 350) }
+      }, 28);
     }
     bs.forEach(function (b, i) { b.addEventListener('click', function () { show(i) }) });
     show(0, true);
     if ('IntersectionObserver' in window && !reduce) {
-      th.className = 'dm-th s0';
+      th.className = 'dm-th im-th s0';
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); show(0) } }, { threshold: .5 }); io.observe(th);
     }
   })();

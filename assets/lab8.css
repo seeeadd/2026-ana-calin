@@ -548,3 +548,83 @@ html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
 .lab-fb .fb-id{flex:0 0 auto}
 .lab-fb .lt{flex:1 1 auto;justify-content:center;min-width:0}
 .lab-fb .lt li span{display:none}.lab-fb .lt li.now span{display:inline}
+
+/* ---------- cycle 4 · "Before you decide": an iPhone with Messages (a little branded to Ana) and a real iOS keyboard,
+   the six worries as the keyboard's suggestions ---------- */
+.dm-g{grid-template-columns:1fr 420px;gap:72px}
+.dm-why{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0}
+.dm-why li{padding:8px 14px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:14px;color:var(--ink2)}
+.dm-why b{font-weight:800;color:var(--blue);margin-right:4px}
+.ip{position:relative;width:390px;max-width:100%;margin:0 auto;padding:11px;border-radius:62px;background:#0E0D0C;
+  box-shadow:0 0 0 2px #CFCAC2,0 0 0 4px #9C978F,0 0 0 5px #6E6A64,0 50px 90px -40px rgba(30,20,10,.55),0 18px 30px -18px rgba(30,20,10,.35);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Manrope,sans-serif}
+.ip-btn{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#8E8981,#CFCAC2)}
+.ip-btn.a{left:-8px;top:150px;height:34px}.ip-btn.b{left:-8px;top:200px;height:62px}.ip-btn.c{right:-8px;top:220px;height:92px}
+.ip-scr{position:relative;height:780px;border-radius:51px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.ip-st{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 30px 0 34px;font-weight:600;font-size:16px;color:#000;flex:none}
+.ip-isl{position:absolute;left:50%;top:11px;width:118px;height:34px;margin-left:-59px;border-radius:20px;background:#000}
+.ip-ic{display:flex;gap:6px;align-items:center}.ip-ic svg{height:12px;fill:#000;color:#000}
+.im-top{position:relative;display:flex;align-items:flex-start;justify-content:space-between;padding:4px 16px 10px;border-bottom:.5px solid rgba(0,0,0,.12);background:rgba(249,249,249,.94);flex:none}
+.im-back{display:flex;align-items:center;gap:2px;margin-top:10px;font-size:34px;line-height:.6;color:#1B63A9}
+.im-back i{font-style:normal;font-size:12px;font-weight:600;line-height:1;padding:3px 7px;border-radius:10px;background:#1B63A9;color:#fff}
+.im-who{display:flex;flex-direction:column;align-items:center;gap:4px}
+.im-who img{width:48px;height:48px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #FFD400}
+.im-who b{font-weight:500;font-size:12px;color:#000}.im-who small{color:#8E8E93;font-size:12px}
+.im-vid{width:24px;height:16px;margin-top:16px;border:2px solid #1B63A9;border-radius:4px;position:relative}
+.im-vid:after{content:"";position:absolute;right:-8px;top:2px;border:5px solid transparent;border-left:7px solid #1B63A9}
+.im-th{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:10px 14px 8px;background:#fff;min-height:0;overflow:hidden}
+.im-day{align-self:center;text-align:center;font-size:11px;font-weight:600;color:#8E8E93;margin-bottom:auto;line-height:1.3}
+.im-day small{font-weight:400}
+.x-dm .dm-me{max-width:78%}
+.x-dm .dm-me p{padding:9px 14px;border-radius:20px 20px 5px 20px;background:linear-gradient(180deg,#2C7BD0,#1B63A9);font-size:15.5px;line-height:1.3}
+.x-dm .dm-me small{font-size:11px;font-weight:500;color:#8E8E93}
+.x-dm .dm-typ{border-radius:20px 20px 20px 5px;background:#ECE7DE;box-shadow:none}
+.x-dm .dm-ana{max-width:86%}
+.x-dm .dm-ana p{padding:10px 14px;border-radius:20px 20px 20px 5px;background:#F2EDE4;box-shadow:none;font-size:15px;line-height:1.35;color:#1A1412}
+.x-dm .dm-ana p b{font-size:20px;margin-bottom:4px}
+.x-dm .dm-fix{margin-top:6px;font-size:12px;padding:6px 11px}
+.im-bar{display:flex;align-items:center;gap:8px;padding:6px 12px 8px;background:#fff;flex:none}
+.im-plus{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#E9E9EB;color:#7C7C80;font-size:24px;font-weight:300;flex:none}
+.im-in{position:relative;flex:1;min-height:36px;display:flex;align-items:center;padding:6px 40px 6px 14px;border-radius:18px;box-shadow:inset 0 0 0 1px #C7C7CC;font-size:15px;line-height:1.3;color:#000;overflow:hidden}
+.im-in em{font-style:normal;color:#B5B5BA}
+.im-bar.on .im-in em{display:none}
+.im-car{display:none;width:2px;height:20px;background:#1B63A9;margin-left:1px;animation:imCar 1s steps(1) infinite}
+.im-bar.on .im-car{display:inline-block}
+@keyframes imCar{50%{opacity:0}}
+.im-send{position:absolute;right:18px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1B63A9;color:#fff;font-weight:800;font-size:16px;opacity:0;transform:scale(.6);transition:all .2s}
+.im-bar{position:relative}.im-bar.on .im-send{opacity:1;transform:none}
+.im-kb{background:#D2D5DB;padding:0 0 6px;flex:none}
+.im-sgs{display:flex;gap:8px;overflow-x:auto;padding:9px 10px 9px;scrollbar-width:none;background:#D2D5DB;border-bottom:.5px solid rgba(0,0,0,.08)}
+.im-sgs::-webkit-scrollbar{display:none}
+.im-sg{flex:none;max-width:220px;padding:9px 13px;border:0;border-radius:16px;background:#fff;color:#000;font:500 13.5px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Text",Manrope,sans-serif;text-align:left;cursor:pointer;box-shadow:0 1px 0 rgba(0,0,0,.25);transition:transform .2s,background .2s}
+.im-sg:hover{transform:translateY(-2px)}
+.im-sg[aria-pressed=true]{background:#1B63A9;color:#fff}
+.im-keys{padding:8px 3px 0}
+.im-kr{display:flex;justify-content:center;gap:5px;margin-bottom:10px}
+.im-k{flex:0 0 31px;height:40px;display:grid;place-items:center;border-radius:5px;background:#fff;box-shadow:0 1px 0 #898A8D;font-size:20px;color:#000}
+.im-k.w{flex-basis:42px;background:#ABB0BA;font-size:16px}
+.im-k.w2{flex-basis:44px;background:#ABB0BA;font-size:14px}
+.im-k.sp{flex:1 1 auto;max-width:170px;font-size:14px}
+.im-k.w3{flex-basis:84px;background:#ABB0BA;font-size:14px}
+.im-home{display:block;width:134px;height:5px;margin:8px auto 2px;border-radius:3px;background:#000}
+@media (max-width:1060px){.dm-g{grid-template-columns:1fr;gap:34px}.dm-t{text-align:left}}
+@media (max-width:760px){.ip{width:350px;padding:9px;border-radius:54px}.ip-scr{height:720px;border-radius:45px}.im-k{flex-basis:27px;height:38px;font-size:18px}.im-k.sp{max-width:140px}}
+@media (max-width:380px){.ip{width:100%}.im-k{flex-basis:24px}}
+/* both bubbles stay on screen: a taller phone, a compact keyboard, Ana's reply a size smaller */
+.ip-scr{height:820px}
+.im-k{height:36px;font-size:18px}.im-kr{margin-bottom:8px}
+.x-dm .dm-ana p{font-size:13.5px;line-height:1.32}
+.x-dm .dm-ana p b{font-size:18px}
+.x-dm .dm-me p{font-size:14.5px}
+.im-th{gap:5px}
+@media (max-width:760px){.ip-scr{height:740px}}
+/* the slim header: the steps as numbers only, the timer without its label, nothing overlapping */
+.lab-fb.min .fb-bar{width:min(1060px,100%)}
+.lab-fb.min .lt li span{display:none!important}
+.lab-fb.min .lcd-k span{display:none}
+/* the thread scrolls like the real app (the newest message at the bottom, older ones a swipe up) */
+.im-th{justify-content:flex-start;overflow-y:auto;scrollbar-width:none;padding-top:8px}
+.im-th::-webkit-scrollbar{display:none}
+.im-th>.dm-me{margin-top:auto}
+.im-day{margin-bottom:6px}
+.x-dm .dm-fix{display:inline-flex}
+@media (max-width:760px){.x-dm .dm-ana p{font-size:13px}}
