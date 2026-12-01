@@ -45,4 +45,10 @@ or slides beyond the header's live dot.
   part): the terrace parapet and bougainvillea in the foreground (start: "You, now"), the sea, three islands as the
   three stops, each with its own specific painted object (Your People: ten invitation letters tied with string; What
   to Sell: one wrapped product with its price tag; Sell It in Writing: a sealed letter going into the blue mailbox), a
-  harbour flag "First sale" at the end; the dotted route draws itself. Then 7 to 13.
+  harbour flag "First sale" at the end; the dotted route draws itself.
+- Done 6: the method is the view from an Airbnb window (`img/lab/lab-view.webp`, painted; her blue shutters and a
+  bougainvillea vine over it), the route hopping three islands with new objects (`lab-invites`, `lab-offer`, `wk5`).
+- Done 7: Step 3 in practice is its own folder with a tab (`.rd-ex`), smaller type.
+- Done 8, 9: the usual way vs The Exit Lab as two big cards; the practical details as a dark boarding pass.
+- Next: 10 January (the horizontal scroll), 11 That's the month, 12 the hours calendar (an icon on every event),
+  13 Three ways January can go. Winnow's ideas (a background agent) feed these.

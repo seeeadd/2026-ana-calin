@@ -676,3 +676,71 @@ html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
 .lab-fb .fb-ic,.lab-fb.min .fb-ic{border-radius:8px!important}
 body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 .lab-pbar{border-radius:0 0 10px 10px}
+
+/* ---------- cycle 4 · the method: the view from an Airbnb window in Greece, the route hopping across three islands ---------- */
+.rd-sub{margin:-14px auto 22px;font-size:16px;color:var(--ink3)}
+.rd2-band.view{height:auto;aspect-ratio:1600/520;background:#E3EEF6;border-radius:18px;overflow:hidden}
+.rd2-band.view:before,.rd2-band.view:after{display:none}
+.rd2-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rd2-sh{position:absolute;top:-6%;height:112%;width:auto;z-index:4;filter:drop-shadow(0 10px 14px rgba(30,20,10,.25))}
+.rd2-sh.l{left:-5.5%}.rd2-sh.r{right:-5.5%}
+.rd2-bou{position:absolute;top:-6%;left:10%;width:24%;z-index:5;transform:rotate(-4deg)}
+.rd2-svg.route{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.rd2-svg.route .rd-bed{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;opacity:.85;vector-effect:non-scaling-stroke}
+.rd2-svg.route .rd-ink{fill:none;stroke:var(--sun);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3));vector-effect:non-scaling-stroke}
+.rd2-band.view .rd2-pt{position:absolute;left:var(--x);top:var(--y);bottom:auto;transform:translate(-50%,-100%);z-index:3}
+.rd2-band.view .rd2-pt img{filter:saturate(.7);opacity:.85}
+.rd2-band.view .rd2-pt.lit img,.rd2-band.view .rd2-pt.p0 img{filter:none;opacity:1}
+.rd2-band.view .p0 img{width:9.5vw;max-width:120px}
+.rd2-band.view .p1 img{width:9vw;max-width:116px}
+.rd2-band.view .p2 img{width:8.4vw;max-width:108px}
+.rd2-band.view .p3 img{width:8.6vw;max-width:110px}
+.rd2-band.view .p4 img{width:7.4vw;max-width:94px}
+.rd2-band.view .rd2-pt i{margin-top:2px}
+.rd2-sh{top:-10%;height:120%}
+.rd2-sh.l{left:-15%}.rd2-sh.r{right:-15%}
+.rd2-band.view .p0{--x:17%!important}.rd2-band.view .p4{--x:84%!important}
+
+/* "Step 3, in practice": its own thing, a folder pulled from the method with a tab, smaller than a section */
+.rd-ex{position:relative;margin:56px auto 0;max-width:1040px;padding:44px 48px 30px;border:0;border-radius:6px 22px 22px 22px;background:#FFF8E1;box-shadow:0 0 0 1px rgba(150,110,0,.18),0 30px 50px -36px rgba(60,40,20,.5);text-align:left}
+.rd-exk{position:absolute;left:0;top:-30px;margin:0;padding:8px 18px 10px;border-radius:12px 12px 0 0;background:#FFF8E1;box-shadow:0 -1px 0 rgba(150,110,0,.18);color:var(--acc-t,#806000)!important;text-align:left}
+.rd-ex .v6 .hook{padding:0!important}
+.rd-ex .v6 .hook h2{font-size:clamp(34px,3.4vw,48px)!important}
+.rd-ex .v6 .hook .hk-lead,.rd-ex .v6 .hook p{font-size:16px}
+.rd-ex .v6 .hook .wrap{max-width:none!important}
+@media (max-width:760px){.rd-ex{padding:30px 18px 20px;margin-top:50px}}
+.rd-ex .v6,.rd-ex .v6 .hook,.rd-ex .v6 .hook .wrap{background:transparent!important;box-shadow:none!important}
+
+/* ---------- cycle 4 · the usual way vs The Exit Lab: big enough to notice, side by side ---------- */
+.v6 .in-board .in-why{display:block;margin-top:56px;padding-top:44px;text-align:center}
+.v6 .in-board .in-why .in-k{display:inline-block;font-size:12.5px}
+.v6 .in-board .in-why h3{font-family:var(--serif)!important;font-weight:400;font-size:clamp(36px,3.8vw,54px)!important;line-height:1;letter-spacing:-.015em;margin:10px auto 28px;max-width:16em}
+.v6 .in-board .in-why .ow{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:980px;margin:0 auto!important;text-align:left}
+.v6 .in-board .ow-c{padding:28px 28px 24px;border-radius:18px}
+.v6 .in-board .ow-c b{display:block;font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:14px}
+.v6 .in-board .ow-c ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.v6 .in-board .ow-c li{position:relative;padding-left:38px;font-size:18px;line-height:1.35}
+.v6 .in-board .ow-c li:before{content:"";position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%}
+.v6 .in-board .ow-c.old{background:#EFEAE2;color:var(--ink3)}
+.v6 .in-board .ow-c.old li{text-decoration:line-through;text-decoration-color:rgba(223,9,138,.55);text-decoration-thickness:2px}
+.v6 .in-board .ow-c.old li:before{background:#D9D2C7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A6A60' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7 7 17'/%3E%3C/svg%3E") center/14px no-repeat}
+.v6 .in-board .ow-c.new{background:#FFF8E1;box-shadow:0 0 0 2px var(--ink),0 24px 40px -30px rgba(60,40,20,.6);color:var(--ink);transform:rotate(-.6deg)}
+.v6 .in-board .ow-c.new li:before{background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A1412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.2 4.2L19 7'/%3E%3C/svg%3E") center/14px no-repeat}
+.v6 .in-board .in-why>p{max-width:62ch;margin:24px auto 0;font-size:17px;color:var(--ink2)}
+@media (max-width:760px){.v6 .in-board .in-why .ow{grid-template-columns:1fr}.v6 .in-board .ow-c li{font-size:16.5px}}
+
+/* ---------- cycle 4 · the practical details: a boarding pass, not a list ---------- */
+.v6 .inside .px{position:relative;margin:64px auto 0;max-width:1080px;padding:34px 40px 30px;border-radius:20px;background:#1C1513;color:#FFF8EE;box-shadow:0 40px 70px -40px rgba(23,17,15,.75)}
+.v6 .inside .px:before,.v6 .inside .px:after{content:"";position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:var(--cream)}
+.v6 .inside .px:before{left:-14px}.v6 .inside .px:after{right:-14px}
+.v6 .inside .px h3{font-family:var(--sans)!important;font-weight:800;font-size:12.5px!important;letter-spacing:.18em;text-transform:uppercase;color:var(--sun);margin:0 0 18px}
+.v6 .inside .px-l{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0}
+.v6 .inside .px-l>div{display:block!important;padding:16px 18px 16px 0;border-top:1px dashed rgba(255,248,238,.18)}
+.v6 .inside .px-l>div:nth-child(-n+4){border-top:0}
+.v6 .inside .px-l dt{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,238,.55);margin-bottom:6px}
+.v6 .inside .px-l dd{margin:0;font-size:16px;line-height:1.4;color:#FFF8EE}
+.v6 .inside .px-l>div:last-child{grid-column:span 1}
+.v6 .inside .px-l>div:nth-child(7) dd{font-weight:800;color:var(--sun)}
+@media (max-width:900px){.v6 .inside .px-l{grid-template-columns:1fr 1fr}.v6 .inside .px-l>div:nth-child(-n+4){border-top:1px dashed rgba(255,248,238,.18)}.v6 .inside .px-l>div:nth-child(-n+2){border-top:0}}
+@media (max-width:560px){.v6 .inside .px{padding:26px 22px}.v6 .inside .px-l{grid-template-columns:1fr}.v6 .inside .px-l>div:nth-child(2){border-top:1px dashed rgba(255,248,238,.18)}}
+.v6 .inside .px-l>div:nth-child(7){grid-column:span 2}
