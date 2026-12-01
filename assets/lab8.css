@@ -668,3 +668,11 @@ html[data-phase=open] .ev-soon,html[data-phase=closed] .ev-soon{display:none}
 @media (max-width:640px){.x-why{padding:84px 0}.why-cards{grid-template-columns:1fr;gap:18px}.ic{min-height:0}}
 @media (prefers-reduced-motion:reduce){.ic{opacity:1;transform:rotate(var(--r))}}
 .ic{background:linear-gradient(transparent 38px,rgba(223,9,138,.45) 38px,rgba(223,9,138,.45) 40px,transparent 40px),repeating-linear-gradient(transparent 0 25px,rgba(27,99,169,.16) 25px 26px) 0 40px,#FFFDF5}
+/* the header less curvy (Sean, Dec 2): squarer corners on the bar, the timer and the ticket, in both states */
+.lab-fb .fb-bar,.lab-fb.min .fb-bar{border-radius:10px!important}
+.lab-fb .fb-bar:before{border-radius:10px!important}
+.lab-fb .lcd{border-radius:8px}
+.lab-fb .lcd-u b{border-radius:4px}
+.lab-fb .fb-ic,.lab-fb.min .fb-ic{border-radius:8px!important}
+body[data-page=program] .lab-fb .btn{border-radius:7px!important}
+.lab-pbar{border-radius:0 0 10px 10px}
