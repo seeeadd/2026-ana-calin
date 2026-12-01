@@ -1526,3 +1526,34 @@ footer a{color:var(--ink)!important;text-decoration:underline;text-decoration-th
 .v6 .dec .u-inbox:after{content:"";position:absolute;right:4%;bottom:6%;width:150px;height:150px;background:url(../img/lab/lab-invites.webp) center/contain no-repeat;transform:rotate(6deg);filter:drop-shadow(0 10px 12px rgba(60,40,20,.2));pointer-events:none}
 @media (max-width:760px){.v6 .dec .u-inbox:after{width:90px;height:90px}}
 .nw{white-space:nowrap}
+/* 20.2 / 20.3 who it's for: the tick at the start of the line, then the 72px picture, then the words; both columns start level */
+.nb8 li{grid-template-columns:24px 72px 1fr!important;gap:12px!important;min-height:84px}
+.nb8 .yes li:before,.nb8 .no li:before{position:static!important;grid-column:1;width:22px!important;height:22px!important;margin:0!important;transform:none!important;box-shadow:none!important;border:0!important}
+.nb8 li .nb8-ic{grid-column:2;width:72px!important;height:64px!important}
+.nb8 li>span{grid-column:3}
+.nb8 .no li:last-child .nb8-ic{transform:none!important}
+.nb8-c>div>h3{min-height:1.2em;margin-top:0!important}
+.nb8-c{align-items:start}
+.nb8 .yes li:after,.nb8 .no li:after{position:static!important;grid-column:1;grid-row:1;align-self:center}
+.nb8 li .nb8-ic,.nb8 li>span{grid-row:1}
+/* the method, cycle 6: her new golden-hour view (lab-view-v3): the frame is taller, the shutters narrower so the harbour
+   shows, each object stands on its island's crest (its solid base, --b of its height, on the line), the numbers ride
+   on the object's corner; on phones the 4:3 painting sits above the route */
+.rd2-band.view{aspect-ratio:1600/620!important}
+.rd2-sh{width:16%!important;height:120%!important;object-fit:cover;object-position:right center;top:-10%!important}
+.rd2-sh.l{left:-3%!important}.rd2-sh.r{right:-3%!important;object-position:left center}
+.rd2-band.view .rd2-pt{transform:translate(-50%,calc(-100% + var(--b,0%)))!important}
+.rd2-band.view .rd2-pt i{position:absolute!important;left:-4px;top:-4px;margin:0!important}
+.rd2-band.view .rd2-pt.p0 i,.rd2-band.view .rd2-pt.p4 i{display:none}
+.rd2-band.view .p0 img{width:10vw!important;max-width:140px!important}
+.rd2-band.view .p1 img{width:11.2vw!important;max-width:145px!important}
+.rd2-band.view .p2 img{width:10.5vw!important;max-width:135px!important}
+.rd2-band.view .p3 img{width:10.7vw!important;max-width:138px!important}
+.rd2-band.view .p4 img{width:4.6vw!important;max-width:64px!important;transform:none!important}
+.rd2-band.view .rd2-pt img{filter:drop-shadow(0 8px 6px rgba(20,30,50,.28))!important}
+.rd2-band.view .rd2-pt:not(.lit):not(.p0):not(.p4) img{filter:saturate(.75) drop-shadow(0 8px 6px rgba(20,30,50,.2))!important;opacity:.9}
+.rd2-mview{display:none}
+@media (max-width:760px){.rd2-mview{display:block;width:100%;height:auto;border-radius:12px;margin:0 0 22px;box-shadow:0 20px 40px -26px rgba(20,40,70,.5)}}
+.rd2 .rd2-mview{display:none!important}
+@media (max-width:760px){.rd2 .rd2-mview{display:block!important}}
+.rd2-band.view .rd2-pt i{top:auto!important;bottom:18%!important;left:-16px!important;transform:none!important}

@@ -106,13 +106,13 @@
      line reaches it */
   (function () {
     var map = d.querySelector('[data-road]'); if (!map) return;
-    var ink = map.querySelector('.rd-ink'), end = map.querySelector('.rd-end'), boat = map.querySelector('.rd2-boat'), len = ink.getTotalLength(), at = { 1: .26, 2: .5, 3: .74 };
+    var ink = map.querySelector('.rd-ink'), end = map.querySelector('.rd-end'), boat = map.querySelector('.rd2-boat'), len = ink.getTotalLength(), at = { 1: .232, 2: .557, 3: .865 };
     ink.style.strokeDasharray = len + ' ' + len;
     function upd() {
       var r = map.getBoundingClientRect(), p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height * .9)));
       ink.style.strokeDashoffset = len * (1 - p);
       if (boat) { var pt = ink.getPointAtLength(len * Math.min(.985, p)), pt2 = ink.getPointAtLength(Math.min(len, len * p + 6));
-        boat.style.left = (pt.x / 16) + '%'; boat.style.top = (pt.y / 5.2) + '%'; boat.style.transform = 'translate(-50%,-78%) scaleX(' + (pt2.x >= pt.x ? 1 : -1) + ')' }
+        boat.style.left = (pt.x / 16) + '%'; boat.style.top = (pt.y / 6.2) + '%'; boat.style.transform = 'translate(-50%,-78%) scaleX(' + (pt2.x >= pt.x ? 1 : -1) + ')' }
       var last = 0;
       map.querySelectorAll('[data-stop]').forEach(function (s) { var on = p >= at[s.dataset.stop]; s.classList.toggle('lit', on); if (on) last = Math.max(last, +s.dataset.stop) });
       var rr = map.getBoundingClientRect(); if (rr.top < innerHeight * .6 && rr.bottom > innerHeight * .3) setStep(last || 1);
