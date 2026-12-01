@@ -1500,3 +1500,29 @@ footer a{color:var(--ink)!important;text-decoration:underline;text-decoration-th
 .ib-c li{padding:6px 12px;border-radius:999px;background:#FFFDF9;box-shadow:inset 0 0 0 1px rgba(43,31,18,.14);font-weight:700;font-size:14px}
 @media (max-width:900px){.ib,.ib.rev{grid-template-columns:1fr;gap:22px}.ib.rev .ib-pic{order:0}.ib-list{gap:64px;margin-top:70px}}
 .in-b{padding-top:20px!important}
+/* 9 the step 3 folder: no grey loading bars; each card's own line is its title; the two cards side by side */
+.rd-ex .pst .bars{display:none!important}
+.rd-ex .pst{display:flex!important;flex-direction:column}
+.rd-ex .pst-h{order:0}.rd-ex .pst-f{order:1;margin:10px 0 8px!important;font-family:var(--serif)!important;font-size:21px!important;line-height:1.15!important;color:var(--ink)!important;font-style:normal!important}
+.rd-ex .pst-x{order:2}.rd-ex .pst-n{order:3}
+@media (min-width:1100px){.rd-ex .hk-posts{display:grid!important;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.rd-ex .hk-posts .pst.w{margin-top:24px}.rd-ex .hk-cap{grid-column:1/-1}}
+@media (min-width:1100px){
+  .rd-ex .hk-g{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)!important;gap:48px!important}
+  .rd-ex .hk-posts .pst{width:auto!important;max-width:none!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;margin:0!important;box-sizing:border-box}
+  .rd-ex .hk-posts .pst.w{margin-top:24px!important}
+  .rd-ex .pst-n{display:flex;gap:14px;flex-wrap:wrap}.rd-ex .pst-n b{font-size:32px!important}
+}
+/* 12 January: off-palette green out; the strip reads light (past days pale yellow, the active week outlined); no "Example" tags */
+.v6 .dec .fr:nth-child(5){--wk:#134a7d!important}
+.v6 .dc-d i{font-size:13px!important}
+.v6 .dc-d i.done,.v6 .dc-d i.x.done{background:#FFF1B3!important;color:var(--ink)!important}
+.v6 .dc-d i.cur{box-shadow:inset 0 0 0 2px var(--ink)!important;background:#fff!important;color:var(--ink)!important}
+.v6 .u-ex{display:none!important}
+.v6 .l3 .t3-end b{color:var(--ink)!important}
+.v6 .dec .u-sp .u-ul li,.v6 .dec .fr-d span{font-size:max(14px,1em)}
+/* 12.1 the Week 1 inbox fits its replies; her painted invitations sit in the empty corner */
+.v6 .dec .u-inbox .u-mw{height:auto!important;max-height:30em}
+.v6 .dec .u-inbox{position:relative}
+.v6 .dec .u-inbox:after{content:"";position:absolute;right:4%;bottom:6%;width:150px;height:150px;background:url(../img/lab/lab-invites.webp) center/contain no-repeat;transform:rotate(6deg);filter:drop-shadow(0 10px 12px rgba(60,40,20,.2));pointer-events:none}
+@media (max-width:760px){.v6 .dec .u-inbox:after{width:90px;height:90px}}
+.nw{white-space:nowrap}

@@ -168,6 +168,12 @@ def ver(m):   # every asset link carries a hash of the file, so a change is neve
     f = os.path.join(R, 'assets', m.group(1))
     return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')
 src = re.sub(r'\.\./assets/([\w./-]+\.(?:css|js))(?:\?v=[\w]+)?', ver, src)
+NW = re.compile(r'February 28, 2027|Feb 28, 2027|January 25|[Ss]ave \$200|Thu Dec 24|Tue Jan 5|Mon Feb 1')   # dates and amounts never split (Winnow G9)
+def _nw(m):
+    t = m.group(1)
+    return '>' + NW.sub(lambda x: '<span class="nw">' + x.group(0) + '</span>', t) + '<'
+_parts = re.split(r'(<script.*?</script>|<style.*?</style>|<title>.*?</title>)', src, flags=re.S)
+src = ''.join(p if p.startswith(('<script', '<style', '<title')) else re.sub(r'>([^<>]+)<', _nw, p) for p in _parts)
 src = src.replace('$850 today, or $1,500 in full.', '<span data-payline>$1,500, or 2 payments of $850.</span>')   # one price phrase everywhere (Winnow G10); pay in full updates it (B8)   # pay in full updates these (Winnow B8)
 open(os.path.join(R, 'program/index.html'), 'w').write(src)
 print('built program/index.html', len(src))
