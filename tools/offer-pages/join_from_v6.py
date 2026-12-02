@@ -202,7 +202,7 @@ sub(r'<ul class="coach-q">.*?</ul>',
 rep('Then ask your list tonight.', 'Then put it in your invitation tonight.')
 sub(r'<ul class="prom"><li>(<i>.*?</i>)<b>A missed day costs nothing</b><span>.*?</span></li><li>(<i>.*?</i>)<b>A real person answers</b><span>.*?</span></li>',
     r'<ul class="prom"><li>\1<b>Your first sale, or every penny back</b><span>Do the work and make no sale by February 28, 2027, and you get every penny back. <a href="#guarantee">The three conditions</a>.</span></li>'
-    r'<li>\2<b>A real person answers</b><span>Questions before you join? Email <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a>. I\'d rather you feel sure than rushed.</span></li>')
+    r'<li>\2<b>A real person answers</b><span>Questions before you join? Email <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a>. I’d rather you feel sure than rushed.</span></li>')
 sub(r'<div class="why2"><b>Why there\'s a deadline</b><p>.*?</p></div>',
     '<div class="why2"><b>Why there\'s a deadline</b><p>Everyone starts together on Tue Jan 5, so we can review your work at the same moments and you\'re never a week behind. That\'s why the doors close on Thu Dec 24 at 11:59 pm New York.</p></div>')
 
@@ -246,12 +246,15 @@ sub(r'<div class="allm"><p>All month</p><ul>.*?</ul></div>',
 FAQ = [
     ('I have no newsletter and no readers. Is it too early?', 'No. Day 1 is your Exit Number, then one reader, one topic and your Substack setup. By day 7 you invite 10 real people.'),
     ('I have a full-time job. Can I really do this?', 'Yes. 30 to 60 minutes a day, one task at a time, with a worksheet for each and feedback from Ana AI Coach every day.'),
+    ('I’ve bought courses before and nothing changed. Why is this different?', 'It has a start date, a task every day, four live review calls, feedback every day between calls, and a guarantee that only pays out if you did the work and still didn’t sell.'),
     ('Will you look at my work personally?', 'I review 3 to 5 people\'s work on every live call, 12 to 20 across the Lab. Everyone gets daily feedback from Ana AI Coach. You can add a private 1:1 with me at checkout.'),
+    ('My topic isn’t business. Will this work for me?', 'You don’t need to teach business. Health, education, books, coaching, parenting, creative work: the lessons look at who needs your help and what they would pay for.'),
     ('Is there a payment plan?', 'Yes: 2 monthly payments of $850, or $1,500 paid in full. You choose at checkout.'),
+    ('Why $1,500?', 'Thirty days, four live reviews with me and the coach cost a little more than one private session with me. You do a task a day. Then $1,500 is six sales of a $297 offer, and if no sale comes by Feb 28 after the work, every penny comes back.'),
     ('Can I make money from this?', 'That\'s the point, and the guarantee means you\'re not the only one taking the risk. What you earn depends on what you sell, who you reach and the work you put in, so I can\'t promise you a number.'),
 ]
 FQ = ('<section class="a-sec tint" id="faq">\n  <div class="a-in">\n    <div class="a-h"><h2>Quick answers.</h2><p>The questions people asked most during the workshop week.</p></div>\n    <div class="fq">'
-      + ''.join('<details' + (' open' if k == 0 else '') + '><summary>' + q + '</summary><p>' + a + '</p></details>' for k, (q, a) in enumerate(FAQ))
+      + ''.join('<details' + (' open' if k == 0 else '') + '><summary><span>' + q + '</span></summary><p>' + a + '</p></details>' for k, (q, a) in enumerate(FAQ))
       + '</div>\n    <p class="fq-more">Something else? Email <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></p>\n  </div>\n</section>\n')
 rep('<section class="sign">', FQ + '<section class="sign">')
 
@@ -357,6 +360,106 @@ NW = re.compile(DAY + r'(?: to (?:' + DAY + r'|\d{1,2}\b(?:, \d{4})?))?'        
                 r'|\b\d{1,2} to (?:' + MON + r' )?\d{1,2}\b'                                 # 26 to Feb 1 · 5 to 11
                 r'|\b\d{1,2}(?::\d{2})? ?(?:am|pm)\b(?: New York)?'                          # 11:59 pm New York
                 r'|\$\d(?:[\d,.]*\d)?(?:[kKM]\b)?(?: (?:today|each))?')                            # $850 today · $1,500 · $1.4M
+# ---- Winnow on the offer short with its layout locked (Sean, Dec 2: "keep it as it is, especially the top part. Just
+# change some stuff, like the content and some design, but I kind of want to really keep the layout"). Same sections, grid
+# and order; directives 1 to 10 and the polish list. Styles: the end of assets/join-lab.css.
+# 1: Ana's studio photo, in the note's byline (a round crop of her face) and her numbers card
+rep('<p class="by"><img src="../img/real/ana-real-b.webp" alt="">A note from Ana, after the workshop</p>',
+    '<p class="by"><span class="by-ph"><img src="../img/real/ana-studio.webp" alt="" width="720" height="1280"></span><span data-ev-by>A note from Ana, after the workshop</span></p>')
+rep('<div class="host"><img src="../img/real/ana-real-b.webp" alt="Ana Calin">', '<div class="host"><img src="../img/real/ana-studio.webp" alt="Ana Calin" width="720" height="1280">')
+# 2: the note's picture: /program's painted still life (tools/offer-pages/parts/v6-inside.html), at the column's width,
+# every word 12 px or more, no tape; phones keep the one readable crop of Day 1 (band-01-m)
+STILL = ('<div class="value-shot"><img class="j-bm" src="../img/lab/band-01-m.webp" alt="" width="952" height="830" loading="lazy">\n'
+         '        <div class="jsl" role="img" aria-label="Inside The Exit Lab: today\'s task on the laptop, Ana AI Coach on the phone, and your reader written down">\n'
+         '          <div class="sl-lap"><img class="sl-f" src="../img/vip/paint/laptop.webp" alt="" width="1200" height="840">\n'
+         '            <div class="sl-scr"><div class="sl-bar"><img src="../img/mark.png" alt=""><b>The Exit Lab</b><em>Week 1</em></div>\n'
+         '              <small>Week 1 · Day 3</small><b class="sl-t">Choose your reader</b>\n'
+         '              <ul><li class="d">List who asks you for help</li><li class="d">Pick the one you most want to help</li><li>Write her in one line</li></ul>\n'
+         '              <span class="sl-btn">Mark as done</span></div></div>\n'
+         '          <div class="sl-ph"><img class="sl-f" src="../img/vip/paint/phone.webp" alt="" width="520" height="1000">\n'
+         '            <div class="sl-ps"><div class="sl-ph-h"><img src="../img/mark.png" alt=""><b>Ana AI Coach</b></div>\n'
+         '              <span class="me">Is my reader too broad? “Women going back to work.”</span><span class="ai">Narrow it: mothers going back after a one to five year break. They’re the ones asking you.</span><span class="me">That’s her. Writing it down.</span></div></div>\n'
+         '          <div class="sl-sheet"><img src="../img/vip/paint/sub-sheet.webp" alt="" width="600" height="700"><p><small>Day 3 · my reader</small>Mothers going back to work after a career break.</p></div>\n'
+         '          <img class="sl-pen" src="../img/vip/paint/pencil.webp" alt="" width="640" height="120">\n'
+         '        </div></div>')
+sub(r'<div class="value-shot">.*?</div></div></div>(?=\s*<div class="host">)', STILL.replace('\\', r'\\'))
+# 5: the six parts: a painted piece each (/program's), a number, a Bonus pill on the three bonuses, a bigger title
+PARTS = [('planner', ''), ('mini-rev', ''), ('mini-wa', ''), ('dk-box', 'Bonus'), ('mini-rec', 'Bonus'), ('dk-tagback', 'Bonus')]
+_k = iter(range(6))
+
+
+def _part(m):
+    k = next(_k); art, pill = PARTS[k]
+    return ('<div class="inc"><img class="inc-art" src="../img/vip/paint/' + art + '.webp" alt="" width="72" height="72" loading="lazy"><div>'
+            '<span class="inc-m"><b>' + '%02d' % (k + 1) + '</b>' + ('<i>' + pill + '</i>' if pill else '') + '</span><h3 class="inc-title">')
+
+
+s, _n = re.subn(r'<div class="inc"><img class="mk" src="\.\./img/mark\.png" alt=""><div><h3 class="inc-title">', _part, s)
+assert _n == 6, _n
+rep('including my full workshop Your First $1K After Corporate,', 'including my full workshop <b>Your First $1K After Corporate</b>,')   # polish: the workshop's title
+# 6: the guarantee: her painted wax seal, no ribbon (the paragraph and numbers in her sans, the signature in pink: CSS)
+sub(r'<div class="gq-seal">.*?</div>', '<div class="gq-seal"><img src="../img/vip/paint/seal.webp" alt="" width="260" height="260"></div>')
+# 7: the FAQ's lead (the questions themselves are in FAQ above)
+rep('<p>The questions people asked most during the workshop week.</p>', '<p>If you\'re still deciding, start here.</p>')
+# 8: her readers, as she counts them; the coach's label
+rep('<span><b>80,000</b>readers today</span>', '<span><b><i>about</i> 80,000</b>readers today</span>')
+rep('<small>Trained on how Ana built How We Grow</small>', '<small>Trained on how Ana teaches</small>')
+# 9: the coach's questions as honest text (they are things to ask it, not buttons)
+rep('<ul class="coach-q"><li>', '<ul class="coach-q" aria-label="Things to ask it"><li class="coach-ask">Ask it:</li><li>')
+# polish: the receipt's three bonuses tagged as bonuses
+for a in ('the Bonus Vault', 'The Exit Plan recordings', 'the worksheet pack'):
+    rep('<li><span>Bonus: ' + a + '</span><i></i><em>Included</em></li>', '<li class="rl-b"><span>' + a[0].upper() + a[1:] + '</span><i></i><em>Bonus</em></li>')
+# polish: the guarantee note in the order column carries the seal
+rep('<div class="co-note"><b>My First Sale Guarantee.</b>', '<div class="co-note co-g"><img class="co-seal" src="../img/vip/paint/seal.webp" alt="" width="260" height="260"><b>My First Sale Guarantee.</b>')
+# polish: the brand line follows the plan picked in the order card
+rep('<b data-ev-price>2 payments of $850, or $1,500</b>', '<b data-ev-price data-planline>2 payments of $850, or $1,500</b>')
+# polish: a painted sticker on each result (/program's wall does the same)
+for k, o in (('Podcast host', 'lab-mic'), ('Chess writer', 'lab-knight'), ('Book coach', 'lab-book'), ('Newsletter writer', 'lab-invites'),
+             ('Creator', 'lab-scale'), ('Coach', 'lab-cups'), ('Moved his list', 'lab-boat')):
+    sub(r'(<figure class="rz(?: big)?">)(<span class="rz-k">' + re.escape(k) + '</span>)',
+        r'\1<img class="rz-o" src="../img/lab/' + o + r'.webp" alt="" width="84" height="84" loading="lazy">\2')
+# polish: on phones the two card rows say they swipe
+rep('or guaranteed.</p></div>\n    <div class="own-h">', 'or guaranteed.</p></div>\n    <p class="sw-hint" aria-hidden="true">Swipe for more</p>\n    <div class="own-h">')
+rep('</figure></div>\n    <!-- the wins:', '</figure></div>\n    <p class="sw-hint nq-hint" aria-hidden="true">Swipe for more</p>\n    <!-- the wins:')
+# polish: January's milestones carry a painted piece
+for lab, o in (('Day 1', 'dk-sunflower'), ('10 people invited', 'lab-invites'), ('Something to buy', 'lab-offer'), ('Launch day', 'lab-boat'), ('Next cycle planned', 'planner')):
+    src = '../img/vip/paint/' if o in ('dk-sunflower', 'planner') else '../img/lab/'
+    sub(r'(<span class=dl>' + re.escape(lab) + '</span>)', r'<img class="dc-o" src="' + src + o + r'.webp" alt="" loading="lazy">\1')
+# polish: each week's "You keep" carries what you keep, painted
+_w = iter(['../img/lab/lab-invites.webp', '../img/lab/lab-offer.webp', '../img/vip/paint/env.webp', '../img/vip/paint/planner.webp'])
+s, _n = re.subn(r'<span class="wr-keep"><img class="mk" src="\.\./img/mark\.png" alt="">', lambda m: '<span class="wr-keep"><img class="wk-o" src="' + next(_w) + '" alt="" loading="lazy">', s)
+assert _n == 4, _n
+# polish: the promises carry painted pieces
+_p = iter(['../img/vip/paint/seal.webp', '../img/vip/paint/env.webp', '../img/lab/lab-parcel.webp'])
+_seg = s[s.find('<ul class="prom">'):]; _seg = _seg[:_seg.find('</ul>')]
+_new, _n = re.subn(r'<i><svg.*?</svg></i>', lambda m: '<i><img src="' + next(_p) + '" alt="" loading="lazy"></i>', _seg, flags=re.S)
+assert _n == 3, _n
+s = s.replace(_seg, _new, 1)
+# polish: the hero's line keeps "with me" and "in January." whole
+rep('<h1 class="value-h1">Come launch it <em>with me in January.</em></h1>', '<h1 class="value-h1">Come launch it <em><no-br>with me</no-br> <no-br>in January.</no-br></em></h1>')
+# polish: once doors close, these say so (assets/join-event.js swaps them)
+rep('<p class="sign-lede">The Exit Lab runs Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24 at 11:59 pm New York.</p>',
+    '<p class="sign-lede" data-closed="The Exit Lab runs Tue Jan 5 to Mon Feb 1, 2027. Doors closed Thu Dec 24 at 11:59 pm New York.">The Exit Lab runs Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24 at 11:59 pm New York.</p>')
+rep('<span class="ft-t"><span data-prog>The Exit Lab</span>: Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24, 11:59 pm New York.</span>',
+    '<span class="ft-t" data-closed="The Exit Lab: Tue Jan 5 to Mon Feb 1, 2027. Doors closed Thu Dec 24, 11:59 pm New York."><span data-prog>The Exit Lab</span>: Tue Jan 5 to Mon Feb 1, 2027. Doors close Thu Dec 24, 11:59 pm New York.</span>')
+rep('<li><b>Thu Dec 24</b><span>Doors close, 11:59 pm New York.</span></li>', '<li><b>Thu Dec 24</b><span data-closed="Doors closed, 11:59 pm New York.">Doors close, 11:59 pm New York.</span></li>')
+sub(r'(<div class="why2"><b>Why there\'s a deadline</b>)<p>(Everyone starts together on Tue Jan 5, so we can review your work at the same moments and you\'re never a week behind\. That\'s why the doors )close( on Thu Dec 24 at 11:59 pm New York\.)</p>',
+    r'\1<p data-closed="Everyone starts together on Tue Jan 5, so we can review your work at the same moments and you’re never a week behind. That’s why the doors closed on Thu Dec 24 at 11:59 pm New York.">\2close\3</p>')
+# polish: a line under the closing button that follows the event (assets/join-event.js writes it)
+rep('<p class="msg soon">Doors open Wed Dec 9, live on Day 2.</p>\n    <p class="sign-fine">', '<p class="msg soon">Doors open Wed Dec 9, live on Day 2.</p>\n    <p class="ev-closeline" data-ev-closeline></p>\n    <p class="sign-fine">')
+# 10: one type system: Instrument Serif and Manrope (no Newsreader)
+rep('&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400', '')
+# typography: apostrophes inside words become real ones (the page mixed ' and ’)
+_h, _b = s.split('<body>', 1)
+_parts, _skip = re.split(r'(<[^>]+>)', _b), 0
+for _i, _t in enumerate(_parts):
+    if _t.startswith('<'):
+        _m = re.match(r'<(/?)(script|style|svg|title)\b', _t)
+        if _m: _skip += -1 if _m.group(1) else (0 if _t.endswith('/>') else 1)
+    elif not _skip:
+        _parts[_i] = re.sub(r"(?<=[A-Za-z])'(?=[A-Za-z])|(?<=s)'(?= )", '’', _t)
+s = _h + '<body>' + ''.join(_parts)
+
 head, body = s.split('<body>', 1)
 parts, skip = re.split(r'(<[^>]+>)', body), 0
 for k, t in enumerate(parts):
@@ -370,9 +473,6 @@ s = head + '<body>' + ''.join(parts)
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
     assert old not in s, old
-# phones: the hero's laptop and phone become one readable crop of the Day 1 task (Winnow 5: words under 11 px on phones)
-s = s.replace('<div class="u-sc u-bundle"', '<img class="j-bm" src="../img/lab/band-01-m.webp" alt="" width="952" height="830" loading="lazy"><div class="u-sc u-bundle"', 1)
-assert 'class="j-bm"' in s
 import hashlib, os
 def _ver(m):   # every asset link carries a hash of the file, so a CDN never serves a stale copy (as on /program)
     f = os.path.join('assets', m.group(1))

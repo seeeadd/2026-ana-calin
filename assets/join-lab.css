@@ -316,3 +316,177 @@ no-br,[data-btnp],[data-total],[data-ctaline]{white-space:nowrap}
 }
 /* Winnow round 6: /join/'s January screens on phones, words 11 px and up (its weeks use .wr-s) */
 @media (max-width:760px){.wr-s .u{overflow:hidden}.wr-s .u-sc{font-size:11.5px!important}}
+
+/* =====================================================================================================================
+   Winnow on the offer short with its layout locked (Sean, Dec 2: "keep it as it is, especially the top part. Just change
+   some stuff, like the content and some design, but I kind of want to really keep the layout"). Same sections, grid and
+   order. Directives 1 to 10, then the polish list. The markup: tools/offer-pages/join_from_v6.py (the same round).
+   ===================================================================================================================== */
+/* 1 · her studio photo: a round crop of her face in the byline, the upper half of the photo in her numbers card */
+.by .by-ph{position:relative;flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 1.5px var(--esp);background:#E9DFD2}
+.by .by-ph img{display:block;width:100%;height:100%;border:0;border-radius:0;object-fit:cover;object-position:50% 40%;transform:scale(2.1);transform-origin:51% 41%}
+.host img{object-position:50% 24%}
+
+/* 2 · the note's picture: /program's painted still life (laptop, phone, the reader written down, the pencil), at the
+   column's width, every word 12 px or more; phones keep the one readable crop of Day 1 */
+.value-shot{margin:26px 0 12px}
+.jsl{position:relative;width:100%;max-width:620px;aspect-ratio:620/570;margin:0 auto;container-type:inline-size}
+.jsl>*{position:absolute}
+.jsl .sl-f{display:block;width:100%;height:auto;position:relative;z-index:1;pointer-events:none}
+.jsl .sl-lap{left:0;top:0;width:78%}
+.jsl .sl-scr{position:absolute;z-index:2;left:12%;top:7.14%;width:75.92%;height:66.07%;padding:10px 14px;box-sizing:border-box;background:#FFFDF9;font-family:var(--font-text);color:var(--ink);overflow:hidden;line-height:1.3}
+.jsl .sl-bar{display:flex;align-items:center;gap:6px;margin:-10px -14px 10px;padding:7px 12px;border-bottom:1px solid rgba(43,31,18,.1);font-size:12px;white-space:nowrap}
+.jsl .sl-bar img{width:16px;height:16px;flex:none}
+.jsl .sl-bar b{font-weight:800}
+.jsl .sl-bar em{margin-left:auto;padding:1px 8px;border-radius:999px;background:#FFF1B3;font-style:normal;font-weight:800;font-size:12px}
+.jsl .sl-scr>small{display:block;font-size:12px;font-weight:700;color:#C40F78}
+.jsl .sl-t{display:block;margin:2px 0 8px;font-family:var(--font-display);font-weight:400;font-size:clamp(19px,4.3cqi,27px);line-height:1.05}
+.jsl .sl-scr ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px}
+.jsl .sl-scr li{display:flex;align-items:center;gap:7px;font-size:13px;line-height:1.25}
+.jsl .sl-scr li:before{content:"";flex:none;width:13px;height:13px;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(43,31,18,.45)}
+.jsl .sl-scr li.d:before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E") center/10px no-repeat;box-shadow:none}
+.jsl .sl-btn{display:inline-block;padding:5px 12px;border-radius:6px;background:var(--sun);font-weight:800;font-size:12px}
+.jsl .sl-ph{right:0;top:18%;width:29%;z-index:3}
+.jsl .sl-ps{position:absolute;z-index:2;left:11.92%;top:4.2%;width:75.96%;height:91.5%;padding:36px 7px 8px;box-sizing:border-box;border-radius:14px;background:#FFFDF9;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;font-family:var(--font-text)}
+.jsl .sl-ph-h{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;gap:5px;padding:12px 8px 6px;border-bottom:1px solid rgba(43,31,18,.08);border-radius:14px 14px 0 0;background:#FFFDF9;font-size:12px;white-space:nowrap}
+.jsl .sl-ph-h img{width:15px;height:15px;flex:none}
+.jsl .sl-ph-h b{font-weight:800}
+.jsl .sl-ps span{max-width:92%;padding:6px 8px;border-radius:12px;font-size:12px;line-height:1.3}
+.jsl .sl-ps .me{align-self:flex-end;background:#1B63A9;color:#fff;border-bottom-right-radius:4px}
+.jsl .sl-ps .ai{align-self:flex-start;background:#F1ECE4;color:var(--ink);border-bottom-left-radius:4px}
+.jsl .sl-sheet{left:29%;top:58%;width:33%;z-index:2;transform:rotate(-4deg);filter:drop-shadow(0 10px 14px rgba(60,40,20,.18))}
+.jsl .sl-sheet img{display:block;width:100%;height:auto}
+.jsl .sl-sheet p{position:absolute;left:12%;right:9%;top:14%;margin:0;font-family:var(--font-display);font-style:italic;font-size:clamp(15px,3.3cqi,21px);line-height:1.18;color:#1B3F6B}
+.jsl .sl-sheet p small{display:block;margin-bottom:5px;font-family:var(--font-text);font-style:normal;font-weight:800;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#C40F78;white-space:nowrap}
+.jsl .sl-pen{left:57%;bottom:1%;width:38%;transform:rotate(-12deg);z-index:2;filter:drop-shadow(0 6px 6px rgba(60,40,20,.15))}
+.jsl .sl-ph-h:after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;background:linear-gradient(#FFFDF9,rgba(255,253,249,0));pointer-events:none}   /* the thread scrolls up under the name, as in the app */
+@container (max-width:540px){.jsl .sl-btn{display:none}.jsl .sl-scr ul{gap:4px;margin-bottom:0}.jsl .sl-ph-h img{display:none}.jsl .sl-ps{padding-top:32px}.jsl .sl-ps .me:first-of-type{display:none}}
+@media (max-width:760px){.jsl{display:none}}
+
+/* 3 is copy only. 4 · the visitor's city: the local times the script adds after each New York time */
+.loc{color:var(--ink-60);font-weight:inherit}
+.sign .loc,.sign-lede .loc{color:rgba(255,252,247,.6)}
+
+/* 5 · the six parts: a painted piece, a number, a Bonus pill on the bonuses, a 30 px title */
+.inc{grid-template-columns:76px minmax(0,1fr)!important;gap:18px!important}
+.inc .inc-art{width:72px;height:72px;margin-top:2px;object-fit:contain;transform:rotate(-3deg);filter:drop-shadow(0 6px 8px rgba(60,40,20,.16))}
+.inc:nth-of-type(even) .inc-art{transform:rotate(3deg)}
+.inc-m{display:flex;align-items:center;gap:8px;margin:2px 0 4px}
+.inc-m b{font-family:var(--font-text);font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--acc-t);font-variant-numeric:tabular-nums}
+.inc-m i{font-style:normal;padding:2px 9px;border-radius:999px;background:#FFF1B3;box-shadow:inset 0 0 0 1px rgba(128,96,0,.25);color:#5C4600;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.inc-title{font-size:30px!important;line-height:1.05}
+.inc-body b{color:var(--ink);font-weight:800}
+@media (max-width:560px){.inc{grid-template-columns:56px minmax(0,1fr)!important;gap:14px!important}.inc .inc-art{width:56px;height:56px}.inc-title{font-size:26px!important}}
+
+/* 6 · the guarantee: her painted wax seal (no ribbon), the paragraph and the numbers in her sans, the signature in pink */
+.gq-seal{width:132px;height:132px;margin-bottom:18px;border-radius:0;background:none;box-shadow:none;transform:rotate(-8deg)}
+.gq-seal img{display:block;width:100%;height:100%;filter:drop-shadow(0 10px 12px rgba(110,20,60,.22))}
+.gq-r{font-family:var(--font-text);font-size:16.5px;line-height:1.6}
+.gq-c li i{font-family:var(--font-text);font-weight:800;font-size:15px;font-variant-numeric:tabular-nums}
+.gq-sig{--sig-ink:#C40F78;--sig-wet:#8E0B48}
+@media (max-width:760px){
+  .gq-seal{width:104px;height:104px;margin:0 0 14px}
+  .gq-s{flex-direction:column;align-items:flex-start;gap:10px}
+  .gq-s>div{align-self:stretch;display:flex;flex-direction:column;align-items:flex-start}
+  .gq-s small{text-align:left}
+  .gq-sig svg.sig{margin-left:0}
+}
+
+/* 9 · the coach: the phone at 140 %, the questions as honest text after "Ask it:" (they are not buttons) */
+@media (min-width:1101px){.coach{grid-template-columns:minmax(0,1fr) 294px}.coach-s{margin:-6px 0 -212px}}
+@media (min-width:761px) and (max-width:1100px){.coach{grid-template-columns:minmax(0,1fr) 250px}.coach-s{margin:-6px 0 -180px}}
+.coach-q{display:block;margin-top:16px;font-size:15px;line-height:1.6;color:var(--ink-80)}
+.coach-q li{display:inline;padding:0;border-radius:0;background:none;font-size:inherit;font-weight:600;color:var(--ink)}
+.coach-q li+li:not(:nth-child(2)):before{content:" · ";color:var(--acc-t);font-weight:800}
+.coach-q .coach-ask{font-weight:800;color:var(--acc-t);margin-right:6px}
+
+/* 10 · one type system: Instrument Serif for headlines, Manrope for everything else; numbers in Manrope 800, tabular */
+.rz blockquote,.nq blockquote,.why2 p{font-family:var(--font-text)}
+.rz blockquote,.nq blockquote{font-size:15px;line-height:1.55}
+.rz.big blockquote{font-size:17px}
+.why2 p{font-size:16.5px;line-height:1.6}
+.tg button span{font-family:var(--font-text);font-weight:800;font-size:23px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.host-stats b{font-family:var(--font-text);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.host-stats b i{font-style:normal;font-weight:600;font-size:.55em;letter-spacing:0;color:rgba(255,244,220,.75)}
+.dn{font-family:var(--font-text);font-weight:800;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.pg-d{font-family:var(--font-text);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;font-size:min(24px,19cqi)}
+.mbar-e b,.rl-sum dd,.total-val{font-variant-numeric:tabular-nums}
+
+/* ---- the polish list ---- */
+/* the receipt: the three bonuses tagged as bonuses */
+.rl-items li.rl-b em{padding:1px 8px;border-radius:999px;background:#FFF1B3;box-shadow:inset 0 0 0 1px rgba(128,96,0,.25);color:#5C4600;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+/* the secure-checkout line: the lock beside the first line, the two lines even */
+.secured{display:block;max-width:400px;margin-left:auto;margin-right:auto;line-height:1.45;text-wrap:balance}
+.secured svg{display:inline-block;vertical-align:-2px;margin-right:5px}
+/* the guarantee note in the order column: the seal beside it */
+.co-note.co-g{display:flow-root}
+.co-note.co-g .co-seal{float:left;width:46px;height:46px;margin:2px 12px 4px 0;transform:rotate(-8deg)}
+/* the results: a painted sticker on each, the role label 12 px */
+.rz{position:relative}
+.rz-o{position:absolute;right:10px;top:8px;width:56px;height:56px;object-fit:contain;transform:rotate(8deg);filter:drop-shadow(0 4px 5px rgba(60,40,20,.16));pointer-events:none}
+.rz.big .rz-o{width:72px;height:72px}
+.rz-k{font-size:12px;padding-right:58px;display:block}
+.rz-r{padding-right:44px}
+.rz.big .rz-r{padding-right:72px}
+/* phones: the two card rows say they swipe, and their cards share a height */
+.sw-hint{display:none}
+@media (max-width:760px){
+  .sw-hint{display:flex;align-items:center;gap:6px;margin:-14px 0 22px;font-size:12.5px;font-weight:700;color:var(--ink-60)}
+  .sw-hint:after{content:"";width:22px;height:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M1 5h19M16 1l4 4-4 4' fill='none' stroke='%23806000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+  .rz-g{align-items:stretch}
+  .rz-g .rz-note{order:9}
+  .nq-g{align-items:stretch}
+  .nq{display:flex;flex-direction:column}
+  .nq figcaption{margin-top:auto}
+  .nq blockquote+figcaption{margin-top:12px}
+  .nq-hint{margin:-4px 0 26px}
+}
+/* January: the milestones carry a painted piece */
+.dc{overflow:visible}
+.dc-o{position:absolute;right:4px;top:4px;width:30px;height:30px;object-fit:contain;transform:rotate(6deg);filter:drop-shadow(0 3px 3px rgba(60,40,20,.15));pointer-events:none}
+.dl{font-size:12px}
+.dc em{font-size:11.5px}
+@media (max-width:760px){.dc-o{width:20px;height:20px;right:2px;top:auto;bottom:2px}}
+/* the weeks: what you keep, painted; week 4's label like the other three */
+.wr-keep .wk-o{width:34px;height:34px;flex:none;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(0 3px 4px rgba(60,40,20,.15))}
+.wr:last-child .wr-k{background:var(--acc);color:var(--ink)}
+/* the hero line keeps "with me" and "in January." whole (the build marks them) */
+.value-h1 no-br{white-space:nowrap}
+/* Ana's numbers at 1024 and below: three even columns, the labels under the numbers */
+@media (max-width:1100px){
+  .host-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;align-items:end}
+  .host-stats span{font-size:12px;line-height:1.35}
+  .host-stats b{font-size:22px}
+  .host-stats b i{display:block;font-size:12px;line-height:1.2;margin-bottom:1px}
+}
+/* phones: one row per number, the number then what it counts */
+@media (max-width:560px){
+  .host-stats{grid-template-columns:1fr;gap:5px;align-items:start}
+  .host-stats span{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:baseline;font-size:12px;line-height:1.3}
+  .host-stats b{font-size:19px}
+  .host-stats b i{display:inline;font-size:11px;margin:0 3px 0 0}
+}
+@media (max-width:380px){.host-stats b{font-size:17px}.host-stats span{font-size:11.5px;column-gap:6px}}
+/* the brand line on phones: the plan on its own line */
+@media (max-width:560px){.brandhead{padding:12px 16px;gap:8px}.brandhead .right{font-size:12.5px;line-height:1.45}.brandhead .right b{display:block}}
+/* the promises: painted pieces in place of the line icons */
+.prom i{width:46px;height:46px;background:none;border-radius:0}
+.prom i img{width:46px;height:46px;object-fit:contain;transform:rotate(-5deg);filter:drop-shadow(0 4px 5px rgba(60,40,20,.15))}
+/* January's four pages: the notes a touch bigger and darker */
+.pg-x{font-size:13.5px;line-height:1.45;color:var(--ink-80)}
+/* the dot on the kicker: red only while she's live; yellow the rest of the time */
+html:not(.ev-live):not([data-ev=last]):not([data-ev=closed]) .ev-kick:before{background:var(--sun);box-shadow:0 0 0 2px #fff,0 0 0 3px rgba(128,96,0,.3)}
+/* the line under the closing button follows the event */
+.ev-closeline{display:flex;align-items:baseline;justify-content:center;gap:8px;text-align:center;margin-top:14px;font-weight:700;font-size:14px;color:rgba(255,248,238,.85)}
+.ev-closeline:empty{display:none}
+.ev-closeline:before{content:"";width:8px;height:8px;flex:none;border-radius:50%;background:var(--sun);transform:translateY(-1px)}
+html.ev-live .ev-closeline{color:#fff}
+html.ev-live .ev-closeline:before{background:#FF4D4D;box-shadow:0 0 0 2px rgba(255,77,77,.3);animation:evBlink 1.2s steps(1) infinite}
+html[data-ev=last] .ev-closeline:before{background:#FF4D4D}
+.tg button span small{margin-left:4px}
+/* the example inbox truncates its previews (as a real inbox does): an amount goes whole into the "…", never half */
+.u-sc no-br{display:inline-block}
+/* the guarantee note: the seal in its own gutter, not floated (a float beside a no-break date made two lines overlap) */
+.co-note.co-g{display:block!important;position:relative;padding-left:60px!important}
+.co-note.co-g .co-seal{float:none!important;position:absolute;left:0;top:2px;margin:0!important}
+.co-note.co-g a{white-space:nowrap}

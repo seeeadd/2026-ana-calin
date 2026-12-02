@@ -62,6 +62,9 @@
   }
   /* the closing time in their own city, under the name (New York needs no translation) */
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '' } catch (e) {}
+  var city = tz ? tz.split('/').pop().replace(/_/g, ' ') : '';
+  function wk(ms, z) { return new Date(ms).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: z }).replace(' AM', ' am').replace(' PM', ' pm') }
+  var AWAY = !!tz && wk(CLOSE, tz) !== wk(CLOSE, 'America/New_York');   /* the visitor's clock differs from New York's */
   function local(t) { return new Date(t).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(' AM', ' am').replace(' PM', ' pm') }
 
   /* ---- the event clock: everything that follows the real schedule, redrawn only when the moment changes */
@@ -90,12 +93,50 @@
     var st = t < OPEN ? ['Doors open live · Wed Dec 9', ', about 12:55 pm New York'] : ph === 'closed' ? ['Doors closed · Thu Dec 24', ', 11:59 pm New York'] : ['Doors opened live · Wed Dec 9', ', 12:55 pm New York'];
     q('[data-ev-stamp]').forEach(function (e) { e.firstChild.innerHTML = nw(st[0]); e.lastChild.innerHTML = nw(st[1]); e.classList.toggle('shut', ph === 'closed'); e.classList.toggle('soon', t < OPEN) });
     /* the brand line: no price once doors are closed */
-    q('[data-ev-price]').forEach(function (e) { if (!e.dataset.v) e.dataset.v = e.innerHTML; e.innerHTML = ph === 'closed' ? nw('doors closed Thu Dec 24') : e.dataset.v });
+    q('[data-ev-price]').forEach(function (e) { if (ph === 'closed') e.innerHTML = nw('doors closed Thu Dec 24') });
+    /* the note's byline: before the offer is made live it is a note for the workshop, not after it */
+    put('[data-ev-by]', t < OPEN ? 'A note from Ana, for The Exit Plan' : 'A note from Ana, after the workshop');
+    /* once doors close, the lines that said "doors close" say they closed */
+    q('[data-closed]').forEach(function (e) { if (!e.dataset.open) e.dataset.open = e.innerHTML; var h = ph === 'closed' ? nw(e.dataset.closed) : e.dataset.open; if (e.innerHTML !== h) { e.innerHTML = h; localize(e) } });
+    closeline(t, ph, live, day);
+    q('[data-ev-kick]').forEach(localize);
     /* the time, labelled for what it counts down to */
     set('[data-cd-label]', t < OPEN ? 'Doors open in' : 'Doors close in');
     q('.lcd[role=timer]').forEach(function (e) { e.setAttribute('aria-label', t < OPEN ? 'Time until doors open' : 'Time until doors close') });
-    if (tz && !/New_York|Detroit|Toronto/.test(tz)) put('[data-local-close]', ph === 'closed' ? 'with Ana Calin · Jan 5 to Feb 1' : t < OPEN ? 'Doors open ' + local(OPEN) + ', your time' : 'Doors close ' + local(CLOSE) + ', your time');
+    if (tz && !/New_York|Detroit|Toronto/.test(tz)) put('[data-local-close]', ph === 'closed' ? 'with Ana Calin · Jan 5 to Feb 1' : t < OPEN ? 'Doors open ' + local(OPEN) + ' in ' + city : 'Doors close ' + local(CLOSE) + ' in ' + city);
     favicon(live);
+  }
+
+  /* ---- the line under the closing button follows the event (it ticks with the clock below) */
+  function closeline(t, ph, live, day) {
+    var s = ph === 'closed' ? '' : live ? 'Live now · Day ' + day + ' of The Exit Plan'
+      : t < OPEN ? 'Doors open live on Day 2, Wed Dec 9'
+      : ph === 'last' ? 'Last day · doors close tonight, 11:59 pm New York'
+      : 'Doors close in ' + left(CLOSE - t) + ' · Thu Dec 24, 11:59 pm New York';
+    q('[data-ev-closeline]').forEach(function (e) { if (e.dataset.s === s) return; e.dataset.s = s; e.innerHTML = s ? '<span>' + nw(s) + '</span>' : ''; localize(e) });   /* one span: the line is a flex row */
+  }
+
+  /* ---- every New York time also in the visitor's own city (/program's walker, Winnow J8): "11:59 pm New York
+     (Fri 12:59 pm in Manila)". Not in the header, the time, the stamp or the ticker, which already speak for themselves. */
+  var NYT = { '11:59 pm': CLOSE, '12:55 pm': OPEN, '12:00 pm': D1 }, TIME = /(\d{1,2}:\d\d)[ \u00a0]([ap]m) New York/gi;
+  function localize(root) {
+    if (!AWAY || !root) return;
+    var walk = d.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
+      var p = n.parentElement; TIME.lastIndex = 0;
+      return p && !p.closest('script,style,title,svg,.hx,.lcd,[data-local-close],.ev-stamp,[data-ev-stamp],.ev-tick,.loc') && TIME.test(n.nodeValue) ? 1 : 2 } }), nodes = [];
+    while (walk.nextNode()) nodes.push(walk.currentNode);
+    nodes.forEach(function (n) {
+      var m, hits = []; TIME.lastIndex = 0;
+      while ((m = TIME.exec(n.nodeValue))) hits.push([m.index + m[0].length, (m[1] + ' ' + m[2]).toLowerCase()]);
+      for (var i = hits.length - 1; i >= 0; i--) {
+        var ms = NYT[hits[i][1]]; if (!ms) continue;
+        var loc = wk(ms, tz); if (hits[i][1] === '12:00 pm') loc = loc.replace(/^\w+ /, '') + ' each day';
+        var span = d.createElement('span'); span.className = 'loc'; span.innerHTML = ' (<no-br>' + loc + '</no-br> in ' + city + ')';
+        var host = n.parentElement, isLoc = function (x) { return x && x.nodeType === 1 && x.classList.contains('loc') };
+        if (host.tagName === 'NO-BR' && hits.length === 1 && host.textContent === n.nodeValue) { if (!isLoc(host.nextSibling)) host.parentNode.insertBefore(span, host.nextSibling) }
+        else if (!(hits[i][0] === n.nodeValue.length && isLoc(n.nextSibling))) { var rest = n.splitText(hits[i][0]); rest.parentNode.insertBefore(span, rest) }
+      }
+    });
   }
 
   /* ---- the time until doors open (before Day 2) or close (Thu Dec 24, 11:59 pm New York), ticking */
@@ -110,8 +151,10 @@
     var lastDay = t >= OPEN && ms < 864e5;   /* the last 24 hours: the plate turns red */
     q('.lcd,.pb-cd').forEach(function (e) { e.classList.toggle('last', lastDay) });
     set('[data-pb-cd]', ms >= 864e5 ? v.d + 'd ' + v.h + 'h' : (+v.h) + 'h ' + v.m + 'm');
+    var p = phaseAt(t); closeline(t, p[0], /^live/.test(p[0]), p[0] === 'live1' ? 1 : p[0] === 'live3' ? 3 : 2);
   }
   tick(); setInterval(tick, 1000);
+  localize(d.body);
 
   /* ---- the header slims once you scroll */
   var hx = d.getElementById('hx'), slim = false, queued = false;
@@ -138,6 +181,25 @@
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); setTimeout(function () { requestAnimationFrame(function (n) { frame(n)(n) }) }, 250) } }, { threshold: .6 });
     io.observe(svg);
   });
+
+  /* ---- the example screens: no word under 12 px on a laptop or 11 px on a phone. The scenes scale with their frame, so
+     a few small labels (times, captions) are lifted to the floor; everything else keeps its size. */
+  function floor() {
+    var min = innerWidth <= 760 ? 11 : 12;
+    q('.wr-s .u-sc,.coach-s .u-sc').forEach(function (sc) {
+      sc.querySelectorAll('[data-fl]').forEach(function (e) { e.style.fontSize = ''; e.removeAttribute('data-fl') });
+      sc.querySelectorAll('*').forEach(function (e) {
+        if (e.closest('svg')) return;
+        var own = e.hasAttribute('data-type') || e.hasAttribute('data-count');
+        for (var n = e.firstChild; n && !own; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) own = true;
+        if (!own) return;
+        var fs = parseFloat(getComputedStyle(e).fontSize);
+        if (fs && fs < min + .4) { e.style.fontSize = (min + .4) + 'px'; e.setAttribute('data-fl', '') }   /* a hair over the floor: some frames sit at a 0.98 scale */
+      });
+    });
+  }
+  var ft = 0; floor(); addEventListener('resize', function () { clearTimeout(ft); ft = setTimeout(floor, 150) });
+  if (d.fonts) d.fonts.ready.then(floor);
 
   /* ---- the ticker stops under the pointer (CSS); a tap stops it too, for a thumb */
   q('.ev-tick').forEach(function (e) { e.addEventListener('click', function () { e.classList.toggle('paused') }) });
