@@ -309,3 +309,28 @@ I also want you to double down and message Window all of the stuff I sent for to
 
 I also want you to do the tasks that I told you to do that you overlooked, because I know I've said a lot more things that you didn't do yet. Also, have Winnow do those after it reads the transcript and it sees that, "Oh, we haven't done that yet."
 
+## 59 · 2026-12-02 UTC
+
+fix. On the top, should there really be a big gap in between here?
+
+[screenshots attached: the wall of love with cut cards; the hero top with a tall painted sky above the card]
+
+## 60 · 2026-12-02 UTC
+
+bring old sunflower animation
+
+[screenshot attached: the painted sunflower beside the headline]
+
+## 61 · 2026-12-02 UTC
+
+Before you do the Windows check, what is the sub-agent doing?
+
+* Start the branding of the Exit Lab: the word mark, the logo mark.
+* Give me all the Gemini prompts so we can start the Gemini designs to use as well.
+* I want to make Gemini for each piece of stuff, everything inside the Exit Lab, each of them.
+* I don't want them to be mere graphics. They should either be real stuff, or we could do mixed media, but mostly I want them physical, real.
+* Need to fix and make the UI realistic if it's a screen.
+* Gemini, add your January to the 60 minutes.
+* You can probably also use Gemini for this at some point, or you can just fix the look of the mockups and stuff because they don't look realistic.
+* You can run Winnows check, and then with no Windows judgment
+
