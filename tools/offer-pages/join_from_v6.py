@@ -53,11 +53,10 @@ rep('<dt>Payment 2, <span data-pay2>in 30 days</span></dt>', '<dt>Payment 2, <sp
 rep('<span class="cta-tx">Start my first paid offer, <span data-btnp>$850 today</span></span>',
     '<span class="cta-tx">Yes, I want my first sale, <span data-btnp>$850 today</span></span>')
 sub(r'(<div class="secured">.*?</svg>)Secure checkout\. No refunds outside my do-the-work promise\.</div>',
-    r'\1Secure checkout. You pick your payment option there, and can add a private 1:1 with me.</div>')
+    r'\1Secure checkout. Choose the same payment option there, and add a private 1:1 with me if you like.</div>')
 rep('<div class="co-note"><b>This is the founding round</b>, so this is the lowest it will ever cost. Later rounds will cost more.</div>',
-    '<div class="co-note"><b>My First Sale Guarantee.</b> Complete the 30 daily tasks, join at least 3 of the 4 live review calls '
-    'and send your sales email to at least 10 real people. No sale by February 28, 2027? Email me your work and get every penny back, '
-    'on either payment option. <a href="#guarantee">The guarantee</a></div>')
+    '<div class="co-note"><b>My First Sale Guarantee.</b> Do the work and make no sale by February 28, 2027, and you get every penny back. '
+    '<a href="#guarantee">The three conditions</a></div>')
 sub(r'<div class="co-note"><b>Join if you\'ll do the work\.</b>.*?</div>',
     '<div class="co-note"><b>Join if you\'ll do the work.</b> 30 to 60 minutes a day in January, one task at a time. '
     'Questions first? <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></div>')
@@ -250,7 +249,7 @@ FAQ = [
     ('Will you look at my work personally?', 'I review 3 to 5 people\'s work on every live call, 12 to 20 across the Lab. Everyone gets daily feedback from Ana AI Coach. You can add a private 1:1 with me at checkout.'),
     ('My topic isn’t business. Will this work for me?', 'You don’t need to teach business. Health, education, books, coaching, parenting, creative work: the lessons look at who needs your help and what they would pay for.'),
     ('Is there a payment plan?', 'Yes: 2 monthly payments of $850, or $1,500 paid in full. You choose at checkout.'),
-    ('Why $1,500?', 'Thirty days, four live reviews with me and the coach cost a little more than one private session with me. You do a task a day. Then $1,500 is six sales of a $297 offer, and if no sale comes by Feb 28 after the work, every penny comes back.'),
+    ('Why $1,500?', 'Thirty days, four live reviews with me and the coach cost a little more than one private session with me. Six sales of a $297 offer cover the whole Lab, and if you do the work and make no sale by February 28, 2027, you get every penny back.'),
     ('Can I make money from this?', 'That\'s the point, and the guarantee means you\'re not the only one taking the risk. What you earn depends on what you sell, who you reach and the work you put in, so I can\'t promise you a number.'),
 ]
 FQ = ('<section class="a-sec tint" id="faq">\n  <div class="a-in">\n    <div class="a-h"><h2>Quick answers.</h2><p>The questions people asked most during the workshop week.</p></div>\n    <div class="fq">'
@@ -369,22 +368,21 @@ rep('<p class="by"><img src="../img/real/ana-real-b.webp" alt="">A note from Ana
 rep('<div class="host"><img src="../img/real/ana-real-b.webp" alt="Ana Calin">', '<div class="host"><img src="../img/real/ana-studio.webp" alt="Ana Calin" width="720" height="1280">')
 # 2: the note's picture: /program's painted still life (tools/offer-pages/parts/v6-inside.html), at the column's width,
 # every word 12 px or more, no tape; phones keep the one readable crop of Day 1 (band-01-m)
-STILL = ('<div class="value-shot"><img class="j-bm" src="../img/lab/band-01-m.webp" alt="" width="952" height="830" loading="lazy">\n'
+STILL = ('<div class="value-shot">\n'
          '        <div class="jsl" role="img" aria-label="Inside The Exit Lab: today\'s task on the laptop, Ana AI Coach on the phone, and your reader written down">\n'
-         '          <div class="sl-lap"><img class="sl-f" src="../img/vip/paint/laptop.webp" alt="" width="1200" height="840">\n'
+         '          <div class="sl-lap"><div class="sl-tb"><i></i><i></i><i></i><span><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1.5" y="6" width="9" height="7" rx="1.6"/><path d="M3.5 6V4.3a2.5 2.5 0 0 1 5 0V6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>howwegrowtoday.com/exit-lab</span></div>\n'
          '            <div class="sl-scr"><div class="sl-bar"><img src="../img/mark.png" alt=""><b>The Exit Lab</b><em>Week 1</em></div>\n'
          '              <small>Week 1 · Day 3</small><b class="sl-t">Choose your reader</b>\n'
          '              <ul><li class="d">List who asks you for help</li><li class="d">Pick the one you most want to help</li><li>Write her in one line</li></ul>\n'
          '              <span class="sl-btn">Mark as done</span></div></div>\n'
-         '          <div class="sl-ph"><img class="sl-f" src="../img/vip/paint/phone.webp" alt="" width="520" height="1000">\n'
+         '          <div class="sl-ph">\n'
          '            <div class="sl-ps"><div class="sl-ph-h"><img src="../img/mark.png" alt=""><b>Ana AI Coach</b></div>\n'
          '              <span class="me">Is my reader too broad? “Women going back to work.”</span><span class="ai">Narrow it: mothers going back after a one to five year break. They’re the ones asking you.</span><span class="me">That’s her. Writing it down.</span></div></div>\n'
          '          <div class="sl-sheet"><img src="../img/vip/paint/sub-sheet.webp" alt="" width="600" height="700"><p><small>Day 3 · my reader</small>Mothers going back to work after a career break.</p></div>\n'
-         '          <img class="sl-pen" src="../img/vip/paint/pencil.webp" alt="" width="640" height="120">\n'
          '        </div></div>')
 sub(r'<div class="value-shot">.*?</div></div></div>(?=\s*<div class="host">)', STILL.replace('\\', r'\\'))
 # 5: the six parts: a painted piece each (/program's), a number, a Bonus pill on the three bonuses, a bigger title
-PARTS = [('planner', ''), ('mini-rev', ''), ('mini-wa', ''), ('dk-box', 'Bonus'), ('mini-rec', 'Bonus'), ('dk-tagback', 'Bonus')]
+PARTS = [('dk-tagback', ''), ('mini-rev', ''), ('mini-wa', ''), ('dk-box', 'Bonus'), ('mini-rec', 'Bonus'), ('ws-sm', 'Bonus')]
 _k = iter(range(6))
 
 
@@ -414,8 +412,8 @@ rep('<div class="co-note"><b>My First Sale Guarantee.</b>', '<div class="co-note
 # polish: the brand line follows the plan picked in the order card
 rep('<b data-ev-price>2 payments of $850, or $1,500</b>', '<b data-ev-price data-planline>2 payments of $850, or $1,500</b>')
 # polish: a painted sticker on each result (/program's wall does the same)
-for k, o in (('Podcast host', 'lab-mic'), ('Chess writer', 'lab-knight'), ('Book coach', 'lab-book'), ('Newsletter writer', 'lab-invites'),
-             ('Creator', 'lab-scale'), ('Coach', 'lab-cups'), ('Moved his list', 'lab-boat')):
+for k, o in (('Podcast host', 'lab-mic'), ('Chess writer', 'lab-knight'), ('Book coach', 'lab-book'), ('Newsletter writer', 'lab-mirror'),
+             ('Coach', 'lab-cups'), ('Moved his list', 'lab-parcel')):
     sub(r'(<figure class="rz(?: big)?">)(<span class="rz-k">' + re.escape(k) + '</span>)',
         r'\1<img class="rz-o" src="../img/lab/' + o + r'.webp" alt="" width="84" height="84" loading="lazy">\2')
 # polish: on phones the two card rows say they swipe
@@ -430,7 +428,7 @@ _w = iter(['../img/lab/lab-invites.webp', '../img/lab/lab-offer.webp', '../img/v
 s, _n = re.subn(r'<span class="wr-keep"><img class="mk" src="\.\./img/mark\.png" alt="">', lambda m: '<span class="wr-keep"><img class="wk-o" src="' + next(_w) + '" alt="" loading="lazy">', s)
 assert _n == 4, _n
 # polish: the promises carry painted pieces
-_p = iter(['../img/vip/paint/seal.webp', '../img/vip/paint/env.webp', '../img/lab/lab-parcel.webp'])
+_p = iter(['../img/vip/paint/seal.webp', '../img/vip/paint/env.webp', '../img/vip/paint/dk-stamp.webp'])
 _seg = s[s.find('<ul class="prom">'):]; _seg = _seg[:_seg.find('</ul>')]
 _new, _n = re.subn(r'<i><svg.*?</svg></i>', lambda m: '<i><img src="' + next(_p) + '" alt="" loading="lazy"></i>', _seg, flags=re.S)
 assert _n == 3, _n
@@ -473,6 +471,9 @@ s = head + '<body>' + ''.join(parts)
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
     assert old not in s, old
+s = s.replace('This post will be emailed to 1,214 subscribers and published on Back to Work.', 'This post will be emailed to your subscribers and published on Back to Work.')   # no invented subscriber count (Winnow realism)
+s = re.sub(r'<b>Sent</b><span>to 1,214 subscribers, ', '<b>Sent</b><span>to your subscribers, ', s)
+assert '1,214' not in s
 import hashlib, os
 def _ver(m):   # every asset link carries a hash of the file, so a CDN never serves a stale copy (as on /program)
     f = os.path.join('assets', m.group(1))

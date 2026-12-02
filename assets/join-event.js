@@ -110,9 +110,9 @@
   /* ---- the line under the closing button follows the event (it ticks with the clock below) */
   function closeline(t, ph, live, day) {
     var s = ph === 'closed' ? '' : live ? 'Live now · Day ' + day + ' of The Exit Plan'
-      : t < OPEN ? 'Doors open live on Day 2, Wed Dec 9'
+      : t < OPEN ? ''
       : ph === 'last' ? 'Last day · doors close tonight, 11:59 pm New York'
-      : 'Doors close in ' + left(CLOSE - t) + ' · Thu Dec 24, 11:59 pm New York';
+      : 'Doors close in ' + left(CLOSE - t);
     q('[data-ev-closeline]').forEach(function (e) { if (e.dataset.s === s) return; e.dataset.s = s; e.innerHTML = s ? '<span>' + nw(s) + '</span>' : ''; localize(e) });   /* one span: the line is a flex row */
   }
 

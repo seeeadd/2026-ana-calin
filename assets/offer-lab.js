@@ -94,6 +94,7 @@
     document.querySelectorAll('[data-later]').forEach(function(e){ e.hidden = p === 'full' });
     document.querySelectorAll('[data-full]').forEach(function(e){ e.hidden = p !== 'full' });
     document.querySelectorAll('[data-btnp]').forEach(function(e){ e.textContent = p === 'full' ? '$1,500 today' : '$850 today' });
+    document.querySelectorAll('.rl-h > b').forEach(function(e){ e.textContent = p === 'full' ? '$1,500' : '2 × $850' });   /* the title-row price follows the plan (Winnow) */
     document.querySelectorAll('[data-planline]').forEach(function(e){ if (!b.classList.contains('is-closed')) e.textContent = p === 'full' ? '$1,500, or 2 payments of $850' : '2 payments of $850, or $1,500' });
     document.querySelectorAll('[data-ctaline]').forEach(function(e){ e.textContent = p === 'full' ? 'or 2 payments of $850' : 'or $1,500 in full' });
     hrefs();
