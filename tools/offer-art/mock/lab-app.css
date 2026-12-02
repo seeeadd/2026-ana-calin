@@ -1,0 +1,35 @@
+/* The Exit Lab members area (Ana's product): sidebar, nav, top bar. Shared by mock-01, 03, 05. */
+.app{flex:1;display:grid;grid-template-columns:262px 1fr;min-height:0;background:#FFFDF9;font-family:var(--sans);color:var(--ink)}
+.sbar{background:#FAF6EF;box-shadow:inset -.5px 0 0 rgba(43,31,18,.14);display:flex;flex-direction:column;padding:18px 14px 14px;gap:4px;min-height:0}
+.sbar .br{display:flex;align-items:center;gap:9px;padding:0 8px 2px;font:400 23px/1 var(--serif);letter-spacing:-.01em}
+.sbar .br svg{width:30px;height:30px}
+.sbar .co{padding:0 8px 0 47px;font:600 12px/1.3 var(--sans);color:var(--ink3);margin-top:-2px}
+.sbar .pg{margin:14px 8px 10px;font:600 12px/1 var(--sans);color:var(--ink2);display:flex;justify-content:space-between}
+.sbar .pg+.pb{margin:0 8px 14px;height:4px;border-radius:2px;background:#ECE4D6;overflow:hidden}
+.sbar .pb i{display:block;width:3.4%;height:100%;background:var(--sun-d)}
+.nv{display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:7px;font:600 14px/1 var(--sans);color:var(--ink2)}
+.nv svg{width:18px;height:18px;color:#8C7E72}
+.nv.on{background:#F1E9D9;color:var(--ink)}
+.nv.on svg{color:var(--ink)}
+.nv .bd{margin-left:auto;font:700 11px/1 var(--sans);background:var(--sun);color:var(--ink);border-radius:9px;padding:3px 7px}
+.sbar h6{margin:16px 10px 6px;font:700 11.5px/1 var(--sans);color:#9A8C80;letter-spacing:.02em}
+.dy{display:flex;align-items:center;gap:9px;height:30px;padding:0 10px;border-radius:7px;font:500 13.5px/1 var(--sans);color:var(--ink2);white-space:nowrap}
+.dy i{width:16px;height:16px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1.5px #C9BBA9;display:grid;place-items:center}
+.dy.on{background:#FFF4C2;color:var(--ink);font-weight:700}
+.dy.on i{box-shadow:inset 0 0 0 4.5px var(--ink)}
+.dy.lk{color:#A89A8E}
+.dy.lk svg{width:13px;height:13px;margin-left:auto;color:#B9AC9F}
+.dy.call i{box-shadow:none;color:var(--blue)}
+.dy.call i svg{width:16px;height:16px}
+.sbar .me{margin-top:auto;display:flex;align-items:center;gap:9px;padding:10px 8px 0;box-shadow:inset 0 .5px 0 rgba(43,31,18,.14);font:600 13px/1.2 var(--sans)}
+.sbar .me small{display:block;font:500 11.5px/1.2 var(--sans);color:var(--ink3)}
+.sbar .me .av{width:30px;height:30px;font-size:11px}
+.sbar .me svg{margin-left:auto;width:17px;height:17px;color:#8C7E72}
+.main{overflow:hidden;position:relative}
+.top{height:52px;display:flex;align-items:center;gap:10px;padding:0 32px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12);font:500 13.5px/1 var(--sans);color:var(--ink3)}
+.top b{color:var(--ink);font-weight:600}
+.top .r{margin-left:auto;display:flex;align-items:center;gap:10px}
+.top .ask{height:32px;display:flex;align-items:center;gap:7px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 .5px rgba(43,31,18,.3),0 1px 1px rgba(43,31,18,.06);background:#fff;font:600 13px/1 var(--sans);color:var(--ink)}
+.top .ask svg{width:16px;height:16px}
+.top .bl{width:32px;height:32px;display:grid;place-items:center;color:var(--ink2)}
+.top .bl svg{width:19px;height:19px}

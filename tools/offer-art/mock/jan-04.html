@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>January · Week 4 · the send</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css">
+<style>
+/* ===== Week 4 · Deliver, Read, Repeat: the last-call post in a newsletter editor, about to send; the replies on the phone ===== */
+.ed{flex:1;background:#fff;font-family:var(--sys);color:#1a1a1a;position:relative;overflow:hidden}
+.et{height:58px;display:flex;align-items:center;gap:14px;padding:0 24px;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.12)}
+.et .bk{display:flex;align-items:center;gap:8px;font:600 15px/1 var(--sys)}
+.et .bk svg{width:18px;height:18px;fill:none;stroke:#1a1a1a;stroke-width:2}
+.et .bk i{width:26px;height:26px;border-radius:6px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 14px/1 var(--sys);font-style:normal}
+.et .sv{font:400 13px/1 var(--sys);color:#888;margin-left:8px}
+.et .r{margin-left:auto;display:flex;gap:10px}
+.et .r span{height:36px;padding:0 16px;border-radius:8px;display:grid;place-items:center;font:600 14px/1 var(--sys);box-shadow:inset 0 0 0 1px #d6d6d6}
+.et .r span.p{background:#2E6E8E;color:#fff;box-shadow:none}
+.tb{height:46px;display:flex;align-items:center;gap:4px;padding:0 calc(50% - 360px);box-shadow:inset 0 -.5px 0 rgba(0,0,0,.08);color:#444}
+.tb span{height:30px;min-width:30px;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:5px;font:500 14px/1 var(--sys)}
+.tb svg{width:18px;height:18px;fill:none;stroke:#444;stroke-width:1.7}
+.tb .sep{width:.5px;min-width:0;height:20px;background:#ccc;padding:0;margin:0 6px}
+.cv{width:720px;margin:44px auto 0}
+.cv h1{font:700 40px/1.15 var(--sys);letter-spacing:-.02em}
+.cv .st{font:400 21px/1.45 var(--sys);color:#777;margin-top:12px}
+.cv .au{display:flex;align-items:center;gap:10px;margin:22px 0;font:500 14px/1.2 var(--sys);color:#555}
+.cv .au i{width:32px;height:32px;border-radius:50%;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 14px/1 var(--sys);font-style:normal}
+.cv .pbtn{display:flex;justify-content:center;margin:28px 0}
+.cv .pbtn span{height:52px;padding:0 26px;border-radius:8px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:600 18px/1 var(--sys)}
+.scrim{position:absolute;inset:0;background:rgba(20,20,20,.42);z-index:5}
+.mod{position:absolute;left:50%;top:420px;width:460px;margin-left:-230px;z-index:6;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.1);padding:26px 26px 22px}
+.mod h3{font:700 21px/1.2 var(--sys)}
+.mod p{font:400 15.5px/1.5 var(--sys);color:#555;margin:10px 0 22px}
+.mod p b{color:#1a1a1a;font-weight:600}
+.mod .ac{display:flex;justify-content:flex-end;gap:10px}
+.mod .ac span{height:42px;padding:0 20px;border-radius:9px;display:grid;place-items:center;font:600 15px/1 var(--sys);box-shadow:inset 0 0 0 1px #d6d6d6}
+.mod .ac span.p{background:#2E6E8E;color:#fff;box-shadow:none}
+/* phone: the replies, 14 minutes later */
+[data-p=replies]{background:#8FB6D6}
+[data-p=replies] .wall{position:absolute;inset:0;background:linear-gradient(#F3C9A0 0%,#F6DCC0 30%,#E8F0F6 62%)}
+[data-p=replies] .wall .sea{position:absolute;left:-100%;width:300%;bottom:270px;-webkit-mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%);mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%)}
+[data-p=replies] .wall .ledge{position:absolute;left:0;right:0;bottom:0;height:290px;background:#F4EEE4 url(/img/vip/paint/tx-stucco.webp) center/400px;box-shadow:0 -3px 0 #E2D6C4}
+[data-p=replies] .date{position:absolute;top:86px;left:0;right:0;text-align:center;font:600 21px/1 var(--sys);color:rgba(255,255,255,.9);z-index:3}
+[data-p=replies] .time{position:absolute;top:104px;left:0;right:0;text-align:center;font:600 96px/1 var(--sys);letter-spacing:-.02em;color:rgba(255,255,255,.95);z-index:3}
+.ns{position:absolute;left:10px;right:10px;top:300px;z-index:3;display:flex;flex-direction:column;gap:8px}
+.n{border-radius:22px;background:rgba(246,244,240,.74);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);padding:11px 14px 12px 12px;display:grid;grid-template-columns:38px 1fr;gap:10px;font-family:var(--sys);color:#000}
+.n .ic{width:38px;height:38px;border-radius:9px;background:#2E6E8E;display:grid;place-items:center}
+.n .ic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.8}
+.n .ic.sf{background:#fff}
+.n .h{display:flex;justify-content:space-between;font:600 15px/1.2 var(--sys)}
+.n .h small{font:400 13px/1.2 var(--sys);color:rgba(60,60,67,.6)}
+.n .s{font:600 14.5px/1.25 var(--sys);margin-top:1px}
+.n p{font:400 14.5px/1.3 var(--sys)}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev laptop" data-src="p-send" style="left:60px;top:70px;width:1120px"><div class="lid"><i class="lcam"></i><div class="scr"></div></div><div class="base"></div></div>
+  <div class="dev phone" data-src="p-replies" style="left:1238px;top:176px;width:312px"><div class="body"><i class="island"></i><div class="scr"></div></div></div>
+</main>
+<section class="raw">
+<div class="piece mac" id="p-send" data-p="send">
+  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Fri Jan 29  7:59 AM"></div>
+  <div class="mwin" style="--tint:#FFFFFF;--tint2:#EEF0F2">
+    <div data-safari="backtowork.substack.com/publish|New post · Back to Work@B*;The Exit Lab · Day 25;Inbox · Back to Work@B"></div>
+    <div class="sf-page" style="display:flex"><div class="ed">
+      <div class="et"><span class="bk"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg><i>B</i>Back to Work</span><span class="sv">Saved</span><span class="r"><span>Preview</span><span class="p">Continue</span></span></div>
+      <div class="tb"><span>Style<svg viewBox="0 0 24 24"><use href="#i-caret"/></svg></span><i class="sep"></i><span><svg viewBox="0 0 24 24"><use href="#i-bold"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-ital"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-link"/></svg></span><i class="sep"></i><span><svg viewBox="0 0 24 24"><use href="#i-img"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-quote"/></svg></span><span>Button<svg viewBox="0 0 24 24"><use href="#i-caret"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
+      <div class="cv">
+        <h1>Last call: The Return closes tonight</h1>
+        <div class="st">Your first paid role after a career break. Doors close at midnight.</div>
+        <div class="au"><i>B</i>Back to Work</div>
+        <div class="pbtn"><span>Join The Return · $149</span></div>
+      </div>
+      <div class="scrim"></div>
+      <div class="mod"><h3>Send to everyone now?</h3><p>This post will be emailed to <b>1,214 subscribers</b> and published on Back to Work.</p><div class="ac"><span>Cancel</span><span class="p">Send now</span></div><span data-cur="" style="left:392px;top:150px"></span></div>
+    </div></div>
+  </div>
+</div>
+
+<div class="piece ios" id="p-replies" data-p="replies">
+  <div class="wall"><img class="sea" src="/img/lab/lab-view.webp" alt=""><i class="ledge"></i></div>
+  <div data-ios-st="" class="lt"></div>
+  <div class="date">Friday, January 29</div>
+  <div class="time">8:14</div>
+  <div class="ns">
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></span><div><div class="h">Back to Work<small>8:00 AM</small></div><p>Sent to 1,214 subscribers.</p></div></div>
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Jo<small>8:03 AM</small></div><div class="s">Re: Last call</div><p>Yes. Where do I sign up?</p></div></div>
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Priya<small>8:06 AM</small></div><div class="s">Re: Last call</div><p>Is there a payment plan?</p></div></div>
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Sam<small>8:11 AM</small></div><div class="s">Re: Last call</div><p>Sending this to my sister.</p></div></div>
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Maya<small>8:14 AM</small></div><div class="s">Re: Last call</div><p>I’ve been waiting for this one.</p></div></div>
+  </div>
+  <i class="ios-home lt"></i>
+</div>
+</section>
+<script src="mock.js"></script>
+</body></html>

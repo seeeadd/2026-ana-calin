@@ -1,46 +1,49 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Band 02 · Four live review calls with Ana</title>
-<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="band.css">
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="band.css">
 <style>
-/* enlarged crop of mock-02's call: Ana's video tile and the line she circled on the member's offer page.
-   Every word is 16 px or more before the zoom. */
-.z{width:576px;height:351px;background:#1A1A1A;color:#fff;font-family:var(--sans);position:relative}
-.z .ct{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#242424;border-bottom:1px solid #2f2f2f;font:700 18px var(--sans);color:#e8e8e8;white-space:nowrap}
-.z .ct .tl{display:flex;gap:5px}.z .ct .tl i{width:9px;height:9px;border-radius:50%;background:#FF5F57}.z .ct .tl i:nth-child(2){background:#FEBC2E}.z .ct .tl i:nth-child(3){background:#28C840}
-.z .ct .lv{margin-left:auto;display:flex;align-items:center;gap:6px;color:#fff}
-.z .ct .lv i{width:8px;height:8px;border-radius:50%;background:#3ccf6e}
-.z .sh{position:absolute;left:8px;top:38px;width:352px;bottom:44px;border-radius:5px;background:#FBFAF7;box-shadow:0 0 0 2.5px #3ccf6e;overflow:hidden;color:#1d2326}
-.z .sh .nl{display:flex;align-items:center;gap:7px;padding:8px 14px;border-bottom:1px solid #ecebe7;font:800 18px var(--sans)}
-.z .sh .nl .lg{width:24px;height:24px;border-radius:6px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:800 18px var(--sans)}
-.z .sh .nl span:last-child{margin-left:auto;font:700 18px var(--sans);color:#fff;background:#2E6E8E;border-radius:6px;padding:3px 8px}
-.z .sh h2{font:800 26px/1.08 var(--sans);letter-spacing:-.03em;margin:12px 14px 10px;color:#16202a}
-.z .sh ul{list-style:none;margin:0 14px;display:flex;flex-direction:column;gap:8px}
-.z .sh li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;font:700 18px/1.22 var(--sans)}
-.z .sh li i{width:20px;height:20px;border-radius:50%;background:#E2EEF3;color:#2E6E8E;display:grid;place-items:center;font-size:13px;margin-top:1px}
-.z .sh li.c{font-size:19px;font-weight:800;padding-right:34px}
-.z .ann{position:absolute;inset:0;pointer-events:none}
+/* a zoomed crop of mock-02 (the call, dark desktop app): Ana's video tile, the green "viewing" bar, the line she
+   circled on the member's offer page, the pinned review order and the real toolbar. Text 18 px or more before zoom. */
+.z{width:576px;height:351px;background:#1C1C1C;color:#fff;font-family:var(--sys);position:relative;overflow:hidden}
+.z .zt{height:30px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#242424;box-shadow:inset 0 -.5px 0 #3a3a3a;font:500 18px/1 var(--sys);color:#e6e6e6;white-space:nowrap}
+.z .zt .tl3 i{width:10px;height:10px}
+.z .zt .sh{width:16px;height:16px;color:#22C55E}
+.z .sh2{position:absolute;left:8px;top:38px;width:366px;bottom:50px}
+.z .vb{display:flex;height:28px;border-radius:6px;overflow:hidden;font:500 18px/1 var(--sys);width:max-content;margin-bottom:6px}
+.z .vb span{background:#1F8E3D;padding:0 9px;display:flex;align-items:center;gap:6px}
+.z .vb span i{width:7px;height:7px;border-radius:50%;background:#7CF0A8}
+.z .fr{position:absolute;left:0;right:0;top:34px;bottom:0;background:#fff;box-shadow:0 0 0 2px #22C55E;border-radius:3px;overflow:hidden;color:#1a1a1a}
+.z .fr .nl{height:34px;display:flex;align-items:center;gap:7px;padding:0 12px;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.12);font:700 18px/1 var(--sys)}
+.z .fr .nl i{width:24px;height:24px;border-radius:5px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 18px/1 var(--sys);font-style:normal}
+.z .fr .nl span{margin-left:auto;background:#2E6E8E;color:#fff;border-radius:6px;padding:4px 8px;font:600 18px/1 var(--sys)}
+.z .fr h2{font:700 25px/1.1 var(--sys);letter-spacing:-.02em;margin:12px 14px 9px}
+.z .fr ul{list-style:none;margin:0 14px;display:flex;flex-direction:column;gap:7px}
+.z .fr li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start;font:500 18px/1.22 var(--sys)}
+.z .fr li i{width:20px;height:20px;border-radius:50%;background:#E3EEF3;color:#2E6E8E;display:grid;place-items:center;margin-top:1px}
+.z .fr li i svg{width:12px;height:12px;stroke-width:2.6}
+.z .fr li.c{font-weight:700;padding-right:30px}
+.z .ann{position:absolute;inset:0;pointer-events:none;z-index:3}
 .z .ann svg{position:absolute;left:0;top:0;overflow:visible}
 .z .ann path{fill:none;stroke:#E8197A;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
-.z .ann .tx{position:absolute;font:800 19px var(--sans);color:#E8197A;white-space:nowrap}
-.z .ann .by{position:absolute;display:flex;align-items:center;gap:4px;font:800 18px var(--sans);color:#fff;background:#E8197A;border-radius:5px;padding:2px 7px 2px 3px}
-.z .ann .by svg{position:static;width:16px;height:16px}
-.z .sd{position:absolute;right:8px;top:38px;width:200px;bottom:44px;display:flex;flex-direction:column;gap:7px}
-.z .tile{position:relative;height:126px;flex:none;border-radius:7px;overflow:hidden;box-shadow:0 0 0 2.5px #3ccf6e}
+.z .ann .tx{position:absolute;font:600 20px/1 var(--sys);color:#E8197A;white-space:nowrap}
+.z .sd{position:absolute;right:8px;top:38px;width:186px;bottom:50px;display:flex;flex-direction:column;gap:6px}
+.z .tile{position:relative;height:112px;flex:none;border-radius:7px;overflow:hidden}
+.z .tile::after{content:"";position:absolute;inset:0;border-radius:7px;box-shadow:inset 0 0 0 2.5px #22C55E}
 .z .tile img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.z .tile span{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);border-radius:4px;padding:2px 7px 2px 5px;font:700 18px var(--sans)}
-.z .tile span svg{font-size:14px}
-.z .pin{flex:1;border-radius:8px;background:#262626;box-shadow:0 0 0 1px #343434 inset;padding:7px 8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
-.z .pin .h{display:flex;align-items:center;gap:5px;font:700 18px var(--sans);color:#bdbdbd}
-.z .pin .h svg{color:#FFD400;font-size:15px}
-.z .q{display:grid;grid-template-columns:24px 1fr;gap:6px;align-items:start;font:700 18px/1.2 var(--sans);color:#e2e2e2;padding:5px 6px;border-radius:6px;background:#2d2d2d}
-.z .q i{width:24px;height:24px;border-radius:50%;background:#444;display:grid;place-items:center;font:800 18px var(--sans);font-style:normal}
-.z .q.now{background:#3a3216;box-shadow:inset 0 0 0 1.5px #FFD400}
+.z .tile span{position:absolute;left:5px;bottom:5px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);border-radius:4px;padding:2px 6px 2px 4px;font:500 18px/1 var(--sys)}
+.z .tile span svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:1.8}
+.z .pin{flex:1;border-radius:7px;background:#2A2A2A;box-shadow:inset 0 0 0 .5px #3d3d3d;padding:7px 8px;display:flex;flex-direction:column;gap:5px;overflow:hidden}
+.z .pin .h{display:flex;align-items:center;gap:5px;font:500 18px/1 var(--sys);color:#b4b4b4}
+.z .pin .h svg{width:15px;height:15px;fill:none;stroke:#FFD400;stroke-width:1.8}
+.z .q{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start;font:500 18px/1.15 var(--sys);color:#e2e2e2;padding:5px 6px;border-radius:5px;background:#242424}
+.z .q i{width:22px;height:22px;border-radius:50%;background:#444;display:grid;place-items:center;font:600 18px/1 var(--sys);font-style:normal}
+.z .q.now{background:#3A3317;box-shadow:inset 0 0 0 1.5px #FFD400}
 .z .q.now i{background:#FFD400;color:#1A1412}
 .z .q em{font-style:normal;color:#FFD400;display:block}
-.z .tb{position:absolute;left:0;right:0;bottom:0;height:40px;background:#1F1F1F;border-top:1px solid #2c2c2c;display:flex;align-items:center;padding:0 14px;gap:18px;color:#d6d6d6;font-size:20px}
-.z .tb .mu{color:#ff5b5b}.z .tb .gr{color:#3ccf6e}.z .tb .hd{color:#FFD400}
-.z .tb .lv{margin-left:auto;font:800 18px var(--sans);color:#fff;background:#E0263C;border-radius:6px;padding:4px 12px}
-/* the notebook page beside the laptop */
+.z .zb{position:absolute;left:0;right:0;bottom:0;height:44px;background:#1A1A1A;box-shadow:inset 0 .5px 0 #333;display:flex;align-items:center;padding:0 10px;gap:12px}
+.z .zb svg{width:21px;height:21px;fill:none;stroke:#e6e6e6;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.z .zb .red{stroke:#F04848}.z .zb .gr{stroke:#22C55E}
+.z .zb .lv{margin-left:auto;height:28px;padding:0 12px;border-radius:6px;background:#E02D2D;display:grid;place-items:center;font:600 18px/1 var(--sys)}
 .nb{left:50px;top:250px;width:430px;height:560px;transform:rotate(-5deg);background:#FFFDF6;overflow:hidden}
 .nb::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.55;mix-blend-mode:multiply}
 .nb .ln{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 46px,#C9D9E8 46px 48px);background-position:0 29px}
@@ -49,6 +52,7 @@
 .nb .w .h{color:#1B63A9;font-size:36px}
 .nb .w .y{background:linear-gradient(transparent 22%,rgba(255,212,0,.62) 22%,rgba(255,212,0,.62) 86%,transparent 86%);padding:0 5px;margin:0 -5px}
 .nb .w .p{color:#D3197A}
+
 </style></head>
 <body>
 <div class="band" id="band" data-m="527,40,918,900">
@@ -57,36 +61,36 @@
   <img class="prop" src="/img/vip/paint/pencil.webp" alt="" style="left:110px;top:828px;width:360px;transform:rotate(-10deg)">
   <div class="pdev lap" style="left:392px;top:110px;width:1190px"><img class="dv" src="/img/vip/paint/laptop.webp" alt=""><div class="scr"><div class="zoom">
     <div class="z" id="z">
-      <div class="ct"><span class="tl"><i></i><i></i><i></i></span>Live review call 2 · What to Sell<span class="lv"><i></i>Ana’s screen</span></div>
-      <div class="sh" id="sh">
-        <div class="nl"><span class="lg">B</span>Back to Work<span>Subscribe</span></div>
-        <h2>Your first paid role after a career break.</h2>
-        <ul><li class="c" id="cl"><i><svg class="i"><use href="#i-check"/></svg></i><span id="clt">Your CV rewritten for the role you want</span></li><li><i><svg class="i"><use href="#i-check"/></svg></i><span>Two practice interviews</span></li></ul>
+      <div class="zt"><span class="tl3"><i></i><i></i><i></i></span><svg class="sh" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z" fill="currentColor"/><path d="m9 12 2.2 2.2L15.5 10" fill="none" stroke="#242424" stroke-width="2.2"/></svg>Live review call 2 · What to Sell</div>
+      <div class="sh2">
+        <div class="vb"><span><i></i>Viewing Ana Calin’s screen</span></div>
+        <div class="fr" id="fr">
+          <div class="nl"><i>B</i>Back to Work<span>Subscribe</span></div>
+          <h2>Your first paid role after a career break.</h2>
+          <ul><li class="c" id="cl"><i><svg class="i"><use href="#i-check"/></svg></i><span id="clt">Your CV rewritten for the role you want</span></li><li><i><svg class="i"><use href="#i-check"/></svg></i><span>Two practice interviews</span></li></ul>
+        </div>
+        <div class="ann"><svg id="as"><path id="a1"/><path id="a2"/><path id="a3"/></svg><span class="tx" id="t1">Lead with this</span></div>
       </div>
       <div class="sd">
-        <div class="tile"><img src="/img/real/ana-studio.webp" alt=""><span><svg class="i"><use href="#i-mic"/></svg>Ana Calin</span></div>
-        <div class="pin"><div class="h"><svg class="i"><use href="#i-pin"/></svg>Review order</div>
+        <div class="tile"><img src="/img/real/ana-studio.webp" alt=""><span><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg>Ana Calin</span></div>
+        <div class="pin"><div class="h"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg>Pinned</div>
           <div class="q now"><i>1</i><span>Back to Work<em>On screen now</em></span></div>
           <div class="q"><i>2</i><span>New teachers</span></div>
         </div>
       </div>
-      <div class="ann" id="ann"><svg id="as"><path id="a1"/><path id="a2"/><path id="a3"/></svg><span class="tx" id="t1">Lead with this</span><span class="by" id="by"><svg><use href="#sf"/></svg>Ana Calin</span></div>
-      <div class="tb"><svg class="i mu"><use href="#i-mic"/></svg><svg class="i"><use href="#i-video"/></svg><svg class="i"><use href="#i-users"/></svg><svg class="i"><use href="#i-chat"/></svg><svg class="i gr"><use href="#i-share"/></svg><svg class="i hd"><use href="#i-hand"/></svg><span class="lv">Leave</span></div>
+      <div class="zb"><svg class="red" viewBox="0 0 24 24"><use href="#i-micoff"/></svg><svg class="red" viewBox="0 0 24 24"><use href="#i-videooff"/></svg><svg viewBox="0 0 24 24"><use href="#i-users"/></svg><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg><svg viewBox="0 0 24 24"><use href="#i-smile"/></svg><svg class="gr" viewBox="0 0 24 24"><use href="#i-shareup"/></svg><svg viewBox="0 0 24 24"><use href="#i-more"/></svg><span class="lv">Leave</span></div>
     </div>
   </div></div></div>
 </div>
 <script>
-// Ana's pen strokes on the shared page, placed from the layout (before the zoom is applied)
-window.beforeZoom=()=>{const z=document.getElementById('z'),Z=z.getBoundingClientRect();const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-Z.left,y:b.top-Z.top,w:b.width,h:b.height}};
+window.beforeZoom=()=>{const sh=document.querySelector('.sh2'),Z=sh.getBoundingClientRect();const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-Z.left,y:b.top-Z.top,w:b.width,h:b.height}};
 const sv=document.getElementById('as');sv.setAttribute('width',Z.width);sv.setAttribute('height',Z.height);sv.setAttribute('viewBox',`0 0 ${Z.width} ${Z.height}`);
-const c=r(document.getElementById('cl'));const ct=r(document.getElementById('clt'));const x0=c.x-8,x1=ct.x+ct.w+14,y0=c.y-7,y1=c.y+c.h+6,cy=(y0+y1)/2;
+const c=r(document.getElementById('cl')),t=r(document.getElementById('clt'));const x0=c.x-7,x1=t.x+t.w+12,y0=c.y-6,y1=c.y+c.h+5,cy=(y0+y1)/2;
 document.getElementById('a1').setAttribute('d',`M${x0+22} ${y1} C ${x0-6} ${y1-2}, ${x0-8} ${y0+6}, ${x0+40} ${y0} C ${x0+140} ${y0-6}, ${x1-6} ${y0-4}, ${x1} ${cy-2} C ${x1+4} ${y1+3}, ${x1-110} ${y1+5}, ${x0+8} ${y1+1}`);
-const sh=r(document.getElementById('sh'));const lx=sh.x+44,ly=sh.y+sh.h-38;
-const t=document.getElementById('t1');t.style.left=lx+'px';t.style.top=ly+'px';
-document.getElementById('a2').setAttribute('d',`M${lx-6} ${ly+12} C ${sh.x+6} ${ly+12}, ${sh.x+3} ${y1+34}, ${x0+4} ${y1+4}`);
-document.getElementById('a3').setAttribute('d',`M${x0-6} ${y1+16} L ${x0+4} ${y1+3} L ${x0+16} ${y1+12}`);
-const by=document.getElementById('by');by.style.left=(lx+150)+'px';by.style.top=(ly+1)+'px';
-};
+const fr=r(document.getElementById('fr'));const lx=fr.x+40,ly=fr.y+fr.h-30;
+const tx=document.getElementById('t1');tx.style.left=lx+'px';tx.style.top=ly+'px';
+document.getElementById('a2').setAttribute('d',`M${lx-6} ${ly+10} C ${fr.x+8} ${ly+10}, ${fr.x+6} ${y1+30}, ${x0+4} ${y1+4}`);
+document.getElementById('a3').setAttribute('d',`M${x0-6} ${y1+15} L ${x0+4} ${y1+3} L ${x0+15} ${y1+12}`);};
 </script>
-<script src="band.js"></script>
+<script src="mock.js"></script><script src="band.js"></script>
 </body></html>

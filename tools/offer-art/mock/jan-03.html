@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>January · Week 3 · the offer page</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css">
+<style>
+/* ===== Week 3 · Sell It in Writing: the example offer page on a phone (newsletter-platform style), the coach's note arriving ===== */
+[data-p=offer]{background:#fff}
+.ph{position:absolute;left:0;right:0;top:54px;bottom:0;font-family:var(--sys);color:#1a1a1a}
+.ph .nav{height:54px;display:flex;align-items:center;padding:0 16px;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.12);position:relative}
+.ph .nav svg{width:22px;height:22px;fill:none;stroke:#1a1a1a;stroke-width:1.8}
+.ph .nav .t{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;font:700 16px/1 var(--sys);pointer-events:none}
+.ph .nav .t i{width:26px;height:26px;border-radius:6px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 14px/1 var(--sys);font-style:normal}
+.ph .nav .sb{margin-left:auto;background:#2E6E8E;color:#fff;border-radius:7px;padding:8px 12px;font:600 14px/1 var(--sys)}
+.ph .bd{padding:26px 22px 0}
+.ph .k{font:600 13px/1 var(--sys);color:#2E6E8E;letter-spacing:.05em}
+.ph h1{font:700 31px/1.14 var(--sys);letter-spacing:-.02em;margin:12px 0 12px}
+.ph .sub{font:400 18px/1.45 var(--sys);color:#555}
+.ph .by{display:flex;align-items:center;gap:10px;margin:18px 0 18px;padding:12px 0;box-shadow:inset 0 .5px 0 rgba(0,0,0,.1),inset 0 -.5px 0 rgba(0,0,0,.1);font:400 13.5px/1.3 var(--sys);color:#777}
+.ph .by i{width:34px;height:34px;border-radius:50%;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 15px/1 var(--sys);font-style:normal}
+.ph .by b{display:block;color:#1a1a1a;font-weight:600}
+.ph ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.ph li{display:flex;gap:11px;align-items:flex-start;font:500 17px/1.35 var(--sys)}
+.ph li i{width:22px;height:22px;border-radius:50%;background:#E3EEF3;color:#2E6E8E;display:grid;place-items:center;flex:none;margin-top:1px}
+.ph li i svg{width:13px;height:13px;stroke-width:2.6}
+.ph .bt{height:54px;border-radius:9px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:600 17px/1 var(--sys)}
+.ph .bt+small{display:block;text-align:center;font:400 14px/1 var(--sys);color:#777;margin-top:10px}
+/* Safari's bottom bar */
+.sbb{position:absolute;left:0;right:0;bottom:0;height:116px;background:rgba(249,249,249,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 -.5px 0 rgba(0,0,0,.16);z-index:8}
+.sbb .ad{margin:8px 12px 0;height:46px;border-radius:13px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.14);display:flex;align-items:center;justify-content:center;gap:6px;font:400 16px/1 var(--sys);color:#000;position:relative}
+.sbb .ad .aa{position:absolute;left:14px;font:500 16px/1 var(--sys)}
+.sbb .ad svg{width:12px;height:12px;fill:none;stroke:#555;stroke-width:2}
+.sbb .ad .rl{position:absolute;right:14px;width:17px;height:17px}
+.sbb .tl{display:flex;justify-content:space-around;margin-top:10px}
+.sbb .tl svg{width:24px;height:24px;fill:none;stroke:#1B63A9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sbb .tl .dim svg{stroke:#b4b4b8}
+/* the notification banner */
+.ban{position:absolute;left:9px;right:9px;top:50px;z-index:12;border-radius:22px;background:rgba(246,246,246,.88);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 .5px rgba(0,0,0,.06);padding:12px 14px 13px 12px;display:grid;grid-template-columns:38px 1fr;gap:10px;font-family:var(--sys)}
+.ban .ic{width:38px;height:38px;border-radius:9px;background:var(--sun);display:grid;place-items:center}
+.ban .ic svg{width:31px;height:31px}
+.ban .h{display:flex;justify-content:space-between;font:600 15px/1.2 var(--sys)}
+.ban .h small{font:400 13px/1.2 var(--sys);color:rgba(60,60,67,.6)}
+.ban p{font:400 15px/1.3 var(--sys);margin-top:1px}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev phone" data-src="p-offer" style="left:620px;top:30px;width:384px;transform:rotate(-2deg)"><div class="body"><i class="island"></i><div class="scr"></div></div></div>
+</main>
+<section class="raw">
+<div class="piece ios" id="p-offer" data-p="offer">
+  <div data-ios-st="9:12"></div>
+  <div class="ph">
+    <div class="nav"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg><span class="t"><i>B</i>Back to Work</span><span class="sb">Subscribe</span></div>
+    <div class="bd">
+      <div class="k">THE RETURN</div>
+      <h1>Your first paid role after a career break.</h1>
+      <p class="sub">The Return is a six-week program for mothers going back after one to five years out.</p>
+      <div class="by"><i>B</i><span><b>Back to Work</b>The Return</span></div>
+      <ul><li><i><svg class="i"><use href="#i-check"/></svg></i>Your CV rewritten for the role you want</li><li><i><svg class="i"><use href="#i-check"/></svg></i>Ten applications, sent with feedback</li><li><i><svg class="i"><use href="#i-check"/></svg></i>Two practice interviews</li></ul>
+      <div class="bt">Join The Return · $149</div><small>Six weeks, one payment</small>
+    </div>
+  </div>
+  <div class="ban"><span class="ic"><svg><use href="#sf"/></svg></span><div><div class="h">Ana AI Coach<small>now</small></div><p>Lead with the CV feedback. It’s what your readers asked about.</p></div></div>
+  <div class="sbb"><div class="ad"><span class="aa">AA</span><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>backtowork.substack.com<svg class="rl" viewBox="0 0 24 24"><use href="#i-reload"/></svg></div>
+    <div class="tl"><span><svg viewBox="0 0 24 24"><use href="#i-back"/></svg></span><span class="dim"><svg viewBox="0 0 24 24"><use href="#i-fwd"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-shareup"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-file"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-tabs"/></svg></span></div></div>
+  <i class="ios-home"></i>
+</div>
+</section>
+<script src="mock.js"></script>
+</body></html>

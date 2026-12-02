@@ -1,61 +1,60 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Band 01 · 30 days, one task a day</title>
-<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="band.css">
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="band.css">
 <style>
-/* enlarged crop of mock-01's Today screen: the task card and "11 sales a month at $297". Every word is 16 px or more
-   before the zoom, so it is 12 px or more when the picture shows 760 px wide. */
-.z{width:576px;height:351px;background:#FFFCF7;display:flex;flex-direction:column;font-family:var(--sans);color:var(--ink)}
-.z .tb{height:38px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--line);background:#FFFDF9}
-.z .tb svg{width:24px;height:24px}
-.z .tb b{font:400 22px/1 var(--serif)}
-.z .tb .on{margin-left:14px;font:800 18px var(--sans);background:var(--ytint);border-radius:7px;padding:5px 9px;box-shadow:inset 0 -3px 0 var(--sun)}
-.z .tb .r{margin-left:auto;font:700 18px var(--sans);color:var(--ink2)}
-.z .tl{display:flex;align-items:center;gap:10px;padding:7px 16px 5px}
-.z .tl .d{font:800 18px var(--sans);background:var(--esp);color:var(--esp-hi);border-radius:7px;padding:5px 9px}
-.z .tl h1{font:400 38px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
-.z .mid{display:grid;grid-template-columns:1fr 200px;gap:10px;padding:0 16px;flex:1;min-height:0}
-.z .card{background:#fff;border-radius:12px;box-shadow:0 0 0 1px var(--line) inset;padding:8px 12px}
-.z .card h3{font:800 18px var(--sans);color:var(--ink3);margin-bottom:3px}
-.z .st{display:grid;grid-template-columns:24px 1fr;gap:8px;padding:4px 0;border-bottom:1px solid #F2EADF;font:700 18px/1.22 var(--sans)}
-.z .st:last-child{border:0}
-.z .st i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px;box-shadow:inset 0 0 0 2px #DCD0BF;margin-top:1px}
+/* a zoomed crop of mock-01 (The Exit Lab in Safari, Day 1): Safari's toolbar, the task and the worksheet with
+   "11 sales a month at $297". Every word is 18 px or more before the zoom, so 12 px or more at 760 px wide. */
+.z{width:576px;height:351px;background:#FFFDF9;display:flex;flex-direction:column;font-family:var(--sans);color:var(--ink)}
+.z .sf{height:44px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;background:#FBF7F0;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.14);font-family:var(--sys)}
+.z .sf .tl3 i{width:11px;height:11px}
+.z .sf .u{margin:0 auto;height:28px;width:300px;border-radius:7px;background:rgba(0,0,0,.055);display:flex;align-items:center;justify-content:center;gap:6px;font:400 18px/1 var(--sys);color:#2b2b2b}
+.z .sf .u svg{width:11px;height:11px;fill:none;stroke:#6e6e73;stroke-width:2}
+.z .sf .tab{width:56px}
+.z .hd{padding:12px 16px 0;display:flex;align-items:baseline;gap:10px}
+.z .hd h1{font:400 34px/1 var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.z .hd .k{font:700 18px/1 var(--sans);color:var(--pink-ink)}
+.z .mid{display:grid;grid-template-columns:1fr 212px;gap:10px;padding:10px 16px 12px;flex:1;min-height:0}
+.z .tk{background:#fff;border-radius:9px;box-shadow:0 0 0 .5px rgba(43,31,18,.22),0 1px 2px rgba(43,31,18,.06);overflow:hidden}
+.z .tk h3{display:flex;justify-content:space-between;align-items:center;padding:8px 11px;font:700 18px/1 var(--sans);box-shadow:inset 0 -.5px 0 rgba(43,31,18,.14)}
+.z .tk h3 small{font:600 18px/1 var(--sans);color:var(--ink3)}
+.z .st{display:grid;grid-template-columns:20px 1fr;gap:8px;padding:6px 11px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.1);font:600 18px/1.2 var(--sans)}
+.z .st:last-child{box-shadow:none}
+.z .st i{width:19px;height:19px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #C9BBA9;display:grid;place-items:center;margin-top:2px}
+.z .st i svg{width:13px;height:13px;stroke-width:2.8}
 .z .st.dn i{background:var(--sun);box-shadow:none}
-.z .st.dn{color:var(--ink2)}
-.z .st.nw i{box-shadow:inset 0 0 0 2.5px var(--ink)}
-.z .st.nw i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
-.z .ws{background:#FFFCF5;box-shadow:0 0 0 1px #EADFC9 inset}
-.z .ws .k{font:800 18px var(--sans);color:var(--pink-ink);margin-bottom:2px}
-.z .ws .in{height:40px;border-radius:9px;box-shadow:inset 0 0 0 2px var(--ink);background:#fff;display:flex;align-items:center;padding:0 10px;font:800 24px var(--sans);letter-spacing:-.01em}
-.z .ws .in i{font-style:normal;color:var(--ink3);margin-right:5px;font-weight:700}
-.z .ws .in small{font:600 18px var(--sans);color:var(--ink3);margin-left:6px}
-.z .ws .l2{font:700 18px var(--sans);color:var(--ink2);margin:7px 0 4px}
+.z .st.dn span{color:#8A7C70;text-decoration:line-through;text-decoration-color:rgba(138,124,112,.6)}
+.z .ws{background:#FFFCF4;border-radius:9px;box-shadow:0 0 0 .5px rgba(43,31,18,.24),0 1px 2px rgba(43,31,18,.06);padding:9px 11px}
+.z .ws .k{font:700 18px/1 var(--sans);color:var(--pink-ink)}
+.z .ws .in{height:36px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #CBBDA9,0 0 0 3px rgba(255,212,0,.35);display:flex;align-items:center;padding:0 9px;font:700 21px/1 var(--sans);margin:7px 0 8px}
+.z .ws .in i{font-style:normal;color:var(--ink3);margin-right:3px;font-weight:600}
 .z .ws .ch{display:flex;gap:5px}
-.z .ws .ch span{height:32px;padding:0 9px;border-radius:999px;display:grid;place-items:center;font:800 18px var(--sans);box-shadow:inset 0 0 0 1.5px #DCD0BF;background:#fff}
+.z .ws .ch span{height:28px;padding:0 7px;border-radius:14px;display:grid;place-items:center;font:700 18px/1 var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #D8CCBB}
 .z .ws .ch span.on{background:var(--esp);color:var(--sun);box-shadow:none}
-.z .res{margin:8px 16px 10px;height:56px;flex:none;border-radius:12px;background:var(--esp);display:flex;align-items:center;gap:14px;padding:0 18px}
-.z .res b{font:800 46px/1 var(--sans);letter-spacing:-.03em;color:var(--sun)}
-.z .res span{font:800 28px/1 var(--sans);color:#FFF8EE;letter-spacing:-.01em}
-.z .res .c{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--sun);display:grid;place-items:center;color:var(--ink);font-size:20px}
+.z .ws .rs{display:flex;align-items:center;gap:8px;margin-top:9px;padding-top:8px;box-shadow:inset 0 .5px 0 rgba(43,31,18,.22)}
+.z .ws .rs b{font:800 44px/1 var(--sans);letter-spacing:-.03em}
+.z .ws .rs span{font:700 18px/1.15 var(--sans);color:var(--ink)}
+.z .ws .nt{font:500 18px/1.2 var(--sans);color:var(--ink3);margin-top:6px}
 </style></head>
 <body>
 <div class="band" id="band" data-m="204,70,952,830">
   <i class="shade"></i>
   <img class="prop" src="/img/vip/paint/coffee.webp" alt="" style="left:1322px;top:600px;width:250px">
   <div class="pdev lap" style="left:56px;top:92px;width:1250px"><img class="dv" src="/img/vip/paint/laptop.webp" alt=""><div class="scr"><div class="zoom">
-    <div class="z">
-      <div class="tb"><svg><use href="#sf"/></svg><b>The Exit Lab</b><span class="on">Today</span><span class="r">Day 1 of 30</span></div>
-      <div class="tl"><span class="d">Day 1</span><h1>Your <span class="hl">Exit Number</span></h1></div>
+    <div class="z" style="position:relative">
+      <div class="sf"><span class="tl3"><i></i><i></i><i></i></span><span class="u"><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>howwegrowtoday.com</span><span class="tab"></span></div>
+      <div class="hd"><span class="k">DAY 1</span><h1>Your <span class="hl">Exit Number</span></h1></div>
       <div class="mid">
-        <div class="card"><h3>Today’s task · 30 to 60 min</h3>
+        <div class="tk"><h3>Today’s task<small>30 to 60 min</small></h3>
           <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span>Write the monthly income that would give you a choice</span></div>
           <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span>Pick what you could charge for one thing</span></div>
-          <div class="st nw"><i></i><span>See what it takes to get there</span></div>
+          <div class="st"><i></i><span>See what it takes to get there</span></div>
+          <div class="st"><i></i><span>List what people already ask you for</span></div>
         </div>
-        <div class="card ws"><div class="k">Your worksheet</div><div class="l2" style="margin-top:0">Monthly income</div><div class="in"><i>$</i>3,000</div><div class="l2">What I could charge</div><div class="ch"><span>$97</span><span class="on">$297</span><span>$497</span></div></div>
+        <div class="ws"><div class="k">Your Exit Number</div><div class="in"><i>$</i>3,000</div><div class="ch"><span>$97</span><span class="on">$297</span><span>$497</span></div>
+          <div class="rs"><b>11</b><span>sales a month at $297</span></div><div class="nt">A planning tool, not a promise.</div></div>
       </div>
-      <div class="res"><b>11</b><span>sales a month at $297</span><span class="c"><svg class="i"><use href="#i-check"/></svg></span></div>
     </div>
   </div></div></div>
 </div>
-<script src="band.js"></script>
+<script src="mock.js"></script><script src="band.js"></script>
 </body></html>

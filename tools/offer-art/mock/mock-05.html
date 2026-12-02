@@ -1,51 +1,56 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Mock 05 · The Exit Plan recordings</title>
-<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="lab-app.css">
 <style>
-[data-p=rec]{width:1440px;height:900px}
-.rw{flex:1;display:grid;grid-template-columns:1fr 436px;gap:28px;padding:22px 36px 0;min-height:0}
-.pl{border-radius:16px;overflow:hidden;position:relative;background:#000;aspect-ratio:16/9;box-shadow:0 26px 40px -30px rgba(40,25,10,.7)}
+/* ===== MacBook: The Exit Lab, Bonuses, the Day 1 recording playing (a Wistia-style player, her yellow) ===== */
+.rw{padding:20px 28px 0;display:grid;grid-template-columns:1fr 300px;gap:24px;height:calc(100% - 52px)}
+.pl{position:relative;border-radius:8px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 0 0 .5px rgba(0,0,0,.2),0 8px 24px -12px rgba(40,25,10,.45)}
 .pl>img.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.pl .cam{position:absolute;right:16px;top:16px;width:196px;height:118px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.85),0 10px 20px -8px rgba(0,0,0,.4)}
-.pl .cam img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-.pl .cam span{position:absolute;left:6px;bottom:6px;font:700 11px var(--sans);color:#fff;background:rgba(0,0,0,.5);border-radius:4px;padding:2px 6px}
-.ctl{position:absolute;left:0;right:0;bottom:0;height:82px;background:linear-gradient(transparent,rgba(20,14,8,.62));display:flex;align-items:flex-end;padding:0 16px 14px;gap:14px;color:#fff}
-.ctl .pp{width:62px;height:46px;border-radius:10px;background:var(--sun);color:var(--ink);display:grid;place-items:center;font-size:24px;flex:none}
-.ctl .mid{flex:1;display:flex;flex-direction:column;gap:9px;padding-bottom:4px}
-.ctl .cap{font:700 14px var(--sans);text-shadow:0 1px 4px rgba(0,0,0,.4)}
-.ctl .cap span{opacity:.8;font-weight:600}
-.ctl .bar{position:relative;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}
-.ctl .bar i{position:absolute;left:0;top:0;bottom:0;width:18%;border-radius:3px;background:var(--sun)}
-.ctl .bar b{position:absolute;left:18%;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
-.ctl .bar s{position:absolute;top:-1px;width:3px;height:8px;background:rgba(20,14,8,.55)}
-.ctl .ic{display:flex;gap:14px;align-items:center;padding-bottom:10px;font:800 14px var(--sans)}
-.ctl .ic svg{font-size:22px}
-.ttl{display:flex;align-items:flex-end;gap:16px;margin-top:14px}
-.ttl h1{font:400 38px/1 var(--serif);letter-spacing:-.018em}
-.ttl h1 small{display:block;font:800 13.5px var(--sans);color:var(--pink-ink);letter-spacing:0;margin-bottom:6px}
-.ttl .ch{margin-left:auto;display:flex;gap:8px}
-.mom h4{font:800 14px var(--sans);color:var(--ink3);margin:12px 0 8px;display:flex;justify-content:space-between}
-.mom .rowm{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.mm{border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line);position:relative}
-.mm img{width:100%;aspect-ratio:16/9;object-fit:cover}
-.mm b{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font:800 13px/1.25 var(--sans);color:#fff;background:linear-gradient(transparent,rgba(26,20,18,.82));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mm.on{box-shadow:0 0 0 3px var(--sun)}
-
-.mm.on b::before{content:"Playing · ";color:var(--sun);font-weight:800}
-.days{display:flex;flex-direction:column;gap:12px}
-.days h2{font:400 34px/1.02 var(--serif);letter-spacing:-.012em}
-.days>p{font:500 15.5px/1.45 var(--sans);color:var(--ink2);margin:6px 0 6px}
-.dy{display:grid;grid-template-columns:170px 1fr;gap:14px;align-items:center;padding:12px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line) inset,0 12px 22px -20px rgba(60,40,20,.55)}
-.dy img{width:170px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;box-shadow:0 0 0 1px var(--line)}
-.dy small{display:block;font:800 12.5px var(--sans);color:var(--pink-ink)}
-.dy b{display:block;font:800 17px/1.22 var(--sans);margin:3px 0 4px}
-.dy span{display:block;font:600 13px/1.35 var(--sans);color:var(--ink3)}
-.dy.on{box-shadow:0 0 0 2.5px var(--sun) inset,0 12px 22px -20px rgba(60,40,20,.55);background:#FFFDF2}
-.dy .w{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font:800 12px var(--sans);color:#7A5C00;background:var(--ysoft);border-radius:6px;padding:3px 8px}
-.keep{margin-top:4px;display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:var(--esp);color:var(--esp-hi);font:700 15px/1.35 var(--sans)}
-.keep svg{width:34px;height:34px;flex:none}
-.keep b{color:#fff}
-
+.pl .cam{position:absolute;right:12px;top:12px;width:160px;height:96px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 6px 14px -6px rgba(0,0,0,.45)}
+.pl .cam img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.wb{position:absolute;left:0;right:0;bottom:0;height:54px;background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;align-items:flex-end;padding:0 0 8px;gap:0;color:#fff;font-family:var(--sys)}
+.wb .pp{width:52px;height:38px;margin-left:8px;border-radius:4px;background:var(--sun);display:grid;place-items:center;color:#1A1412}
+.wb .pp svg{width:18px;height:18px}
+.wb .tr{flex:1;height:38px;margin:0 6px;display:flex;align-items:center;gap:10px;padding:0 10px;background:rgba(26,20,18,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:4px}
+.wb .bar{flex:1;position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+.wb .bar i{position:absolute;left:0;top:0;bottom:0;width:22%;background:var(--sun);border-radius:3px}
+.wb .bar s{position:absolute;top:0;bottom:0;width:2px;background:rgba(0,0,0,.45)}
+.wb .bar b{position:absolute;left:22%;top:50%;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.wb .bar .tip{position:absolute;left:22%;bottom:16px;transform:translateX(-50%);background:rgba(26,20,18,.86);border-radius:4px;padding:5px 8px;font:500 12px/1 var(--sys);white-space:nowrap}
+.wb .tm{font:500 12.5px/1 var(--sys);font-variant-numeric:tabular-nums}
+.wb .ic{display:flex;gap:12px;align-items:center}
+.wb .ic svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ttl{display:flex;align-items:flex-start;gap:16px;margin-top:16px}
+.ttl .k{font:700 12px/1 var(--sans);color:var(--pink-ink)}
+.ttl h1{font:400 34px/1 var(--serif);letter-spacing:-.015em;margin-top:7px}
+.ttl p{font:500 13.5px/1.4 var(--sans);color:var(--ink3);margin-top:6px}
+.ttl .ch{margin-left:auto;display:flex;gap:8px;margin-top:4px}
+.ttl .ch span{height:30px;display:flex;align-items:center;gap:6px;padding:0 11px;border-radius:8px;font:600 12.5px/1 var(--sans);background:#fff;box-shadow:inset 0 0 0 .5px rgba(43,31,18,.3)}
+.ttl .ch span svg{width:14px;height:14px}
+.mo{margin-top:14px}
+.mo h4{font:700 12.5px/1 var(--sans);color:var(--ink2);margin-bottom:9px}
+.mo .r{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mm{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 0 0 .5px rgba(43,31,18,.22)}
+.mm img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mm b{display:block;padding:7px 8px 8px;font:600 12px/1.25 var(--sans);background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mm b span{color:var(--ink3);font-weight:500;margin-right:4px;font-variant-numeric:tabular-nums}
+.mm.on{box-shadow:0 0 0 2px var(--sun-d)}
+.mm.on b{background:#FFF8D6}
+.dl{display:flex;flex-direction:column;gap:10px;min-height:0}
+.dl h2{font:400 26px/1.05 var(--serif);letter-spacing:-.01em}
+.dl h2 em{color:var(--blue)}
+.dl>p{font:500 13.5px/1.45 var(--sans);color:var(--ink2);margin-top:-4px}
+.d{display:grid;grid-template-columns:112px 1fr;gap:11px;align-items:center;padding:8px;border-radius:9px;background:#fff;box-shadow:0 0 0 .5px rgba(43,31,18,.18)}
+.d img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:5px;box-shadow:0 0 0 .5px rgba(43,31,18,.15)}
+.d small{display:block;font:700 11.5px/1 var(--sans);color:var(--pink-ink)}
+.d b{display:block;font:700 13.5px/1.25 var(--sans);margin:4px 0 3px}
+.d span{display:block;font:500 12px/1.2 var(--sans);color:var(--ink3)}
+.d.on{box-shadow:0 0 0 1.5px var(--sun-d);background:#FFFDF2}
+.d .w{display:inline-flex;align-items:center;gap:4px;margin-top:5px;font:700 11px/1 var(--sans);color:#6B5200;background:#FFF1B3;border-radius:5px;padding:3px 6px}
+.d .w svg{width:10px;height:10px}
+.kp{margin-top:auto;margin-bottom:18px;display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:10px;background:var(--esp);color:var(--esp-hi);font:500 13px/1.4 var(--sans)}
+.kp svg{width:30px;height:30px;flex:none}
+.kp b{color:#fff}
 /* the sticky note */
 [data-p=sticky]{width:560px;height:560px;background:#FFE36B}
 [data-p=sticky]::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.35;mix-blend-mode:multiply}
@@ -55,6 +60,7 @@
 [data-p=sticky] li b{font-weight:400;color:#C2185B}
 [data-p=sticky] .ul{position:absolute;left:40px;top:96px;width:300px;height:14px}
 [data-p=sticky] .ul path{fill:none;stroke:#1B63A9;stroke-width:3.4;stroke-linecap:round}
+
 </style></head>
 <body>
 <main class="board" id="board">
@@ -63,51 +69,61 @@
 </main>
 
 <section class="raw">
-<div class="piece" id="p-rec" data-p="rec"><div class="win">
-  <div class="chrome"><span class="tl"><i></i><i></i><i></i></span><span class="tab"><svg><use href="#sf"/></svg>Day 1 recording · The Exit Lab</span><span class="tab2">How We Grow</span></div>
-  <div class="appbar">
-    <span class="brand"><svg><use href="#sf"/></svg>The Exit Lab</span>
-    <nav class="nav"><a>Today</a><a>Your 30 days</a><a>Live review calls</a><a>Ana AI Coach</a><a class="on">Bonuses<small>3</small></a></nav>
-    <span class="right"><span class="av bw">BW</span></span>
-  </div>
-  <div class="rw">
-    <div>
-      <div class="pl">
-        <img class="sl" src="assets/slides/d1-010b.webp" alt="">
-        <div class="cam"><img src="/img/real/ana-studio.webp" alt=""><span>Ana Calin</span></div>
-        <div class="ctl">
-          <span class="pp"><svg class="i"><use href="#i-pause"/></svg></span>
-          <div class="mid"><div class="cap">Here’s the question I missed <span>· Day 1</span></div><div class="bar"><s style="left:6%"></s><s style="left:11%"></s><s style="left:15%"></s><s style="left:34%"></s><s style="left:52%"></s><s style="left:71%"></s><i></i><b></b></div></div>
-          <span class="ic"><svg class="i"><use href="#i-cc"/></svg><span>1.25x</span><svg class="i"><use href="#i-vol"/></svg><svg class="i"><use href="#i-full"/></svg></span>
+<div class="piece mac" id="p-rec" data-p="rec">
+  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Tue Jan 5  9:18 PM"></div>
+  <div class="mwin" style="--tint:#FBF7F0;--tint2:#EFE8DC">
+    <div data-safari="howwegrowtoday.com|The Exit Lab · Day 1 recording*;Back to Work;How We Grow"></div>
+    <div class="sf-page"><div class="app" style="height:100%">
+      <aside class="sbar">
+        <div class="br"><svg><use href="#sf"/></svg>The Exit Lab</div>
+        <div class="co">Jan 5 to Feb 1, 2027</div>
+        <div class="pg"><span>Day 1 of 30</span><span>Week 1</span></div><div class="pb"><i></i></div>
+        <span class="nv"><svg class="i"><use href="#i-sun"/></svg>Today</span>
+        <span class="nv"><svg class="i"><use href="#i-cal"/></svg>Your 30 days</span>
+        <span class="nv"><svg class="i"><use href="#i-video"/></svg>Live review calls</span>
+        <span class="nv"><svg class="i"><use href="#i-chat"/></svg>Ana AI Coach</span>
+        <span class="nv on"><svg class="i"><use href="#i-gift"/></svg>Bonuses<span class="bd">3</span></span>
+        <h6>YOUR BONUSES</h6>
+        <span class="dy"><i></i>The Bonus Vault</span>
+        <span class="dy on"><i></i>The Exit Plan recordings</span>
+        <span class="dy"><i></i>The worksheet pack</span>
+        <div class="me"><span class="av bw">BW</span><span>Back to Work<small>you@backtowork.test</small></span><svg class="i"><use href="#i-more"/></svg></div>
+      </aside>
+      <div class="main">
+        <div class="top"><span>Bonuses</span><span>›</span><span>The Exit Plan recordings</span><span>›</span><b>Day 1</b><span class="r"></span></div>
+        <div class="rw">
+          <div>
+            <div class="pl"><img class="sl" src="assets/slides/d1-010b.webp" alt=""><div class="cam"><img src="/img/real/ana-studio.webp" alt=""></div>
+              <div class="wb"><span class="pp"><svg class="i"><use href="#i-pause"/></svg></span><span class="tr"><span class="tm">18:42</span><span class="bar"><s style="left:5%"></s><s style="left:10%"></s><s style="left:14%"></s><s style="left:22%"></s><s style="left:41%"></s><s style="left:63%"></s><i></i><b></b><span class="tip">Here’s the question I missed</span></span><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-cc"/></svg><svg viewBox="0 0 24 24"><use href="#i-gear"/></svg><svg viewBox="0 0 24 24"><use href="#i-vol"/></svg><svg viewBox="0 0 24 24"><use href="#i-full"/></svg></span></span></div>
+            </div>
+            <div class="ttl"><div><div class="k">BONUS 2 · THE EXIT PLAN RECORDINGS</div><h1>Day 1 · Find your first readers</h1><p>Live on Zoom, Tue Dec 8 · about 90 minutes</p></div><span class="ch"><span><svg class="i"><use href="#i-check"/></svg>Rewatch any time</span></span></div>
+            <div class="mo"><h4>Jump to a moment</h4><div class="r">
+              <div class="mm"><img src="assets/slides/d1-003c.webp" alt=""><b>Mine started with twelve readers.</b></div>
+              <div class="mm"><img src="assets/slides/d1-005.webp" alt=""><b>Teach what you know.</b></div>
+              <div class="mm"><img src="assets/slides/d1-008.webp" alt=""><b>Two copies.</b></div>
+              <div class="mm on"><img src="assets/slides/d1-010b.webp" alt=""><b>The question I missed</b></div>
+            </div></div>
+          </div>
+          <aside class="dl">
+            <h2>All three days, <em class="serif" style="font-style:italic">yours to keep</em></h2>
+            <p>The full live event. Go back to any part, any time.</p>
+            <div class="d on"><img src="assets/slides/d1-001.webp" alt=""><div><small>Day 1 · Your people</small><b>Find your first readers</b><span>Tue Dec 8</span><span class="w"><svg class="i"><use href="#i-play"/></svg>Watching</span></div></div>
+            <div class="d"><img src="assets/slides/d2-001.webp" alt=""><div><small>Day 2 · What to sell</small><b>Choose a product worth building a business around</b><span>Wed Dec 9</span></div></div>
+            <div class="d"><img src="/img/slides/s6.webp" alt=""><div><small>Day 3</small><b>From first sale to steady income</b><span>Thu Dec 10</span></div></div>
+            <div class="kp"><svg><use href="#sf"/></svg><span><b>Yours on day 1 of the Lab.</b> Rewatch whenever a task needs it.</span></div>
+          </aside>
         </div>
       </div>
-      <div class="ttl"><h1><small>Bonus 2 · The Exit Plan recordings</small>Day 1 · Find your first readers</h1><span class="ch"><span class="chip">Live on Zoom · Tue Dec 8</span><span class="chip y">Rewatch any time</span></span></div>
-      <div class="mom"><h4><span>Jump to a moment</span></h4>
-        <div class="rowm">
-          <div class="mm"><img src="assets/slides/d1-003c.webp" alt=""><b>Mine started with twelve readers.</b></div>
-          <div class="mm"><img src="assets/slides/d1-005.webp" alt=""><b>Teach what you know.</b></div>
-          <div class="mm"><img src="assets/slides/d1-008.webp" alt=""><b>Two copies.</b></div>
-          <div class="mm on"><img src="assets/slides/d1-010b.webp" alt=""><b>The question I missed</b></div>
-        </div>
-      </div>
-    </div>
-    <aside class="days">
-      <h2>All three days, <em class="serif" style="font-style:italic;color:var(--blue)">yours to keep</em></h2>
-      <p>The full live event. Go back to any part, any time.</p>
-      <div class="dy on"><img src="assets/slides/d1-001.webp" alt=""><div><small>Day 1 · Your people</small><b>Find your first readers</b><span>Tue Dec 8 · about 90 min</span><span class="w"><svg class="i"><use href="#i-play"/></svg>Watching</span></div></div>
-      <div class="dy"><img src="assets/slides/d2-001.webp" alt=""><div><small>Day 2 · What to sell</small><b>Choose a product worth building a business around</b><span>Wed Dec 9 · about 90 min</span></div></div>
-      <div class="dy"><img src="/img/slides/s6.webp" alt=""><div><small>Day 3</small><b>From first sale to steady income</b><span>Thu Dec 10 · about 90 min</span></div></div>
-      <div class="keep"><svg><use href="#sf"/></svg><span><b>Yours on day 1 of the Lab.</b> Bonus 2, to rewatch whenever a task needs it.</span></div>
-    </aside>
+    </div></div>
   </div>
-  <i class="grain"></i>
-</div></div>
+</div>
 
 <div class="piece" id="p-sticky" data-p="sticky">
   <span class="t">rewatch</span>
   <svg class="ul" viewBox="0 0 300 14"><path d="M4 9 C 60 3, 150 4, 200 7 S 280 9, 296 5"/></svg>
   <ul><li><b>★</b> Day 1: the question I missed</li><li>Day 2: the four words</li><li>Day 2: the pricing check</li><li>Day 3: 771 likes vs 82</li></ul>
 </div>
+
 </section>
 <script src="mock.js"></script>
 </body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>It fits in the hours you already have</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css">
+<style>
+/* ===== the phone's calendar, day view, Wednesday January 6 (Day 2), for someone with a job: the evening ===== */
+[data-p=cal]{background:#fff}
+.ch{position:absolute;left:0;right:0;top:54px;z-index:5;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 .5px 0 rgba(0,0,0,.14);font-family:var(--sys)}
+.ch .r1{height:44px;display:flex;align-items:center;padding:0 16px 0 8px;color:#E0263C;font:400 17px/1 var(--sys)}
+.ch .r1 svg{width:24px;height:24px;fill:none;stroke:#E0263C;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ch .r1 .ic{margin-left:auto;display:flex;gap:20px}
+.ch .r1 .ic svg{width:22px;height:22px;stroke-width:1.8}
+.ch .wk{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px;text-align:center}
+.ch .wk span{font:400 11px/1 var(--sys);color:#3c3c43;padding-bottom:6px}
+.ch .ds{display:grid;grid-template-columns:repeat(7,1fr);padding:0 8px 8px;text-align:center}
+.ch .ds span{justify-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 19px/1 var(--sys)}
+.ch .ds span.we{color:#8e8e93}
+.ch .ds span.on{background:#E0263C;color:#fff;font-weight:600}
+.ch .dl{text-align:center;font:400 15px/1 var(--sys);padding:2px 0 10px}
+.tl{position:absolute;left:0;right:0;top:206px;bottom:83px;overflow:hidden;font-family:var(--sys)}
+.hr{position:absolute;left:0;right:0;height:0}
+.hr span{position:absolute;left:12px;top:-7px;width:46px;font:400 12px/1 var(--sys);color:#8e8e93}
+.hr i{position:absolute;left:62px;right:0;top:0;height:.5px;background:#d1d1d6}
+.ev{position:absolute;left:66px;right:8px;border-radius:5px;padding:5px 8px;font:600 13px/1.25 var(--sys);overflow:hidden}
+.ev small{display:block;font:400 12.5px/1.25 var(--sys);margin-top:1px}
+.ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;border-radius:5px 0 0 5px;background:var(--c)}
+.ev.din{--c:#1B63A9;background:#DCE9F6;color:#0E3F70}
+.ev.lab{--c:#E8BF00;background:#FFF1B3;color:#5A4500}
+.ev.lab2{--c:#E8BF00;background:#FFF6CF;color:#5A4500}
+.ev.cch{--c:#DF098A;background:#FFE1EE;color:#8A0B4F}
+.ev .em{position:absolute;right:8px;top:5px;width:24px;height:24px}
+.now{position:absolute;left:52px;right:0;height:0;z-index:3}
+.now i{position:absolute;left:10px;right:0;top:-1px;height:2px;background:#E0263C}
+.now span{position:absolute;left:-46px;top:-9px;width:52px;height:18px;border-radius:9px;background:#E0263C;color:#fff;font:600 11.5px/18px var(--sys);text-align:center}
+.tbar{position:absolute;left:0;right:0;bottom:0;height:83px;background:rgba(249,249,249,.94);box-shadow:0 -.5px 0 rgba(0,0,0,.14);display:flex;justify-content:space-between;padding:10px 22px 0;font:400 17px/1 var(--sys);color:#E0263C}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev phone" data-src="p-cal" style="left:620px;top:30px;width:384px;transform:rotate(2deg)"><div class="body"><i class="island"></i><div class="scr"></div></div></div>
+</main>
+<section class="raw">
+<div class="piece ios" id="p-cal" data-p="cal">
+  <div data-ios-st="7:41"></div>
+  <div class="ch">
+    <div class="r1"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg>January<span class="ic"><svg viewBox="0 0 24 24"><use href="#i-menu"/></svg><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg></span></div>
+    <div class="wk"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+    <div class="ds"><span class="we">3</span><span>4</span><span>5</span><span class="on">6</span><span>7</span><span>8</span><span class="we">9</span></div>
+    <div class="dl">Wednesday, January 6, 2027</div>
+  </div>
+  <div class="tl" id="tl"></div>
+  <div class="tbar"><span>Today</span><span>Calendars</span><span>Inbox</span></div>
+  <i class="ios-home"></i>
+</div>
+</section>
+<script>
+// the day view: 5 PM to 11 PM, 78 px an hour; events from the page's evening (Day 2, someone with a job)
+(()=>{const tl=document.getElementById('tl');const H=84,start=17,top0=18;const y=(h)=>top0+(h-start)*H;
+ const hrs=['5 PM','6 PM','7 PM','8 PM','9 PM','10 PM','11 PM'];let s='';
+ hrs.forEach((t,i)=>{s+=`<div class="hr" style="top:${y(start+i)}px"><span>${t}</span><i></i></div>`});
+ const ev=(cls,a,b,title,sub)=>`<div class="ev ${cls}" style="top:${y(a)+1}px;height:${Math.max(22,(b-a)*H-2)}px"><span>${title}</span>${sub?`<small>${sub}</small>`:''}</div>`;
+ s+=ev('din',18,19,'Dinner','6:00 to 7:00 PM');
+ s+=ev('lab',20.5,21.25,'The Exit Lab · Day 2: what people already ask you for','8:30 to 9:15 PM');
+ s+=ev('lab2',21.25,22,'List the questions you get asked most','9:15 to 10:00 PM');
+ s+=ev('cch',22,22.5,'Ask the coach: which one would people pay for?','10:00 PM');
+ s+=`<div class="now" style="top:${y(19+41/60)}px"><span>7:41</span><i></i></div>`;
+ tl.innerHTML=s;})();
+</script>
+<script src="mock.js"></script>
+</body></html>

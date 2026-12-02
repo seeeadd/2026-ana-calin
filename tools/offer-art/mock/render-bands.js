@@ -17,12 +17,12 @@ if (!ids.length) ids = ['01', '02', '03'];
   p.on('pageerror', (e) => console.log('pageerror', e.message));
   for (const id of ids) {
     await p.goto(`http://localhost:8767/tools/offer-art/mock/band-${id}.html?${Date.now()}`, { waitUntil: 'networkidle' });
-    await p.waitForSelector('body[data-ready]', { timeout: 20000 });
+    await p.waitForSelector('body[data-band-ready]', { timeout: 20000 });
     await p.waitForTimeout(200);
     const full = path.join(outPng, `band-${id}.png`);
     await p.locator('#band').screenshot({ path: full });
     await p.goto(`http://localhost:8767/tools/offer-art/mock/band-${id}.html?m=1&${Date.now()}`, { waitUntil: 'networkidle' });
-    await p.waitForSelector('body[data-ready]', { timeout: 20000 });
+    await p.waitForSelector('body[data-band-ready]', { timeout: 20000 });
     await p.waitForTimeout(200);
     const crop = await p.evaluate(() => { const c = document.querySelector('#band').dataset.m.split(',').map(Number); return { x: c[0], y: c[1], width: c[2] || 800, height: c[3] || 1000 }; });
     const mob = path.join(outPng, `band-${id}-m.png`);

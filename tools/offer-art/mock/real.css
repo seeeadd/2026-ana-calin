@@ -1,0 +1,72 @@
+/* Realistic OS and app chrome for the Exit Lab mockups (Dec 2, round 2: "make the UI realistic").
+   macOS 15 at 1440 x 900 (MacBook Air "looks like" size), iOS 18 at 393 x 852 (iPhone 15/16), iPadOS at 1366 x 1024.
+   OS chrome uses system-ui, which renders Apple's own SF Pro on the Mac that renders these. Ana's own product (The
+   Exit Lab) uses her fonts: Manrope for everything read, Instrument Serif for headlines. Hairlines are .5px so they land
+   on one device pixel at 2x. Icons are original line drawings, no app logos. */
+:root{--sys:system-ui,sans-serif;--hair:rgba(0,0,0,.1);--hair2:rgba(0,0,0,.06)}
+.sys{font-family:var(--sys)}
+
+/* ---------- macOS: desktop, menu bar, window ---------- */
+.mac{width:1440px;height:900px;position:relative;overflow:hidden;font-family:var(--sys);color:#1d1d1f;
+  background:linear-gradient(160deg,#BFD7EC 0%,#E7EEF3 55%,#F3E9D6 100%)}
+.mbar{position:absolute;left:0;right:0;top:0;height:24px;z-index:20;display:flex;align-items:center;gap:19px;padding:0 12px 0 16px;
+  background:rgba(250,247,242,.82);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);
+  font:400 13px/1 var(--sys);color:#1d1d1f;letter-spacing:-.005em;box-shadow:0 .5px 0 rgba(0,0,0,.12)}
+.mbar b{font-weight:700}
+.mbar .r{margin-left:auto;display:flex;gap:15px;align-items:center}
+.mbar .r svg{height:15px;width:auto;fill:none;stroke:#1d1d1f;stroke-width:1.5}
+.mbar .r svg.f{fill:#1d1d1f;stroke:none}
+.mwin{position:absolute;left:0;right:0;top:24px;bottom:0;border-radius:10px 10px 0 0;overflow:hidden;background:#fff;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.28),0 10px 40px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.tl3{display:flex;gap:8px;align-items:center}
+.tl3 i{width:12px;height:12px;border-radius:50%;background:#FF5F57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.tl3 i:nth-child(2){background:#FEBC2E}.tl3 i:nth-child(3){background:#28C840}
+/* Safari (separate tab layout), tinted to the page's colour like Safari does */
+.sf-tool{height:52px;flex:none;display:flex;align-items:center;gap:14px;padding:0 14px 0 20px;background:var(--tint,#F7F3EC);position:relative}
+.sf-tool .ic{width:28px;height:26px;display:grid;place-items:center;color:#56524d}
+.sf-tool .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sf-tool .ic.dim{color:#b9b4ad}
+.sf-url{position:absolute;left:50%;top:11px;width:560px;margin-left:-280px;height:30px;border-radius:8px;background:rgba(0,0,0,.055);
+  display:flex;align-items:center;justify-content:center;gap:6px;font:400 13.5px/1 var(--sys);color:#2b2b2b}
+.sf-url img,.sf-url svg.fav{width:16px;height:16px;border-radius:3px}
+.sf-url .lk{width:11px;height:11px;fill:none;stroke:#6e6e73;stroke-width:1.8}
+.sf-url .rl{position:absolute;right:9px;width:14px;height:14px;fill:none;stroke:#6e6e73;stroke-width:1.6}
+.sf-tool .rt{margin-left:auto;display:flex;gap:6px}
+.sf-tabs{height:30px;flex:none;display:flex;align-items:stretch;gap:0;background:var(--tint2,#ECE6DC);box-shadow:inset 0 .5px 0 rgba(0,0,0,.08),inset 0 -.5px 0 rgba(0,0,0,.14);padding:0 4px}
+.sf-tab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font:400 12px/1 var(--sys);color:#4a4744;position:relative;white-space:nowrap;overflow:hidden}
+.sf-tab+.sf-tab::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:.5px;background:rgba(0,0,0,.2)}
+.sf-tab.on{background:var(--tint,#F7F3EC);color:#1d1d1f;border-radius:6px 6px 0 0;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.sf-tab.on::before,.sf-tab.on+.sf-tab::before{display:none}
+.sf-tab img,.sf-tab svg{width:14px;height:14px;border-radius:3px}
+.sf-page{flex:1;position:relative;overflow:hidden;min-height:0}
+/* the arrow cursor (generic) */
+.cur{position:absolute;z-index:30;width:22px;height:30px;filter:drop-shadow(0 1.5px 1.5px rgba(0,0,0,.3))}
+.cur.hand{width:24px;height:26px}
+
+/* ---------- iOS ---------- */
+.ios{width:393px;height:852px;position:relative;overflow:hidden;font-family:var(--sys);color:#000;background:#fff}
+.ios-st{position:absolute;left:0;right:0;top:0;height:54px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:2px 30px 0 52px;font:600 17px/1 var(--sys);letter-spacing:-.01em}
+.ios-st .r{display:flex;gap:6px;align-items:center}
+.ios-st.lt{color:#fff}
+.ios-home{position:absolute;left:50%;bottom:8px;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;background:#000;z-index:12}
+.ios-home.lt{background:#fff}
+/* keyboard (light, iOS 18) */
+.kb{position:absolute;left:0;right:0;bottom:0;height:336px;background:#D1D3D9;z-index:9;font-family:var(--sys)}
+.kb .sug{height:44px;display:flex;align-items:center;font:400 16px/1 var(--sys);color:#000}
+.kb .sug span{flex:1;text-align:center;position:relative}
+.kb .sug span+span::before{content:"";position:absolute;left:0;top:-6px;height:26px;width:.5px;background:rgba(0,0,0,.25)}
+.kb .rw{display:flex;justify-content:center;gap:6px;margin-top:11px}
+.kb .rw:first-of-type{margin-top:2px}
+.kb .k{width:33px;height:42px;border-radius:5px;background:#fff;box-shadow:0 1px 0 rgba(0,0,0,.33);display:grid;place-items:center;font:400 22.5px/1 var(--sys);color:#000}
+.kb .k.s{background:#ABB0BA;width:43px}
+.kb .k.s svg{width:22px;height:22px;fill:none;stroke:#000;stroke-width:1.6;stroke-linejoin:round}
+.kb .k.sp{width:186px;font-size:16px}
+.kb .k.n{width:88px;font-size:16px;background:#ABB0BA}
+.kb .rw.r2{padding:0 4px}
+.kb .bt{position:absolute;left:0;right:0;bottom:0;height:54px;display:flex;justify-content:space-between;padding:0 28px 0 26px;align-items:flex-start}
+.kb .bt svg{width:26px;height:26px;fill:none;stroke:#59595e;stroke-width:1.6}
+/* iPadOS status bar */
+.ipad{width:1366px;height:1024px;position:relative;overflow:hidden;font-family:var(--sys);color:#000;background:#fff}
+.ipad-st{position:absolute;left:0;right:0;top:0;height:24px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;font:600 14px/1 var(--sys)}
+.ipad-st .r{display:flex;gap:6px;align-items:center;font-weight:600}
+.sf-tab .lf{width:14px;height:14px;border-radius:3px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 9px/1 var(--sys);font-style:normal}

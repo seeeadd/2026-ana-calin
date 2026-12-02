@@ -1,107 +1,78 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Mock 01 · 30 days, one task a day</title>
-<link rel="stylesheet" href="mock.css">
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="lab-app.css">
 <style>
-/* ---- the Today screen ---- */
-[data-p=screen]{width:1440px;height:900px}
-.today{flex:1;display:grid;grid-template-columns:1fr;padding:26px 40px 0;gap:22px;position:relative;overflow:hidden}
-.hero{display:grid;grid-template-columns:1fr 520px;gap:34px;align-items:stretch;height:282px}
-.hero .t{display:flex;flex-direction:column;justify-content:center;padding-left:4px}
-.dateline{display:flex;align-items:center;gap:12px;font:700 15px var(--sans);color:var(--ink3)}
-.dateline .wk{color:var(--pink-ink)}
-.dateline .dot{width:4px;height:4px;border-radius:50%;background:var(--ink4)}
-.hero h1{font:400 84px/.96 var(--serif);letter-spacing:-.022em;margin:12px 0 14px;white-space:nowrap}
-.hero h1 .d{font-family:var(--sans);font-weight:800;font-size:22px;letter-spacing:0;vertical-align:top;display:inline-flex;align-items:center;height:38px;padding:0 14px;border-radius:10px;background:var(--esp);color:var(--esp-hi);margin:22px 16px 0 0;position:relative;top:-6px}
-.hero .lede{font:500 19.5px/1.45 var(--sans);color:var(--ink2);max-width:690px}
-.hero .meta{display:flex;gap:10px;margin-top:18px}
-.art{position:relative;border-radius:20px;overflow:hidden;background:linear-gradient(#DCEAF5 0%,#EEF5FA 55%,#F6F9FB 100%)}
-.art .sea{position:absolute;left:-28%;width:156%;bottom:-6%}
-.art .sh{position:absolute;top:-8%;height:118%;filter:drop-shadow(0 10px 14px rgba(30,20,10,.25))}
-.art .sh.l{left:-37%}.art .sh.r{right:-37%}
-.art .bou{position:absolute;top:-92px;left:60px;width:440px;transform:rotate(-4deg)}
-.art .sun{position:absolute;right:120px;top:46px;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle,#FFE680 0 40%,rgba(255,226,120,.0) 70%)}
-.art .open{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 10px;border-radius:999px;background:rgba(255,253,249,.94);font:800 13.5px var(--sans);color:var(--ink);box-shadow:0 6px 16px -8px rgba(30,40,60,.4)}
-.art .open svg{font-size:18px;color:var(--green)}
+/* ===== The Exit Lab members area, Day 1, in Safari on a MacBook Air (1440 x 900) ===== */
+.cnt{padding:22px 32px 0;display:grid;grid-template-columns:1fr 372px;gap:28px}
+.cover{grid-column:1/-1;height:150px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(#D9E8F4,#EEF5FA)}
+.cover .sea{position:absolute;left:-2%;width:104%;top:-40%}
+.cover .sh{position:absolute;top:-30%;height:180%;filter:drop-shadow(0 6px 10px rgba(30,20,10,.2))}
+.cover .sh.l{left:-80px}.cover .sh.r{right:-80px}
+.cover .bou{position:absolute;left:46%;top:-62px;width:360px;transform:rotate(-3deg)}
+.cover .ul{position:absolute;left:14px;bottom:12px;height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;background:rgba(255,253,249,.92);font:700 12px/1 var(--sans);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cover .ul svg{width:14px;height:14px;color:var(--green)}
+.hd .k{font:700 12.5px/1 var(--sans);color:var(--pink-ink);display:flex;gap:8px;align-items:center}
+.hd .k span{color:var(--ink3);font-weight:600}
+.hd h1{font:400 46px/1 var(--serif);letter-spacing:-.02em;margin:10px 0 10px}
+.hd p{font:500 16px/1.55 var(--sans);color:var(--ink2);max-width:560px}
+.meta{display:flex;gap:18px;margin:14px 0 18px;font:600 13px/1 var(--sans);color:var(--ink2)}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:#8C7E72}
+.tk{border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(43,31,18,.18),0 1px 2px rgba(43,31,18,.05)}
+.tk h3{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font:700 14px/1 var(--sans);box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12)}
+.tk h3 small{font:600 12px/1 var(--sans);color:var(--ink3)}
+.st{display:grid;grid-template-columns:22px 1fr;gap:11px;padding:12px 16px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.09)}
+.st:last-child{box-shadow:none}
+.st i{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #C9BBA9;display:grid;place-items:center;margin-top:1px}
+.st i svg{width:14px;height:14px;stroke-width:2.6}
+.st.dn i{background:var(--sun);box-shadow:none}
+.st b{display:block;font:600 14.5px/1.35 var(--sans)}
+.st.dn b{color:#8A7C70;text-decoration:line-through;text-decoration-color:rgba(138,124,112,.6)}
+.st small{display:block;font:500 12.5px/1.3 var(--sans);color:var(--ink3);margin-top:2px}
+.act{display:flex;align-items:center;gap:12px;margin-top:16px;position:relative}
+.act .done{height:42px;display:flex;align-items:center;gap:8px;padding:0 18px 0 12px;border-radius:9px;background:var(--sun);font:700 14.5px/1 var(--sans);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.12),0 1px 2px rgba(120,90,0,.25);filter:brightness(.97)}
+.act .done svg{width:22px;height:22px}
+.act span.nx{font:500 13px/1.3 var(--sans);color:var(--ink3)}
+.ws{border-radius:10px;background:#FFFCF4;box-shadow:0 0 0 .5px rgba(43,31,18,.2),0 1px 2px rgba(43,31,18,.05);padding:16px 18px 18px;align-self:start}
+.ws .t{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--sans);color:var(--pink-ink)}
+.ws .t a{display:flex;align-items:center;gap:5px;color:var(--ink2);font-weight:600}
+.ws .t a svg{width:14px;height:14px}
+.ws h4{font:400 28px/1 var(--serif);letter-spacing:-.01em;margin:8px 0 14px}
+.ws label{display:block;font:600 12.5px/1.3 var(--sans);color:var(--ink2);margin-bottom:6px}
+.ws .in{height:40px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #CBBDA9,0 0 0 3px rgba(255,212,0,.35);display:flex;align-items:center;padding:0 12px;font:700 18px/1 var(--sans);margin-bottom:14px}
+.ws .in i{font-style:normal;color:var(--ink3);margin-right:4px;font-weight:600}
+.ws .in .cr{width:1.5px;height:20px;background:var(--ink);margin-left:2px}
+.ws .ch{display:flex;gap:6px;margin-bottom:14px}
+.ws .ch span{height:30px;padding:0 10px;border-radius:15px;display:grid;place-items:center;font:700 13px/1 var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #D8CCBB}
+.ws .ch span.on{background:var(--esp);color:var(--sun);box-shadow:none}
+.ws .rs{display:flex;align-items:baseline;gap:10px;padding-top:12px;box-shadow:inset 0 .5px 0 rgba(43,31,18,.2)}
+.ws .rs b{font:800 42px/1 var(--sans);letter-spacing:-.03em}
+.ws .rs span{font:600 14px/1.3 var(--sans);color:var(--ink2)}
+.ws .rs span em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--ink3);margin-top:2px}
+.ws .sv{margin-top:12px;font:500 12px/1 var(--sans);color:var(--ink3);display:flex;align-items:center;gap:5px}
+.ws .sv svg{width:13px;height:13px;color:var(--green)}
 
-.body3{display:grid;grid-template-columns:432px 1fr 372px;gap:22px;height:438px}
-.col{background:#fff;border-radius:18px;box-shadow:0 0 0 1px var(--line) inset,0 14px 30px -26px rgba(60,40,20,.5);padding:24px 26px;position:relative;overflow:hidden}
-.col h3{font:800 13px var(--sans);color:var(--ink3);display:flex;align-items:center;gap:8px;margin-bottom:14px}
-.col h3 b{color:var(--ink);font-size:17px;font-weight:800}
-.steps{list-style:none;display:flex;flex-direction:column;gap:4px}
-.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #F2EADF}
-.steps li:last-child{border:0}
-.steps .ck{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px #DCD0BF inset;color:var(--ink);font-size:18px;margin-top:1px}
-.steps .done .ck{background:var(--sun);box-shadow:none}
-.steps .now .ck{box-shadow:0 0 0 2.5px var(--ink) inset}
-.steps .now .ck::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink)}
-.steps b{display:block;font:700 16.5px/1.3 var(--sans);color:var(--ink)}
-.steps .done b{color:var(--ink2)}
-.steps small{display:block;font:500 14px/1.35 var(--sans);color:var(--ink3);margin-top:3px}
-.acts{position:absolute;left:26px;right:26px;bottom:22px;display:flex;gap:10px}
-.acts .btn{flex:1;justify-content:flex-start}
-.acts .btn.ghost{flex:none;height:50px;gap:8px}
-.acts .btn.ghost svg{font-size:19px}
-
-/* worksheet, the fillable digital version of the pack's first page */
-.ws{background:#FFFCF5;box-shadow:0 0 0 1px #EADFC9 inset,0 14px 30px -26px rgba(60,40,20,.5)}
-.ws::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.35;mix-blend-mode:multiply;pointer-events:none}
-.ws>*{position:relative}
-.ws .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-.ws .top .n{font:800 13px var(--sans);color:var(--pink-ink)}
-.ws .top a{font:700 13.5px var(--sans);color:var(--ink2);display:flex;gap:6px;align-items:center;text-decoration:none}
-.ws h4{font:400 40px/1 var(--serif);letter-spacing:-.015em;margin-bottom:18px}
-.ws label{display:block;font:700 14.5px var(--sans);color:var(--ink2);margin-bottom:8px}
-.ws .in{height:58px;border-radius:12px;background:#fff;box-shadow:0 0 0 2px var(--ink) inset;display:flex;align-items:center;padding:0 18px;font:800 28px var(--sans);letter-spacing:-.01em;margin-bottom:18px}
-.ws .in i{font-style:normal;color:var(--ink3);margin-right:8px;font-weight:700}
-.ws .in .car{width:2px;height:30px;background:var(--ink);margin-left:3px}
-.ws .chips{display:flex;gap:8px;margin-bottom:20px}
-.ws .chips span{height:42px;padding:0 15px;border-radius:999px;display:grid;place-items:center;font:800 16px var(--sans);background:#fff;box-shadow:0 0 0 1.5px #DCD0BF inset;color:var(--ink)}
-.ws .chips span.on{background:var(--esp);color:var(--sun);box-shadow:none}
-.ws .res{display:flex;align-items:baseline;gap:14px;padding-top:14px;border-top:1.5px dashed #E3D5BF}
-.ws .res b{font:800 64px/1 var(--sans);letter-spacing:-.03em}
-.ws .res span{font:700 18px/1.25 var(--sans);color:var(--ink2)}
-.ws .res span em{font-style:normal;display:block;font-weight:500;font-size:13.5px;color:var(--ink3);margin-top:4px}
-
-/* the month */
-.mo .wkr{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid #F2EADF}
-.mo .wkr:last-of-type{border:0}
-.mo .wkr img{width:52px;height:46px;object-fit:contain}
-.mo .wkr.dim img{filter:saturate(.65);opacity:.8}
-.mo .wkr b{font:800 14.5px var(--sans);color:var(--ink);display:flex;justify-content:space-between}
-.mo .wkr b small{font:600 12.5px var(--sans);color:var(--ink3)}
-.mo .ds{display:flex;gap:4px;margin-top:6px}
-.mo .ds i{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 11px var(--sans);font-style:normal;color:var(--ink4);box-shadow:0 0 0 1px #E6DCCD inset}
-.mo .ds i.on{background:var(--sun);color:var(--ink);box-shadow:none;font-weight:800}
-.mo .ds i.call{background:var(--blue);color:#fff;box-shadow:none;font-size:14px}
-.mo h3 .lg{margin-left:auto;display:flex;align-items:center;gap:6px;font:700 12.5px var(--sans);color:var(--ink3)}
-.mo h3 .lg i{width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:13px}
-.mo .ds{gap:3px}.mo .ds i{width:23px;height:23px}
-.mo .note{position:absolute;left:26px;right:26px;bottom:20px;font:600 13.5px/1.4 var(--sans);color:var(--ink3);display:flex;gap:8px;align-items:flex-start}
-.mo .note svg{font-size:17px;color:var(--ink3);margin-top:1px}
-
-/* ---- the lock screen: Day 2 unlocks in the morning ---- */
-[data-p=lock]{width:393px;height:852px;background:#9CC3E0;color:#fff}
-[data-p=lock] .wall{position:absolute;inset:0;background:linear-gradient(#A9CBE6 0%,#CFE2F1 38%,#E8F0F6 60%,#E8F0F6 100%)}
+/* ===== iPhone lock screen, the next morning ===== */
+[data-p=lock]{background:#8FB6D6}
+[data-p=lock] .wall{position:absolute;inset:0;background:linear-gradient(#A9CBE6 0%,#CFE2F1 40%,#E8F0F6 62%)}
 [data-p=lock] .wall .sea{position:absolute;left:-100%;width:300%;bottom:270px;-webkit-mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%);mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%)}
 [data-p=lock] .wall .ledge{position:absolute;left:0;right:0;bottom:0;height:290px;background:#F4EEE4 url(/img/vip/paint/tx-stucco.webp) center/400px;box-shadow:0 -3px 0 #E2D6C4}
 [data-p=lock] .wall .bou{position:absolute;right:-120px;top:-40px;width:420px;transform:rotate(24deg)}
-[data-p=lock] .wall .pot{position:absolute;right:-6px;bottom:250px;width:120px;transform:rotate(4deg)}
-[data-p=lock] .wall::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,40,70,.28) 0%,rgba(20,40,70,.05) 32%,rgba(20,30,40,0) 55%,rgba(20,20,20,.25) 100%)}
-[data-p=lock] .ios-sb{color:#fff}
-[data-p=lock] .date{position:absolute;top:92px;left:0;right:0;text-align:center;font:700 21px var(--sans);text-shadow:0 1px 8px rgba(0,0,0,.18)}
-[data-p=lock] .time{position:absolute;top:112px;left:0;right:0;text-align:center;font:600 104px/1 var(--sans);letter-spacing:-.04em;text-shadow:0 2px 18px rgba(0,0,0,.16)}
-.ntf{position:absolute;left:12px;right:12px;border-radius:24px;background:rgba(250,247,242,.80);backdrop-filter:blur(18px);color:var(--ink);padding:13px 14px 14px 13px;display:grid;grid-template-columns:40px 1fr;gap:11px;box-shadow:0 10px 30px -12px rgba(0,0,0,.35)}
-.ntf .ic{width:40px;height:40px;border-radius:10px;background:var(--sun);display:grid;place-items:center}
-.ntf .ic svg{width:34px;height:34px}
-.ntf .hd{display:flex;justify-content:space-between;font:700 14px var(--sans);color:var(--ink)}
-.ntf .hd small{font:500 13px var(--sans);color:#6f665f}
-.ntf p{font:500 14.5px/1.35 var(--sans);color:#2d2622;margin-top:2px}
-.ntf p b{font-weight:800;color:var(--ink)}
-.ntf.n1{top:538px}
-.ntf.n2{top:654px;transform:scale(.94);transform-origin:50% 0;opacity:.92}
-[data-p=lock] .qb{position:absolute;bottom:44px;width:50px;height:50px;border-radius:50%;background:rgba(30,30,30,.34);backdrop-filter:blur(10px);display:grid;place-items:center;font-size:22px;color:#fff}
-[data-p=lock] .qb.l{left:46px}[data-p=lock] .qb.r{right:46px}
-[data-p=lock] .home{position:absolute;bottom:9px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#fff}
+[data-p=lock] .lk{position:absolute;left:50%;top:60px;margin-left:-8px;width:16px;height:16px;color:#fff;z-index:3}
+[data-p=lock] .date{position:absolute;top:86px;left:0;right:0;text-align:center;font:600 21px/1 var(--sys);color:rgba(255,255,255,.92);z-index:3}
+[data-p=lock] .time{position:absolute;top:104px;left:0;right:0;text-align:center;font:600 96px/1 var(--sys);letter-spacing:-.02em;color:rgba(255,255,255,.95);z-index:3}
+.nt{position:absolute;left:10px;right:10px;border-radius:22px;background:rgba(246,244,240,.72);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+  padding:12px 14px 13px 12px;display:grid;grid-template-columns:38px 1fr;gap:10px;font-family:var(--sys);color:#000;z-index:3;box-shadow:0 .5px 0 rgba(255,255,255,.4) inset}
+.nt .ic{width:38px;height:38px;border-radius:9px;background:var(--sun);display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.nt .ic svg{width:31px;height:31px}
+.nt .h{display:flex;justify-content:space-between;font:600 15px/1.2 var(--sys)}
+.nt .h small{font:400 13px/1.2 var(--sys);color:rgba(60,60,67,.6)}
+.nt p{font:400 15px/1.3 var(--sys);margin-top:1px}
+.nt.n1{top:560px}
+.nt.n2{top:668px;transform:scale(.95);transform-origin:50% 0;opacity:.9}
+.fb{position:absolute;bottom:52px;width:50px;height:50px;border-radius:50%;background:rgba(30,30,30,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff;z-index:3}
+.fb svg{width:22px;height:22px}
+.fb.l{left:46px}.fb.r{right:46px}
 </style></head>
 <body>
 <main class="board" id="board">
@@ -110,73 +81,71 @@
 </main>
 
 <section class="raw">
-<!-- ===== piece: laptop screen ===== -->
-<div class="piece" id="p-screen" data-p="screen"><div class="win">
-  <div class="chrome"><span class="tl"><i></i><i></i><i></i></span><span class="tab"><svg><use href="#sf"/></svg>Day 1 · The Exit Lab</span><span class="tab2">How We Grow</span></div>
-  <div class="appbar">
-    <span class="brand"><svg><use href="#sf"/></svg>The Exit Lab</span>
-    <nav class="nav"><a class="on">Today</a><a>Your 30 days</a><a>Live review calls</a><a>Ana AI Coach</a><a>Bonuses<small>3</small></a></nav>
-    <span class="right"><span class="dayof"><span class="dots30"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span><b>Day 1</b> of 30</span></span><span class="av bw">BW</span></span>
+<!-- ===== piece: MacBook screen ===== -->
+<div class="piece mac" id="p-screen" data-p="screen">
+  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Tue Jan 5  7:42 AM"></div>
+  <div class="mwin" style="--tint:#FBF7F0;--tint2:#EFE8DC">
+    <div data-safari="howwegrowtoday.com|The Exit Lab · Day 1*;How We Grow;Back to Work"></div>
+    <div class="sf-page"><div class="app" style="height:100%">
+      <aside class="sbar">
+        <div class="br"><svg><use href="#sf"/></svg>The Exit Lab</div>
+        <div class="co">Jan 5 to Feb 1, 2027</div>
+        <div class="pg"><span>Day 1 of 30</span><span>Week 1</span></div><div class="pb"><i></i></div>
+        <span class="nv on"><svg class="i"><use href="#i-sun"/></svg>Today</span>
+        <span class="nv"><svg class="i"><use href="#i-cal"/></svg>Your 30 days</span>
+        <span class="nv"><svg class="i"><use href="#i-video"/></svg>Live review calls</span>
+        <span class="nv"><svg class="i"><use href="#i-chat"/></svg>Ana AI Coach</span>
+        <span class="nv"><svg class="i"><use href="#i-gift"/></svg>Bonuses<span class="bd">3</span></span>
+        <h6>WEEK 1 · YOUR PEOPLE</h6>
+        <span class="dy on"><i></i>Day 1 · Your Exit Number</span>
+        <span class="dy lk"><i></i>Day 2 · What people ask you for<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 3 · Choose your reader<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 4 · The topic inside your topic<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 5 · Set up your Substack<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 6 · Your welcome email<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 7 · Invite 10 real people<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy call"><i><svg class="i"><use href="#i-video"/></svg></i>Live review call 1 · 60 min</span>
+        <div class="me"><span class="av bw">BW</span><span>Back to Work<small>you@backtowork.test</small></span><svg class="i"><use href="#i-more"/></svg></div>
+      </aside>
+      <div class="main">
+        <div class="top"><span>Week 1 · Your People</span><span>›</span><b>Day 1</b><span class="r"><span class="ask"><svg class="i"><use href="#i-chat"/></svg>Ask Ana AI Coach</span><span class="bl"><svg class="i"><use href="#i-bell"/></svg></span></span></div>
+        <div class="cnt">
+          <div class="cover"><img class="sea" src="/img/lab/lab-view.webp" alt=""><img class="sh l" src="/img/vip/paint/shut-l.webp" alt=""><img class="sh r" src="/img/vip/paint/shut-r.webp" alt=""><img class="bou" src="/img/lab/bou.webp" alt=""><span class="ul"><svg class="i"><use href="#i-unlock"/></svg>Unlocked this morning</span></div>
+          <div>
+            <div class="hd"><div class="k">TUESDAY, JANUARY 5 <span>· Week 1 · Your People</span></div><h1>Day 1 · Your <span class="hl">Exit Number</span></h1><p>The income that would give you a choice, and what it takes to get there. Then what people already ask you for.</p></div>
+            <div class="meta"><span><svg class="i"><use href="#i-clock"/></svg>30 to 60 minutes</span><span><svg class="i"><use href="#i-sheet"/></svg>Worksheet: Your Exit Number</span><span><svg class="i"><use href="#i-chat"/></svg>Stuck at 10 pm? The coach answers</span></div>
+            <div class="tk"><h3>Today’s task<small>2 of 4 done</small></h3>
+              <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span><b>Write the monthly income that would give you a choice</b><small>Worksheet, part 1</small></span></div>
+              <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span><b>Pick what you could charge for one thing</b><small>Worksheet, part 2</small></span></div>
+              <div class="st"><i></i><span><b>See what it takes to get there</b><small>How many sales a month at that price</small></span></div>
+              <div class="st"><i></i><span><b>List what people already ask you for</b><small>Day 2 starts from this list</small></span></div>
+            </div>
+            <div class="act"><span class="done"><svg><use href="#sf"/></svg>Mark Day 1 as done</span><span class="nx">A missed day costs nothing.<br>The next task waits.</span><span data-cur="hand" style="left:150px;top:22px"></span></div>
+          </div>
+          <div class="ws"><div class="t"><span>FROM THE WORKSHEET PACK</span><a><svg class="i"><use href="#i-dl"/></svg>PDF</a></div>
+            <h4>Your Exit Number</h4>
+            <label>The monthly income that would give me a choice</label><div class="in"><i>$</i>3,000<span class="cr"></span></div>
+            <label>What I could charge for one thing</label><div class="ch"><span>$47</span><span>$97</span><span class="on">$297</span><span>$497</span><span>$1,500</span></div>
+            <div class="rs"><b>11</b><span>sales a month at $297<em>A planning tool, not a promise.</em></span></div>
+            <div class="sv"><svg class="i"><use href="#i-check"/></svg>Saved to your worksheet</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
   </div>
-  <div class="today">
-    <div class="hero">
-      <div class="t">
-        <div class="dateline"><span>Tuesday, January 5</span><i class="dot"></i><span class="wk">Week 1 · Your People</span></div>
-        <h1><span class="d">Day 1</span>Your <span class="hl">Exit Number</span></h1>
-        <p class="lede">The income that would give you a choice, and what it takes to get there. Then what people already ask you for.</p>
-        <div class="meta"><span class="chip"><svg class="i"><use href="#i-clock"/></svg>30 to 60 minutes</span><span class="chip"><svg class="i"><use href="#i-sheet"/></svg>Worksheet: Your Exit Number</span><span class="chip y"><svg class="i"><use href="#i-chat"/></svg>Stuck at 10 pm? Ana AI Coach answers</span></div>
-      </div>
-      <div class="art">
-        <i class="sun"></i>
-        <img class="sea" src="/img/lab/lab-view.webp" alt="">
-        <img class="sh l" src="/img/vip/paint/shut-l.webp" alt=""><img class="sh r" src="/img/vip/paint/shut-r.webp" alt="">
-        <img class="bou" src="/img/lab/bou.webp" alt="">
-        <span class="open"><svg class="i"><use href="#i-unlock"/></svg>Unlocked this morning</span>
-      </div>
-    </div>
-    <div class="body3">
-      <div class="col">
-        <h3><b>Today’s task</b></h3>
-        <ol class="steps">
-          <li class="done"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><span><b>Write the monthly income that would give you a choice</b><small>Worksheet, part 1</small></span></li>
-          <li class="done"><span class="ck"><svg class="i"><use href="#i-check"/></svg></span><span><b>Pick what you could charge for one thing</b><small>Worksheet, part 2</small></span></li>
-          <li class="now"><span class="ck"></span><span><b>See what it takes to get there</b><small>How many sales a month at that price</small></span></li>
-          <li><span class="ck"></span><span><b>Then list what people already ask you for</b><small>Day 2 starts from this list</small></span></li>
-        </ol>
-        <div class="acts"><span class="btn"><span class="sfb"><svg><use href="#sf"/></svg></span>Mark Day 1 done</span><span class="btn ghost"><svg class="i"><use href="#i-chat"/></svg>Ask the coach</span></div>
-      </div>
-      <div class="col ws">
-        <div class="top"><span class="n">From the worksheet pack</span><a><svg class="i"><use href="#i-dl"/></svg>PDF</a></div>
-        <h4>Your Exit Number</h4>
-        <label>The monthly income that would give me a choice</label>
-        <div class="in"><i>$</i>3,000<span class="car"></span></div>
-        <label>What I could charge for one thing</label>
-        <div class="chips"><span>$47</span><span>$97</span><span class="on">$297</span><span>$497</span><span>$1,500</span></div>
-        <div class="res"><b>11</b><span>sales a month at $297<em>A planning tool, not a promise.</em></span></div>
-      </div>
-      <div class="col mo">
-        <h3><b>Your January</b><span class="lg"><i><svg class="i"><use href="#i-video"/></svg></i>Live review call</span></h3>
-        <div class="wkr"><img src="/img/lab/lab-invites.webp" alt=""><div><b>Your People <small>Jan 5 to 11</small></b><div class="ds"><i class="on">1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i class="call"><svg class="i"><use href="#i-video"/></svg></i></div></div></div>
-        <div class="wkr dim"><img src="/img/lab/lab-offer.webp" alt=""><div><b>What to Sell <small>Jan 12 to 18</small></b><div class="ds"><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i><i class="call"><svg class="i"><use href="#i-video"/></svg></i></div></div></div>
-        <div class="wkr dim"><img src="/img/vip/paint/wk5.webp" alt=""><div><b>Sell It in Writing <small>Jan 19 to 25</small></b><div class="ds"><i>15</i><i>16</i><i>17</i><i>18</i><i>19</i><i>20</i><i>21</i><i class="call"><svg class="i"><use href="#i-video"/></svg></i></div></div></div>
-        <div class="wkr dim"><img src="/img/vip/paint/dk-sunflower.webp" alt=""><div><b>Deliver, Read, Repeat <small>Jan 26 to Feb 1</small></b><div class="ds"><i>22</i><i>23</i><i>24</i><i>25</i><i>26</i><i>27</i><i>28</i><i>29</i><i>30</i><i class="call"><svg class="i"><use href="#i-video"/></svg></i></div></div></div>
-        <p class="note"><svg class="i"><use href="#i-clock"/></svg>A missed day costs nothing. The next task waits.</p>
-      </div>
-    </div>
-  </div>
-  <i class="grain"></i>
-</div></div>
+</div>
 
-<!-- ===== piece: phone lock screen ===== -->
-<div class="piece" id="p-lock" data-p="lock">
+<!-- ===== piece: iPhone lock screen ===== -->
+<div class="piece ios" id="p-lock" data-p="lock">
   <div class="wall"><img class="sea" src="/img/lab/lab-view.webp" alt=""><i class="ledge"></i><img class="bou" src="/img/lab/bou.webp" alt=""></div>
-  <div class="ios-sb"><span></span><span class="r"><svg style="width:18px"><use href="#i-sig"/></svg><svg style="width:17px"><use href="#i-wifi"/></svg><svg style="width:27px"><use href="#i-bat"/></svg></span></div>
+  <div data-ios-st="" class="lt"></div>
+  <svg class="lk i" viewBox="0 0 24 24"><use href="#i-lock"/></svg>
   <div class="date">Wednesday, January 6</div>
   <div class="time">7:00</div>
-  <div class="ntf n1"><span class="ic"><svg><use href="#sf"/></svg></span><div><div class="hd">The Exit Lab<small>now</small></div><p><b>Day 2 is unlocked: what people already ask you for.</b> 30 to 60 minutes, with its worksheet.</p></div></div>
-  <div class="ntf n2"><span class="ic"><svg><use href="#sf"/></svg></span><div><div class="hd">The Exit Lab<small>Yesterday</small></div><p><b>Day 1 done.</b> Your Exit Number: 11 sales a month at $297.</p></div></div>
-  <span class="qb l"><svg class="i"><use href="#i-flash"/></svg></span><span class="qb r"><svg class="i"><use href="#i-cam"/></svg></span>
-  <i class="home"></i>
+  <div class="nt n1"><span class="ic"><svg><use href="#sf"/></svg></span><div><div class="h">The Exit Lab<small>now</small></div><p>Day 2 is unlocked: what people already ask you for. 30 to 60 minutes, with its worksheet.</p></div></div>
+  <div class="nt n2"><span class="ic"><svg><use href="#sf"/></svg></span><div><div class="h">The Exit Lab<small>Yesterday</small></div><p>Day 1 done. Your Exit Number: 11 sales a month at $297.</p></div></div>
+  <span class="fb l"><svg class="i"><use href="#i-flash"/></svg></span><span class="fb r"><svg class="i"><use href="#i-cam"/></svg></span>
+  <i class="ios-home lt"></i>
 </div>
 </section>
 <script src="mock.js"></script>
