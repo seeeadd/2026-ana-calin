@@ -1,1 +1,375 @@
-/* January (#weeks) on the offer long: realism pass (Winnow, Dec 2). Loaded after lab8.css. */
+/* January (#weeks) on the offer long: realism pass (Winnow, Dec 2). Loaded after lab8.css, on /program/ only.
+   The five example screens are real software, drawn in HTML (tools/offer-pages/parts/v6-dec.html): Ana AI Coach on a
+   phone, the writer's inbox, a test purchase, the offer page with the launch emails, the send and the lock screen.
+   Sean: "Need to fix and make the UI realistic if it's a screen." The playbook rule (ui-kit.md): mockups are judged at
+   the size they show, words 12 px and up on desktop and 11 px and up on phones; crop, don't shrink.
+   How: each screen fills its column (.jw is a size container) and lays itself out the way the real app does at that
+   width, so nothing is ever cut mid-word. Text sizes are in em of .jm: 13 px on desktop, 12 px on phones; the smallest
+   word is .923em (12 px desktop, 11.1 px phones). Back to Work has one mark, a "B" in its one blue (--btw).
+   Motion: offer-ui.js arms each [data-anim] scene (u-armed = the start of the story) and plays it at half visible
+   (u-play); without it (reduced motion, no JS) every screen shows its finished state. */
+
+.v6 .dec .j-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.v6 .dec .jw{container-type:inline-size;position:relative;width:100%}
+.v6 .dec .jm{--sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,system-ui,sans-serif;--btw:#2E6E8E;--jt:#1d1d1f;--jmu:#6e6e73;
+  position:relative;font:400 13px/1.35 var(--sys);color:var(--jt);letter-spacing:-.003em;text-align:left;-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
+@media (max-width:760px){.v6 .dec .jm{font-size:12px}}
+.v6 .dec .jm *{box-sizing:border-box}
+.v6 .dec .jm b,.v6 .dec .jm strong{font-weight:600}
+.v6 .dec .jm em,.v6 .dec .jm i{font-style:normal}
+.v6 .dec .jm small{font-size:inherit}
+.v6 .dec .jm svg{display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+
+/* Back to Work's mark */
+.v6 .dec .jbm{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:6px;background:var(--btw);color:#fff;font:700 13px/1 var(--sys);letter-spacing:0}
+
+/* ---------- a Safari window: the traffic lights, the sidebar button, the address with its padlock ---------- */
+.v6 .dec .jwin{position:relative;background:#fff;border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.26),0 24px 46px -20px rgba(40,25,10,.42),0 6px 14px -6px rgba(40,25,10,.18)}
+.v6 .dec .jtb{position:relative;display:flex;align-items:center;gap:12px;height:40px;padding:0 10px 0 13px;background:#F6F5F3;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.15)}
+.v6 .dec .jtl{display:flex;gap:7px;flex:none}
+.v6 .dec .jtl i{width:11px;height:11px;border-radius:50%;background:#FF5F57;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.v6 .dec .jtl i:nth-child(2){background:#FEBC2E}.v6 .dec .jtl i:nth-child(3){background:#28C840}
+.v6 .dec .jtb-i{display:flex;gap:14px;flex:none;color:#6b6763}
+.v6 .dec .jtb-i svg{width:16px;height:16px;stroke-width:1.6}
+.v6 .dec .jurl{flex:1;min-width:0;height:27px;display:flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;border-radius:7px;background:rgba(0,0,0,.055);font-size:.962em;color:#262626;white-space:nowrap}
+.v6 .dec .jurl .jpad{width:11px;height:11px;stroke-width:2.1;color:#6e6e73}
+.v6 .dec .jurl span{overflow:hidden;text-overflow:ellipsis}
+@container (max-width:430px){.v6 .dec .jtb-r{display:none}}
+.v6 .dec .jtt{display:none}
+/* narrow windows: the address gets its own row under the tab's title, so the whole host and path always show */
+@container (max-width:359px){
+  .v6 .dec .jtb{flex-wrap:wrap;height:auto;gap:0;padding:9px 10px 8px 11px}
+  .v6 .dec .jtb .jtb-i{display:none}
+  .v6 .dec .jtt{display:block;flex:1;min-width:0;margin-right:47px;text-align:center;font-size:.923em;font-weight:600;color:#55524e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .v6 .dec .jurl{flex:1 0 100%;margin-top:8px}
+  .v6 .dec .jtl{gap:6px}.v6 .dec .jtl i{width:10px;height:10px}
+}
+
+/* ---------- an iPhone: titanium edge, the bezel outside the screen, the island ---------- */
+.v6 .dec .jph{--pw:304px;position:relative;flex:none;width:var(--pw);max-width:100%;padding:9px;border-radius:48px;background:#0E0D0C;
+  box-shadow:0 0 0 1.5px #CFCAC2,0 0 0 3px #9C978F,0 0 0 4px #6E6A64,0 36px 60px -30px rgba(30,20,10,.6),0 14px 24px -16px rgba(30,20,10,.35)}
+.v6 .dec .jph-s{position:relative;width:100%;aspect-ratio:393/852;border-radius:39px;overflow:hidden;background:#fff;display:flex;flex-direction:column;isolation:isolate}
+.v6 .dec .jph-k{position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#8E8981,#CFCAC2)}
+.v6 .dec .jph-k.a{left:-7px;top:17%;height:5%}.v6 .dec .jph-k.b{left:-7px;top:25%;height:9.5%}.v6 .dec .jph-k.c{right:-7px;top:27%;height:13%}
+.v6 .dec .jst{position:relative;z-index:3;flex:none;display:flex;align-items:center;height:42px;padding:3px 22px 0 30px;color:#000}
+.v6 .dec .jst>b{font-weight:600;font-size:1em;letter-spacing:-.01em}
+.v6 .dec .jisl{position:absolute;left:50%;top:10px;width:31%;height:25px;margin-left:-15.5%;border-radius:14px;background:#000}
+.v6 .dec .jst-r{display:flex;gap:4px;align-items:center;margin-left:auto}
+.v6 .dec .jst-r svg{height:10px;stroke:none}
+.v6 .dec .jst-r svg:nth-child(1){width:15px}.v6 .dec .jst-r svg:nth-child(2){width:14px}.v6 .dec .jst-r svg:nth-child(3){width:22px;height:11px}
+.v6 .dec .jhome{display:block;flex:none;width:36%;height:4px;margin:6px auto 7px;border-radius:3px;background:#000}
+.v6 .dec .jhome-lt{background:#fff}
+
+/* ---------- Day 1 · Ana AI Coach: the same app as everywhere (centred sunflower, yellow you, grey coach) ---------- */
+.v6 .dec .jm-coach{display:flex;align-items:center;justify-content:center;gap:22px}
+.v6 .dec .jco-h{flex:none;position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 8px;background:rgba(249,249,249,.94);box-shadow:inset 0 -.5px 0 rgba(0,0,0,.16)}
+.v6 .dec .jco-bk{position:absolute;left:6px;top:9px;color:#1B63A9}
+.v6 .dec .jco-bk svg{width:22px;height:22px;stroke-width:2.4}
+.v6 .dec .jco-av{width:40px;height:40px;border-radius:50%;background:#FFD400;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1)}
+.v6 .dec .jco-av svg{width:34px;height:34px;stroke:none;fill:#1A1412}
+.v6 .dec .jco-h b{display:flex;align-items:center;gap:1px;font-weight:400;font-size:.923em;color:#000}
+.v6 .dec .jco-h b svg{width:9px;height:9px;stroke:#8e8e93;stroke-width:3.2}
+.v6 .dec .jco-th{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:flex-start;padding:12px 13px 8px 12px;overflow:hidden}
+.v6 .dec .jco-day{align-self:center;font-size:.923em;color:#8e8e93;margin-bottom:8px}
+.v6 .dec .jco-day b,.v6 .dec .jco-rd b{font-weight:600}
+.v6 .dec .jb{position:relative;max-width:80%;padding:7px 11px 8px;border-radius:17px;font-size:1em;line-height:1.3;margin-top:2px}
+.v6 .dec .jb.me{align-self:flex-end;background:#FFD400;color:#1A1412}
+.v6 .dec .jb.ai{background:#E9E9EB;color:#000}
+.v6 .dec .jb.me+.jco-typ,.v6 .dec .jb.me+.jb.ai,.v6 .dec .jco-typ+.jb,.v6 .dec .jb.ai+.jb.me{margin-top:9px}
+.v6 .dec .jb.t.me::before{content:"";position:absolute;z-index:-1;right:-6px;bottom:0;width:16px;height:16px;background:#FFD400;border-bottom-left-radius:12px 10px}
+.v6 .dec .jb.t.me::after{content:"";position:absolute;z-index:-1;right:-20px;bottom:0;width:20px;height:16px;background:#fff;border-bottom-left-radius:8px}
+.v6 .dec .jb.t.ai::before{content:"";position:absolute;z-index:-1;left:-6px;bottom:0;width:16px;height:16px;background:#E9E9EB;border-bottom-right-radius:12px 10px}
+.v6 .dec .jb.t.ai::after{content:"";position:absolute;z-index:-1;left:-20px;bottom:0;width:20px;height:16px;background:#fff;border-bottom-right-radius:8px}
+.v6 .dec .jb{isolation:isolate}
+.v6 .dec .jco-rd{align-self:flex-end;font-size:.923em;color:#8e8e93;margin:4px 2px 0}
+.v6 .dec .jco-typ{display:none;gap:4px;padding:11px 12px;border-radius:17px;background:#E9E9EB;overflow:hidden}
+.v6 .dec .jco-typ i{width:7px;height:7px;border-radius:50%;background:#8e8e93;animation:uDot 1s infinite}
+.v6 .dec .jco-typ i:nth-child(2){animation-delay:.15s}.v6 .dec .jco-typ i:nth-child(3){animation-delay:.3s}
+.v6 .dec .jco-cmp{flex:none;display:flex;align-items:center;gap:8px;padding:6px 10px 2px}
+.v6 .dec .jco-pl{width:30px;height:30px;border-radius:50%;background:#E9E9EB;display:grid;place-items:center;color:#6b6b70;flex:none}
+.v6 .dec .jco-pl svg{width:15px;height:15px;stroke-width:2.3}
+.v6 .dec .jco-in{flex:1;min-width:0;height:32px;display:flex;align-items:center;justify-content:space-between;padding:0 9px 0 12px;border-radius:16px;box-shadow:inset 0 0 0 1px #C7C7CC;font-size:1em;color:#A9A9AE}
+.v6 .dec .jco-in svg{width:16px;height:16px;color:#8e8e93}
+/* the sentence, written down on the table beside the phone (no tape, never over the phone) */
+.v6 .dec .jnote{display:none;position:relative;flex:0 1 196px;min-width:0;align-self:flex-end;margin-bottom:96px;padding:16px 16px 14px;transform:rotate(3.2deg);
+  background:#FFFDF6 url(../img/vip/paint/paper.webp) 0 0/220px;border-radius:2px;color:#22315C;font-family:"Nothing You Could Do",cursive;
+  box-shadow:0 1px 1px rgba(60,40,20,.12),0 14px 22px -12px rgba(60,40,20,.45)}
+.v6 .dec .jnote>span{display:block}
+.v6 .dec .jnote-k{font-size:15px;opacity:.75}
+.v6 .dec .jnote-t{font-size:21px;line-height:1.22;margin:6px 0 10px;padding-bottom:6px;background:linear-gradient(90deg,rgba(34,49,92,.5),rgba(34,49,92,.5)) 0 100%/72% 1.5px no-repeat}
+.v6 .dec .jnote-f{font-size:15px;line-height:1.25;opacity:.85}
+@container (min-width:480px){.v6 .dec .jm-coach .jnote{display:block}}
+
+/* ---------- Week 1 · the inbox: a sidebar (Compose, Inbox counting to 6), search, Primary, a checkbox and star a row ---------- */
+.v6 .dec .jm-mail .jwin{display:flex;flex-direction:column}
+.v6 .dec .jmx{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);background:#F6F8FC;color:#1f1f1f}
+.v6 .dec .jmx-side{display:none;flex-direction:column;gap:1px;padding:10px 6px 10px 8px;min-width:0}
+.v6 .dec .jmx-brand{display:flex;align-items:center;gap:7px;height:30px;padding-left:4px;margin-bottom:8px;font-weight:600;white-space:nowrap}
+.v6 .dec .jmx-cmp{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:38px;padding:0 15px 0 12px;margin-bottom:10px;border-radius:13px;background:#C2E7FF;font-weight:600}
+.v6 .dec .jmx-cmp svg,.v6 .dec .jmx-nv svg{width:17px;height:17px;stroke-width:1.6;color:#444746}
+.v6 .dec .jmx-nv{display:flex;align-items:center;gap:10px;height:29px;margin-left:-8px;padding:0 10px 0 18px;border-radius:0 15px 15px 0;white-space:nowrap}
+.v6 .dec .jmx-nv.on{background:#D3E3FD;font-weight:700}
+.v6 .dec .jmx-nv.on svg{color:#1f1f1f}
+.v6 .dec .jmx-nv b{margin-left:auto;font-weight:700;font-size:.923em;font-variant-numeric:tabular-nums}
+.v6 .dec .jmx-main{min-width:0;min-height:0;display:flex;flex-direction:column;padding:8px 8px 0}
+.v6 .dec .jmx-top{flex:none;display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.v6 .dec .jmx-mn{display:grid;place-items:center;width:30px;height:30px;color:#444746}
+.v6 .dec .jmx-mn svg{width:19px;height:19px}
+.v6 .dec .jmx-sr{flex:1;min-width:0;height:36px;display:flex;align-items:center;gap:9px;padding:0 14px;border-radius:18px;background:#E9EEF6;color:#444746;white-space:nowrap}
+.v6 .dec .jmx-sr svg{width:16px;height:16px;stroke-width:2}
+.v6 .dec .jmx-box{flex:1;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:14px 14px 0 0;overflow:hidden}
+.v6 .dec .jmx-tabs{flex:none;display:flex;box-shadow:inset 0 -.5px 0 #e1e1e1}
+.v6 .dec .jmx-tabs span{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;font-weight:500;color:#444746;white-space:nowrap}
+.v6 .dec .jmx-tabs span svg{width:17px;height:17px;stroke-width:1.6}
+.v6 .dec .jmx-tabs span.on{color:#0B57D0;box-shadow:inset 0 -3px 0 #0B57D0}
+.v6 .dec .jmx-sent{flex:none;display:flex;gap:8px;align-items:flex-start;margin:8px 10px 4px;padding:8px 11px;border-radius:9px;background:#FFF8D6;box-shadow:inset 0 0 0 .5px rgba(150,110,0,.28);font-size:.962em;line-height:1.38;color:#3d3420}
+.v6 .dec .jmx-sent svg{width:15px;height:15px;margin-top:2px;color:#8A6A00}
+.v6 .dec .jmx-sent b{font-weight:600}
+.v6 .dec .jmx-list{min-height:calc(6 * (2 * var(--rp,7px) + 20px + 2.64em) + 2px);overflow:hidden}
+.v6 .dec .jmx-row{display:grid;grid-template-columns:14px 16px minmax(0,1fr);column-gap:10px;align-items:start;max-height:90px;padding:var(--rp,7px) 12px;box-shadow:inset 0 -.5px 0 #e9e9e9;overflow:hidden}
+.v6 .dec .jck{width:14px;height:14px;margin-top:3px;border-radius:2px;box-shadow:inset 0 0 0 1.5px #8d8d8d}
+.v6 .dec .jstar{width:16px;height:16px;margin-top:2px;color:#9a9a9a;stroke-width:1.5}
+.v6 .dec .jmx-r{display:flex;flex-direction:column;min-width:0;line-height:1.32}
+.v6 .dec .jmx-l1{display:flex;align-items:center;gap:7px;min-width:0;height:20px}
+.v6 .dec .jdot{flex:none;width:7px;height:7px;border-radius:50%;background:#0B57D0}
+.v6 .dec .jmx-l1 b{font-weight:700}
+.v6 .dec .jlab{flex:none;font-size:.923em;font-weight:500;line-height:1;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.v6 .dec .jlab.lp{background:#FFF1B3;color:#6B5200}.v6 .dec .jlab.ln{background:#FFE1EE;color:#A0105A}
+.v6 .dec .jlab.ly{background:#DCEFE2;color:#1E6B3A}.v6 .dec .jlab.lw{background:#DDEBF6;color:#134A7D}
+.v6 .dec .jtime{margin-left:auto;font-size:.923em;font-weight:700;white-space:nowrap}
+.v6 .dec .jmx-l2{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v6 .dec .jmx-l3{color:#5e5e5e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@container (min-width:480px){
+  .v6 .dec .jmx{grid-template-columns:132px minmax(0,1fr)}
+  .v6 .dec .jmx-side{display:flex}
+  .v6 .dec .jmx-mn{display:none}
+  .v6 .dec .jmx-main{padding-left:2px}
+}
+.v6 .dec .u-armed .jmx-nv b{opacity:0}
+.v6 .dec .u-play .jmx-nv b{animation:uFade .2s ease .55s both}
+/* laptops 1101 to about 1250 (the column under 480): the sidebar folds to its icon rail, the unread count a badge on Inbox */
+@media (min-width:1101px){@container (min-width:360px) and (max-width:479px){
+  .v6 .dec .jmx{grid-template-columns:58px minmax(0,1fr)}
+  .v6 .dec .jmx-side{display:flex;align-items:center;gap:6px;padding:10px 0}
+  .v6 .dec .jmx-brand,.v6 .dec .jmx-cmp,.v6 .dec .jmx-nv{font-size:0;gap:0}
+  .v6 .dec .jmx-brand{height:30px;padding:0;margin:0 0 4px}
+  .v6 .dec .jmx-cmp{width:44px;height:44px;padding:0;margin:0 0 6px;justify-content:center;align-self:center}
+  .v6 .dec .jmx-nv{position:relative;width:40px;height:32px;margin:0;padding:0;justify-content:center;border-radius:16px}
+  .v6 .dec .jmx-nv b{position:absolute;right:-4px;top:-4px;min-width:19px;height:19px;padding:0 5px;margin:0;border-radius:10px;background:#0B57D0;color:#fff;font-size:12px;line-height:19px;text-align:center}
+  .v6 .dec .jmx-mn{display:none}
+  .v6 .dec .jmx-main{padding-left:0}
+}}
+@container (max-width:359px){.v6 .dec .jmx-tabs span:nth-child(3){display:none}.v6 .dec .jmx-l3{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.v6 .dec .jmx-list{min-height:calc(6 * (2 * var(--rp,7px) + 20px + 3.96em) + 2px)}.v6 .dec .jmx-row{max-height:110px}}
+@container (max-width:279px){.v6 .dec .jmx-tabs span:nth-child(2){display:none}.v6 .dec .jmx-row{grid-template-columns:16px minmax(0,1fr)}.v6 .dec .jmx-row .jck{display:none}}
+.v6 .dec .u-armed .j-row{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.v6 .dec .u-play .j-row{animation:jRow .55s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+@keyframes jRow{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0;background:#EAF1FD}to{max-height:110px;opacity:1;padding-top:var(--rp,7px);padding-bottom:var(--rp,7px);background:#fff}}
+
+/* ---------- Week 2 · the writer's own checkout, a test purchase (Stripe's TEST MODE pill, the card masked) ---------- */
+.v6 .dec .jcx-pg{background:#fff;padding:18px 20px 74px}
+.v6 .dec .jcx-c{max-width:380px;margin:0 auto}
+.v6 .dec .jcx-hd{display:flex;align-items:center;gap:8px}
+.v6 .dec .jcx-hd b{font-weight:600;font-size:1.04em}
+.v6 .dec .jtest{font-size:.923em;font-weight:700;line-height:1;letter-spacing:.02em;color:#A04100;background:#FFDE92;padding:3px 6px;border-radius:4px;white-space:nowrap}
+.v6 .dec .jcx-sum{display:flex;flex-direction:column;margin:12px 0 4px;padding-bottom:12px;box-shadow:inset 0 -.5px 0 #e3e3e3}
+.v6 .dec .jcx-p{display:flex;flex-direction:column}
+.v6 .dec .jcx-p small{font-size:1em;color:#697386}
+.v6 .dec .jcx-p b{font-size:2em;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.v6 .dec .jcx-d{font-size:.962em;color:#697386}
+.v6 .dec .jcx-f{display:flex;flex-direction:column}
+.v6 .dec .jlbl{font-size:.962em;font-weight:500;color:#30313d;margin:10px 0 5px}
+.v6 .dec .jin{position:relative;display:flex;align-items:center;height:36px;padding:0 11px;border:1px solid #e0e0e0;border-radius:6px;background:#fff;font-size:1.04em;color:#1a1f36;white-space:nowrap;box-shadow:0 1px 1px rgba(0,0,0,.03)}
+.v6 .dec .jin [data-type]{white-space:pre}
+.v6 .dec .jplc{display:none;color:#a3acb9}
+.v6 .dec .jin [data-type]:empty+.jplc{display:inline}
+.v6 .dec .jin-t{border-radius:6px 6px 0 0}
+.v6 .dec .jin-b{border-top:0;border-radius:0 0 6px 6px}
+.v6 .dec .jin2{display:grid;grid-template-columns:1fr 1fr}
+.v6 .dec .jin2 .jin{border-top:0;border-radius:0 0 0 6px}
+.v6 .dec .jin2 .jin-br{border-left:0;border-radius:0 0 6px 0}
+.v6 .dec .jcn{position:relative;display:flex}
+.v6 .dec .jcn-f{opacity:0}
+.v6 .dec .jcn-m{position:absolute;left:0;top:0;white-space:nowrap;letter-spacing:.02em}
+.v6 .dec .jvisa{margin-left:auto;font-style:italic;font-weight:800;font-size:.923em;line-height:1;letter-spacing:-.02em;color:#1A1F71;padding:2px 5px;border-radius:3px;box-shadow:inset 0 0 0 1px #e3e3e3}
+.v6 .dec .jsel{justify-content:space-between}
+.v6 .dec .jsel svg{width:14px;height:14px;color:#697386;stroke-width:2}
+.v6 .dec .jpay{position:relative;display:grid;height:42px;margin-top:16px;border-radius:6px;background:var(--btw);color:#fff;font-weight:600;font-size:1.077em;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.v6 .dec .jpay>span{grid-area:1/1;display:flex;align-items:center;justify-content:center;gap:6px}
+.v6 .dec .jpay .p1,.v6 .dec .jpay .p2{opacity:0}
+.v6 .dec .jpay .p3 svg{width:20px;height:20px;stroke-width:2.6}
+.v6 .dec .jspin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:uSpin .7s linear infinite}
+.v6 .dec .jcur{position:absolute;left:58%;top:52%;z-index:6;width:17px!important;height:23px!important;stroke:none!important;opacity:0;pointer-events:none;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.3))}
+.v6 .dec .jsec{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:10px;font-size:.923em;color:#697386}
+.v6 .dec .jsec svg{width:12px;height:12px;stroke-width:2}
+.v6 .dec .jtoast{position:absolute;left:50%;bottom:14px;z-index:4;width:min(300px,calc(100% - 24px));display:flex;gap:10px;align-items:center;padding:10px 12px;margin-left:max(-150px,calc(12px - 50%));
+  background:#fff;border-radius:11px;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 14px 30px -10px rgba(0,0,0,.38)}
+.v6 .dec .jtoast>i{flex:none;width:26px;height:26px;border-radius:50%;background:#1F9D6A;color:#fff;display:grid;place-items:center}
+.v6 .dec .jtoast>i svg{width:15px;height:15px;stroke-width:2.8}
+.v6 .dec .jtoast b{display:block;font-weight:600}
+.v6 .dec .jtoast span{font-size:.962em;color:#5e5e5e}
+@container (max-width:359px){.v6 .dec .jcx-pg{padding:14px 14px 70px}}
+.v6 .dec .u-armed .jcn-f{opacity:1}.v6 .dec .u-armed .jcn-m{opacity:0}
+.v6 .dec .u-armed .jpay .p1{opacity:1}.v6 .dec .u-armed .jpay .p3{opacity:0}
+.v6 .dec .u-armed .jtoast{opacity:0}
+.v6 .dec .u-play .jcn-f{animation:uOut .2s ease 2.5s both}
+.v6 .dec .u-play .jcn-m{animation:uFade .2s ease 2.5s both}
+.v6 .dec .u-play .jpay{animation:uPress .3s ease 4.7s both}
+.v6 .dec .u-play .jpay .p1{animation:uOut .15s linear 4.85s both}
+.v6 .dec .u-play .jpay .p2{animation:uFade .15s linear 4.85s both,uOut .15s linear 5.7s forwards}
+.v6 .dec .u-play .jpay .p3{animation:uFade .25s ease 5.75s both}
+.v6 .dec .u-play .jpay .jcur{animation:jCur 1.9s cubic-bezier(.45,.05,.3,1) 3.45s both}
+.v6 .dec .u-play .jtoast{animation:jToast .55s cubic-bezier(.2,.9,.3,1.12) 6s both}
+@keyframes jCur{0%{opacity:0;transform:translate(70px,64px)}12%{opacity:1}60%{transform:none}66%{transform:scale(.84)}74%{transform:none}88%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes jToast{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+
+/* ---------- Week 3 · the offer page going up, Ana AI Coach's note beside it, the launch emails in their own window ---------- */
+.v6 .dec .jm-pg{display:flex;flex-direction:column}
+.v6 .dec .jpg-w{z-index:1}
+.v6 .dec .jpg{background:#fff;padding-bottom:34px}
+.v6 .dec .jpg-nav{display:flex;align-items:center;gap:14px;padding:9px 16px;box-shadow:inset 0 -.5px 0 #ececec;color:#6e6e73;white-space:nowrap}
+.v6 .dec .jpg-nav b{font-weight:700;color:var(--jt);margin:0 auto 0 -6px}
+.v6 .dec .jpg-nav em{font-weight:600;color:#fff;background:var(--btw);padding:6px 11px;border-radius:6px}
+.v6 .dec .jpg-c{display:flex;flex-direction:column;align-items:flex-start;padding:20px 24px 0}
+.v6 .dec .jpg-k{font-size:.923em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--btw)}
+.v6 .dec .jpg-h{font-size:1.85em;font-weight:800;letter-spacing:-.025em;line-height:1.08;margin:5px 0 8px;text-wrap:balance;max-width:13em}
+.v6 .dec .jpg-p{font-size:1.04em;line-height:1.45;color:#55524e;max-width:25em}
+.v6 .dec .jpg-ul{display:flex;flex-direction:column;gap:6px;margin:12px 0 16px}
+.v6 .dec .jpg-ul>span{display:flex;align-items:center;gap:8px}
+.v6 .dec .jpg-ul svg{width:18px;height:18px;padding:3.5px;border-radius:50%;background:#E3EEF3;color:var(--btw);stroke-width:3}
+.v6 .dec .jpg-btn{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:7px;background:var(--btw);color:#fff;font-weight:600;font-size:1.04em;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.v6 .dec .jpg-cap{font-size:.923em;color:#8a8580;margin-top:6px}
+.v6 .dec .jcmt{position:relative;z-index:3;display:flex;gap:9px;align-self:flex-end;width:min(250px,86%);margin:-18px 10px 0 0;padding:10px 12px 11px 10px;background:#fff;border-radius:11px;font-size:.962em;line-height:1.38;color:#3b3733;
+  box-shadow:0 0 0 1.5px rgba(232,191,0,.65),0 14px 26px -12px rgba(30,20,10,.38)}
+.v6 .dec .jcmt-av{flex:none;width:26px;height:26px;border-radius:50%;background:#FFD400;display:grid;place-items:center}
+.v6 .dec .jcmt-av svg{width:22px;height:22px;stroke:none;fill:#1A1412}
+.v6 .dec .jcmt-x b{display:flex;justify-content:space-between;gap:8px;font-weight:600;color:var(--jt);margin-bottom:2px}
+.v6 .dec .jcmt-x b small{font-weight:400;font-size:.96em;color:#8e8e93}
+.v6 .dec .jem-w{z-index:2;margin:12px 0 0 auto;width:calc(100% - 30px)}
+.v6 .dec .jem-h{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;background:#F6F5F3;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.15);white-space:nowrap}
+.v6 .dec .jem-h .jtl i{width:10px;height:10px}
+.v6 .dec .jem-h b{font-weight:600}
+.v6 .dec .jem-h>span:last-child{margin-left:auto;font-size:.923em;color:#8a8580}
+.v6 .dec .jem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;box-shadow:inset 0 -.5px 0 #f0eeea}
+.v6 .dec .jem:last-child{box-shadow:none}
+.v6 .dec .jem>span:first-child{min-width:0}
+.v6 .dec .jem b{display:block;font-weight:600}
+.v6 .dec .jem small{display:flex;align-items:center;gap:5px;font-size:.923em;color:#8a8580;margin-top:1px;white-space:nowrap}
+.v6 .dec .jem small svg{width:12px;height:12px;stroke-width:2}
+.v6 .dec .jem-st{position:relative;flex:none;width:112px;height:24px;font-size:.923em}
+.v6 .dec .jem-st i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:4px;border-radius:12px;font-weight:600;white-space:nowrap}
+.v6 .dec .jem-st .s1{background:#F1EFEC;color:#6e6a65}.v6 .dec .jem-st .s2{background:#FFF1B8;color:#6B5000}.v6 .dec .jem-st .s3{background:#E1F2E9;color:#1F7A4D}
+.v6 .dec .jem-st .s3 svg{width:12px;height:12px;stroke-width:2.8}
+/* wide: the note sits in the page's right margin, by the line it's about; the emails window overlaps the page's empty foot */
+.v6 .dec .jpg-wrap{position:relative;display:flex;flex-direction:column}
+@container (min-width:480px){
+  .v6 .dec .jpg-c{max-width:66%}
+  .v6 .dec .jcmt{position:absolute;right:10px;top:178px;width:min(210px,36%);margin:0}
+  .v6 .dec .jem-w{margin-top:-22px}
+}
+/* mid widths (1024, laptops to about 1250): the note in the page's empty corner beside the button */
+@container (min-width:360px) and (max-width:479px){
+  .v6 .dec .jcmt{position:absolute;right:10px;bottom:14px;width:min(236px,calc(100% - 236px));margin:0}
+}
+@container (max-width:359px){.v6 .dec .jpg-nav span{display:none}.v6 .dec .jpg-c{padding:16px 16px 0}.v6 .dec .jem-w{width:calc(100% - 14px)}.v6 .dec .jem-h>span:last-child{display:none}.v6 .dec .jem-st{width:104px}}
+.v6 .dec .u-armed .jem-st .s2,.v6 .dec .u-armed .jem-st .s3{opacity:0}
+.v6 .dec .u-play .jem-st .s2{animation:uFade .3s ease var(--d1) both}
+.v6 .dec .u-play .jem-st .s3{animation:uSt .45s cubic-bezier(.2,.9,.3,1.3) var(--d2) both}
+.v6 .dec .jpg-hl em{background:linear-gradient(transparent 56%,rgba(255,212,0,.55) 56%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 2px;margin:0 -2px}
+.v6 .dec .u-armed .jpg-hl em{background-size:0% 100%}
+.v6 .dec .u-play .jpg-hl em{animation:jHl .6s ease 2.55s both}
+@keyframes jHl{from{background-size:0% 100%}to{background-size:100% 100%}}
+
+/* ---------- Week 4 · launch morning: "Send now", then the replies on the lock screen ---------- */
+.v6 .dec .jm-ln{display:flex;align-items:center;justify-content:center}
+.v6 .dec .jln-w{display:none}
+.v6 .dec .jpub{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:16px 16px 20px;background:#F6F5F2}
+.v6 .dec .jpub-k{font-weight:700;font-size:1.15em;letter-spacing:-.01em}
+.v6 .dec .jpub-post{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:#fff;border-radius:10px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.05)}
+.v6 .dec .jpub-post b{display:block;font-weight:700;line-height:1.25}
+.v6 .dec .jpub-post small{display:block;font-size:.962em;line-height:1.35;color:#6e6e73;margin-top:3px}
+.v6 .dec .jdlg{display:grid;background:#fff;border-radius:10px;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.05)}
+.v6 .dec .jdlg>div{grid-area:1/1;padding:13px 13px 13px}
+.v6 .dec .jdlg .m1{opacity:0}
+.v6 .dec .jdlg .m1>b{display:block;font-weight:700;font-size:1.08em}
+.v6 .dec .jdlg .m1>span{display:block;line-height:1.42;color:#55524e;margin-top:4px}
+.v6 .dec .jdlg-b{display:flex!important;justify-content:flex-end;gap:8px;margin-top:12px}
+.v6 .dec .jdlg-b em,.v6 .dec .jdlg-b strong{position:relative;font-weight:600;padding:8px 13px;border-radius:7px;white-space:nowrap}
+.v6 .dec .jdlg-b em{box-shadow:inset 0 0 0 1px #d6d3ce}
+.v6 .dec .jdlg-b strong{color:#fff;background:var(--btw)}
+.v6 .dec .jdlg .m2{display:flex;flex-direction:column;justify-content:space-between}
+.v6 .dec .jdlg .m2-r{display:flex;gap:11px;align-items:center;margin-top:4px}
+.v6 .dec .jdlg .m2 i{flex:none;width:34px;height:34px;border-radius:50%;background:#1F9D6A;color:#fff;display:grid;place-items:center}
+.v6 .dec .jdlg .m2 i svg{width:19px;height:19px;stroke-width:2.8}
+.v6 .dec .jdlg .m2 b{display:block;font-weight:700;font-size:1.15em}
+.v6 .dec .jdlg .m2 span{color:#55524e;line-height:1.38}
+/* the lock screen: Friday, January 29, the replies in the same glass, the flashlight and the camera */
+.v6 .dec .jln-ph{--pw:304px;z-index:2}
+.v6 .dec .jlk{background:#6f9fcf url(../img/lab/lab-view-v3.webp) 61% 50%/cover no-repeat;color:#fff}
+.v6 .dec .jlk::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(10,20,40,.22),rgba(10,20,40,0) 34%,rgba(10,20,40,0) 60%,rgba(10,20,40,.25))}
+.v6 .dec .jst-lt{color:#fff}
+.v6 .dec .jlk-dt{flex:none;display:flex;flex-direction:column;align-items:center;margin-top:4px;text-shadow:0 1px 10px rgba(0,0,0,.18)}
+.v6 .dec .jlk-dt span{font-size:1.04em;font-weight:600}
+.v6 .dec .jlk-dt b{font-size:62px;font-weight:600;line-height:1;letter-spacing:-.01em;margin-top:-1px}
+.v6 .dec .jlk-n{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:0 7px 12px;overflow:hidden}
+.v6 .dec .jnt{flex:none;display:flex;gap:9px;align-items:flex-start;max-height:120px;padding:var(--np,9px) 11px var(--np,9px) 9px;border-radius:17px;color:var(--jt);overflow:hidden;
+  background:rgba(246,243,240,.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);backdrop-filter:blur(18px) saturate(1.7);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.v6 .dec .jnt-i{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;margin-top:1px}
+.v6 .dec .jnt-mail{background:linear-gradient(180deg,#FDFDFD,#E2E2E6);color:#5a5a60;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14)}
+.v6 .dec .jnt-mail svg{width:18px;height:18px;stroke-width:1.6}
+.v6 .dec .jbm-n{width:28px;height:28px;border-radius:7px;font-size:15px}
+.v6 .dec .jnt-x{flex:1;min-width:0;font-size:.923em;line-height:1.3}
+.v6 .dec .jnt-x b{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:600;font-size:1.04em}
+.v6 .dec .jnt-x b small{flex:none;font-weight:400;font-size:.962em;color:rgba(60,60,67,.62)}
+.v6 .dec .jnt-x strong{display:block;font-weight:600}
+.v6 .dec .jlk-q{flex:none;display:flex;justify-content:space-between;padding:2px 24px 0}
+.v6 .dec .jlk-q span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(24,28,36,.34);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.v6 .dec .jlk-q svg{width:18px;height:18px;stroke-width:1.7}
+.v6 .dec .jlk .jhome{margin-top:12px}
+/* wide (the column 520 and up): the publish window beside the phone, its send card clear of the phone; below that, the lock screen alone */
+@container (min-width:520px){
+  .v6 .dec .jm-ln{justify-content:flex-start}
+  .v6 .dec .jln-w{display:block;flex:1;min-width:0;margin-right:-96px;z-index:1}
+  .v6 .dec .jln-w .jtb{padding-right:104px}
+  .v6 .dec .jln-w .jtb-i{display:none}
+  .v6 .dec .jln-w .jpub{padding-right:112px}
+  .v6 .dec .jln-ph{--pw:252px}
+  .v6 .dec .jln-ph .jst{height:36px;padding-right:18px}
+  .v6 .dec .jln-ph .jisl{top:8px;height:22px}
+  .v6 .dec .jnt-s{display:none}
+}
+.v6 .dec .jlk-n .jnt:nth-child(1){--d:4.7s}.v6 .dec .jlk-n .jnt:nth-child(2){--d:4.1s}.v6 .dec .jlk-n .jnt:nth-child(3){--d:3.5s}.v6 .dec .jlk-n .jnt:nth-child(4){--d:2.9s}
+@container (max-width:519px){.v6 .dec .jlk-n .jnt:nth-child(1){--d:3.1s}.v6 .dec .jlk-n .jnt:nth-child(2){--d:2.5s}.v6 .dec .jlk-n .jnt:nth-child(3){--d:1.9s}.v6 .dec .jlk-n .jnt:nth-child(4){--d:1.3s}.v6 .dec .jlk-n .jnt:nth-child(5){--d:.5s}}
+.v6 .dec .u-armed .jdlg .m1{opacity:1}.v6 .dec .u-armed .jdlg .m2{opacity:0}
+.v6 .dec .u-armed .jlk-n .jnt{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:-6px}
+.v6 .dec .u-play .jlk-n .jnt{animation:jNt .5s cubic-bezier(.2,.9,.3,1.05) var(--d,0s) both}
+.v6 .dec .u-play .jdlg-b strong{animation:uPress .3s ease 1.75s both}
+.v6 .dec .u-play .jdlg-b .jcur{animation:jCur2 1.9s cubic-bezier(.45,.05,.3,1) .3s both}
+.v6 .dec .u-play .jdlg .m1{animation:uOut .25s ease 2.15s both}
+.v6 .dec .u-play .jdlg .m2{animation:uPop .5s cubic-bezier(.2,.9,.3,1.2) 2.3s both}
+@keyframes jCur2{0%{opacity:0;transform:translate(-90px,60px)}12%{opacity:1}64%{transform:none}70%{transform:scale(.84)}78%{transform:none}90%{opacity:1}100%{opacity:0;transform:none}}
+@keyframes jNt{from{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-top:-6px;transform:scale(.96)}to{max-height:120px;opacity:1;padding-top:var(--np,9px);padding-bottom:var(--np,9px);margin-top:0;transform:none}}
+
+/* phones: the coach phone shows its header and thread, cropped through the empty screen above its keyboard bar */
+@container (min-width:280px) and (max-width:359px){
+  .v6 .dec .jm-coach{max-height:470px;overflow:hidden;align-items:flex-start;-webkit-mask:linear-gradient(#000 calc(100% - 46px),transparent);mask:linear-gradient(#000 calc(100% - 46px),transparent)}
+}
+@media (prefers-reduced-motion:reduce){.v6 .dec .jco-typ i,.v6 .dec .jspin{animation:none}}
+
+/* between 761 and 1100 the weeks stack down the page: room for the week's colour band above each screen, and for its shadow */
+@media (min-width:761px) and (max-width:1100px){.v6 .dec .fr{overflow:visible}.v6 .dec .fr-s{padding:26px 0 30px}}
+
+/* the smallest phones (320): the address without its padlock so the whole host and path fit; the email statuses under their titles */
+@container (max-width:259px){.v6 .dec .jurl{padding:0 5px;font-size:.923em}.v6 .dec .jurl .jpad{display:none}.v6 .dec .jtb{padding-left:9px;padding-right:8px}}
+@container (max-width:279px){.v6 .dec .jem{flex-wrap:wrap;row-gap:6px}.v6 .dec .jem>span:first-child{flex:1 1 100%}.v6 .dec .jem-st{width:112px}}
+/* the week's text on small phones: the day list in one column, the dates and the week's name wrap, so nothing widens the card */
+@media (max-width:400px){.v6 .dec .fr{grid-template-columns:minmax(0,1fr)!important}.v6 .dec .fr-days{grid-template-columns:minmax(0,1fr)!important}.v6 .dec .fr-when{flex-wrap:wrap;row-gap:2px}}
+@container (max-width:279px){.v6 .dec .jnt-s{display:none}.v6 .dec .jlk-dt b{font-size:50px}.v6 .dec .jlk-dt{margin-top:0}.v6 .dec .jnt{--np:7px;gap:8px}.v6 .dec .jlk-n{gap:5px;padding-bottom:8px}.v6 .dec .jnt-x{line-height:1.25}.v6 .dec .jlk-q span{width:34px;height:34px}}
+/* shorter laptop screens (the week pinned, the window 880 px tall or less): a slimmer card and screens a little shorter, so a
+   week never runs under the floating header or the January strip */
+@media (min-width:1101px) and (min-height:620px) and (max-height:880px){
+  .v6 .dec.is-pin .fr{padding-top:24px;padding-bottom:24px}
+  .v6 .dec .jco-ph{--pw:290px}
+  .v6 .dec .jm-mail{--rp:5px}
+  .v6 .dec .jcx-pg{padding-bottom:66px}
+}
