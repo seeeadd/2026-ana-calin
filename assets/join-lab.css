@@ -543,3 +543,7 @@ html[data-ev=last] .ev-closeline:before{background:#FF4D4D}
 .gq-seal.gq-arch{width:104px;height:auto;transform:rotate(-4deg)}
 .gq-seal.gq-arch img{width:100%;height:auto;filter:drop-shadow(0 2px 1px rgba(20,40,80,.22)) drop-shadow(0 10px 14px rgba(20,40,80,.16))}
 @media (max-width:760px){.gq-seal.gq-arch{width:88px;height:auto}.rl-h .rl-fl{height:44px}.rl-h .rl-wm{height:23px}}
+
+/* Sean, Dec 2: the FAQ questions bold (the serif has no bold, so the sans) */
+.fq summary{font-family:var(--font-text)!important;font-weight:800;font-size:19px!important;line-height:1.3;letter-spacing:-.01em}
+@media (max-width:760px){.fq summary{font-size:17.5px!important}}
