@@ -14,8 +14,13 @@
 
   The tabs "Registrants", "Survey", "Exit numbers", "VIP review", "Partners", "Sales", "Exit Plan Waitlist" and "Summary" make themselves on the first row.
   If you change this script later: Deploy > Manage deployments > edit > Version: New version (the URL stays the same).
+
+  ThriveCart sales (The Exit Lab, Dec 2): the same Web app URL also takes ThriveCart's sale webhook and writes each order
+  to the "Exit Lab sales" tab (one row per order, refunds marked on the same row). Steps: assets/offer/THRIVECART-KIT-AND-SHEET.md.
+  Set TC_SECRET below to the secret word shown in ThriveCart (Settings > API & Webhooks), never to anything else.
 */
 var KEY = 'change-me';
+var TC_SECRET = 'paste-the-thrivecart-secret-here';   // ThriveCart > Settings > API & Webhooks > ThriveCart order validation (secret word)
 
 var TABS = {
   survey: {
@@ -56,6 +61,7 @@ function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
+    if (e && e.parameter && e.parameter.thrivecart_secret != null) return out(thrivecart(e.parameter));   // ThriveCart posts a form, not JSON
     var b = JSON.parse((e && e.postData && e.postData.contents) || '{}');
     if (b.key !== KEY) return out({ ok: false, error: 'key' });
     var r = b.row || {}, t = TABS[r.kind];
@@ -120,6 +126,47 @@ function markRegistered(email) {
   if (!sh || !email) return;
   var row = wlFind(sh, email);
   if (row && !sh.getRange(row, 8).getValue()) sh.getRange(row, 8).setValue(new Date());
+}
+
+// ThriveCart's webhook (Settings > API & Webhooks > Webhooks & notifications). It posts a form with the order; we keep
+// only The Exit Lab and only the events below. One row per order_id: a retry or a second payment updates that row, so
+// nothing is counted twice. "mode" is test or live, so test orders are easy to filter out.
+var TC = {
+  name: 'Exit Lab sales',
+  head: ['order_id', 'first_seen', 'last_event', 'mode', 'first_name', 'last_name', 'email', 'product', 'total', 'currency', 'payments_received', 'refunded', 'affiliate', 'kit_tag']
+};
+function thrivecart(p) {
+  if (p.thrivecart_secret !== TC_SECRET) return { ok: false, error: 'secret' };
+  var ev = p.event || '', name = p.base_product_name || '';
+  if (!/exit lab/i.test(name)) return { ok: true, ignored: name };   // Ana sells other products on the same account
+  if (!/^order\.(success|subscription_payment|refund)$/.test(ev)) return { ok: true, ignored: ev };
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(TC.name);
+  if (!sh) {
+    sh = ss.insertSheet(TC.name);
+    sh.getRange(1, 1, 1, TC.head.length).setValues([TC.head]).setFontWeight('bold').setBackground('#FFD400');
+    sh.setFrozenRows(1);
+    sh.getRange('B:C').setNumberFormat('yyyy-mm-dd hh:mm');
+  }
+  var safe = function (v) { v = v == null ? '' : String(v); return /^[=+\-@]/.test(v) ? "'" + v : v };
+  var id = String(p.order_id || p.invoice_id || ''), last = sh.getLastRow(), row = 0;
+  if (id && last > 1) { var ids = sh.getRange(2, 1, last - 1, 1).getValues(); for (var i = 0; i < ids.length; i++) if (String(ids[i][0]) === id) { row = i + 2; break } }
+  var now = new Date(), total = p['order[total_str]'] || p['order[total]'] || '';
+  if (!row) {
+    sh.appendRow([safe(id), now, ev, safe(p.mode), safe(p['customer[first_name]']), safe(p['customer[last_name]']), safe(p['customer[email]']),
+                  safe(name), safe(total), safe(p.currency), ev === 'order.refund' ? 0 : 1, ev === 'order.refund' ? 'yes' : '', safe(p['affiliate[affiliate_id]'] || ''), '']);
+  } else {
+    sh.getRange(row, 3).setValue(ev);
+    if (ev === 'order.subscription_payment') sh.getRange(row, 11).setValue((Number(sh.getRange(row, 11).getValue()) || 0) + 1);
+    if (ev === 'order.refund') sh.getRange(row, 12).setValue('yes');
+  }
+  return { ok: true };
+}
+
+// Run once from the editor to check the Exit Lab sales tab (it uses your TC_SECRET). Delete the test row after.
+function testThrivecart() {
+  Logger.log(JSON.stringify(thrivecart({ thrivecart_secret: TC_SECRET, event: 'order.success', mode: 'test', order_id: 'TEST-1',
+    base_product_name: 'The Exit Lab', 'customer[first_name]': 'TEST', 'customer[last_name]': 'delete me', 'customer[email]': 'test-delete-me@example.com',
+    'order[total_str]': '850.00', currency: 'USD' })));
 }
 
 function doGet() { return out({ ok: true, sheet: 'The Exit Plan survey' }) }
