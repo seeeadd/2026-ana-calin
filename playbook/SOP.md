@@ -2,15 +2,20 @@
 
 ## A. Starting a chat (every time)
 
-1. Read `playbook/README.md`, this file, the client's `brand-*.md`, and the files for the job (`graphics.md`,
+1. Read this repo's `README.md`, this file, the client's file in `clients/`, and the files for the job (`graphics.md`,
    `motion.md`, `video-editing.md`).
 2. Read the last 40 lines of `feedback-log.md`. They are the freshest rules.
-3. `git fetch` and check you are on the work branch (`claude/quirky-franklin-etidvi` for Ana). Serve the repo locally:
-   `cd /home/user/2026-ana-calin && python3 -m http.server 8767`.
+3. In the client's repo: `git fetch`, check you're on the work branch named in its `CLAUDE.md`, and serve it locally
+   (`python3 -m http.server 8767` from the repo root).
 4. Restate the job to Sean in two or three lines and the first thing you'll show him. For big creative work, give
    ideas and a plan first, then build.
 
 ## B. Doing the work
+
+- **Page jobs (registration, VIP, confirmation):** follow `pages/page-sop.md` and run its judge checklist before
+  showing Sean anything. Apply every standard in `pages/` in the client's own brand, so Sean never has to repeat a
+  preference. After the job, add what was tried and what Sean approved or rejected to `pages/fladlien-on-pages.md`
+  and `pages/evolution-<client>.md`.
 
 1. **Find the exact element.** Sean sends a screenshot with a short note ("fix this", "looks weird", "make this
    bigger"). Locate the element in code before changing anything. If two readings are plausible, take the one the
@@ -24,6 +29,10 @@
    `scrollWidth > innerWidth`, no page errors, forms submit to the VIP page).
 6. **Commit to the work branch** after each finished change, with a message that says what changed and why.
 7. **Report**: what changed, where to look, a screenshot, and anything still open. Short. No jargon.
+8. **Speed (Sean, Dec 2, twice: "You're taking too long", "taking too long here").** When Sean sends several notes,
+   do the quick ones first and ship each finished piece at once (publish it when publishing is authorized); never
+   hold done work back for a slow item. Keep checks to what the change can break, and tell him in one line what you
+   are on while you work.
 
 ## C. Publishing
 
@@ -45,9 +54,8 @@ The playbook improves only if every chat writes back to it.
    `video-editing.md`, or the brand file), and note the promotion in the log line ("→ promoted to motion.md §3").
 3. **Fix contradictions.** If a new correction contradicts a rule, the newer one wins: edit the rule, keep the old
    one struck through with the date, so the history stays readable.
-4. **Commit** the playbook change with the work (`playbook: <what was learned>`). Playbook edits never need Sean's
-   "publish" to be committed, but they go live with the next publish (the folder is excluded from Vercel by
-   `.vercelignore`, so nothing in it is public).
+4. **Commit** the playbook change with the work (`playbook: <what was learned>`). Playbook edits are committed and pushed to this
+   repo's main right away (it's private and never deployed); they don't wait for a client "publish".
 5. **Once a week or at the end of a big round,** reread `feedback-log.md` and fold repeated items into the rule
    files, keeping the log as the record.
 
@@ -60,5 +68,10 @@ The playbook improves only if every chat writes back to it.
 - He decides; you recommend. When he asks "what do you think?", give a clear judgement with the reason, even if it
   disagrees with him ("you don't have to agree with me").
 - Never fabricate: no invented numbers, testimonials, names or "people registered" counts. Only real data.
+- **Messages Sean forwards to a client:** short, plain, straight to what happened and what they need to do. No "quick
+  heads up", no warm-up, no long background (Sean, Nov 17: "stop saying quick heads up. make it short and simple
+  straightforward"; then "simpler"). Written as from Sean. Never send it yourself.
+- **"Publish" covers what was on the branch when he said it.** A later change needs a new "publish". When he gives it
+  ahead ("you can publish"), publish once it is fixed and say so.
 - Trademarks: don't copy logos or app icons of real brands closely enough to be mistaken for them, even with small
   changes. Make an original that reads the same way (for example, our green video-call icon instead of FaceTime's).
