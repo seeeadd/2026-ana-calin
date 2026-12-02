@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stamp v3</title><style>
+*{margin:0;padding:0;box-sizing:border-box} body{background:#ddd}
+#s{position:relative;width:900px;height:640px;overflow:hidden;background:#B58A5A url(/tools/film/tex/kraft.webp) center/cover}
+#s::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(60,35,10,.26));pointer-events:none}
+.ink{position:absolute;mix-blend-mode:multiply} .ink img{display:block;height:100%;filter:url(#inkf)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="inkf" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="24" result="n"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.45" result="sp"/>
+ <feComposite in="SourceGraphic" in2="sp" operator="in" result="a"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="10" result="m"/>
+ <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.95" result="pr"/>
+ <feComposite in="a" in2="pr" operator="in" result="b"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="1" seed="4" result="w"/>
+ <feDisplacementMap in="b" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="c"/>
+ <feComponentTransfer in="c"><feFuncA type="linear" slope=".93"/></feComponentTransfer>
+</filter></defs></svg>
+<div id="s"><div class="ink" style="left:200px;top:70px;height:500px;transform:rotate(-7deg);opacity:.93"><img src="v3/stamp-ink.svg"></div></div>
+<script>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>document.body.dataset.ready=1)</script>
+</body></html>

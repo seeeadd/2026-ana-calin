@@ -1,0 +1,243 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Exit Lab · brand, round 2</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2');font-weight:200 800}
+:root{--sun:#FFD400;--ink:#1A1412;--ink2:#3D332E;--ink3:#7A6A60;--esp:#2B1F12;--cream:#FFF8EE;--paper:#FFFCF7;--line:#E6DCCD;
+  --blue:#1B63A9;--pink:#D81B6E;--sand:#F4EDE2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E2D6;font-family:Manrope,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.sheet{width:1600px;padding:72px 80px 64px;background:#F7F1E7;position:relative}
+.sheet::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:600px;opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.kick{font:800 12.5px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+h1{font:400 92px/.95 'Instrument Serif',serif;letter-spacing:-.025em;margin-top:14px}
+h1 em{font-style:italic;color:var(--blue)}
+h2{font:400 44px/1 'Instrument Serif',serif;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--blue)}
+.sec{margin-top:64px}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:40px;padding-bottom:18px;border-bottom:1.5px solid #E2D6C4;margin-bottom:24px}
+.sec>header p{font:500 16px/1.5 Manrope;color:var(--ink3);max-width:640px;text-align:right}
+.num{font:400 22px 'Instrument Serif',serif;color:#B9A88C;margin-right:14px}
+.lab{font:700 12px Manrope;color:var(--ink3);letter-spacing:.02em}
+.note{font:500 14.5px/1.5 Manrope;color:var(--ink2);margin-top:12px}
+.note b{color:var(--ink)}
+.card{position:relative;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line) inset,0 18px 30px -26px rgba(70,45,20,.45);padding:22px}
+.card.dk{background:var(--esp);box-shadow:0 18px 30px -24px rgba(40,25,10,.6)}
+.card.sn{background:var(--sun)}
+.card.bl{background:#1B63A9}
+.card .lab{position:absolute;left:20px;top:18px}
+.card.dk .lab{color:#BCA886}
+.card.bl .lab{color:#CFE0F2}
+.center{display:grid;place-items:center}
+img{display:block}
+.grid{display:grid;gap:20px}
+.intro{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:end;padding-bottom:40px;border-bottom:1.5px solid #E2D6C4}
+.intro .one{font:italic 400 34px/1.15 'Instrument Serif',serif;color:var(--ink2);margin-top:22px;max-width:760px}
+.intro .why p{font:500 17px/1.6 Manrope;color:var(--ink2)}
+.intro .why p+p{margin-top:12px}
+.det{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.det div{border-top:2px solid var(--ink);padding-top:12px}
+.det b{display:block;font:800 15px Manrope;margin-bottom:4px}
+.det span{font:500 14.5px/1.5 Manrope;color:var(--ink2)}
+.hero{display:grid;grid-template-columns:1fr 470px;gap:20px;margin-top:40px}
+.hero .card{height:640px}
+.px{image-rendering:pixelated}
+.fav{display:flex;align-items:flex-end;gap:26px}
+.fav figure{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fav figcaption{font:700 11.5px Manrope;color:var(--ink3)}
+.tabs{border-radius:12px;background:#E3DDD4;padding:9px 9px 0;display:flex;gap:6px}
+.tabs.dk{background:#24201C}
+.tab{height:36px;border-radius:10px 10px 0 0;background:#FFFDF8;display:flex;align-items:center;gap:9px;padding:0 13px;font:600 13.5px Manrope;color:var(--ink2);width:200px;white-space:nowrap}
+.tab.off{background:transparent;color:#7d756c;width:160px}
+.tabs.dk .tab{background:#3A3531;color:#EEE}
+.tabs.dk .tab.off{background:transparent;color:#9a928a}
+.tab img{width:16px;height:16px}
+.use img{width:100%;border-radius:14px}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 22px 36px -26px rgba(70,45,20,.55)}
+.foot{margin-top:56px;padding-top:18px;border-top:1.5px solid #E2D6C4;font:500 14px/1.6 Manrope;color:var(--ink3)}
+.foot code{font:600 13px ui-monospace,Menlo,monospace;color:var(--ink2)}
+
+.quote{font:italic 400 30px/1.25 'Instrument Serif',serif;color:var(--ink2);border-left:3px solid var(--sun);padding-left:22px;margin-top:22px;max-width:980px}
+.quote small{display:block;font:700 13px Manrope;font-style:normal;color:var(--ink3);margin-top:8px;letter-spacing:.02em}
+.chip{display:inline-block;font:800 12px Manrope;letter-spacing:.04em;border-radius:999px;padding:5px 11px;vertical-align:middle}
+.chip.ok{background:#DDF2E4;color:#1F7A45} .chip.no{background:#FBE1E6;color:#B0213F}
+.chip.keep{background:#FFF1B3;color:#6B5200} .chip.opt{background:#EDE5D8;color:#6E6256}
+.var{margin-top:56px;padding-top:30px;border-top:1.5px solid #E2D6C4} .sec + .var{border-top:none;margin-top:0;padding-top:0}
+.vh{display:grid;grid-template-columns:430px 1fr 520px;gap:36px;align-items:start;margin-bottom:22px}
+.vh h2{display:inline;margin-right:14px}
+.vh .chip{margin-top:12px;display:inline-block}
+.vh .one{font:italic 400 25px/1.3 'Instrument Serif',serif;color:var(--ink2)}
+.uses p{font:500 15px/1.5 Manrope;color:var(--ink2)} .uses p+p{margin-top:8px} .uses b{color:var(--ink)}
+.ladder{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;align-items:end}
+.ladder figure{display:flex;flex-direction:column;align-items:center;gap:10px}
+.ladder figcaption{font:700 12.5px/1.35 Manrope;color:var(--ink3);text-align:center}
+.ladder figcaption b{display:block;color:var(--ink);font-size:14px}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:26px}
+.rules div{border-top:2px solid var(--ink);padding-top:12px} .rules b{display:block;font:800 15px Manrope;margin-bottom:4px}
+.rules span{font:500 14.5px/1.5 Manrope;color:var(--ink2)}
+.rec{margin-top:56px;display:grid;grid-template-columns:420px 1fr;gap:44px;align-items:center;background:var(--esp);border-radius:26px;padding:44px 48px}
+.rec h2{color:#FFF8EE;font-size:52px} .rec h2 em{color:var(--sun)}
+.rec .k{font:800 12.5px Manrope;letter-spacing:.22em;color:var(--sun)}
+.rec li{font:500 16.5px/1.55 Manrope;color:#EADBC0;margin-left:18px} .rec li+li{margin-top:8px} .rec li b{color:#FFF8EE}
+</style></head><body>
+<div class="sheet" id="sheet">
+  <div class="intro" style="grid-template-columns:1fr 520px">
+    <div>
+      <div class="kick">The Exit Lab · brand, round 2</div>
+      <h1>The flask leads, <em>the door comes in</em></h1>
+      <p class="quote">“Is there a way to combine the Exit Lab flask and the doorway? That’s really cute. Maybe the main thing will be the flask. Maybe there are logo variations where the door is present, but I want it to be more focused on the flask.”<small>Sean, Dec 2</small></p>
+    </div>
+    <div class="why"><p>The flask with her sunflower is the mark. The Cycladic doorway from direction A comes in only as a second voice: always behind the flask, in a thinner line and lighter blues, and only from 96 px up.</p><p>Four ways to combine them, each still read as “the flask” first. The favicon and the 34 px header stay the flask alone.</p></div>
+  </div>
+
+  <section class="sec">
+    <header><h2><span class="num">01</span>The primary, refined</h2><p>Her sunflower, head, stem and leaf, exactly her mark, planted in the round flask. New in round 2: graduation marks on the glass (the one detail that says lab, not vase) and a meniscus on the water.</p></header>
+    <div class="hero" style="margin-top:0">
+      <div class="card center"><span class="lab">Primary, stacked · on cream</span><img src="primary/lockup-stacked.svg" style="height:560px"></div>
+      <div class="card dk center"><span class="lab">On her espresso</span><img src="primary/lockup-stacked-dark.svg" style="height:470px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1.35fr;margin-top:20px">
+      <div class="card center" style="height:300px"><span class="lab">One colour</span><img src="primary/lockup-stacked-one-colour.svg" style="height:230px"></div>
+      <div class="card center" style="height:300px"><span class="lab">Horizontal, with her signature</span><img src="primary/lockup-horizontal-with.svg" style="height:92px"></div>
+      <div class="card" style="height:300px;padding:54px 26px 20px"><span class="lab">Favicon (the flask alone, always), then the 16 px at 8x, the avatar</span>
+        <div class="fav" style="margin-top:16px">
+          <figure><img src="primary/favicon-64.png" width="64" height="64"><figcaption>64</figcaption></figure>
+          <figure><img src="primary/favicon-32.png" width="32" height="32"><figcaption>32</figcaption></figure>
+          <figure><img src="primary/favicon-16.png" width="16" height="16"><figcaption>16</figcaption></figure>
+          <figure><img class="px" src="primary/favicon-16.png" width="112" height="112"><figcaption>16 at 8x</figcaption></figure>
+          <figure><img src="primary/avatar-400.png" width="112" height="112" style="border-radius:50%"><figcaption>Avatar</figcaption></figure>
+        </div></div>
+    </div>
+    <div class="shot" style="margin-top:20px"><img src="primary/use-header.png" style="width:100%"></div>
+    <p class="lab" style="margin-top:10px">The sticky header on /program/ at 1440 px, as it renders: the flask 34 px tall, her wordmark at the header’s size.</p>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">02</span>Four ways the door comes in</h2><p>Each one keeps the flask in the full ink line and the strongest colour; the door is thinner, lighter and behind. Ordered from the closest to the primary to the furthest.</p></header>
+  </section>
+  
+  <section class="var">
+    <div class="vh">
+      <div><span class="num">2.1</span><h2>The view inside</h2><span class="chip keep">Keep: as the primary’s large cut</span></div>
+      <p class="one">The same flask; its glass holds her view: a pale sky, the sun setting into the water, an arched door reflected on the glass.</p>
+      <div class="uses"><p><b>Use:</b> The primary’s large cut, from 96 px: the offer page hero, slide titles, the workbook cover, the social avatar.</p><p><b>Not:</b> Below 96 px the view is invisible, so it is simply the primary: no need to swap.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card center" style="height:330px"><span class="lab">On cream</span><img src="v2/mark.svg" style="height:250px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">On espresso</span><img src="v2/mark-dark.svg" style="height:250px"></div>
+      <div class="card center" style="height:330px"><span class="lab">One colour</span><img src="v2/mark-one-colour.svg" style="height:250px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:400px 1fr 1fr;margin-top:20px;align-items:stretch">
+      <div class="card" style="padding:52px 20px 20px"><span class="lab">The 34 px header on /program/</span>
+        <div class="shot" style="margin-top:6px"><img src="v2/use-header-crop.png" style="width:100%"></div>
+        <p class="note"><span class="chip ok">Holds</span> it is the primary’s silhouette, so it holds; the view inside is lost at this size.</p></div>
+      <div class="card center" style="height:330px"><span class="lab">Seal</span><img src="v2/seal.svg" style="height:250px"></div>
+      <div class="card" style="height:330px;padding:0;overflow:hidden"><img src="v2/use-stamp.png" style="width:100%;height:100%;object-fit:cover"><span class="lab" style="color:#F6E7C1;text-shadow:0 1px 2px rgba(0,0,0,.4)">Rubber stamp, her pink ink, on kraft</span></div>
+    </div>
+  </section>
+  <section class="var">
+    <div class="vh">
+      <div><span class="num">2.2</span><h2>Through the door</h2><span class="chip keep">Keep: for the avatar, stickers and slides</span></div>
+      <p class="one">The flask stands on the step of an open arched door, framed by it, the sea and the sun behind.</p>
+      <div class="uses"><p><b>Use:</b> From 120 px: the social avatar, stickers, the Day 1 and doors-open slides, the welcome email, the certificate corner.</p><p><b>Not:</b> Not the header, not the favicon, not next to the arch seal (one door per layout).</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card center" style="height:330px"><span class="lab">On cream</span><img src="v1/mark.svg" style="height:250px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">On espresso</span><img src="v1/mark-dark.svg" style="height:250px"></div>
+      <div class="card center" style="height:330px"><span class="lab">One colour</span><img src="v1/mark-one-colour.svg" style="height:250px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:400px 1fr 1fr;margin-top:20px;align-items:stretch">
+      <div class="card" style="padding:52px 20px 20px"><span class="lab">The 34 px header on /program/</span>
+        <div class="shot" style="margin-top:6px"><img src="v1/use-header-crop.png" style="width:100%"></div>
+        <p class="note"><span class="chip no">Doesn’t hold</span> the flask shrinks to a third of its size in the primary; use the primary here.</p></div>
+      <div class="card center" style="height:330px"><span class="lab">Seal</span><img src="v1/seal.svg" style="height:250px"></div>
+      <div class="card" style="height:330px;padding:0;overflow:hidden"><img src="v1/use-stamp.png" style="width:100%;height:100%;object-fit:cover"><span class="lab" style="color:#F6E7C1;text-shadow:0 1px 2px rgba(0,0,0,.4)">Rubber stamp, her pink ink, on kraft</span></div>
+    </div>
+  </section>
+  <section class="var">
+    <div class="vh">
+      <div><span class="num">2.3</span><h2>The arch seal</h2><span class="chip keep">Keep: as the seal and the stamp</span></div>
+      <p class="one">A seal shaped like her doorway: “THE EXIT LAB” around the arch, the flask standing inside it.</p>
+      <div class="uses"><p><b>Use:</b> From 72 px: the certificate seal, the rubber stamp, stickers, the guarantee, the back of the workbook.</p><p><b>Not:</b> Not the header, not the favicon, not with V1 in one layout.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card center" style="height:330px"><span class="lab">On cream</span><img src="v4/mark.svg" style="height:250px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">On espresso</span><img src="v4/mark.svg" style="height:250px"></div>
+      <div class="card center" style="height:330px"><span class="lab">One colour</span><img src="v4/mark-one-colour.svg" style="height:250px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:400px 1fr 1fr;margin-top:20px;align-items:stretch">
+      <div class="card" style="padding:52px 20px 20px"><span class="lab">The 34 px header on /program/</span>
+        <div class="shot" style="margin-top:6px"><img src="v4/use-header-crop.png" style="width:100%"></div>
+        <p class="note"><span class="chip no">Doesn’t hold</span> the ring text can’t be read at 34 px; use the primary here.</p></div>
+      <div class="card center" style="height:330px"><span class="lab">Seal</span><img src="v4/seal.svg" style="height:270px"></div>
+      <div class="card" style="height:330px;padding:0;overflow:hidden"><img src="v4/use-stamp.png" style="width:100%;height:100%;object-fit:cover"><span class="lab" style="color:#F6E7C1;text-shadow:0 1px 2px rgba(0,0,0,.4)">Rubber stamp, her pink ink, on kraft</span></div>
+    </div>
+  </section>
+  <section class="var">
+    <div class="vh">
+      <div><span class="num">2.4</span><h2>On the sill</h2><span class="chip opt">Optional: a wide illustration, not a logo</span></div>
+      <p class="one">The flask on a whitewashed sill in front, the open blue door small in the wall behind.</p>
+      <div class="uses"><p><b>Use:</b> Wide places only, from 240 px wide: email banners, the kraft box sticker, a slide divider, the workbook back.</p><p><b>Not:</b> Never as a logo: it is a little scene. Not in the header, not square.</p></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card center" style="height:330px"><span class="lab">On cream</span><img src="v3/mark.svg" style="height:250px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">On espresso</span><img src="v3/mark-dark.svg" style="height:250px"></div>
+      <div class="card center" style="height:330px"><span class="lab">One colour</span><img src="v3/mark-one-colour.svg" style="height:250px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:400px 1fr 1fr;margin-top:20px;align-items:stretch">
+      <div class="card" style="padding:52px 20px 20px"><span class="lab">The 34 px header on /program/</span>
+        <div class="shot" style="margin-top:6px"><img src="v3/use-header-crop.png" style="width:100%"></div>
+        <p class="note"><span class="chip no">Doesn’t hold</span> too wide, and the flask is tiny; use the primary here.</p></div>
+      <div class="card center" style="height:330px"><span class="lab">Seal</span><img src="v3/seal.svg" style="height:250px"></div>
+      <div class="card" style="height:330px;padding:0;overflow:hidden"><img src="v3/use-stamp.png" style="width:100%;height:100%;object-fit:cover"><span class="lab" style="color:#F6E7C1;text-shadow:0 1px 2px rgba(0,0,0,.4)">Rubber stamp, her pink ink, on kraft</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">03</span>The rules, and which cut at which size</h2><p>The flask alone up to 96 px. From 96 px the primary can show its view (V2); the door cuts come in only where there is room for them.</p></header>
+    <div class="card" style="padding:56px 30px 30px"><span class="lab">The size ladder, true size</span>
+      <div class="ladder">
+        <figure><img src="primary/favicon-16.png" width="16" height="16"><figcaption><b>16 px</b>the icon, the flask alone</figcaption></figure>
+        <figure><img src="primary/header-mark.svg" style="height:24px"><figcaption><b>24 px</b>primary</figcaption></figure>
+        <figure><img src="primary/header-mark.svg" style="height:34px"><figcaption><b>34 px</b>primary (the header)</figcaption></figure>
+        <figure><img src="primary/mark.svg" style="height:64px"><figcaption><b>64 px</b>primary</figcaption></figure>
+        <figure><img src="v2/mark.svg" style="height:128px"><figcaption><b>96 px and up</b>V2, the view inside</figcaption></figure>
+        <figure><div style="display:flex;gap:12px;align-items:flex-end"><img src="v1/mark.svg" style="height:120px"><img src="v4/mark.svg" style="height:110px"></div><figcaption><b>120 px and up</b>V1 and V4, where a door belongs</figcaption></figure>
+      </div>
+    </div>
+    <div class="rules">
+      <div><b>The flask is the mark</b><span>Every layout has the flask; no layout has the door alone.</span></div>
+      <div><b>The door stays behind</b><span>Thinner line, lighter blues, never in front of the flask, never bigger than it.</span></div>
+      <div><b>Door from 96 px up</b><span>Below 96 px (and always in the favicon and the header) use the flask alone.</span></div>
+      <div><b>One door per layout</b><span>Never V1 and the arch seal side by side; a page gets one door at most.</span></div>
+      <div><b>One colour keeps the order</b><span>The flask’s water stays solid, the door’s sea turns to engraved lines, so the flask still leads.</span></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">04</span>In use</h2><p>Her guarantee certificate with the arch seal, and the order card on /program/ with the primary. Rendered from the real files; nothing is placed on a page.</p></header>
+    <div class="shot"><img src="v4/use-cert.png" style="width:100%"></div>
+    <div class="grid" style="grid-template-columns:600px 1fr;margin-top:24px">
+      <div class="shot"><img src="primary/use-order.png" style="width:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)"></div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card center"><span class="lab">Avatar with the door (V1)</span><img src="v1/avatar-400.png" style="width:220px;border-radius:50%"></div>
+        <div class="card center"><span class="lab">Avatar, primary</span><img src="primary/avatar-400.png" style="width:220px;border-radius:50%"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rec">
+    <div><div class="k">MY RECOMMENDATION</div><h2 style="margin-top:12px">The flask, <em>and the door where it belongs</em></h2>
+      <img src="v2/mark-dark.svg" style="height:240px;margin-top:22px"></div>
+    <ul>
+      <li><b>Primary: the flask</b>, everywhere, at every size; the favicon and the 34 px header are always the flask alone.</li>
+      <li><b>Keep V2, the view inside</b>, as the primary’s large cut from 96 px: it is the door’s idea (the view and the arch, reflected in the glass) without changing the silhouette, so nothing ever has to be swapped.</li>
+      <li><b>Keep V4, the arch seal</b>, as the one seal and stamp: the certificate, the rubber stamp, stickers. It is the most “her” door and the flask still stands in the middle.</li>
+      <li><b>Keep V1, through the door</b>, for the social avatar, stickers and the Day 1 and doors-open slides, from 120 px.</li>
+      <li><b>V3, on the sill</b>, only as a wide illustration (an email banner), never as a logo. I’d drop it if the system should stay small.</li>
+    </ul>
+  </div>
+  <div class="foot">Files: <code>tools/offer-art/brand/round2/</code> (<code>primary/</code>, <code>v1/</code> to <code>v4/</code>: mark on cream, on espresso, one colour, the 34 px header cut, seal, stamp; the primary’s lockups, favicon and avatar). Built by <code>round2/build.py</code> and <code>round2/variants.py</code> on round 1’s library; rendered by <code>round2/shoot.js</code>.</div>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.body.dataset.ready=1)</script>
+</body></html>
