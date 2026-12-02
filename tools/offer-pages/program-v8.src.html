@@ -53,9 +53,9 @@
 <!-- 1 · hero: her newsletter post (v6) -->
 {{INC:v6-hero}}
 <script>/* first paint: the timer and the kicker are filled before the page shows, never "00" or an empty pill (Winnow G7) */
-(function(){try{var q=new URLSearchParams(location.search).get('now'),t=q?Date.parse(q):Date.now(),U=function(m,d,h,mi){return Date.UTC(2026,m,d,h,mi||0)},OP=U(11,9,17,55),CL=U(11,25,4,59),x=Math.max(0,(t<OP?OP:CL)-t),p=function(n){return(n<10?'0':'')+n},v={d:String(Math.floor(x/864e5)),h:p(Math.floor(x/36e5)%24),m:p(Math.floor(x/6e4)%60),s:p(Math.floor(x/1e3)%60)};
+(function(){try{var q=new URLSearchParams(location.search).get('now'),t=q?Date.parse(q):Date.now(),U=function(m,d,h,mi){return Date.UTC(2026,m,d,h,mi||0)},OP=U(11,2,0),LV=U(11,9,17,55),CL=U(11,25,4,59),x=Math.max(0,(t<OP?OP:CL)-t),p=function(n){return(n<10?'0':'')+n},v={d:String(Math.floor(x/864e5)),h:p(Math.floor(x/36e5)%24),m:p(Math.floor(x/6e4)%60),s:p(Math.floor(x/1e3)%60)};
 document.querySelectorAll('[data-cd]').forEach(function(e){var k=e.getAttribute('data-cd');if(v[k]!=null)e.textContent=v[k]});
-var D1=U(11,8,17),D2=U(11,9,17),D3=U(11,10,17),L=54e5,k=t<D1?'Doors open live on Day 2 of The Exit Plan, Wed Dec 9.':t<D1+L?'Live right now: Day 1. Doors open live on Day 2.':t<D2?'Day 1 is done. Doors open live tomorrow, on Day 2.':t<OP?'Live right now: Day 2. Doors open in a few minutes.':t<D2+L?'Doors just opened, live on Day 2.':t<D3?'You heard me make this offer live, on Day 2.':t<D3+L?'Live right now: Day 3. Bring your questions.':t<U(11,24,5)?'The workshop is over. The Lab isn’t.':t<CL?'Last day. Doors close tonight, 11:59 pm New York.':'Doors are closed. Thank you for being there.';
+var D1=U(11,8,17),D2=U(11,9,17),D3=U(11,10,17),L=54e5,k=t<D1?'Doors are open. I walk you through it live on Day 2, Wed Dec 9.':t<D1+L?'Live right now: Day 1. The doors are already open.':t<D2?'Day 1 is done. Tomorrow, on Day 2, I walk you through the Lab.':t<LV?'Live right now: Day 2. The Lab, in a few minutes.':t<D2+L?'Live right now: Day 2. I’m walking you through the Lab.':t<D3?'You heard me make this offer live, on Day 2.':t<D3+L?'Live right now: Day 3. Bring your questions.':t<U(11,24,5)?'The workshop is over. The Lab isn’t.':t<CL?'Last day. Doors close tonight, 11:59 pm New York.':'Doors are closed. Thank you for being there.';
 document.querySelectorAll('[data-ev-kick]').forEach(function(e){e.textContent=k})}catch(e){}})();
 </script>
 
@@ -81,7 +81,7 @@ document.querySelectorAll('[data-ev-kick]').forEach(function(e){e.textContent=k}
     </div>
     <div class="or-card">
       <div class="or-h"><b>The Exit Lab</b><span>Tue Jan 5 to Mon Feb 1, 2027</span></div>
-      <p class="ev-stamp" data-ev-stamp>Doors opened live · Wed Dec 9, 12:55 pm New York</p>
+      <p class="ev-stamp" data-ev-stamp>Doors are open now · live on Day 2, Wed Dec 9</p>
       <ul class="or-l"><li><span>30 days, one task a day</span><em>Included</em></li><li><span>Four live review calls with me</span><em>Included</em></li><li><span>Ana AI Coach, every day</span><em>Included</em></li><li><span>The Bonus Vault</span><em>Bonus</em></li><li><span>The Exit Plan recordings</span><em>Bonus</em></li><li><span>The worksheet pack</span><em>Bonus</em></li><li><span>My First Sale Guarantee</span><em>Included</em></li></ul>
       <div class="or-p"><div><small>Pay in full</small><b>$1,500</b><small class="or-sv">one payment, save $200</small></div><div><small>Or 2 payments</small><b>$850</b><small>today, then in a month</small></div></div>
       <div class="cta2"><a class="btn" href="#price" data-join data-cta="order"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">Yes, I want my first sale</span><svg class="ar"><use href="#arr"/></svg></a><small>Doors close Thu Dec 24, 11:59 pm New York</small></div>

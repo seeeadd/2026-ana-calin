@@ -1904,3 +1904,39 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .gq8-arch{display:block;width:84px;height:auto;margin:0 auto;transform:rotate(-4deg);filter:drop-shadow(0 2px 1px rgba(20,40,80,.22)) drop-shadow(0 9px 12px rgba(20,40,80,.16))}
 @media (max-width:760px){.gq8-arch{width:72px;margin:6px 0}.rc-lock .rc-fl{height:48px}.rc-lock .rc-wm{height:30px}.gq8-wm img{height:22px}.gq8-wm:before,.gq8-wm:after{width:28px}}
 @media (max-width:760px){.ev-pm{width:88px!important;height:88px!important;top:-30px!important;right:-8px!important}.ev-pm b{font-size:10.5px!important}.ev-pm i{font-size:10.5px!important}}
+
+/* ===== the hero call (Sean, Dec 2: "The first one more ... combine the UI of this one with the old one. I still want
+   the people in different colors"): the real call window (title bar, badge, reactions, lower third, toolbar) around
+   the first layout: Ana as the speaker beside the six people, each in their own colour ===== */
+.zw-gal{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:6px;padding:6px 6px 52px;background:#0E0E0F}
+.zg-spk{position:relative;min-height:0;border-radius:8px;overflow:hidden;background:#1A1A1C}
+.zg-spk:after{content:"";position:absolute;inset:0;border-radius:8px;box-shadow:inset 0 0 0 2.5px #FFD400;pointer-events:none;z-index:4}
+.zg-spk .zw-ana{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.zg-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;min-height:0}
+.zg-t{position:relative;border-radius:8px;overflow:hidden;background:var(--c)}
+.zg-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.zg-m{position:absolute;left:5px;bottom:5px;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:rgba(18,18,20,.62)}
+.zg-m svg{width:12px;height:12px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.zg-m svg path:last-child{stroke:#FF453A}
+.zg-h{position:absolute;right:5px;top:5px;font-size:13px;line-height:1;padding:3px 5px 4px;border-radius:6px;background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(0,0,0,.25)}
+.zg-spk .zm-badge{left:10px;top:10px}
+.zg-spk .zw-self{right:10px;top:10px;width:96px;font-size:11.5px;gap:4px}
+.zg-spk .zw-self svg{width:15px;height:15px}
+.zg-spk .zw-nm{left:10px;bottom:10px}
+.zg-spk .zm-rx{left:12px;bottom:46px;height:50%}
+.zw-gal .ev-chy{left:6px;right:6px;bottom:8px;max-width:none}
+@media (max-width:1100px){.zg-spk .zw-self{width:84px}}
+@media (max-width:760px){
+  .zw-gal{gap:4px;padding:4px 4px 40px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .zg-grid{gap:4px}.zg-t,.zg-spk,.zg-spk:after{border-radius:6px}
+  .zg-spk:after{box-shadow:inset 0 0 0 2px #FFD400}
+  .zg-spk .zw-self{display:none}
+  .zg-spk .zm-badge{left:6px;top:6px}
+  .zg-spk .zw-nm{left:6px;bottom:6px}
+  .zg-spk .zm-rx{left:6px;bottom:34px;height:46%}
+  .zg-m{left:3px;bottom:3px;width:15px;height:15px;border-radius:4px}.zg-m svg{width:9px;height:9px}
+  .zg-h{right:3px;top:3px;font-size:10px;padding:2px 3px 3px}
+  .zw-gal .ev-chy{left:4px;right:4px;bottom:5px}
+}
+@media (max-width:420px){.zw-gal{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr)}.zg-spk .zm-badge{max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:3px 8px}}
+@media (max-width:360px){.zw-ti{font-size:11px}}

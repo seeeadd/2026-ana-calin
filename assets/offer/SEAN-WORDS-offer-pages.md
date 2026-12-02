@@ -334,3 +334,53 @@ Before you do the Windows check, what is the sub-agent doing?
 * You can probably also use Gemini for this at some point, or you can just fix the look of the mockups and stuff because they don't look realistic.
 * You can run Winnows check, and then with no Windows judgment
 
+
+## 62 · 2026-12-02 UTC
+
+publish when done
+
+## 63 · 2026-12-02 UTC
+
+Did you already link to ThriveCart? Also, how are we going to link the checkout forms? Shouldn't it be an embed or a webhook or something? Especially the checkout page, the offer short: what is the most simple thing to do?
+
+## 64 · 2026-12-02 UTC
+
+Write the Kit tag steps and the Apps Script after
+
+## 65 · 2026-12-02 UTC
+
+Also, start improving the offer short page, like what you did with Winnow. I want to keep it as it is, especially the top part. Just change some stuff, like the content and some design, but I kind of want to really keep the layout.
+
+## 66 · 2026-12-02 UTC
+
+publish when the helpers are done. You're taking too long.
+
+## 67 · 2026-12-02 UTC
+
+Is there a way to combine the Exit Lab flask and the doorway? That's really cute. Maybe the main thing will be the flask. Maybe there are logo variations where the door is present, but I want it to be more focused on the flask.
+
+## 68 · 2026-12-02 UTC
+
+run Winnow's check on the offer short
+
+## 69 · 2026-12-02 UTC
+
+Yes, place it
+
+[answering: place the flask mark on both pages?]
+
+## 70 · 2026-12-02 UTC
+
+The first one more, but you can combine the UI of this one with the old one. I still want the people in different colors.
+
+[screenshot attached: the /program/ hero as the realistic call window: title bar "The Exit Plan · Live workshop", Ana full frame, "Coming up · Dec 8" badge, the "You" tile, reactions, the name tag, the COMING UP lower third, the toolbar]
+
+## 71 · 2026-12-02 UTC
+
+Can you link the Thrive card right away here? We don't have to wait until December 9
+
+## 72 · 2026-12-02 UTC
+
+You can make these different colors. make the transition of this faster. For the FAQ, make the questions bold. And a little bit more readable for this last one, doors close on Thursday, you can put the Exit Lab logo with the door there.
+
+[screenshots attached: the three step cards (Step 1 Your People, Step 2 What to Sell, Step 3 Sell It in Writing); the receipt (order summary) with the "What happens next" timeline beside it]

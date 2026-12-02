@@ -12,7 +12,10 @@
 
   /* the dates (all New York; November and December are UTC-5) */
   var T = {
-    OPENS:    Date.UTC(2026, 11, 9, 17, 55),  // Wed Dec 9, about 12:55 pm, the price on Day 2
+    OPENS:    Date.UTC(2026, 11, 2, 0, 0),    // checkout open from Dec 2 (Sean: "We don't have to wait until December 9")
+    D1:       Date.UTC(2026, 11, 8, 17, 0),   // Tue Dec 8, 12:00 pm, The Exit Plan starts (the phase tiles only)
+    LIVE:     Date.UTC(2026, 11, 9, 17, 55),  // Wed Dec 9, about 12:55 pm: she walks through the offer live on Day 2
+    THU_ENDS: Date.UTC(2026, 11, 11, 4, 59),  // Thu Dec 10, 11:59 pm, the workshop's last day (the phase tiles only)
     WED_ENDS: Date.UTC(2026, 11, 10, 4, 59),  // Wed Dec 9, 11:59 pm (the phase tiles only)
     LAST_DAY: Date.UTC(2026, 11, 24, 5, 0),   // Thu Dec 24, 12:00 am (the phase tiles only)
     CLOSES:   Date.UTC(2026, 11, 25, 4, 59)   // Thu Dec 24, 11:59 pm. Buttons go to the subscribe page after that minute.
@@ -76,7 +79,7 @@
     closed: 'Doors are closed. Thank you.'
   };
   /* the four phase tiles: by the clock, today's in colour, the ones before it struck through, the ones after it greyed */
-  var cur = now < T.OPENS ? 0 : now < T.WED_ENDS ? 1 : now < T.LAST_DAY ? 2 : now < T.CLOSES ? 3 : 4;
+  var cur = now < T.D1 ? 1 : now < T.THU_ENDS ? 2 : now < T.CLOSES ? 3 : 4;
   document.querySelectorAll('[data-ph]').forEach(function(e){
     var n = +e.getAttribute('data-ph');
     e.classList.add(n === cur ? 'now' : n < cur ? 'past' : 'next');
@@ -132,7 +135,7 @@
       var ph = phaseAt(clock());                     /* the moment of the click: the doors may have opened (or closed) while the page was open */
       if (ph === 'closed') { shut(a); return }       // the subscribe page, by the link itself
       e.preventDefault();
-      if (ph === 'soon') { say('Doors open Wed Dec 9, live on Day 2.'); return }   // the buttons stay live; before doors open they say when
+      if (ph === 'soon') { say('Checkout opens soon.'); return }   // the buttons stay live; before checkout opens they say so
       track('offer_checkout_' + plan);
       if (!C.CHECKOUT) { say('Checkout link not set yet.'); return }
       a.classList.add('is-going');

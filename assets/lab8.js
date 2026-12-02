@@ -250,12 +250,12 @@
      about 12:55 pm; close Thu Dec 24, 11:59 pm New York). Every word and stamp below follows the real time. */
   (function () {
     var U = function (m, dd, h, mi) { return Date.UTC(2026, m, dd, h, mi || 0) };
-    var D1 = U(11, 8, 17), D2 = U(11, 9, 17), D3 = U(11, 10, 17), LEN = 90 * 6e4, OPEN = L.OPENS || U(11, 9, 17, 55), LAST = U(11, 24, 5), CLOSE = L.CLOSES || U(11, 25, 4, 59);
+    var D1 = U(11, 8, 17), D2 = U(11, 9, 17), D3 = U(11, 10, 17), LEN = 90 * 6e4, OPEN = L.OPENS || U(11, 2, 0), LIVEO = L.LIVE || U(11, 9, 17, 55), LAST = U(11, 24, 5), CLOSE = L.CLOSES || U(11, 25, 4, 59);
     var t = now(), ph, k;
     if (t < D1) { ph = 'pre'; k = 0 }
     else if (t < D1 + LEN) { ph = 'live1'; k = 1 }
     else if (t < D2) { ph = 'd1'; k = 1.5 }
-    else if (t < OPEN) { ph = 'live2pre'; k = 2 }
+    else if (t < LIVEO) { ph = 'live2pre'; k = 2 }
     else if (t < D2 + LEN) { ph = 'live2'; k = 2 }
     else if (t < D3) { ph = 'd2'; k = 2.5 }
     else if (t < D3 + LEN) { ph = 'live3'; k = 3 }
@@ -265,11 +265,11 @@
     var live = /^live/.test(ph), day = ph.charAt(4) || (ph.charAt(1) === '1' ? '1' : '');
     d.documentElement.dataset.ev = ph; if (live) d.documentElement.classList.add('ev-live');
     var T = {
-      pre:      ['Doors open live on Day 2 of The Exit Plan, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
-      live1:    ['Live right now: Day 1. Doors open live on Day 2.', 'Day 1 · Your people', 'Live now · Day 1'],
-      d1:       ['Day 1 is done. Doors open live tomorrow, on Day 2.', 'Tomorrow · Day 2 · 12:00 pm New York · doors open live', 'Day 2 tomorrow'],
-      live2pre: ['Live right now: Day 2. Doors open in a few minutes.', 'Day 2 · What to sell', 'Live now · Day 2'],
-      live2:    ['Doors just opened, live on Day 2.', 'Day 2 · Doors are open', 'Live now · Doors open'],
+      pre:      ['Doors are open. I walk you through it live on Day 2, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
+      live1:    ['Live right now: Day 1. The doors are already open.', 'Day 1 · Your people', 'Live now · Day 1'],
+      d1:       ['Day 1 is done. Tomorrow, on Day 2, I walk you through the Lab.', 'Tomorrow · Day 2 · 12:00 pm New York · the Lab, live', 'Day 2 tomorrow'],
+      live2pre: ['Live right now: Day 2. The Lab, in a few minutes.', 'Day 2 · What to sell', 'Live now · Day 2'],
+      live2:    ['Live right now: Day 2. I’m walking you through the Lab.', 'Day 2 · The Lab, live', 'Live now · Day 2'],
       d2:       ['You heard me make this offer live, on Day 2.', 'As offered live on Day 2 · Day 3 tomorrow, 12:00 pm New York', 'Day 3 tomorrow'],
       live3:    ['Live right now: Day 3. Bring your questions.', 'Day 3 · From first sale to steady income', 'Live now · Day 3'],
       post:     ['The workshop is over. The Lab isn’t.', 'As offered live on Day 2 · Doors close Thu Dec 24', 'Doors open'],
@@ -277,15 +277,15 @@
       closed:   ['Doors are closed. Thank you for being there.', 'The Exit Plan · Dec 8 to 10, 2026', 'Closed']
     }[ph];
     d.querySelectorAll('[data-ev-kick]').forEach(function (e) { e.textContent = T[0] });
-    var CHY = { pre: 'Free and live · Dec 8 to 10', d1: 'Day 2 tomorrow · doors open live', d2: 'Day 3 tomorrow', post: 'Doors close Thu Dec 24', last: 'Doors close tonight', closed: 'The Exit Plan · Dec 8 to 10' };
+    var CHY = { pre: 'Free and live · Dec 8 to 10', d1: 'Day 2 tomorrow · the Lab, live', d2: 'Day 3 tomorrow', post: 'Doors close Thu Dec 24', last: 'Doors close tonight', closed: 'The Exit Plan · Dec 8 to 10' };
     d.querySelectorAll('[data-ev-chytxt]').forEach(function (e) { e.textContent = CHY[ph] || T[1] });
     d.querySelectorAll('[data-ev-tkk]').forEach(function (e) { e.textContent = T[2] });
     d.querySelectorAll('[data-ev-tkline]').forEach(function (e) { e.textContent = T[1] });
     d.querySelectorAll('.ev-chy-l').forEach(function (e) { e.textContent = live ? 'LIVE' : ph === 'last' ? 'LAST DAY' : ph === 'closed' ? 'ENDED' : (ph === 'pre' || ph === 'd1') ? 'COMING UP' : 'DOORS OPEN' });
     var still = live ? 'Live now · The Exit Plan · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : 'Ana Calin · How We Grow';   /* the kicker and caption already say when; the still just says who */
-    var cap = /^(pre|live1|d1|live2pre)$/.test(ph) ? 'Watch me open the doors live on Day 2. The recording goes up here the night of Wed Dec 9.' : ph === 'live2' ? 'The doors are open. I’m explaining the offer live, right now.' : ph === 'closed' ? 'Ana Calin, How We Grow.' : 'Ana Calin, How We Grow. I opened the doors live on Day 2.';
+    var cap = /^(pre|live1|d1|live2pre)$/.test(ph) ? 'Watch me walk through the Lab live on Day 2. The recording goes up here the night of Wed Dec 9.' : ph === 'live2' ? 'I’m walking through the Lab live, right now.' : ph === 'closed' ? 'Ana Calin, How We Grow.' : 'Ana Calin, How We Grow. I walked through the Lab live on Day 2.';
     d.querySelectorAll('[data-ev-still]').forEach(function (e) { e.textContent = still });
-    if (now() < OPEN) d.querySelectorAll('.hx .bq').forEach(function (e) { e.textContent = 'opens Wed Dec 9' });   /* before doors open the header button doesn't sell (Winnow 6) */
+    if (now() < OPEN) d.querySelectorAll('.hx .bq').forEach(function (e) { e.textContent = 'opens soon' });   /* before checkout opens the header button doesn't sell (Winnow 6) */
     d.querySelectorAll('[data-ev-wtitle]').forEach(function (e) { e.textContent = live ? 'The Exit Plan · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' · Live' : 'The Exit Plan · Live workshop' });
     d.querySelectorAll('[data-ev-badge]').forEach(function (e) { e.lastChild.nodeValue = live ? 'Live · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : ph === 'pre' ? 'Coming up · Dec 8' : ph === 'd1' ? 'Next · Day 2 tomorrow' : ph === 'd2' ? 'Next · Day 3 tomorrow' : 'Ended · Dec 8 to 10' });
     d.querySelectorAll('[data-ev-cap]').forEach(function (e) { e.textContent = cap });
@@ -296,7 +296,7 @@
     if (air && live) { air.hidden = false; air.querySelector('[data-ev-airtxt]').textContent = 'Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) }
     if (live) d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = '● Live now · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2); e.classList.add('ev-pblive') });
     if (ph === 'last') d.querySelectorAll('.lab-pbar .pb-t small').forEach(function (e) { e.textContent = 'Last day · doors close tonight'; e.classList.add('ev-pblive') });
-    if (OPEN > t) d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = 'Doors open live · Wed Dec 9, 12:55 pm New York' });
+    d.querySelectorAll('[data-ev-stamp]').forEach(function (e) { e.textContent = t < LIVEO ? 'Doors are open now · live on Day 2, Wed Dec 9' : 'Offered live · Wed Dec 9, 12:55 pm New York' });
     var fill = d.querySelector('[data-ev-fill]'); if (fill) fill.style.width = (Math.max(0, Math.min(4, k - 1)) / 4 * 100) + '%';
     /* the timeline: days gone crossed off, today marked, a marker where we are */
     var tl = d.querySelector('[data-ev-tl]');
@@ -320,14 +320,14 @@
     if (ny.length) { clock(); setInterval(clock, 15000) }
     /* the tab: a red dot while live, the time left on the doors */
     var base = d.title;
-    function tab() { if (ph === 'closed') { d.title = base; return } if (now() < OPEN) { d.title = (live ? '● LIVE · ' : '') + 'Doors open Wed Dec 9 · ' + base; return } var ms = CLOSE - now(), dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24;
+    function tab() { if (ph === 'closed') { d.title = base; return } if (now() < OPEN) { d.title = (live ? '● LIVE · ' : '') + 'Opens soon · ' + base; return } var ms = CLOSE - now(), dd = Math.floor(ms / 864e5), hh = Math.floor(ms / 36e5) % 24;
       d.title = (live ? '● LIVE · ' : '') + (ph === 'last' ? 'Last day · ' : dd > 0 ? 'Doors close in ' + dd + 'd · ' : 'Doors close in ' + hh + 'h · ') + base }
     tab(); setInterval(tab, 60000);
     if (live) {   /* the favicon gets a small red dot while she's live */
       try { var c = d.createElement('canvas'); c.width = c.height = 64; var x = c.getContext('2d'), im = new Image();
         im.onload = function () { x.drawImage(im, 0, 0, 64, 64); x.fillStyle = '#E3242B'; x.beginPath(); x.arc(50, 14, 12, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke();
           d.querySelectorAll('link[rel~=icon]').forEach(function (l) { l.href = c.toDataURL() }) };
-        im.src = '../img/fav/favicon-192.png' } catch (e) {}
+        im.src = '../img/lab/brand/favicon-192.png' } catch (e) {}
     }
   })();
 

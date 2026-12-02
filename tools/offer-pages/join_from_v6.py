@@ -188,8 +188,8 @@ rep('<div class="a-h"><h2>Bonuses and promises.</h2><p>What every seat includes,
     '<div class="a-h"><h2>Your coach, and my promises.</h2><p>Ana AI Coach checks your work every day between calls. Here\'s what else you can count on.</p></div>')
 sub(r'<div class="phz" aria-label="Where we are this week">.*?</div>\s*</div>\s*<div class="live-b">.*?</div></div>',
     '<div class="phz" aria-label="Where we are">\n'
-    '      <div class="ph" data-ph="1"><span class="ph-d">Wed Dec 9</span><b>Doors open</b><small>Live on Day 2 of The Exit Plan</small><span class="ph-e">during the workshop</span></div>\n'
-    '      <div class="ph" data-ph="2"><span class="ph-d">Dec 10 to Dec 23</span><b>The Exit Lab is open</b><small>Everything included, both ways to pay</small><span class="ph-e">join any day</span></div>\n'
+    '      <div class="ph" data-ph="1"><span class="ph-d">Before Dec 8</span><b>Doors are open</b><small>Join early, before the workshop</small><span class="ph-e">open now</span></div>\n'
+    '      <div class="ph" data-ph="2"><span class="ph-d">Dec 8 to 10</span><b>The Exit Plan, live</b><small>I walk you through the Lab on Day 2</small><span class="ph-e">during the workshop</span></div>\n'
     '      <div class="ph" data-ph="3"><span class="ph-d">Thu Dec 24</span><b>Doors close</b><small>11:59 pm New York</small><span class="ph-e">the last day to join</span></div>\n'
     '      <div class="ph" data-ph="4"><span class="ph-d">Tue Jan 5</span><b>Day 1</b><small>Everyone starts together</small><span class="ph-e">the first task unlocks</span></div>\n'
     '    </div>')
@@ -314,7 +314,7 @@ rep('or $1,500</b></div></header>\n', 'or $1,500</b></div></header>\n' + TICK)
 # the hero's kicker follows the day; the order card carries the time the doors opened, live
 rep('<p class="by"><img src="../img/real/ana-real-b.webp" alt="">', '<p class="ev-kick" data-ev-kick></p>\n        <p class="by"><img src="../img/real/ana-real-b.webp" alt="">')
 sub(r'(<div class="rl-h"><span><span data-prog>The Exit Lab</span><small>Tue Jan 5 to Mon Feb 1, 2027</small></span><b>\$1,500</b></div>)',
-    r'\1\n          <p class="ev-stamp" data-ev-stamp><span>Doors opened live · Wed Dec 9</span><span class="st-t">, 12:55 pm New York</span></p>')
+    r'\1\n          <p class="ev-stamp soon" data-ev-stamp><span>Doors are open now</span><span class="st-t"> · live on Day 2, Wed Dec 9</span></p>')
 # every Join button says where it is (utm_content at checkout: the button, then the plan)
 rep('<a class="cta cta-buy join has-sf" href="#" data-join>', '<a class="cta cta-buy join has-sf" href="#" data-join data-cta="order">')
 rep('<a class="sbtn join has-sf" href="#" data-join>', '<a class="sbtn join has-sf" href="#" data-join data-cta="close">')

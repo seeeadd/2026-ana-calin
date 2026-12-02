@@ -21,18 +21,18 @@
      Day 2 (Wed Dec 9, about 12:55 pm New York) and close Thu Dec 24, 11:59 pm New York. */
   var U = function (m, dd, h, mi) { return Date.UTC(2026, m, dd, h, mi || 0) };
   var D1 = U(11, 8, 17), D2 = U(11, 9, 17), D3 = U(11, 10, 17), LEN = 90 * 6e4;
-  var OPEN = TT.OPENS || U(11, 9, 17, 55), LAST = TT.LAST_DAY || U(11, 24, 5), CLOSE = TT.CLOSES || U(11, 25, 4, 59);
+  var OPEN = TT.OPENS || U(11, 2, 0), LIVEO = TT.LIVE || U(11, 9, 17, 55), LAST = TT.LAST_DAY || U(11, 24, 5), CLOSE = TT.CLOSES || U(11, 25, 4, 59);
   function phaseAt(t) {
-    return t < D1 ? ['pre', 0] : t < D1 + LEN ? ['live1', 1] : t < D2 ? ['d1', 1.5] : t < OPEN ? ['live2pre', 2] : t < D2 + LEN ? ['live2', 2]
+    return t < D1 ? ['pre', 0] : t < D1 + LEN ? ['live1', 1] : t < D2 ? ['d1', 1.5] : t < LIVEO ? ['live2pre', 2] : t < D2 + LEN ? ['live2', 2]
       : t < D3 ? ['d2', 2.5] : t < D3 + LEN ? ['live3', 3] : t < LAST ? ['post', 3.5] : t < CLOSE ? ['last', 4] : ['closed', 5];
   }
   /* one line per moment: the note's kicker, the ticker's first line, the ticker's label */
   var TX = {
-    pre:      ['Doors open live on Day 2 of The Exit Plan, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
-    live1:    ['Live right now: Day 1. Doors open live on Day 2.', 'Live · Day 1 · Your people', 'Live now · Day 1'],
-    d1:       ['Day 1 is done. Doors open live tomorrow, on Day 2.', '12:00 pm New York · doors open live on Day 2', 'Day 2 tomorrow'],
-    live2pre: ['Live right now: Day 2. Doors open in a few minutes.', 'Live · Day 2 · What to sell', 'Live now · Day 2'],
-    live2:    ['Doors just opened, live on Day 2.', 'Live · Day 2 · Doors are open', 'Live now · Doors open'],
+    pre:      ['Doors are open. I walk you through it live on Day 2, Wed Dec 9.', 'The Exit Plan · free and live · Dec 8 to 10 · 12:00 pm New York', 'Starts Tue Dec 8'],
+    live1:    ['Live right now: Day 1. The doors are already open.', 'Live · Day 1 · Your people', 'Live now · Day 1'],
+    d1:       ['Day 1 is done. Tomorrow, on Day 2, I walk you through the Lab.', '12:00 pm New York · the Lab, live on Day 2', 'Day 2 tomorrow'],
+    live2pre: ['Live right now: Day 2. The Lab, in a few minutes.', 'Live · Day 2 · What to sell', 'Live now · Day 2'],
+    live2:    ['Live right now: Day 2. I’m walking you through the Lab.', 'Live · Day 2 · The Lab', 'Live now · Day 2'],
     d2:       ['You heard me make this offer live, on Day 2.', 'As offered live on Day 2 · 12:00 pm New York', 'Day 3 tomorrow'],
     live3:    ['Live right now: Day 3. Bring your questions.', 'Live · Day 3 · From first sale to steady income', 'Live now · Day 3'],
     post:     ['The workshop is over. The Lab isn’t.', 'As offered live on Day 2 · Doors close Thu Dec 24', 'Doors open'],
@@ -57,7 +57,7 @@
     try {
       var c = d.createElement('canvas'), im = new Image(); c.width = c.height = 64;
       im.onload = function () { var x = c.getContext('2d'); x.drawImage(im, 0, 0, 64, 64); x.fillStyle = '#E3242B'; x.beginPath(); x.arc(50, 14, 12, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 3; x.stroke(); dotUrl = c.toDataURL(); put() };
-      im.src = '../img/fav/favicon-192.png';
+      im.src = '../img/lab/brand/favicon-192.png';
     } catch (e) {}
   }
   /* the closing time in their own city, under the name (New York needs no translation) */
@@ -90,12 +90,12 @@
         : '<span>The Exit Lab</span><span class="pb-x"> · with Ana Calin</span>';
     });
     /* the order card's stamp: when the doors opened, live (or will, or closed) */
-    var st = t < OPEN ? ['Doors open live · Wed Dec 9', ', about 12:55 pm New York'] : ph === 'closed' ? ['Doors closed · Thu Dec 24', ', 11:59 pm New York'] : ['Doors opened live · Wed Dec 9', ', 12:55 pm New York'];
-    q('[data-ev-stamp]').forEach(function (e) { e.firstChild.innerHTML = nw(st[0]); e.lastChild.innerHTML = nw(st[1]); e.classList.toggle('shut', ph === 'closed'); e.classList.toggle('soon', t < OPEN) });
+    var st = ph === 'closed' ? ['Doors closed · Thu Dec 24', ', 11:59 pm New York'] : t < LIVEO ? ['Doors are open now', ' · live on Day 2, Wed Dec 9'] : ['Offered live · Wed Dec 9', ', 12:55 pm New York'];
+    q('[data-ev-stamp]').forEach(function (e) { e.firstChild.innerHTML = nw(st[0]); e.lastChild.innerHTML = nw(st[1]); e.classList.toggle('shut', ph === 'closed'); e.classList.toggle('soon', t < LIVEO) });
     /* the brand line: no price once doors are closed */
     q('[data-ev-price]').forEach(function (e) { if (ph === 'closed') e.innerHTML = nw('doors closed Thu Dec 24') });
     /* the note's byline: before the offer is made live it is a note for the workshop, not after it */
-    put('[data-ev-by]', t < OPEN ? 'A note from Ana, for The Exit Plan' : 'A note from Ana, after the workshop');
+    put('[data-ev-by]', t < LIVEO ? 'A note from Ana, for The Exit Plan' : 'A note from Ana, after the workshop');
     /* once doors close, the lines that said "doors close" say they closed */
     q('[data-closed]').forEach(function (e) { if (!e.dataset.open) e.dataset.open = e.innerHTML; var h = ph === 'closed' ? nw(e.dataset.closed) : e.dataset.open; if (e.innerHTML !== h) { e.innerHTML = h; localize(e) } });
     closeline(t, ph, live, day);

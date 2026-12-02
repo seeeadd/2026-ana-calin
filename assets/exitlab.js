@@ -3,8 +3,10 @@
 window.LAB = {
   CHECKOUT: 'https://creatingowners.thrivecart.com/the-exit-lab/', // both payment options are chosen at checkout; a 1:1 can be added there
   CLOSED_URL: 'https://howwegrowtoday.substack.com/subscribe',     // where the buttons go once doors close
-  // New York times, as UTC: Wed Dec 9 12:55 pm (the price on Day 2) and Thu Dec 24 11:59 pm
-  OPENS: Date.UTC(2026, 11, 9, 17, 55),
+  // New York times, as UTC. Checkout is open from Dec 2 (Sean, Dec 2: "We don't have to wait until December 9");
+  // Ana still walks through the offer live on Day 2 (Wed Dec 9, about 12:55 pm); doors close Thu Dec 24 11:59 pm
+  OPENS: Date.UTC(2026, 11, 2, 0, 0),
+  LIVE: Date.UTC(2026, 11, 9, 17, 55),
   CLOSES: Date.UTC(2026, 11, 25, 4, 59),
   CLOSE_LABEL: 'Thu Dec 24, 11:59 pm New York'
 };
@@ -38,7 +40,7 @@ window.LAB = {
     a.addEventListener('click', function (e) {
       if (phase === 'pre') {
         e.preventDefault();
-        var m = msg.cloneNode(); m.textContent = 'Doors open Wednesday, December 9, live on Day 2 of The Exit Plan.';
+        var m = msg.cloneNode(); m.textContent = 'Checkout opens soon. I walk through it live on Day 2 of The Exit Plan, Wednesday, December 9.';
         var wrap = a.closest('.cta') || a.parentNode; if (!wrap.querySelector('[role=status]')) wrap.appendChild(m);
         return;
       }
