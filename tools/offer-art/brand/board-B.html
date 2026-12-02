@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The Exit Lab · Direction B · The Sunflower Flask</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2');font-weight:200 800}
+:root{--sun:#FFD400;--ink:#1A1412;--ink2:#3D332E;--ink3:#7A6A60;--esp:#2B1F12;--cream:#FFF8EE;--paper:#FFFCF7;--line:#E6DCCD;
+  --blue:#1B63A9;--pink:#D81B6E;--sand:#F4EDE2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E2D6;font-family:Manrope,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.sheet{width:1600px;padding:72px 80px 64px;background:#F7F1E7;position:relative}
+.sheet::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:600px;opacity:.13;mix-blend-mode:multiply;pointer-events:none}
+.kick{font:800 12.5px Manrope;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+h1{font:400 92px/.95 'Instrument Serif',serif;letter-spacing:-.025em;margin-top:14px}
+h1 em{font-style:italic;color:var(--blue)}
+h2{font:400 44px/1 'Instrument Serif',serif;letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--blue)}
+.sec{margin-top:64px}
+.sec>header{display:flex;align-items:baseline;justify-content:space-between;gap:40px;padding-bottom:18px;border-bottom:1.5px solid #E2D6C4;margin-bottom:24px}
+.sec>header p{font:500 16px/1.5 Manrope;color:var(--ink3);max-width:640px;text-align:right}
+.num{font:400 22px 'Instrument Serif',serif;color:#B9A88C;margin-right:14px}
+.lab{font:700 12px Manrope;color:var(--ink3);letter-spacing:.02em}
+.note{font:500 14.5px/1.5 Manrope;color:var(--ink2);margin-top:12px}
+.note b{color:var(--ink)}
+.card{position:relative;border-radius:22px;background:var(--paper);box-shadow:0 0 0 1px var(--line) inset,0 18px 30px -26px rgba(70,45,20,.45);padding:22px}
+.card.dk{background:var(--esp);box-shadow:0 18px 30px -24px rgba(40,25,10,.6)}
+.card.sn{background:var(--sun)}
+.card.bl{background:#1B63A9}
+.card .lab{position:absolute;left:20px;top:18px}
+.card.dk .lab{color:#BCA886}
+.card.bl .lab{color:#CFE0F2}
+.center{display:grid;place-items:center}
+img{display:block}
+.grid{display:grid;gap:20px}
+.intro{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:end;padding-bottom:40px;border-bottom:1.5px solid #E2D6C4}
+.intro .one{font:italic 400 34px/1.15 'Instrument Serif',serif;color:var(--ink2);margin-top:22px;max-width:760px}
+.intro .why p{font:500 17px/1.6 Manrope;color:var(--ink2)}
+.intro .why p+p{margin-top:12px}
+.det{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.det div{border-top:2px solid var(--ink);padding-top:12px}
+.det b{display:block;font:800 15px Manrope;margin-bottom:4px}
+.det span{font:500 14.5px/1.5 Manrope;color:var(--ink2)}
+.hero{display:grid;grid-template-columns:1fr 470px;gap:20px;margin-top:40px}
+.hero .card{height:640px}
+.px{image-rendering:pixelated}
+.fav{display:flex;align-items:flex-end;gap:26px}
+.fav figure{display:flex;flex-direction:column;align-items:center;gap:8px}
+.fav figcaption{font:700 11.5px Manrope;color:var(--ink3)}
+.tabs{border-radius:12px;background:#E3DDD4;padding:9px 9px 0;display:flex;gap:6px}
+.tabs.dk{background:#24201C}
+.tab{height:36px;border-radius:10px 10px 0 0;background:#FFFDF8;display:flex;align-items:center;gap:9px;padding:0 13px;font:600 13.5px Manrope;color:var(--ink2);width:200px;white-space:nowrap}
+.tab.off{background:transparent;color:#7d756c;width:160px}
+.tabs.dk .tab{background:#3A3531;color:#EEE}
+.tabs.dk .tab.off{background:transparent;color:#9a928a}
+.tab img{width:16px;height:16px}
+.use img{width:100%;border-radius:14px}
+.shot{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 22px 36px -26px rgba(70,45,20,.55)}
+.foot{margin-top:56px;padding-top:18px;border-top:1.5px solid #E2D6C4;font:500 14px/1.6 Manrope;color:var(--ink3)}
+.foot code{font:600 13px ui-monospace,Menlo,monospace;color:var(--ink2)}
+</style></head><body>
+<div class="sheet" id="sheet">
+  <div class="intro">
+    <div>
+      <div class="kick">The Exit Lab · brand direction B</div>
+      <h1>The Sunflower Flask, <em>How We Grow’s lab</em></h1>
+      <p class="one">Her own sunflower, head, stem and leaf, planted in a lab flask of Greek-blue water.</p>
+    </div>
+    <div class="why"><p>Her mark is not redrawn: the head, stem and leaf are her traced How We Grow sunflower. It now grows from a round lab flask, drawn in the same ink line, so the program reads as hers on sight, and as a lab.</p><p>The wordmark is lowercase ExtraBold, like her How We Grow, and the i is a stem with her sunflower for a dot. “with Ana Calin” is her own signature, in her pink.</p></div>
+  </div>
+  <div class="det"><div><b>Real glass</b><span>The water bends the stem where it enters, and the glass carries a white gouache highlight</span></div><div><b>A sunflower seal</b><span>The seal’s edge is a ring of petals, so even the certificate is a sunflower</span></div><div><b>Its own tab</b><span>Her sunflower on Greek blue, never mistaken for the How We Grow sunflower on yellow or The Exit Plan’s cartoon</span></div></div>
+
+  <div class="hero">
+    <div class="card center"><span class="lab">Primary, stacked · on cream</span><img src="B/lockup-stacked.svg" style="height:500px"></div>
+    <div class="card dk center"><span class="lab">On her espresso</span><img src="B/lockup-stacked-dark.svg" style="height:430px"></div>
+  </div>
+
+  <section class="sec">
+    <header><h2><span class="num">01</span>The wordmark</h2><p>Manrope ExtraBold, lowercase like How We Grow, tracked tight. The i is a stem; her sunflower is its dot.</p></header>
+    <div class="grid" style="grid-template-columns:1.35fr 1fr">
+      <div class="card center" style="height:300px"><span class="lab">Primary</span><img src="B/wordmark.svg" style="width:640px"></div>
+      <div class="card center" style="height:300px"><span class="lab">Compact</span><img src="B/wordmark-compact.svg" style="height:170px"></div>
+    </div>
+    <p class="note" style="margin-top:14px"><b>Compact:</b> Two lines, “the exit” over “lab”, the same build as her How We Grow, for square places.</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px">
+      <div class="card center" style="height:250px"><span class="lab">With Ana</span><img src="B/lockup-horizontal-with.svg" style="height:110px"></div>
+      <div class="card center" style="height:250px"><span class="lab">With How We Grow, her parent brand</span><img src="B/cobrand.svg" style="height:92px"></div>
+    </div>
+    <p class="note"><b>How the names sit:</b> “with Ana Calin” sits under the name in her own signature, at about a quarter of its size. How We Grow never merges into the mark: it stands to the left as her parent brand, after a hairline, on the certificate, the workbook and the receipt.</p>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">02</span>The logomark</h2><p>Two cuts: her whole mark in the flask (seals, covers, stamps), and the head resting in the flask’s mouth (header and lockups).</p></header>
+    <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+      <div class="card center" style="height:330px"><span class="lab">Large: covers, seals, stamps</span><img src="B/mark-large.svg" style="height:262px;margin-top:16px"></div>
+      <div class="card center" style="height:330px"><span class="lab">The mark: 24 to 128 px</span><img src="B/mark.svg" style="height:244px;margin-top:16px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">On her dark</span><img src="B/mark-dark.svg" style="height:244px;margin-top:16px"></div></div>
+    <div class="grid" style="grid-template-columns:1.1fr 1fr;margin-top:20px">
+      <div class="card" style="height:330px;padding:56px 30px 26px">
+        <span class="lab">Favicon and app icon, true size, then the 16 px enlarged</span>
+        <div class="fav" style="margin-top:14px">
+          <figure><img src="B/favicon-64.png" width="64" height="64"><figcaption>64</figcaption></figure>
+          <figure><img src="B/favicon-32.png" width="32" height="32"><figcaption>32</figcaption></figure>
+          <figure><img src="B/favicon-16.png" width="16" height="16"><figcaption>16</figcaption></figure>
+          <figure><img class="px" src="B/favicon-16.png" width="128" height="128"><figcaption>16 px, at 8x</figcaption></figure>
+          <figure><img src="B/avatar-400.png" width="128" height="128" style="border-radius:50%"><figcaption>Social avatar</figcaption></figure>
+        </div>
+        <p class="note" style="max-width:640px">Her sunflower over a white flask on Greek blue. Below 32 px the face drops and the yellow flower carries it.</p>
+      </div>
+      <div class="card" style="height:330px;padding:56px 26px 26px">
+        <span class="lab">In the browser tab</span>
+        <div class="tabs" style="margin-top:12px"><span class="tab"><img src="B/favicon-16.png">The Exit Lab</span><span class="tab off"><img src="/img/fav/favicon-32.png">The Exit Plan</span><span class="tab off"><img src="/img/mark.png">How We Grow</span></div>
+        <div class="tabs dk" style="margin-top:14px"><span class="tab"><img src="B/favicon-16.png">The Exit Lab</span><span class="tab off"><img src="/img/fav/favicon-32.png">The Exit Plan</span><span class="tab off"><img src="/img/mark.png">How We Grow</span></div>
+        <p class="note">Beside her other two tabs, The Exit Plan (her cartoon) and How We Grow (her sunflower), in a light and a dark browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">03</span>Lockups and colour</h2><p>Horizontal for headers, receipts and emails; stacked for covers, slides and squares. Cream, her espresso, her sunflower, and one colour for print and stamps.</p></header>
+    <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="card center" style="height:220px"><span class="lab">On cream</span><img src="B/lockup-horizontal.svg" style="height:86px"></div>
+      <div class="card dk center" style="height:220px"><span class="lab">On espresso</span><img src="B/lockup-horizontal-dark.svg" style="height:86px"></div>
+      <div class="card sn center" style="height:220px"><span class="lab">On sunflower</span><img src="B/lockup-horizontal-sun.svg" style="height:86px"></div>
+      <div class="card center" style="height:220px"><span class="lab">One colour, ink</span><img src="B/lockup-horizontal-one-colour.svg" style="height:86px"></div>
+      <div class="card dk center" style="height:220px"><span class="lab">One colour, reversed</span><img src="B/lockup-horizontal-reversed.svg" style="height:86px"></div>
+      <div class="card center" style="height:220px"><span class="lab">One colour, Greek blue</span><img src="B/lockup-horizontal-blue.svg" style="height:86px"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:20px">
+      <div class="card center" style="height:330px"><span class="lab">Stacked, cream</span><img src="B/lockup-stacked.svg" style="height:250px;margin-top:14px"></div>
+      <div class="card sn center" style="height:330px"><span class="lab">Stacked, sunflower</span><img src="B/lockup-stacked-sun.svg" style="height:250px;margin-top:14px"></div>
+      <div class="card center" style="height:330px"><span class="lab">Stacked, one colour</span><img src="B/lockup-stacked-one-colour.svg" style="height:250px;margin-top:14px"></div>
+      <div class="card dk center" style="height:330px"><span class="lab">Stacked, reversed</span><img src="B/lockup-stacked-reversed.svg" style="height:250px;margin-top:14px"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">04</span>Clear space and minimum size</h2><p>Keep the space of one <b>x</b> clear all round. Below the minimum, switch to the next cut rather than shrinking.</p></header>
+    <div class="grid" style="grid-template-columns:1.4fr 1fr">
+      <div class="card center" style="height:340px"><span class="lab">Clear space</span><img src="B/clearspace.svg" style="height:250px"></div>
+      <div class="card" style="height:340px;padding:60px 30px 26px"><span class="lab">Minimum size</span><img src="B/minsize.svg" style="width:100%"></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <header><h2><span class="num">05</span>In use</h2><p>Rendered from the real pages: the sticky header on /program/ at its 34 px, the order card, her guarantee certificate, and a rubber stamp on kraft and a card. Nothing is placed on a page.</p></header>
+    <div class="shot"><img src="B/use-header.png" style="width:100%"></div>
+    <p class="lab" style="margin-top:10px">The sticky header on /program/, at 1440 px, as it renders (mark 34 px tall).</p>
+    <div class="grid" style="grid-template-columns:600px 1fr;margin-top:24px">
+      <div><div class="shot"><img src="B/use-order.png" style="width:100%;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)"></div><p class="lab" style="margin-top:10px">The order card on /program/, under her How We Grow head.</p></div>
+      <div><div class="shot"><img src="B/use-stamp.png" style="width:100%"></div><p class="lab" style="margin-top:10px">Rubber stamp, her pink ink, on kraft and on a card.</p></div>
+    </div>
+    <div class="shot" style="margin-top:24px"><img src="B/use-cert.png" style="width:100%"></div>
+    <p class="lab" style="margin-top:10px">Her My First Sale Guarantee certificate (mock 07), with this direction’s seal and wordmark.</p>
+  </section>
+
+  <div class="foot">Files: <code>tools/offer-art/brand/B/</code> (every SVG: marks, wordmarks, lockups in every colour, seal, foil seal, stamp, favicon, avatar, header cuts). Built by <code>build.py</code> from <code>lib.py</code>, <code>marks.py</code>, <code>system.py</code>; rendered by <code>shoot.js</code>. Text outlined from her own font files; her sunflower, signature and How We Grow wordmark from her own assets.</div>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.body.dataset.ready=1)</script>
+</body></html>

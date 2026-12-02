@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stamp B</title>
+<style>
+@font-face{font-family:'Hand';src:url(/assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#ddd}
+#s{position:relative;width:1200px;height:800px;overflow:hidden;background:#B58A5A url(/tools/film/tex/kraft.webp) center/cover}
+#s::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 40% 40%,transparent 55%,rgba(60,35,10,.28));pointer-events:none}
+.card{position:absolute;left:640px;top:96px;width:470px;height:600px;background:#FBF4E6 url(/tools/film/tex/paper-cream.webp) center/cover;
+  transform:rotate(4.5deg);box-shadow:0 2px 2px rgba(60,35,10,.18),0 26px 40px -20px rgba(60,35,10,.55)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(255,255,255,.18),transparent)}
+.hole{position:absolute;left:50%;top:30px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#9C7448;box-shadow:inset 0 2px 3px rgba(0,0,0,.35)}
+.ink{position:absolute;mix-blend-mode:multiply}
+.ink img{display:block;width:100%;filter:url(#inkf)}
+.note{position:absolute;font:34px/1.1 'Hand',cursive;color:#3D332E;transform:rotate(-3deg)}
+.rule{position:absolute;left:44px;right:44px;height:1.5px;background:rgba(43,31,18,.28)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="inkf" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="12" result="n"/>
+ <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.45" result="sp"/>
+ <feComposite in="SourceGraphic" in2="sp" operator="in" result="a"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="2" seed="6" result="m"/>
+ <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.95" result="pr"/>
+ <feComposite in="a" in2="pr" operator="in" result="b"/>
+ <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="1" seed="4" result="w"/>
+ <feDisplacementMap in="b" in2="w" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="c"/>
+ <feComponentTransfer in="c"><feFuncA type="linear" slope=".93"/></feComponentTransfer>
+</filter></defs></svg>
+<div id="s">
+  <div class="ink" style="left:92px;top:118px;width:470px;transform:rotate(-8deg);opacity:.92"><img src="B/stamp-ink.svg"></div>
+  <div class="card"><i class="hole"></i>
+    <div class="ink" style="left:54px;top:120px;width:362px;transform:rotate(-1.5deg)"><img src="B/stamp-lockup-ink.svg"></div>
+    <i class="rule" style="top:300px"></i><i class="rule" style="top:360px"></i><i class="rule" style="top:420px"></i>
+    <div class="note" style="left:60px;top:254px">Day 1 · Jan 5</div>
+    <div class="ink" style="left:262px;top:430px;width:150px;transform:rotate(9deg);opacity:.85"><img src="B/stamp-ink.svg"></div>
+  </div>
+</div>
+<script>document.fonts.ready.then(()=>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>document.body.dataset.ready=1)</script>
+</body></html>
