@@ -286,6 +286,7 @@
     var cap = /^(pre|live1|d1|live2pre)$/.test(ph) ? 'Watch me open the doors live on Day 2. The recording goes up here the night of Wed Dec 9.' : ph === 'live2' ? 'The doors are open. I’m explaining the offer live, right now.' : ph === 'closed' ? 'Ana Calin, How We Grow.' : 'Ana Calin, How We Grow. I opened the doors live on Day 2.';
     d.querySelectorAll('[data-ev-still]').forEach(function (e) { e.textContent = still });
     if (now() < OPEN) d.querySelectorAll('.hx .bq').forEach(function (e) { e.textContent = 'opens Wed Dec 9' });   /* before doors open the header button doesn't sell (Winnow 6) */
+    d.querySelectorAll('[data-ev-wtitle]').forEach(function (e) { e.textContent = live ? 'The Exit Plan · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) + ' · Live' : 'The Exit Plan · Live workshop' });
     d.querySelectorAll('[data-ev-badge]').forEach(function (e) { e.lastChild.nodeValue = live ? 'Live · Day ' + (ph === 'live1' ? 1 : ph === 'live3' ? 3 : 2) : ph === 'pre' ? 'Coming up · Dec 8' : ph === 'd1' ? 'Next · Day 2 tomorrow' : ph === 'd2' ? 'Next · Day 3 tomorrow' : 'Ended · Dec 8 to 10' });
     d.querySelectorAll('[data-ev-cap]').forEach(function (e) { e.textContent = cap });
     if (ph === 'closed') d.querySelectorAll('.ev-tk-t').forEach(function (e) {   /* closed reads as closed: no price, no doors-close line */
