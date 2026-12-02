@@ -468,6 +468,22 @@ for k, t in enumerate(parts):
         parts[k] = NW.sub(lambda m: '<no-br>' + m.group(0) + '</no-br>', t)   # its own tag: no span rule of the page's reaches it
 s = head + '<body>' + ''.join(parts)
 
+# the brand (Sean, Dec 2: "Yes, place it"): the flask is the mark. The flask and the wordmark in the header and on the
+# order line, the flask tile in the phone bar and as the favicon, the arch seal on the guarantee (round 2, flask primary)
+B = '../img/lab/brand/'
+sub(r'<link rel="icon" href="\.\./img/fav/favicon\.ico[^"]*" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="[^"]*">\n'
+    r'<link rel="icon" type="image/png" sizes="192x192" href="[^"]*">\n<link rel="apple-touch-icon" href="[^"]*">',
+    '<link rel="icon" href="' + B + 'favicon.svg" type="image/svg+xml">\n<link rel="icon" type="image/png" sizes="32x32" href="' + B + 'favicon-32.png">\n'
+    '<link rel="icon" type="image/png" sizes="192x192" href="' + B + 'favicon-192.png">\n<link rel="apple-touch-icon" href="' + B + 'apple-touch-icon.png">')
+rep('<img src="../img/mark.png" alt="" width="34" height="34"><span><b>The Exit Lab</b>',
+    '<img class="hx-fl" src="' + B + 'flask.svg" alt="" width="17" height="34"><span><b class="hx-wm"><img src="' + B + 'wordmark.svg" alt="The Exit Lab" width="115" height="22"></b>')
+rep('<img class="pb-ic" src="../img/mark.png" alt="" width="38" height="38">',
+    '<img class="pb-ic pb-lab" src="' + B + 'favicon.svg" alt="" width="38" height="38">')
+rep('<div class="rl-h"><span><span data-prog>The Exit Lab</span><small>',
+    '<div class="rl-h"><img class="rl-fl" src="' + B + 'flask.svg" alt="" width="24" height="50"><span><img class="rl-wm" src="' + B + 'wordmark.svg" alt="The Exit Lab" width="136" height="26"><small>')
+rep('<div class="gq-seal"><img src="../img/vip/paint/seal.webp" alt="" width="260" height="260"></div>',
+    '<div class="gq-seal gq-arch"><img src="' + B + 'seal-arch.svg" alt="The Exit Lab seal" width="164" height="224"></div>')
+
 # nothing old left
 for old in ('Dec 21', 'Jan 4', 'Feb 3', 'Round 1', 'founding', 'do-the-work', '16,907', 'sean@theafterharvest', 'audit', 'data-calls', 'data-bname', 'data-safety'):
     assert old not in s, old

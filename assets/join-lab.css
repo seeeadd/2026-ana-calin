@@ -526,3 +526,20 @@ html[data-ev=last] .ev-closeline:before{background:#FF4D4D}
 @media (max-width:560px){.gq-sig svg.sig{width:170px!important}}
 .by .by-ph img{transform:scale(1.75)!important;transform-origin:51% 36%!important}
 @media (max-width:560px){.host-stats span{white-space:nowrap}}
+
+/* ===== the brand (Sean, Dec 2: "Yes, place it"): the flask is the mark (round 2). The flask alone below 96 px:
+   header, phone bar, favicon; the flask and the wordmark on the order line; the arch seal (V4) on the guarantee ===== */
+.hx-id img.hx-fl{width:auto;height:34px}
+.hx-id b.hx-wm{display:block;font-size:0;line-height:0}
+.hx-id .hx-wm img{display:block;width:auto;height:22px}
+.hx.min .hx-id img.hx-fl{width:auto;height:30px}
+.hx.min .hx-id .hx-wm img{width:auto;height:19px}
+.lab-pbar .pb-ic.pb-lab{background:none!important;box-shadow:0 1px 2px rgba(26,20,18,.18)!important;border-radius:9px!important}
+.rl-h{align-items:center}
+.rl-h .rl-fl{flex:none;width:auto;height:50px;margin-right:2px}
+.rl-h>span{flex:1;min-width:0;line-height:0}
+.rl-h .rl-wm{display:block;width:auto;height:26px;max-width:100%}
+.rl-h>span small{line-height:1.3;margin-top:6px}
+.gq-seal.gq-arch{width:104px;height:auto;transform:rotate(-4deg)}
+.gq-seal.gq-arch img{width:100%;height:auto;filter:drop-shadow(0 2px 1px rgba(20,40,80,.22)) drop-shadow(0 10px 14px rgba(20,40,80,.16))}
+@media (max-width:760px){.gq-seal.gq-arch{width:88px;height:auto}.rl-h .rl-fl{height:44px}.rl-h .rl-wm{height:23px}}

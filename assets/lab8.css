@@ -1886,3 +1886,21 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .bn-vault{width:min(520px,100%);height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(43,31,18,.25))}
 .bn-ws{width:min(480px,100%);height:auto;display:block}
 .b1 .bn-p.bn-real{display:flex!important}
+
+/* ===== the brand (Sean, Dec 2: "Yes, place it"): the flask is the mark (round 2). The flask alone below 96 px:
+   header, phone bar, favicon; the flask and the wordmark on the receipt; the arch seal (V4) on the guarantee ===== */
+.hx-id img.hx-fl{width:auto;height:34px}
+.hx-id b.hx-wm{display:block;font-size:0;line-height:0}
+.hx-id .hx-wm img{display:block;width:auto;height:22px}
+.hx.min .hx-id img.hx-fl{width:auto;height:30px}
+.hx.min .hx-id .hx-wm img{width:auto;height:19px}
+.lab-pbar .pb-ic.pb-lab{background:none!important;box-shadow:0 1px 2px rgba(26,20,18,.18)!important;border-radius:9px!important}
+.rc-paper h3.rc-lock{display:flex;align-items:center;gap:12px;margin-top:24px;line-height:0;font-size:0}
+.rc-lock .rc-fl{width:auto;height:56px;flex:none}
+.rc-lock .rc-wm{width:auto;height:35px;max-width:calc(100% - 44px)}
+.gq8-wm{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 16px;color:var(--ink,#1A1412)}
+.gq8-wm:before,.gq8-wm:after{content:"";width:44px;height:1.5px;background:currentColor;opacity:.4}
+.gq8-wm img{display:block;width:auto;height:26px}
+.gq8-arch{display:block;width:84px;height:auto;margin:0 auto;transform:rotate(-4deg);filter:drop-shadow(0 2px 1px rgba(20,40,80,.22)) drop-shadow(0 9px 12px rgba(20,40,80,.16))}
+@media (max-width:760px){.gq8-arch{width:72px;margin:6px 0}.rc-lock .rc-fl{height:48px}.rc-lock .rc-wm{height:30px}.gq8-wm img{height:22px}.gq8-wm:before,.gq8-wm:after{width:28px}}
+@media (max-width:760px){.ev-pm{width:88px!important;height:88px!important;top:-30px!important;right:-8px!important}.ev-pm b{font-size:10.5px!important}.ev-pm i{font-size:10.5px!important}}
