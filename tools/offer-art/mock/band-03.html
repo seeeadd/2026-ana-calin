@@ -1,68 +1,50 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><title>Band 03 · Ana AI Coach, every day</title>
 <link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="band.css">
-<style>
-/* a zoomed crop of mock-03 (the coach as a messages-style chat at 10 pm), beside the index card where the sentence was
-   written down. Every word on the phone is 17 px or more before the zoom. */
-.z{width:290px;height:670px;background:#fff;color:#000;font-family:var(--sys);position:relative;overflow:hidden}
-.z .st{position:absolute;left:0;right:0;top:0;height:40px;display:flex;align-items:center;justify-content:space-between;padding:6px 20px 0 34px;font:600 17px/1 var(--sys);z-index:4}
-.z .st .r{display:flex;gap:4px;align-items:center}
-.z .mh{position:absolute;left:0;right:0;top:0;height:112px;z-index:3;background:rgba(249,249,249,.9);box-shadow:0 .5px 0 rgba(0,0,0,.16)}
-.z .mh .bk{position:absolute;left:6px;top:56px;width:24px;height:24px;fill:none;stroke:#1B63A9;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.z .mh .av{position:absolute;left:50%;top:42px;margin-left:-22px;width:44px;height:44px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
-.z .mh .av svg{width:38px;height:38px}
-.z .mh .nm{position:absolute;left:0;right:0;top:90px;text-align:center;font:400 17px/1 var(--sys)}
-.z .th{position:absolute;left:0;right:0;top:122px;padding:0 12px;display:flex;flex-direction:column;gap:2px}
-.z .tm{align-self:center;font:400 17px/1.2 var(--sys);color:#8e8e93;margin-bottom:6px}
-.z .tm b{font-weight:600}
-.z .b{position:relative;max-width:226px;padding:7px 11px 8px;border-radius:17px;font:400 17px/1.27 var(--sys);letter-spacing:-.01em;margin-top:6px}
-.z .b.same{margin-top:2px}
-.z .b.me{align-self:flex-end;background:#FFD400;color:#1A1412}
-.z .b.ai{align-self:flex-start;background:#E9E9EB}
-.z .b.tail.me::before{content:"";position:absolute;right:-6px;bottom:0;width:18px;height:18px;background:#FFD400;border-bottom-left-radius:14px 12px}
-.z .b.tail.me::after{content:"";position:absolute;right:-24px;bottom:0;width:24px;height:18px;background:#fff;border-bottom-left-radius:9px}
-.z .b.tail.ai::before{content:"";position:absolute;left:-6px;bottom:0;width:18px;height:18px;background:#E9E9EB;border-bottom-right-radius:14px 12px}
-.z .b.tail.ai::after{content:"";position:absolute;left:-24px;bottom:0;width:24px;height:18px;background:#fff;border-bottom-right-radius:9px}
-.z .rd{align-self:flex-end;font:400 17px/1 var(--sys);color:#8e8e93;margin:4px 2px 0}
-.z .rd b{font-weight:600}
-.z .lk{align-self:flex-start;width:226px;margin-top:8px;border-radius:17px;overflow:hidden;background:#E9E9EB}
-.z .lk .tp{background:#FFFCF5;padding:10px 12px 11px;font:400 23px/1.06 var(--serif);color:var(--ink)}
-.z .lk .bt{padding:7px 12px 9px;font:600 17px/1.2 var(--sys)}
-.z .lk .bt small{display:block;font:400 17px/1.2 var(--sys);color:#6d6d72}
-.ic{left:884px;top:300px;width:660px;height:396px;transform:rotate(4deg);background:#FFFEFA;overflow:hidden}
-.ic::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.42;mix-blend-mode:multiply}
-.ic .rl{position:absolute;left:0;right:0;top:82px;height:3px;background:#EE8AAE}
-.ic .bl{position:absolute;left:0;right:0;top:88px;bottom:0;background:repeating-linear-gradient(transparent 0 48px,#B9D0E6 48px 50px)}
-.ic .h{position:absolute;left:34px;top:26px;font:400 34px var(--hand);color:#1B63A9}
-.ic .t{position:absolute;left:34px;right:30px;top:96px;font:400 50px/50px var(--hand);color:#221c19}
-.ic .f{position:absolute;left:34px;top:292px;font:400 28px/50px var(--hand);color:#C2185B}
-.ic .y{background:linear-gradient(transparent 24%,rgba(255,212,0,.62) 24%,rgba(255,212,0,.62) 84%,transparent 84%);padding:0 6px;margin:0 -6px}
-.ic svg.ck{position:absolute;right:34px;top:20px;width:66px;height:52px}
-.ic svg.ck path{fill:none;stroke:#1B63A9;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-
-.m .ic{display:none}
-.m .pdev.ph{left:280px!important}
+<style data-own>
+/* The coach thread and composer on a real iPhone at true ratio (mock-03's phone screen, unchanged), with the laptop's
+   coach panel behind it: a Safari window of The Exit Lab at zoom 1.45, cropped from its top-left corner. */
+#band{width:800px;height:500px}
+.m #band{width:475px}
+.win{zoom:1.45;width:560px;height:360px}
+.cpn{height:100%;background:#FFFDF9;font-family:var(--sans);color:var(--ink);display:flex;flex-direction:column}
+.cpn .tp{height:42px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12);font:500 12.5px/1 var(--sans);color:var(--ink3);white-space:nowrap}
+.cpn .tp .br{display:flex;align-items:center;gap:6px;font:400 18px/1 var(--serif);color:var(--ink)}
+.cpn .tp .br svg{width:22px;height:22px}
+.cpn .tp b{color:var(--ink);font-weight:600}
+.cpn .bd{padding:14px 16px;width:300px;display:flex;flex-direction:column;gap:10px}
+.cpn .ch{display:flex;align-items:center;gap:9px}
+.cpn .ch .av{width:32px;height:32px;border-radius:50%;background:var(--sun);display:grid;place-items:center}
+.cpn .ch .av svg{width:27px;height:27px}
+.cpn .ch b{display:block;font:700 13.5px/1.2 var(--sans)}
+.cpn .ch small{display:block;font:500 11.5px/1.2 var(--sans);color:var(--ink3)}
+.cpn .cm{border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(43,31,18,.2),0 1px 2px rgba(43,31,18,.05);padding:11px 12px}
+.cpn .cm .q{font:500 11.5px/1.3 var(--sans);color:var(--ink3);padding-left:8px;box-shadow:inset 2px 0 0 var(--sun);margin-bottom:7px}
+.cpn .cm p{font:500 14px/1.42 var(--sans)}
+.cpn .cm .ac{display:flex;gap:6px;margin-top:9px}
+.cpn .cm .ac span{height:26px;padding:0 9px;border-radius:6px;display:grid;place-items:center;font:600 11.5px/1 var(--sans);box-shadow:inset 0 0 0 .5px rgba(43,31,18,.3);background:#fff}
+.cpn .cm .ac span.y{background:var(--sun);box-shadow:inset 0 -1px 0 rgba(0,0,0,.12)}
+.cpn .cm.ok p{color:var(--ink2);font-size:13px}
+.cpn .cm.ok p b{color:var(--green)}
+.iph{left:452px;top:22px}
+.m .iph{left:38px;top:-18px}
+.m .win{display:none}
 </style></head>
 <body>
-<div class="band" id="band" data-m="150,0,850,1000">
-  <i class="shade"></i>
-  <div class="ic prop"><i class="bl"></i><i class="rl"></i><span class="h">Day 1 · the sentence</span><svg class="ck" viewBox="0 0 66 52"><path d="M7 28 C 13 34, 19 42, 23 48 C 34 28, 48 14, 62 4"/></svg>
-    <div class="t"><span class="y">Your first paid role</span> after a career break.</div><div class="f">for: mothers going back after 1 to 5 years</div></div>
-  <div class="pdev ph" style="left:236px;top:34px;width:590px;transform:rotate(-3deg)"><img class="dv" src="/img/vip/paint/phone.webp" alt=""><div class="scr"><div class="zoom">
-    <div class="z">
-      <div class="st"><span>10:02</span><span class="r"><svg style="width:16px;height:11px" viewBox="0 0 18 12"><use href="#i-sig"/></svg><svg style="width:15px;height:11px" viewBox="0 0 16 12"><use href="#i-wifi"/></svg><svg style="width:24px;height:12px" viewBox="0 0 26 13"><use href="#i-bat"/></svg></span></div>
-      <div class="mh"><svg class="bk" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="av"><svg><use href="#sf"/></svg></span><span class="nm">Ana AI Coach</span></div>
-      <div class="th">
-        <div class="tm"><b>Today</b> 10:01 PM</div>
-        <div class="b me tail">Is this clear? “I help mothers back from a career break get hired again.”</div>
-        <div class="b ai">Nearly. Say what they get.</div>
-        <div class="b ai same tail">Try: “Your first paid role after a career break.” Then ask your list tonight.</div>
-        <div class="b me tail">Sending it now.</div>
-        <div class="rd"><b>Read</b> 10:02 PM</div>
-        <div class="lk"><div class="tp">Your first paid role after a career break.</div><div class="bt">Saved to Day 1<small>Your worksheet</small></div></div>
+<div id="band" data-m>
+  <div class="win nar" style="--tint:#FBF7F0">
+    <div data-safari="howwegrowtoday.com/exit-lab/coach|Ana AI Coach*"></div>
+    <div class="sf-page"><div class="cpn">
+      <div class="tp"><span class="br"><svg><use href="#sf"/></svg>The Exit Lab</span><span>›</span><b>Day 18 · Launch emails</b></div>
+      <div class="bd">
+        <div class="ch"><span class="av"><svg><use href="#sf"/></svg></span><span><b>Ana AI Coach</b><small>Read your draft just now</small></span></div>
+        <div class="cm"><div class="q">Your CV rewritten for the role you want</div><p>Lead with the CV feedback. It’s what your readers asked about.</p><div class="ac"><span class="y">Move it up</span><span>Ask why</span></div></div>
+        <div class="cm ok"><p><b>✓</b> $149, six weeks, one payment. Clear.</p></div>
       </div>
-    </div>
-  </div></div></div>
+    </div></div>
+  </div>
+  <div class="iph" style="--k:.8"><div class="fr"><div class="sc"><div data-embed="mock-03.html#p-coach"></div><i class="di"></i></div><i class="bt a"></i><i class="bt v1"></i><i class="bt v2"></i><i class="bt p"></i></div></div>
 </div>
+<script>if(/[?&]m=1/.test(location.search)) document.querySelector('.iph').style.setProperty('--k','.96');</script>
 <script src="mock.js"></script><script src="band.js"></script>
 </body></html>

@@ -9,6 +9,19 @@
   sp.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
   sp.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg">' + (i > 0 ? idx.slice(i, j + 9) : '') + ICONS + '</svg>';
   document.body.prepend(sp);
+  // band and still pictures embed real pieces from the mock pages: <div data-embed="mock-01.html#p-screen" data-strip="..."></div>
+  const done = new Set();
+  for (const el of document.querySelectorAll('[data-embed]')) {
+    const [file, id] = el.dataset.embed.split('#');
+    const doc = new DOMParser().parseFromString(await get('/tools/offer-art/mock/' + file), 'text/html');
+    if (!done.has(file)) { done.add(file); doc.querySelectorAll('style').forEach((st) => { const c = document.createElement('style'); c.textContent = st.textContent.replace(/\/\*[^]*?\*\//g, ''); c.dataset.from = file; document.head.insertBefore(c, document.head.querySelector('style[data-own]')); }); }
+    const piece = doc.getElementById(id);
+    piece.removeAttribute('id'); piece.classList.add('emb');
+    el.replaceWith(piece);
+    piece.querySelectorAll('img').forEach((im) => { im.loading = 'eager'; });
+  }
+  // the close-up pieces (-z): the page inside the browser at 150% zoom, menu bar and toolbar unchanged
+  if (/[?&]z=1/.test(location.search)) { const st = document.createElement('style'); st.textContent = '.sf-page>*{zoom:1.5}.ml{zoom:1.5;top:16px!important}'; document.head.appendChild(st); document.body.classList.add('zmode'); }
   // Ana's traced signature (the one on the offer page's guarantee)
   const sig = document.querySelector('[data-sig]') ? await get('/tools/offer-pages/parts/sig.html') : '';
   document.querySelectorAll('.raw [data-sig]').forEach((el) => { el.innerHTML = sig; });
@@ -24,6 +37,12 @@
     c.style.transform = `scale(${s})`; c.style.transformOrigin = '0 0';
     scr.style.height = Math.round(src.offsetHeight * s) + 'px';
     scr.appendChild(c);
+    // G1: mark the 16:10 close-up (the screen's left two thirds) on every laptop
+    if (d.classList.contains('laptop') && !d.dataset.nocz) {
+      const cz = document.createElement('div'); cz.className = 'cz';
+      const w = scr.clientWidth * 2 / 3; cz.style.width = w + 'px'; cz.style.height = (w * 10 / 16) + 'px';
+      cz.innerHTML = '<span>close-up 16:10</span>'; scr.appendChild(cz);
+    }
   }
   await document.fonts.ready;
   await Promise.all([...document.images].map((im) => (im.complete ? 0 : new Promise((r) => { im.onload = im.onerror = r; }))));
@@ -87,7 +106,7 @@ function fillChrome() {
     el.innerHTML = `<div class="sf-tool"><span class="tl3"><i></i><i></i><i></i></span><span class="ic" style="margin-left:14px">${svgI('i-side')}</span><span class="ic">${svgI('i-back')}</span><span class="ic dim">${svgI('i-fwd')}</span>` +
       `<div class="sf-url"><svg class="lk" viewBox="0 0 24 24"><use href="#i-lock"/></svg>${dom}<svg class="rl" viewBox="0 0 24 24"><use href="#i-reload"/></svg></div>` +
       `<span class="rt"><span class="ic">${svgI('i-shareup')}</span><span class="ic">${svgI('i-plus')}</span><span class="ic">${svgI('i-tabs')}</span></span></div>` +
-      `<div class="sf-tabs">` + tabs.split(';').map((t) => `<span class="sf-tab${t.endsWith('*') ? ' on' : ''}">${fav(t)}${t.replace('*', '').replace(/@.*/, '')}</span>`).join('') + `</div>`;
+      (tabs.split(';').length > 1 ? `<div class="sf-tabs">` + tabs.split(';').map((t) => `<span class="sf-tab${t.endsWith('*') ? ' on' : ''}">${fav(t)}${t.replace('*', '').replace(/@.*/, '')}</span>`).join('') + `</div>` : '');
   });
   // iOS status bar: data-ios-st="9:41" (add class lt for white)
   document.querySelectorAll('[data-ios-st]').forEach((el) => {

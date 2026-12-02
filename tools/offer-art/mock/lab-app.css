@@ -33,3 +33,5 @@
 .top .ask svg{width:16px;height:16px}
 .top .bl{width:32px;height:32px;display:grid;place-items:center;color:var(--ink2)}
 .top .bl svg{width:19px;height:19px}
+.dy.dn i{background:var(--sun);box-shadow:none}
+.dy.dn i svg{width:11px;height:11px;stroke-width:3}

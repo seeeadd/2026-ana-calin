@@ -1,20 +1,59 @@
-/* Band pictures for "Everything inside" (bands 01 to 03): a tight, enlarged crop of each mockup screen set inside
-   Ana's painted laptop or phone on her linen. 1600 x 1000. render-bands.js writes img/lab/band-0N.webp and a
-   tighter phone crop band-0N-m.webp (800 x 1000) so the words still read on a 390 px screen. */
-html,body{background:#EFE6D8}
-.band{position:relative;width:1600px;height:1000px;overflow:hidden;background:#F2EADC}
-.band::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-linen.webp);background-size:256px;opacity:1;mix-blend-mode:multiply}
-.band::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/tx-grain.webp);background-size:600px;opacity:.14;mix-blend-mode:multiply;pointer-events:none}
-.band>*{position:absolute;z-index:2}
-.band .shade{position:absolute;inset:0;background:radial-gradient(90% 80% at 45% 45%,rgba(255,252,246,.55),rgba(255,252,246,0) 70%);z-index:1}
-/* the painted device; the screen sits exactly on the painted screen area */
-.pdev{filter:drop-shadow(0 22px 22px rgba(70,50,30,.22)) drop-shadow(0 4px 5px rgba(70,50,30,.16))}
-.pdev>img.dv{display:block;width:100%;height:auto;position:relative;z-index:1}
-.pdev .scr{position:absolute;z-index:2;overflow:hidden;background:#FFFCF7}
-.pdev.lap .scr{left:12%;top:7.14%;width:75.92%;height:66.07%;border-radius:3px}
-.pdev.ph .scr{left:11.92%;top:4.2%;width:75.96%;height:91.5%;border-radius:9% / 4.2%}
-.pdev .scr>.zoom{position:absolute;left:0;top:0;transform-origin:0 0}
-.pdev .scr::after{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.16;mix-blend-mode:multiply;pointer-events:none}
-.prop{filter:drop-shadow(0 14px 14px rgba(70,50,30,.2)) drop-shadow(0 3px 3px rgba(70,50,30,.14))}
-.handnote{background:#FFFDF6;padding:0;overflow:hidden}
-.handnote::before{content:"";position:absolute;inset:0;background:url(/img/vip/paint/paper.webp) center/cover;opacity:.5;mix-blend-mode:multiply}
+/* Band and still pictures, round 3 (Winnow: "the devices around them are drawn ... never zoom the UI inside a whole
+   device"). Each picture is a real app window cropped from its top-left corner (traffic lights and toolbar visible),
+   bleeding off the right and bottom, at a set CSS zoom, with a real iPhone at true ratio on top where the brief asks.
+   No background, no mask, no rounded tile: transparent outside the window; the page adds the radius and shadow.
+   render-bands.js shoots #band at DPR 2 (and #band in ?m=1 mode for the phone file). */
+html,body{background:transparent!important}
+body{margin:0}
+.raw,.board{display:none}
+#band{position:relative;overflow:hidden;background:transparent}
+.win{position:absolute;left:0;top:0;border-radius:10px 0 0 0;overflow:hidden;background:#fff;display:flex;flex-direction:column;font-family:var(--sys)}
+.win .sf-page{flex:1;min-height:0}
+.m .hide-m{display:none!important}
+.show-m{display:none!important}
+.m .show-m{display:block!important}
+
+/* the Lab, in a narrow Safari window (a window tiled to part of the screen): icon rail collapsed, two compact columns */
+.labn{height:100%;display:flex;flex-direction:column;background:#FFFDF9;font-family:var(--sans);color:var(--ink)}
+.labn .tp{height:46px;flex:none;display:flex;align-items:center;gap:9px;padding:0 18px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12);font:500 13px/1 var(--sans);color:var(--ink3);white-space:nowrap}
+.labn .tp svg.mn{width:18px;height:18px;color:var(--ink2)}
+.labn .tp .br{display:flex;align-items:center;gap:7px;font:400 20px/1 var(--serif);color:var(--ink)}
+.labn .tp .br svg{width:24px;height:24px}
+.labn .tp b{color:var(--ink);font-weight:600}
+.labn .bd{padding:16px 18px 0}
+.labn .k{font:700 11.5px/1 var(--sans);color:var(--pink-ink);letter-spacing:.02em}
+.labn h1{font:400 34px/1.02 var(--serif);letter-spacing:-.02em;margin:7px 0 6px}
+.labn .ld{font:500 14px/1.5 var(--sans);color:var(--ink2);max-width:300px}
+.labn .mt{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 14px;font:600 12.5px/1 var(--sans);color:var(--ink2)}
+.labn .mt span{display:flex;align-items:center;gap:5px}
+.labn .mt svg{width:15px;height:15px;color:#8C7E72}
+.labn .cols{display:grid;grid-template-columns:var(--c1,272px) 1fr;gap:16px;align-items:start}
+.labn .tk{border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(43,31,18,.18),0 1px 2px rgba(43,31,18,.05)}
+.labn .tk h3{display:flex;align-items:center;justify-content:space-between;padding:11px 13px;font:700 13.5px/1 var(--sans);box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12)}
+.labn .tk h3 small{font:600 11.5px/1 var(--sans);color:var(--ink3)}
+.labn .st{display:grid;grid-template-columns:20px 1fr;gap:9px;padding:10px 13px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.09)}
+.labn .st:last-child{box-shadow:none}
+.labn .st i{width:18px;height:18px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #C9BBA9;display:grid;place-items:center;margin-top:1px}
+.labn .st i svg{width:12px;height:12px;stroke-width:2.8}
+.labn .st.dn i{background:var(--sun);box-shadow:none}
+.labn .st b{display:block;font:600 14px/1.32 var(--sans)}
+.labn .st.dn b{color:#8A7C70;text-decoration:line-through;text-decoration-color:rgba(138,124,112,.6)}
+.labn .ac{display:flex;align-items:center;gap:10px;margin:12px 0 0}
+.labn .done{height:38px;display:inline-flex;align-items:center;gap:7px;padding:0 15px 0 10px;border-radius:8px;background:var(--sun);font:700 13.5px/1 var(--sans);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.12)}
+.labn .done svg{width:20px;height:20px}
+.labn .ws{border-radius:10px;background:#FFFCF4;box-shadow:0 0 0 .5px rgba(43,31,18,.2);padding:13px 14px}
+.labn .ws .t{font:700 11.5px/1 var(--sans);color:var(--pink-ink)}
+.labn .ws h4{font:400 22px/1 var(--serif);margin:6px 0 10px}
+.labn .ws label{display:block;font:600 12px/1.3 var(--sans);color:var(--ink2);margin-bottom:5px}
+.labn .ws .in{height:34px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #CBBDA9;display:flex;align-items:center;padding:0 10px;font:700 15px/1 var(--sans);margin-bottom:10px}
+.labn .ws .in.hw{font:400 18px/1 var(--hand);color:#1d3f73}
+.labn .ws .ch{display:flex;gap:5px;margin-bottom:10px}
+.labn .ws .ch span{height:26px;padding:0 8px;border-radius:13px;display:grid;place-items:center;font:700 12px/1 var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #D8CCBB}
+.labn .ws .ch span.on{background:var(--esp);color:var(--sun);box-shadow:none}
+.labn .ws .rs{display:flex;align-items:baseline;gap:8px;padding-top:9px;box-shadow:inset 0 .5px 0 rgba(43,31,18,.2)}
+.labn .ws .rs b{font:800 34px/1 var(--sans);letter-spacing:-.03em}
+.labn .ws .rs span{font:600 13px/1.25 var(--sans);color:var(--ink2)}
+/* a narrow Safari window: only the traffic lights and the address field fit, the field shows host and path */
+.win.nar .sf-tool .ic,.win.nar .sf-tool .rt{display:none}
+.win.nar .sf-url{left:72px!important;right:10px;width:auto!important;margin-left:0!important;justify-content:flex-start;padding-left:10px;white-space:nowrap;overflow:hidden;font-size:12.5px}
+.win.nar .sf-url .rl{display:none}

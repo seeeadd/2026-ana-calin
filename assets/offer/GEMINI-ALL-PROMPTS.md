@@ -1,4 +1,4 @@
-# The Exit Lab: every Gemini prompt, in run order (Dec 2)
+# The Exit Lab: every Gemini prompt, in run order (Dec 2, round 3)
 
 **This file supersedes** `GEMINI-mockup-prompts.md`, `GEMINI-fit-prompts.md` and the hands photos in
 `GEMINI-PROMPTS.md`. Those files stay for the record; use this one.
@@ -7,190 +7,225 @@ Sean (Dec 2): "I want to make Gemini for each piece of stuff, everything inside 
 them to be mere graphics. They should either be real stuff, or we could do mixed media, but mostly I want them
 physical, real. Need to fix and make the UI realistic if it's a screen."
 
-So every prompt below asks for a **real photograph of real objects in a real room in Greece**. Gemini doesn't design
-anything. Claude designed every screen and printed page as realistic UI (macOS menu bar and Safari, iOS status bar and
-keyboard, a call app, a messages-style chat, an iPad library, a checkout, a newsletter editor, a calendar), and Gemini
-only makes them physical: the device, the paper, the light, the room.
+Every prompt asks for a **real photograph of real objects in a real room in Greece**. Claude designed every screen
+and printed page as real software and real print (`tools/offer-art/mock/`). Gemini makes only the physical world: the
+devices, the paper, the light, the room.
 
 **How we read "add your January to the 60 minutes":** the January section on /program is titled *"Your January, 30 to
-60 minutes at a time."* (the four week screens). We made Gemini prompts for that section (J1 to J4), and also one for
-*"It fits in the hours you already have"* (the evening calendar, H), in case that is the section he meant. If he meant
-only one of them, skip the other.
+60 minutes at a time."*, so J1 to J4 cover its four week screens. We also made H for *"It fits in the hours you
+already have"* (the evening calendar) in case that was the one he meant. If he meant only one, skip the other.
+
+---
+
+## The method (read once)
+
+**Plan A for every laptop, monitor and iPad screen: the green plate.** Gemini photographs the device with its screen
+filled with flat green. Claude then puts the exact screen back on, warped to the screen's corners, with the room's
+light, reflection and grain over it. That way no word can come out changed. Attach the board (image 1) only as the
+layout reference.
+
+**Phones held in a hand:** the hand holds the phone by its edges, **the thumb on the frame edge, never over the
+screen**. Phones get the green plate too, unless the prompt says to attach the screen.
+
+**Paper (notebook, index card, sticky note, workbook, certificate):** attach the exact page; Gemini prints it on real
+paper. If the handwriting changes, ask for blank paper and Claude lays the page on.
+
+**Two frames per laptop (G1).**
+- **Wide:** the whole scene, 16:9, saved as `img/lab/<name>.webp` at 2160 x 1215.
+- **Close-up:** the camera moves in until the left two thirds of the laptop screen fill a **16:10** frame, saved as
+  `img/lab/<name>-z.webp` at 1600 x 1000. Keep everything that matters inside the **centre 4:5** (800 x 1000), so the
+  phone crop still works. Claude fills it with the `-z` piece: the same window with the page at 150% zoom, menu bar and
+  toolbar unchanged.
+- The pink dashed rectangle on each board marks the close-up.
+
+**Files.** Boards are in `tools/offer-art/mock/out/` and pieces are in `tools/offer-art/mock/out/pieces/`.
+
+**How to run.**
+1. Use one Gemini chat per prompt. Attach what the prompt lists, paste the prompt, then paste the closing block.
+2. Ask for the largest size, in the aspect ratio given.
+3. Run 0 first. When its room and light feel right, attach your 0 result as an extra last image for every later prompt
+   and add: *"Same house, same light, same table and props style as the last attached photo, so the set reads as one
+   shoot."*
+4. Send each result to Claude. Claude puts the screens on, checks every word against the piece, saves the file named in
+   the prompt (webp, quality 85) and wires it into the page.
+
+## Closing block (paste under prompts 0 to 12)
+
+> A real photograph shot on a full-frame camera, natural light, real soft shadows and contact shadows, real materials
+> (aluminium, glass, paper fibre, wood grain, linen, ceramic), slight film grain. Every laptop, monitor and iPad screen
+> is filled edge to edge with flat, solid, bright green (#00FF00): nothing on it, no reflections, the whole screen
+> visible and never covered. Phones show the attached screen exactly, or flat green if the prompt says so; a hand holds
+> a phone by its edges with the thumb on the frame edge, never over the screen. Printed pages keep every word and mark
+> exactly as attached. No logos on any device (no Apple logo on a lid or back), no brand names on cups, earbuds or
+> notebooks. No text anywhere except on the attached pages. The setting is a lived-in whitewashed village house on a
+> Greek island: white plaster walls, blue painted wood, a pale oak or olive-wood table, terracotta and white ceramics, a
+> few sunflowers or bougainvillea where they fit, the Aegean through a window only when the prompt asks for it. Warm,
+> calm, expensive, not staged, no faces unless the prompt says so. Leave clean space around the objects so the photo
+> can be cropped.
 
 ---
 
 ## Run order
 
-| # | what | device or object | attach (in this order) | save as |
+| # | what | attach | screens Claude puts on | save as |
 |---|---|---|---|---|
-| 1 | 01 · 30 days, one task a day | MacBook + iPhone | `mock-01.png`, `mock-01-screen.png`, `mock-01-lock.png` | `img/lab/mock-01.webp` |
-| 2 | 02 · four live review calls | monitor + notebook | `mock-02.png`, `mock-02-call.png`, `mock-02-notes.png` | `img/lab/mock-02.webp` |
-| 3 | 03 · Ana AI Coach | iPhone in hand + MacBook + index card | `mock-03.png`, `mock-03-coach.png`, `mock-03-draft.png`, `mock-03-card.png` | `img/lab/mock-03.webp` |
-| 4 | 04 · the Bonus Vault | iPad + kraft gift box | `mock-04.png`, `mock-04-vault.png` | `img/lab/mock-04.webp` |
-| 5 | 05 · The Exit Plan recordings | MacBook on a terrace + sticky note | `mock-05.png`, `mock-05-rec.png`, `mock-05-sticky.png` | `img/lab/mock-05.webp` |
-| 6 | 06 · the worksheet pack | printed spiral workbook | `mock-06.png`, `mock-06-cover.png`, `mock-06-spread.png` | `img/lab/mock-06.webp` |
-| 7 | 07 · First Sale Guarantee | framed certificate | `mock-07.png`, `mock-07-cert.png` | `img/lab/mock-07.webp` |
-| 8 | J1 · Week 1, the replies | MacBook, 9:43 pm | `jan-01.png`, `jan-01-inbox.png` | `img/lab/jan-01.webp` |
-| 9 | J2 · Week 2, the checkout | MacBook, 9:12 pm | `jan-02.png`, `jan-02-checkout.png` | `img/lab/jan-02.webp` |
-| 10 | J3 · Week 3, the offer page | iPhone in hand | `jan-03.png`, `jan-03-offer.png` | `img/lab/jan-03.webp` |
-| 11 | J4 · Week 4, the send | MacBook + iPhone, 8 am | `jan-04.png`, `jan-04-send.png`, `jan-04-replies.png` | `img/lab/jan-04.webp` |
-| 12 | H · the hours you already have | iPhone in hand after dinner | `hours.png`, `hours-cal.png` | `img/lab/hours.webp` |
-| 13 | Fit · "Join if you" | Ana's avatar style (drawn, see note) | `img/fav/header-ana.png` | `img/lab/fit-yes.webp` |
-| 14 | Fit · "Don't join if you" | Ana's avatar style (drawn, see note) | `img/fav/header-ana.png` | `img/lab/fit-no.webp` |
+| 0 | kit · still life (Day 3 + the coach) | `still.png` | `still-screen.png` / `-z`, `still-coach3.png` | `img/lab/kit-still.webp`, `kit-still-z.webp` |
+| H0 | hero · Ana live on Day 2 | `hero.png` | `hero-live.png` | `img/lab/hero-live.webp`, `hero-live-z.webp` |
+| 1 | 01 · 30 days, one task a day | `mock-01.png`, `mock-01-lock.png` | `mock-01-screen.png` / `-z` | `img/lab/mock-01.webp`, `mock-01-z.webp` |
+| 2 | 02 · four live review calls | `mock-02.png`, `mock-02-notes.png` | `mock-02-call.png` | `img/lab/mock-02.webp` |
+| 3 | 03 · Ana AI Coach | `mock-03.png`, `mock-03-card.png` | `mock-03-coach.png`, `mock-03-draft.png` / `-z` | `img/lab/mock-03.webp`, `mock-03-z.webp` |
+| 4 | 04 · the Bonus Vault | `mock-04.png` | `mock-04-vault.png` | `img/lab/mock-04.webp` |
+| 5 | 05 · The Exit Plan recordings | `mock-05.png`, `mock-05-sticky.png` | `mock-05-rec.png` / `-z` | `img/lab/mock-05.webp`, `mock-05-z.webp` |
+| 6 | 06 · the worksheet pack | `mock-06.png`, `mock-06-cover.png`, `mock-06-spread.png` | (paper) | `img/lab/mock-06.webp` |
+| 7 | 07 · First Sale Guarantee | `mock-07.png`, `mock-07-cert.png` | (paper) | `img/lab/mock-07.webp` |
+| 8 | J1 · Week 1, the replies | `jan-01.png` | `jan-01-inbox.png` / `-z` | `img/lab/jan-01.webp`, `jan-01-z.webp` |
+| 9 | J2 · Week 2, the checkout | `jan-02.png` | `jan-02-checkout.png` / `-z` | `img/lab/jan-02.webp`, `jan-02-z.webp` |
+| 10 | J3 · Week 3, the offer page | `jan-03.png`, `jan-03-offer.png` | (phone, attached) | `img/lab/jan-03.webp` |
+| 11 | J4 · Week 4, the send | `jan-04.png`, `jan-04-replies.png` | `jan-04-send.png` / `-z` | `img/lab/jan-04.webp`, `jan-04-z.webp` |
+| 12 | H · the hours you already have | `hours.png`, `hours-cal.png` | (phone, attached) | `img/lab/hours.webp` |
+| 13 | Fit · "Join if you" | `img/fav/header-ana.png` | (drawn) | `img/lab/fit-yes.webp` |
+| 14 | Fit · "Don't join if you" | `img/fav/header-ana.png` | (drawn) | `img/lab/fit-no.webp` |
 
-All the attachments are in `tools/offer-art/mock/out/`: the boards (`mock-0N.png`, `jan-0N.png`, `hours.png`) are in
-`out/` and the pieces (one screen or page each, 2x, every word sharp) are in `out/pieces/`. The board is image 1 and
-shows where everything sits; the pieces are the exact pixels Gemini must keep.
-
-## How to run them
-
-1. One Gemini chat per row. Attach the images in the order of the table, paste the prompt, then paste the
-   **closing block** under it.
-2. Ask for the largest size Gemini offers, in the aspect ratio each prompt states.
-3. Run 01 first. When its room and light feel right, attach your 01 result as an extra last image for every later
-   prompt and add: *"Same house, same light, same table and props style as the last attached photo, so the set reads as
-   one shoot."*
-4. **Save:** send each result to Claude or drop it in the repo. Claude saves it as the file in the table (webp, quality
-   85) at the size each prompt states, checks every word against the piece, and wires it into the page.
-5. If any screen or page text comes out changed, blurry or misspelled, use the **green-screen fallback** at the end.
-   Don't fight it in Gemini.
-
-## Closing block (paste under prompts 1 to 12)
-
-> Keep the attached screens and printed pages exactly: every word, number, colour, font, icon, photo, menu bar and
-> layout stays as it is in the attached pieces, sharp and readable, as if the real screen or the real printed page was
-> photographed. Do not redraw, translate, shorten or invent any text. Do not add logos, app icons, watermarks, stickers
-> or extra interface. Screens are lit from inside, slightly brighter than the room, with a faint natural reflection only
-> near the edges, never over the text. Photorealistic, a real photograph shot on a full-frame camera, natural light,
-> real soft shadows and contact shadows, real materials (aluminium, glass, paper fibre, wood grain, linen, ceramic),
-> slight film grain. The setting is a lived-in whitewashed village house on a Greek island: white plaster walls, blue
-> painted wood, a pale oak or olive-wood table, terracotta and white ceramics, a few sunflowers or bougainvillea where
-> they fit, the Aegean through a window only when the prompt asks for it. Warm, calm, expensive, not staged, no faces
-> unless the prompt says so, no text anywhere except on the attached screens and pages. Leave clean space around the
-> objects so the photo can be cropped.
+**Time continuity (G4).** Each photo's light matches the clock on its screens:
+- 0: Thu Jan 7, 9:58 pm
+- H0: Wed Dec 9, 7 pm in Greece (noon New York)
+- 1: Tue Jan 5, 7:42 am, laptop and phone the same morning
+- 2: afternoon
+- 3: about 10 pm
+- 5: Tue Jan 5, 9:18 pm, evening light (not golden hour)
+- J1: Mon Jan 11, 9:43 pm
+- J2: Mon Jan 18, 9:12 pm
+- J3: morning
+- J4: Fri Jan 29, 8:14 am, laptop and phone both at 8:14
+- H: Wed Jan 6, 7:41 pm
 
 ---
 
-## 1 · 30 days, one task a day (MacBook + iPhone, the morning of Day 1)
+## 0 · Kit: the still life (interim picture for "Everything inside")
 
-**What the screens show:** The Exit Lab in Safari on Tue Jan 5: Day 1 · Your Exit Number, unlocked this morning, the
-task with two steps ticked, the worksheet ($3,000, $297 chosen, 11 sales a month at $297), Week 1 in the sidebar with
-the next days locked. The phone is the next morning's lock screen: "Day 2 is unlocked: what people already ask you
-for."
+**What the screens show:** The Exit Lab on Day 3, *Choose your reader* (two of three steps ticked, "Mothers going back to
+work after a career break." on the working page). The phone shows the coach thread: "Is my reader too broad?" /
+"Narrow it: mothers going back after a one to five year break." / "That's her. Writing it down."
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact laptop screen, image 3 the exact phone screen.
+> A real photograph. Image 1 is the layout. Thursday 9:58 pm, a silver laptop open on a pale olive-wood kitchen table
+> in a whitewashed village house, the screen flat green. An iPhone lies on the table to the right of the laptop, face
+> up at a slight angle, its screen flat green. A white index card and a pencil beside the phone, a cup of mint tea, one
+> warm table lamp, the window behind deep blue with a few village lights.
 >
-> A silver MacBook Air, open, on a pale olive-wood kitchen table in a whitewashed village house, early morning. Image 2
-> fills the laptop display edge to edge, including the menu bar at the top. To the right, an iPhone with a thin black
-> bezel lies at a slight angle on the table, its screen showing image 3. A small cup of Greek coffee on a saucer and a
-> glass jar with three sunflowers at the back of the table, a little out of focus. Morning sun comes through an open
-> window with blue wooden shutters on the left and lays soft stripes across the table.
+> Camera: 35 mm, three-quarter view from where you would sit, about 30 degrees above the table, laptop screen in focus.
+> Light: one warm lamp from the right, the screens' glow on the table.
+
+**Then a second frame (close-up):** *"Same photo, the camera moved in: the left two thirds of the laptop screen fill a
+16:10 frame, the edge of the phone just entering at the right, everything important inside the centre 4:5."*
+
+**Output:** 16:9 saved as `img/lab/kit-still.webp` (2160 x 1215), and the 16:10 close-up saved as
+`img/lab/kit-still-z.webp` (1600 x 1000).
+
+---
+
+## H0 · Hero: Ana live on Day 2 (her real frame on a laptop)
+
+**What the screen shows:** the call in full screen, speaker view: Ana's real video frame (her studio, the painting wall),
+"The Exit Plan · Day 2 · Live", Recording, your own camera off in the corner.
+
+> A real photograph. Image 1 is the layout. 7 pm in a whitewashed village house in Greece: a silver laptop open on a
+> wooden table, its screen flat green, a notebook open beside it with a pen, a glass of water, a small vase of
+> sunflowers. Dusk outside a window with blue shutters, one warm lamp inside. Someone is about to watch a live workshop.
 >
-> Camera: 35 mm lens, three-quarter view from slightly above (about 30 degrees), focus on the laptop screen.
-> Light: low warm morning sun from the left, soft fill from the white walls.
+> Camera: 50 mm, eye level with the table, the screen square to the camera and in focus, the room soft behind.
+> Light: warm lamp from the left, blue dusk from the window.
 
-**Keep exactly:** both screens, word for word. **Avoid:** a hand on the keyboard, a second screen, glare over text, a
-dark room. **Follow-ups:** "The laptop screen must match image 2 word for word; make it brighter and flatter." "Turn
-the phone a little toward the camera so both notifications read."
+**Keep:** Ana's face is never generated: the screen stays green and her real frame goes on afterwards.
+**Close-up:** *"Same photo, closer: the screen fills a 16:10 frame."* Claude uses the centre of `hero-live.png`.
+**Output:** `img/lab/hero-live.webp` (2160 x 1215) and `img/lab/hero-live-z.webp` (1600 x 1000).
 
-**Output:** 16:9, largest size. Saved as `img/lab/mock-01.webp`, 2160 x 1215.
+---
+
+## 1 · 30 days, one task a day (laptop + phone, the morning of Day 1)
+
+**What the screens show:** The Exit Lab in Safari on Tue Jan 5: Day 1 · Your Exit Number, unlocked this morning, two
+steps ticked, the worksheet ($3,000, $297 chosen, 11 sales a month at $297). The phone is the lock screen at 7:42 with
+"Day 1 is unlocked: your Exit Number."
+
+> A real photograph. Image 1 is the layout, image 2 the exact phone screen. Early morning, a silver laptop open on a
+> pale olive-wood kitchen table, its screen flat green. To the right, an iPhone lies at a slight angle on the table,
+> showing image 2. A small cup of Greek coffee on a saucer and a glass jar with three sunflowers at the back. Morning
+> sun through an open window with blue wooden shutters lays soft stripes across the table.
+>
+> Camera: 35 mm, three-quarter view, about 30 degrees above the table. Light: low warm morning sun from the left.
+
+**Avoid:** a hand on the keyboard, a dark room. **Close-up:** as in 0. **Output:** `img/lab/mock-01.webp` (2160 x 1215)
+and `img/lab/mock-01-z.webp` (1600 x 1000).
 
 ---
 
 ## 2 · Four live review calls with Ana (monitor + notebook, afternoon)
 
-**What the screen shows:** live review call 2 (What to Sell) in a dark video-call window: Ana on camera (her real
-photo), her shared window with the member's offer page, the line she circled in pink ("Lead with this", "Keep $149"),
-the review order pinned in the chat ("on screen now", "3 to 5 reviews on every call"). The notebook page is what the
-member wrote during the call.
+**What the screen shows:** live review call 2 (What to Sell): Ana on camera, her shared window with the member's offer
+page, her pink circle "Lead with this" and "Keep $149", the review order pinned in the chat. The notebook page is what
+the member wrote during the call.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact monitor screen, image 3 the exact notebook page.
+> A real photograph. Image 1 is the layout, image 2 the exact notebook page. A slim external monitor with a thin black
+> bezel on an aluminium stand, on a wooden desk against a whitewashed wall, bright afternoon, the monitor screen flat
+> green. In front of it, at a slight angle, a real spiral notebook open to the page in image 2 (blue rules, a pink
+> margin, the blue and pink handwriting and the yellow highlighter exactly as attached), a pen across the bottom. A
+> white mug and a small potted olive tree at the edge.
 >
-> A slim external monitor with a thin black bezel on an aluminium stand, on a wooden desk against a whitewashed wall,
-> bright afternoon. Image 2 fills the monitor edge to edge. In front of it, lying at a slight angle, a real spiral
-> notebook open to the page in image 3: blue rules, a pink margin, blue and pink handwriting and yellow highlighter
-> exactly as attached, a pen across the bottom of the page. A white mug and a small potted olive tree at the edge.
->
-> Camera: 35 mm, eye level slightly above the desk, monitor and notebook both in focus. Light: soft daylight from a
-> window on the left.
+> Camera: 35 mm, slightly above desk height. Light: soft daylight from a window on the left.
 
-**Keep exactly:** Ana's face exactly as in image 2 (never change it), every word on the call and the notebook.
-**Avoid:** a second person, a webcam flare, a keyboard over the notebook. **Follow-up:** "Make the notebook paper real:
-slight curl, paper fibre, the ink sitting in the paper."
-
-**Output:** 16:9. Saved as `img/lab/mock-02.webp`, 2160 x 1215.
+**Avoid:** a second person, a keyboard over the notebook. **Output:** `img/lab/mock-02.webp` (2160 x 1215).
 
 ---
 
-## 3 · Ana AI Coach, every day (iPhone in hand at 10 pm + MacBook + index card)
+## 3 · Ana AI Coach, every day (phone in hand at 10 pm + laptop + index card)
 
-**What the screens show:** the coach as a messages-style chat at 10:01 pm turning "I help mothers back from a career
-break get hired again" into "Your first paid role after a career break", with the keyboard up and the next question
-typed ("Which one would people pay for?"). The laptop shows the coach reading the Day 18 launch email: "Lead with the
-CV feedback. It's what your readers asked about." The index card is the sentence, kept.
+**What the screens show:** the coach at 10:01 pm turning "I help mothers back from a career break get hired again" into
+"Your first paid role after a career break", the keyboard up. The laptop shows the coach reading the Day 18 launch
+email: "Lead with the CV feedback. It's what your readers asked about." The index card is the sentence, kept.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact phone screen, image 3 the exact laptop screen, image
-> 4 the exact index card.
+> A real photograph. Image 1 is the layout, image 2 the exact index card. About 10 pm, a wooden kitchen table lit by one
+> warm lamp, the window behind dark blue. A woman's hand (no face; early 40s, short natural nails, one thin gold ring,
+> an oatmeal knit sleeve) holds an iPhone upright on the left by its edges, thumb on the frame edge, its screen flat
+> green. Behind it on the right, an open silver laptop, screen flat green. The index card from image 2 lies on the
+> table in front of the laptop, not over any screen. A half-finished cup of mint tea.
 >
-> Evening, about 10 pm, at a wooden kitchen table lit by one warm table lamp, the window behind dark blue with a few
-> village lights. A woman's hand (no face; early 40s, short natural nails, one thin gold ring, the cuff of an oatmeal
-> knit sleeve) holds an iPhone upright on the left, thumb near the keyboard, its screen showing image 2, bright and
-> sharp. Behind it on the right, an open silver MacBook showing image 3. In front, on the table, a real white index
-> card with the handwriting from image 4. A half-finished cup of mint tea.
->
-> Camera: 50 mm, close, from just behind the shoulder, focus on the phone. Light: one warm lamp from the right, the
-> screens adding cool light on the hand.
+> Camera: 50 mm, close, from just behind the shoulder. Light: one warm lamp from the right.
 
-**Keep exactly:** both screens and the card, word for word; the yellow message bubbles and the sunflower avatar.
-**Avoid:** a face, a blurred phone screen, a cold blue cast. **Follow-up:** "The phone screen must be the sharpest
-thing in the photo."
-
-**Output:** 16:9. Saved as `img/lab/mock-03.webp`, 2160 x 1215.
+**Close-up:** the laptop screen. **Output:** `img/lab/mock-03.webp` (2160 x 1215) and `img/lab/mock-03-z.webp`
+(1600 x 1000).
 
 ---
 
 ## 4 · The Bonus Vault (iPad + kraft gift box)
 
-**What the screen shows:** The Bonus Vault in Safari on an iPad: "15 extra lessons, workshops and prompt packs", the
-full workshop "Your First $1K After Corporate" with Ana's photo, Pricing, Workshops that convert, and the six AI prompt
-packs.
+**What the screen shows:** The Bonus Vault: "15 extra lessons, workshops and prompt packs", the full workshop "Your
+First $1K After Corporate" with Ana's photo, Pricing, Workshops that convert, the six AI prompt packs.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact iPad screen.
->
-> An iPad Pro in landscape in a slim cream folio case, standing on a linen tablecloth, its screen showing image 2 edge
-> to edge. To its right, an open kraft-paper gift box with a pink lid leaning on its side and cream tissue paper inside,
-> sealed with a round yellow sunflower sticker, as if the vault had just been opened. A sprig of bougainvillea and a
-> small dish of figs at the back, out of focus.
+> A real photograph. Image 1 is the layout. An iPad in landscape in a slim cream folio case, standing on a linen
+> tablecloth, its screen flat green. To its right, an open kraft-paper gift box with a pink lid leaning on its side and
+> cream tissue paper inside, sealed with a round yellow sunflower sticker, as if the vault had just been opened. A sprig
+> of bougainvillea and a small dish of figs at the back, out of focus.
 >
 > Camera: 50 mm, straight on, slightly above. Light: soft morning daylight from the left.
 
-**Keep exactly:** Ana's photo on the big card, every title on the screen. **Avoid:** anything inside the box with words
-on it, a person, a pencil on the screen.
-
-**Output:** 16:9. Saved as `img/lab/mock-04.webp`, 2160 x 1215.
+**Output:** `img/lab/mock-04.webp` (2160 x 1215).
 
 ---
 
-## 5 · The Exit Plan recordings (MacBook on a terrace at golden hour)
+## 5 · The Exit Plan recordings (laptop, the evening of Day 1)
 
 **What the screen shows:** the Day 1 recording playing in The Exit Lab (her real slide "Here's the question I missed",
-Ana on camera), the three days to keep (Day 1 Find your first readers, Day 2 Choose a product worth building a business
-around, Day 3 From first sale to steady income) and the moments to jump to. The sticky note lists what to rewatch.
+Ana on camera), the three days to keep and the moments to jump to. The sticky note lists what to rewatch.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact laptop screen, image 3 the exact sticky note.
+> A real photograph. Image 1 is the layout, image 2 the exact sticky note. Evening on a whitewashed terrace, a silver
+> laptop open on a small round table, its screen flat green. A real square yellow sticky note with the handwriting from
+> image 2 is stuck to the table on the right, one corner slightly curled. A glass of water and a pair of plain white
+> earbuds in an open case beside it, a string of warm lights along the wall.
 >
-> A silver MacBook Air open on a small round table on a whitewashed terrace at golden hour, the Aegean and a few white
-> houses soft in the background. Image 2 fills the screen edge to edge. A real square yellow sticky note with the
-> handwriting from image 3 is stuck to the table on the right, one corner slightly curled. A glass of iced coffee and a
-> pair of plain white earbuds in an open case beside it.
->
-> Camera: 35 mm, three-quarter view, screen in focus, background softly blurred. Light: warm low sun from the left,
-> long soft shadows, the screen still bright enough to read.
+> Camera: 35 mm, three-quarter view. Light: blue evening sky, warm string lights, the screen's glow.
 
-**Keep exactly:** the slide text and Ana's face in the player. **Avoid:** sunset glare on the screen, a person, any logo
-on the earbuds or the laptop lid.
-
-**Output:** 16:9. Saved as `img/lab/mock-05.webp`, 2160 x 1215.
+**Avoid:** brand marks on the earbuds or the laptop lid. **Close-up:** the laptop screen. **Output:**
+`img/lab/mock-05.webp` (2160 x 1215) and `img/lab/mock-05-z.webp` (1600 x 1000).
 
 ---
 
@@ -200,149 +235,137 @@ on the earbuds or the laptop lid.
 spread filled in by hand: the offer builder (who it's for, what they get, $149, notes from live review call 2) and Your
 Exit Number ($3,000, $297 circled, 11 sales a month).
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact cover, image 3 the exact open spread (two A4 pages).
+> A real photograph. Image 1 is the layout, image 2 the exact cover, image 3 the exact open spread (two A4 pages). A
+> printed A4 workbook with a gold wire spiral binding lies open flat on a pale oak table, showing the spread in image 3
+> on matte uncoated paper with a warm tooth, the handwriting and highlighter sitting in the paper. A second copy,
+> closed, lies under it at an angle on the left, showing the cover in image 2. A yellow highlighter with its cap off and
+> a pencil beside the book.
 >
-> A printed A4 workbook with a gold wire spiral binding lying open flat on a pale oak table, showing the spread in
-> image 3: matte uncoated paper with a warm tooth, the blue and pink handwriting and yellow highlighter sitting in the
-> paper. A second copy, closed, lies under it at an angle on the left, showing the cover in image 2. A yellow highlighter
-> with its cap off and a pencil beside the book.
->
-> Camera: 50 mm, top-down with a slight tilt, every handwritten word readable. Light: morning sun through a shuttered
-> window, soft stripes across the pages.
+> Camera: 50 mm, top-down with a slight tilt. Light: morning sun through a shuttered window, soft stripes across the
+> pages.
 
-**Avoid:** glossy paper, a hand, extra printed text, a coffee ring over the writing. **Follow-up:** "Make it look printed
-on real paper, not a screen."
-
-**Output:** 16:9. Saved as `img/lab/mock-06.webp`, 2160 x 1215.
+**Avoid:** glossy paper, a hand, a coffee ring over the writing. If the handwriting changes, ask for blank pages.
+**Output:** `img/lab/mock-06.webp` (2160 x 1215).
 
 ---
 
 ## 7 · My First Sale Guarantee (framed certificate)
 
-**What it shows:** "My First Sale Guarantee. Your first sale, or every penny back.", the three conditions ticked
+**What it shows:** "My First Sale Guarantee. Your first sale, or every penny back." The three conditions are ticked
 (complete the 30 daily tasks, join at least 3 of the 4 live review calls, send your sales email to at least 10 real
-people), February 28, 2027, "You bring the work. I carry the risk.", Ana's pink signature and her pink wax seal.
+people), with February 28, 2027, "You bring the work. I carry the risk.", Ana's pink signature and her wax seal.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact certificate.
+> A real photograph. Image 1 is the layout, image 2 the exact certificate. The certificate from image 2, printed on
+> heavy cream cotton paper, in a thin natural oak frame with a white mat and real glass, leaning against a whitewashed
+> wall on a wooden sideboard. The pink wax seal is a real raised seal with a little shine. Beside the frame, a small
+> terracotta jug with three sunflowers and a folded linen napkin.
 >
-> The certificate in image 2, printed on heavy cream cotton paper, in a thin natural oak frame with a white mat and
-> real glass, leaning against a whitewashed wall on a wooden sideboard. The pink wax seal is a real raised wax seal
-> with a little shine. Beside the frame, a small terracotta jug with three sunflowers and a folded linen napkin.
->
-> Camera: 50 mm, straight on, slightly from above, the whole certificate readable. Light: bright morning light from
-> the left, a faint reflection on the glass that covers no text.
+> Camera: 50 mm, straight on, slightly from above. Light: bright morning light from the left, a faint reflection on
+> the glass that covers no text.
 
-**Keep exactly:** Ana's signature, in pink, exactly as in image 2. **Avoid:** a gold ornate frame, glare over the
-words, ribbons or extra stamps. **Follow-up:** "The yellow border is a fine printed guilloche, not embroidery."
-
-**Output:** 16:9. Saved as `img/lab/mock-07.webp`, 2160 x 1215.
+**Keep exactly:** Ana's signature, in pink. **Avoid:** a gold ornate frame, extra ribbons or stamps.
+**Output:** `img/lab/mock-07.webp` (2160 x 1215).
 
 ---
 
-## J1 · Week 1, the replies (MacBook, the evening of Day 7)
+## J1 · Week 1, the replies (laptop, the evening of Day 7)
 
-**What the screen shows:** the example writer's inbox at 9:43 pm on Mon Jan 11: "You invited 10 people at 8:31 pm",
-then six replies, each labelled (Sam: "Would $149 include feedback on my CV?", the price; Lena: "Call it The Return.",
-the name; Priya, Dana, Jo, Maya).
+**What the screen shows:** the example writer's mail app at 9:43 pm on Mon Jan 11, "Inbox · Back to Work": six replies
+to "Would you read it?", each tagged (the price, the name, a yes, who it's for), with Lena's "Call it The Return."
+open.
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact laptop screen.
+> A real photograph. Image 1 is the layout. 9:45 pm, a silver laptop open on the corner of a wooden kitchen table, its
+> screen flat green. A child's drawing and two crayons pushed to the side, a glass of water, a phone face down. One warm
+> pendant lamp above, the room dim and cosy, a blue shutter closed behind.
 >
-> 9:45 pm, a silver MacBook Air open on the corner of a wooden kitchen table in a whitewashed house, image 2 filling
-> the screen. A child's drawing and two crayons pushed to the side, a glass of water, a phone face down. One warm
-> pendant lamp above, the rest of the room dim and cosy, a blue shutter closed behind.
->
-> Camera: 35 mm, three-quarter view from where you would sit, screen in focus. Light: the warm lamp plus the glow of
-> the screen.
+> Camera: 35 mm, three-quarter view from where you would sit. Light: the warm lamp and the screen's glow.
 
-**Keep exactly:** every name, subject, reply and label on the screen. **Avoid:** a face, a messy desk that covers the
-screen. **Output:** 16:9. Saved as `img/lab/jan-01.webp`, 2160 x 1215.
+**Close-up:** the laptop screen. **Output:** `img/lab/jan-01.webp` (2160 x 1215) and `img/lab/jan-01-z.webp`
+(1600 x 1000).
 
 ---
 
-## J2 · Week 2, the checkout (MacBook, Day 14)
+## J2 · Week 2, the checkout (laptop, Day 14)
 
-**What the screen shows:** the example writer's own checkout for The Return ($149.00, six weeks, one payment) in test
-mode, the test card 4242, "Paid $149.00" and "Payment succeeded, $149.00, Visa ending 4242".
+**What the screen shows:** the example writer's checkout for The Return ($149.00, six weeks, one payment), a small TEST
+MODE label, a masked card, "Paid $149.00" and "Test payment succeeded, $149.00, Visa ending 4242".
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact laptop screen.
+> A real photograph. Image 1 is the layout. 9:15 pm, a silver laptop on a small wooden desk under a window with blue
+> shutters closed for the night, its screen flat green. An open paper notebook with a pen, a mug of tea, a small lamp
+> with a linen shade.
 >
-> 9:15 pm, a silver MacBook Air on a small wooden desk under a window with blue shutters closed for the night, image 2
-> filling the screen. An open paper notebook beside it with a pen, a mug of tea, a small lamp with a linen shade.
->
-> Camera: 35 mm, slightly from the side, screen sharp. Light: warm desk lamp from the left plus the screen glow.
+> Camera: 35 mm, slightly from the side. Light: warm desk lamp from the left and the screen's glow.
 
-**Keep exactly:** the prices, the test card number and the success message. **Avoid:** a real bank card in the scene, a
-hand, any other screen. **Output:** 16:9. Saved as `img/lab/jan-02.webp`, 2160 x 1215.
+**Avoid:** a bank card in the scene, a hand. **Close-up:** the laptop screen. **Output:** `img/lab/jan-02.webp`
+(2160 x 1215) and `img/lab/jan-02-z.webp` (1600 x 1000).
 
 ---
 
-## J3 · Week 3, the offer page (iPhone in hand)
+## J3 · Week 3, the offer page (phone in hand)
 
 **What the screen shows:** the example offer page on a phone ("Your first paid role after a career break.", the three
-things, "Join The Return · $149") with Ana AI Coach's note arriving at the top: "Lead with the CV feedback. It's what
-your readers asked about."
+things, "Join The Return · $149") with the coach's note arriving: "Lead with the CV feedback. It's what your readers
+asked about."
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact phone screen.
+> A real photograph. Image 1 is the layout, image 2 the exact phone screen. A woman's hand (no face; the same hand,
+> ring and sleeve as the other photos) holds an iPhone upright by its edges, thumb on the frame edge, never over the
+> screen, which shows image 2. Behind it, a café table on a whitewashed terrace in the morning, a cup of Greek coffee
+> and a glass of water out of focus, the sea a soft blue line.
 >
-> A woman's hand (no face; early 40s, short natural nails, one thin gold ring, an oatmeal knit sleeve) holds an iPhone
-> upright, its screen showing image 2, above a café table on a whitewashed terrace in the morning. A cup of Greek
-> coffee and a glass of water on the table, out of focus, the sea a soft blue line behind.
->
-> Camera: 50 mm, close, phone filling about a third of the frame, screen pin sharp. Light: soft shade, bright morning
+> Camera: 50 mm, close, the phone about a third of the frame, the screen pin sharp. Light: soft shade, bright morning
 > behind.
 
-**Keep exactly:** the notification and the page, word for word. **Avoid:** a face, glare on the screen, a second phone.
-**Output:** 4:5 portrait, largest size. Saved as `img/lab/jan-03.webp`, 1600 x 2000.
+**If the screen text changes:** run again with the screen flat green; Claude puts image 2 on. **Output:** 4:5 portrait,
+saved as `img/lab/jan-03.webp` (1600 x 2000).
 
 ---
 
-## J4 · Week 4, the send (MacBook + iPhone, launch morning)
+## J4 · Week 4, the send (laptop + phone, launch morning)
 
-**What the screens show:** the last-call post in a newsletter editor ("Last call: The Return closes tonight") with the
-dialog "Send to everyone now? This post will be emailed to 1,214 subscribers", the cursor on Send now; the phone shows
-the replies 14 minutes later (Jo, Priya, Sam, Maya).
+**What the screens show:** the laptop shows the last-call post, published, "Sent at 8:00 AM, emailed to your
+subscribers and published on Back to Work", with the clock at 8:14. The phone at 8:14 shows the replies (Jo, Priya,
+Sam, Maya).
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact laptop screen, image 3 the exact phone screen.
+> A real photograph. Image 1 is the layout, image 2 the exact phone screen. 8:14 am, a silver laptop on a white kitchen
+> counter by an open window with blue shutters, its screen flat green. An iPhone lies beside it face up, showing image
+> 2. A cup of coffee, a bowl of lemons, morning sun.
 >
-> 8 am, a silver MacBook Air on a white kitchen counter by an open window with blue shutters, image 2 on the screen.
-> An iPhone lies beside it, face up, showing image 3. A cup of coffee, a bowl of lemons, morning sun.
->
-> Camera: 35 mm, three-quarter view, both screens readable. Light: bright morning sun from the window on the left.
+> Camera: 35 mm, three-quarter view. Light: bright morning sun from the window on the left.
 
-**Keep exactly:** both screens, word for word, including 1,214. **Avoid:** a hand on the trackpad, glare. **Output:**
-16:9. Saved as `img/lab/jan-04.webp`, 2160 x 1215.
+**Close-up:** the laptop screen. **Output:** `img/lab/jan-04.webp` (2160 x 1215) and `img/lab/jan-04-z.webp`
+(1600 x 1000).
 
 ---
 
 ## H · It fits in the hours you already have (the phone's calendar, after dinner)
 
-**What the screen shows:** the calendar for Wednesday, January 6 (Day 2): Dinner 6:00 to 7:00 pm, The Exit Lab · Day
-2: what people already ask you for 8:30 to 9:15 pm, List the questions you get asked most 9:15 to 10:00 pm, Ask the
-coach: which one would people pay for? 10:00 pm. It is 7:41 pm. This is the "I have a job" evening; the page's two
-other evenings can be shot the same way later.
+**What the screen shows:** the calendar for Wednesday, January 6 (Day 2):
+- Dinner, 6:00 to 7:00 pm
+- The Exit Lab · Day 2: what people already ask you for, 8:30 to 9:15 pm
+- List the questions you get asked most, 9:15 to 10:00 pm
+- Ask the coach: which one would people pay for?, 10:00 to 10:30 pm
 
-> A real photograph. Image 1 is the layout. Image 2 is the exact phone screen.
->
-> 7:40 pm, a woman's hand (no face; same hand, ring and sleeve as the other photos) holds an iPhone showing image 2,
-> above a kitchen table where dinner has just finished: two plates pushed back, a bowl of salad, a glass of wine, a
-> folded linen napkin, a child's cup. Warm lamp light, the window behind deep blue.
->
-> Camera: 50 mm, close, over the shoulder, the phone screen pin sharp, the table softly out of focus. Light: one warm
-> lamp, the screen glow on the fingers.
+It is 7:41 pm. This is the "I have a job" evening; the page's other two evenings can be shot the same way later.
 
-**Keep exactly:** every event title and time. **Avoid:** a face, a cold light, food covering the phone. **Output:** 4:5
-portrait. Saved as `img/lab/hours.webp`, 1600 x 2000.
+> A real photograph. Image 1 is the layout, image 2 the exact phone screen. 7:40 pm, a woman's hand (no face; the same
+> hand, ring and sleeve) holds an iPhone by its edges, thumb on the frame edge, showing image 2, above a kitchen table
+> where dinner has just finished: two plates pushed back, a bowl of salad, a glass of wine, a folded linen napkin, a
+> child's cup. Warm lamp light, the window behind deep blue.
+>
+> Camera: 50 mm, close, over the shoulder, the phone screen pin sharp. Light: one warm lamp, the screen's glow on the
+> fingers.
+
+**Output:** 4:5 portrait, saved as `img/lab/hours.webp` (1600 x 2000).
 
 ---
 
 ## Fit · the two "Is this for you?" column pictures (copied from GEMINI-fit-prompts.md)
 
-These two stay drawn, the one exception to "physical, real": Sean asked for them in the style of Ana's favicon avatar
-(Dec 1: "I want it to look like the favicon avatar of Ana and have it in the same way"). The text below is unchanged,
+These two stay drawn, the one exception to "physical, real". Sean asked for them in the style of Ana's favicon avatar
+(Dec 1: "I want it to look like the favicon avatar of Ana and have it in the same way"). The text below is unchanged
 except that the files are now saved as webp.
 
-Attach Ana's favicon avatar (`img/fav/header-ana.png`) as the style reference with each prompt. Save the results as
-`img/lab/fit-yes.webp` and `img/lab/fit-no.webp` (or send them over) and they go at the top of each column.
+Attach Ana's favicon avatar (`img/fav/header-ana.png`) as the style reference with each prompt.
 
 ### Style block (paste with both)
 
@@ -367,29 +390,30 @@ Attach Ana's favicon avatar (`img/fav/header-ana.png`) as the style reference wi
 > dust on the cushion beside her and an untouched checklist on the floor. She looks relaxed and a little sheepish, as
 > if waiting for results to arrive on their own. Light and playful, never mean or sad.
 
-**Output:** 1:1, 2048 x 2048. Saved as `img/lab/fit-yes.webp` and `img/lab/fit-no.webp`.
+**Output:** 1:1, 2048 x 2048, saved as `img/lab/fit-yes.webp` and `img/lab/fit-no.webp`.
 
 ---
 
-## Green-screen fallback (when Gemini changes the screen text)
-
-Run the same prompt with only image 1 attached, and replace "image N fills the screen" with:
-
-> The screen is filled edge to edge with flat, solid, bright green (#00FF00), nothing on it, no reflections, fully
-> visible and not covered.
-
-For printed things (6 and 7), ask for "blank cream paper where the pages are". Send the result to Claude: the exact
-piece from `out/pieces/` goes back on, warped to the screen's corners, with the scene's light and grain over it.
-
 ## Placeholders that need Ana
 
-- **Bonus Vault titles:** only "Your First $1K After Corporate", "Pricing" and "Workshops that convert" are real. The
-  six packs read "Prompt pack 1" to "Prompt pack 6".
-- **The Lab's own web address:** the screens show `howwegrowtoday.com`, her real domain, because the Lab's platform and
-  address aren't known yet. Swap in the real one.
-- **The review queue on the call:** "A newsletter for new teachers" (her Day 2 example), "A parenting newsletter" and "A
-  health coaching newsletter" (niches from the FAQ) are neutral examples. No real members are named.
-- **Times and dates on screens:** the clock times (7:00 and 7:42 am, 9:18, 9:43 and 9:47 pm, 7:41 pm), the player
-  position (18:42) and the launch's last day (Fri Jan 29, read from Day 25 "Close") are illustrative.
-- **The example newsletter:** Back to Work, The Return, $149, Sam, Lena, Priya, Dana, Jo, Maya, 1,214 subscribers,
-  you@backtowork.test and the $3,000 / $297 / 11 numbers are the page's own example, as on /program.
+**Bonus Vault titles.** Only "Your First $1K After Corporate", "Pricing" and "Workshops that convert" are real. The six
+packs read "Prompt pack 1" to "Prompt pack 6".
+
+**The Lab's own web address.** The screens use her real domain with made-up paths (`howwegrowtoday.com/exit-lab/day-1`,
+`/coach`, `/bonuses/vault`, `/bonuses/recordings`) because the Lab's platform and address aren't known yet.
+
+**The example writer's details.** All of these are example placeholders, not real accounts:
+- the domain `backtowork.co`
+- the address `hello@backtowork.co`
+- the checkout link `backtowork.thrivecart.com/the-return`
+- the newsletter links `backtowork.substack.com/p/the-return` and `/publish/post`
+- the country and ZIP on the checkout ("United States", "ZIP 10001")
+
+**The review queue on the call.** "A newsletter for new teachers" is her Day 2 example; "A parenting newsletter" and "A
+health coaching newsletter" come from the FAQ's niches. No real members are named.
+
+**Times on screens are illustrative.** They are the clock times listed under time continuity, the player position
+18:42, the launch's last day (Fri Jan 29, read from Day 25 "Close"), and "Recording" on the Day 2 call.
+
+**The example newsletter.** Back to Work, The Return, $149, Sam, Lena, Priya, Dana, Jo, Maya and the $3,000 / $297 / 11
+numbers are the page's own example, as on /program. The subscriber count is no longer shown anywhere.

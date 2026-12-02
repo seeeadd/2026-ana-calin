@@ -20,7 +20,7 @@
 .hr{position:absolute;left:0;right:0;height:0}
 .hr span{position:absolute;left:12px;top:-7px;width:46px;font:400 12px/1 var(--sys);color:#8e8e93}
 .hr i{position:absolute;left:62px;right:0;top:0;height:.5px;background:#d1d1d6}
-.ev{position:absolute;left:66px;right:8px;border-radius:5px;padding:5px 8px;font:600 13px/1.25 var(--sys);overflow:hidden}
+.ev{position:absolute;left:66px;right:8px;border-radius:5px;padding:4px 8px;font:600 13px/1.22 var(--sys);overflow:hidden}
 .ev small{display:block;font:400 12.5px/1.25 var(--sys);margin-top:1px}
 .ev::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3.5px;border-radius:5px 0 0 5px;background:var(--c)}
 .ev.din{--c:#1B63A9;background:#DCE9F6;color:#0E3F70}
@@ -53,14 +53,14 @@
 </section>
 <script>
 // the day view: 5 PM to 11 PM, 78 px an hour; events from the page's evening (Day 2, someone with a job)
-(()=>{const tl=document.getElementById('tl');const H=84,start=17,top0=18;const y=(h)=>top0+(h-start)*H;
- const hrs=['5 PM','6 PM','7 PM','8 PM','9 PM','10 PM','11 PM'];let s='';
+(()=>{const tl=document.getElementById('tl');const H=108,start=18,top0=16;const y=(h)=>top0+(h-start)*H;
+ const hrs=['6 PM','7 PM','8 PM','9 PM','10 PM','11 PM'];let s='';
  hrs.forEach((t,i)=>{s+=`<div class="hr" style="top:${y(start+i)}px"><span>${t}</span><i></i></div>`});
  const ev=(cls,a,b,title,sub)=>`<div class="ev ${cls}" style="top:${y(a)+1}px;height:${Math.max(22,(b-a)*H-2)}px"><span>${title}</span>${sub?`<small>${sub}</small>`:''}</div>`;
  s+=ev('din',18,19,'Dinner','6:00 to 7:00 PM');
  s+=ev('lab',20.5,21.25,'The Exit Lab · Day 2: what people already ask you for','8:30 to 9:15 PM');
  s+=ev('lab2',21.25,22,'List the questions you get asked most','9:15 to 10:00 PM');
- s+=ev('cch',22,22.5,'Ask the coach: which one would people pay for?','10:00 PM');
+ s+=ev('cch',22,22.5,'Ask the coach: which one would people pay for?','10:00 to 10:30 PM');
  s+=`<div class="now" style="top:${y(19+41/60)}px"><span>7:41</span><i></i></div>`;
  tl.innerHTML=s;})();
 </script>

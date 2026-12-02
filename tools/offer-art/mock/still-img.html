@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Still · Day 3 and the coach</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="band.css">
+<style data-own>
+/* The interim still life for "Everything inside": The Exit Lab's Day 3 in a Safari window (zoom 1.3), cropped from its
+   top-left corner, with a real iPhone at true ratio over its right edge showing the coach thread (the page's own lines).
+   Phone file (?m=1): the phone only. */
+#band{width:620px;height:500px}
+.m #band{width:420px}
+.win{zoom:1.3;width:345px;height:400px}
+.labn h1{font-size:28px}
+.labn .ld{max-width:196px;font-size:13px}
+.labn .tk{width:196px}
+.labn .tp{padding:0 14px}
+.labn .bd{padding:14px 14px 0}
+.labn .st b{font-size:13px}
+.iph{left:286px;top:26px}
+.m .iph{left:10px;top:-18px}
+.m .win{display:none}
+</style></head>
+<body>
+<div id="band" data-m>
+  <div class="win nar" style="--tint:#FBF7F0">
+    <div data-safari="howwegrowtoday.com/exit-lab/day-3|The Exit Lab · Day 3*"></div>
+    <div class="sf-page"><div class="labn">
+      <div class="tp"><span class="br"><svg><use href="#sf"/></svg>The Exit Lab</span><span style="margin-left:auto">Week 1</span></div>
+      <div class="bd">
+        <div class="k">WEEK 1 · DAY 3</div>
+        <h1>Choose your reader</h1>
+        <p class="ld">Out of everyone who already asks you for help, pick the one person you most want to help. Write her down in one line.</p>
+        <div class="tk" style="margin-top:12px"><h3>Today’s task<small>2 of 3</small></h3>
+          <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><b>List who asks you for help</b></div>
+          <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><b>Pick the one you most want to help</b></div>
+          <div class="st"><i></i><b>Write her in one line</b></div>
+        </div>
+        <div class="ac"><span class="done"><svg><use href="#sf"/></svg>Mark as done</span></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="iph" style="--k:.78"><div class="fr"><div class="sc"><div data-embed-coach></div><i class="di"></i></div><i class="bt a"></i><i class="bt v1"></i><i class="bt v2"></i><i class="bt p"></i></div></div>
+</div>
+<script>
+if (/[?&]m=1/.test(location.search)) document.querySelector('.iph').style.setProperty('--k', '.96');
+// the coach app from mock-03, with the Day 3 thread (the page's own lines), keyboard up
+(async()=>{const d=new DOMParser().parseFromString(await (await fetch('mock-03.html')).text(),'text/html');
+ d.querySelectorAll('style').forEach(st=>{const c=document.createElement('style');c.textContent=st.textContent;document.head.insertBefore(c,document.head.querySelector('style[data-own]'))});
+ const p=d.getElementById('p-coach');p.removeAttribute('id');p.classList.add('emb');
+ p.querySelector('[data-ios-st]').dataset.iosSt='9:58';
+ p.querySelector('.th').innerHTML=`<div class="tm"><b>Today</b> 9:56 PM</div>
+  <div class="b me tail">Is my reader too broad? “Women going back to work.”</div>
+  <div class="b ai tail">Narrow it: mothers going back after a one to five year break. They’re the ones asking you.</div>
+  <div class="b me tail">That’s her. Writing it down.</div>
+  <div class="rd"><b>Read</b> 9:58 PM</div>`;
+ p.querySelector('.cmp .fd').innerHTML='Message';p.querySelector('.cmp .fd').style.color='#8e8e93';
+ document.querySelector('[data-embed-coach]').replaceWith(p);
+ for (const s of ['mock.js','band.js']) await new Promise(r=>{const e=document.createElement('script');e.src=s;e.onload=r;document.body.appendChild(e);});})();
+</script>
+</body></html>

@@ -47,6 +47,12 @@
 .n .h small{font:400 13px/1.2 var(--sys);color:rgba(60,60,67,.6)}
 .n .s{font:600 14.5px/1.25 var(--sys);margin-top:1px}
 .n p{font:400 14.5px/1.3 var(--sys)}
+.et .sv.pub{display:flex;align-items:center;gap:6px;color:#1E6B3A;font-weight:500}
+.et .sv.pub i{width:8px;height:8px;border-radius:50%;background:#2F9E5F}
+.sent{position:absolute;left:50%;top:76px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:12px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 12px 30px -8px rgba(0,0,0,.25);font:400 14px/1.35 var(--sys);color:#555}
+.sent b{display:block;color:#1a1a1a;font-weight:600;font-size:15px}
+.sent .ok{width:34px;height:34px;border-radius:50%;background:#DCFCE7;display:grid;place-items:center}
+.sent .ok svg{width:18px;height:18px;fill:none;stroke:#16A34A;stroke-width:2.6}
 </style></head>
 <body>
 <main class="board" id="board">
@@ -55,11 +61,11 @@
 </main>
 <section class="raw">
 <div class="piece mac" id="p-send" data-p="send">
-  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Fri Jan 29  7:59 AM"></div>
+  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Fri Jan 29  8:14 AM"></div>
   <div class="mwin" style="--tint:#FFFFFF;--tint2:#EEF0F2">
-    <div data-safari="backtowork.substack.com/publish|New post · Back to Work@B*;The Exit Lab · Day 25;Inbox · Back to Work@B"></div>
+    <div data-safari="backtowork.substack.com/publish/post|Last call · Back to Work@B*;The Exit Lab · Day 25;Inbox · Back to Work@B"></div>
     <div class="sf-page" style="display:flex"><div class="ed">
-      <div class="et"><span class="bk"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg><i>B</i>Back to Work</span><span class="sv">Saved</span><span class="r"><span>Preview</span><span class="p">Continue</span></span></div>
+      <div class="et"><span class="bk"><svg viewBox="0 0 24 24"><use href="#i-back"/></svg><i>B</i>Back to Work</span><span class="sv pub"><i></i>Published · Sent 8:00 AM</span><span class="r"><span>View post</span><span class="p">Share</span></span></div>
       <div class="tb"><span>Style<svg viewBox="0 0 24 24"><use href="#i-caret"/></svg></span><i class="sep"></i><span><svg viewBox="0 0 24 24"><use href="#i-bold"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-ital"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-link"/></svg></span><i class="sep"></i><span><svg viewBox="0 0 24 24"><use href="#i-img"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-quote"/></svg></span><span>Button<svg viewBox="0 0 24 24"><use href="#i-caret"/></svg></span><span><svg viewBox="0 0 24 24"><use href="#i-more"/></svg></span></div>
       <div class="cv">
         <h1>Last call: The Return closes tonight</h1>
@@ -67,8 +73,7 @@
         <div class="au"><i>B</i>Back to Work</div>
         <div class="pbtn"><span>Join The Return · $149</span></div>
       </div>
-      <div class="scrim"></div>
-      <div class="mod"><h3>Send to everyone now?</h3><p>This post will be emailed to <b>1,214 subscribers</b> and published on Back to Work.</p><div class="ac"><span>Cancel</span><span class="p">Send now</span></div><span data-cur="" style="left:392px;top:150px"></span></div>
+      <div class="sent"><span class="ok"><svg viewBox="0 0 24 24"><use href="#i-check"/></svg></span><span><b>Sent at 8:00 AM</b>Emailed to your subscribers and published on Back to Work.</span></div>
     </div></div>
   </div>
 </div>
@@ -79,7 +84,7 @@
   <div class="date">Friday, January 29</div>
   <div class="time">8:14</div>
   <div class="ns">
-    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></span><div><div class="h">Back to Work<small>8:00 AM</small></div><p>Sent to 1,214 subscribers.</p></div></div>
+    <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-send"/></svg></span><div><div class="h">Back to Work<small>8:00 AM</small></div><p>Last call: The Return closes tonight. Sent to your subscribers.</p></div></div>
     <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Jo<small>8:03 AM</small></div><div class="s">Re: Last call</div><p>Yes. Where do I sign up?</p></div></div>
     <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Priya<small>8:06 AM</small></div><div class="s">Re: Last call</div><p>Is there a payment plan?</p></div></div>
     <div class="n"><span class="ic"><svg viewBox="0 0 24 24"><use href="#i-inbox"/></svg></span><div><div class="h">Sam<small>8:11 AM</small></div><div class="s">Re: Last call</div><p>Sending this to my sister.</p></div></div>

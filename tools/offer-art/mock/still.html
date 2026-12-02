@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kit · the still life: Day 3 and the coach</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="lab-app.css">
+<style>
+/* ===== The Exit Lab members area, Day 1, in Safari on a MacBook Air (1440 x 900) ===== */
+.cnt{padding:22px 32px 0;display:grid;grid-template-columns:1fr 372px;gap:28px}
+.cover{grid-column:1/-1;height:150px;border-radius:10px;overflow:hidden;position:relative;background:linear-gradient(#D9E8F4,#EEF5FA)}
+.cover .sea{position:absolute;left:-2%;width:104%;top:-40%}
+.cover .sh{position:absolute;top:-30%;height:180%;filter:drop-shadow(0 6px 10px rgba(30,20,10,.2))}
+.cover .sh.l{left:-80px}.cover .sh.r{right:-80px}
+.cover .bou{position:absolute;left:46%;top:-62px;width:360px;transform:rotate(-3deg)}
+.cover .ul{position:absolute;left:14px;bottom:12px;height:26px;display:flex;align-items:center;gap:6px;padding:0 10px;border-radius:6px;background:rgba(255,253,249,.92);font:700 12px/1 var(--sans);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.cover .ul svg{width:14px;height:14px;color:var(--green)}
+.hd .k{font:700 12.5px/1 var(--sans);color:var(--pink-ink);display:flex;gap:8px;align-items:center}
+.hd .k span{color:var(--ink3);font-weight:600}
+.hd h1{font:400 46px/1 var(--serif);letter-spacing:-.02em;margin:10px 0 10px}
+.hd p{font:500 16px/1.55 var(--sans);color:var(--ink2);max-width:560px}
+.meta{display:flex;gap:18px;margin:14px 0 18px;font:600 13px/1 var(--sans);color:var(--ink2)}
+.meta span{display:flex;align-items:center;gap:6px}
+.meta svg{width:16px;height:16px;color:#8C7E72}
+.tk{border-radius:10px;background:#fff;box-shadow:0 0 0 .5px rgba(43,31,18,.18),0 1px 2px rgba(43,31,18,.05)}
+.tk h3{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;font:700 14px/1 var(--sans);box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12)}
+.tk h3 small{font:600 12px/1 var(--sans);color:var(--ink3)}
+.st{display:grid;grid-template-columns:22px 1fr;gap:11px;padding:12px 16px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.09)}
+.st:last-child{box-shadow:none}
+.st i{width:20px;height:20px;border-radius:5px;box-shadow:inset 0 0 0 1.5px #C9BBA9;display:grid;place-items:center;margin-top:1px}
+.st i svg{width:14px;height:14px;stroke-width:2.6}
+.st.dn i{background:var(--sun);box-shadow:none}
+.st b{display:block;font:600 14.5px/1.35 var(--sans)}
+.st.dn b{color:#8A7C70;text-decoration:line-through;text-decoration-color:rgba(138,124,112,.6)}
+.st small{display:block;font:500 12.5px/1.3 var(--sans);color:var(--ink3);margin-top:2px}
+.act{display:flex;align-items:center;gap:12px;margin-top:16px;position:relative}
+.act .done{height:42px;display:flex;align-items:center;gap:8px;padding:0 18px 0 12px;border-radius:9px;background:var(--sun);font:700 14.5px/1 var(--sans);box-shadow:inset 0 -1.5px 0 rgba(0,0,0,.12),0 1px 2px rgba(120,90,0,.25);filter:brightness(.97)}
+.act .done svg{width:22px;height:22px}
+.act span.nx{font:500 13px/1.3 var(--sans);color:var(--ink3)}
+.ws{border-radius:10px;background:#FFFCF4;box-shadow:0 0 0 .5px rgba(43,31,18,.2),0 1px 2px rgba(43,31,18,.05);padding:16px 18px 18px;align-self:start}
+.ws .t{display:flex;justify-content:space-between;align-items:center;font:700 12px/1 var(--sans);color:var(--pink-ink)}
+.ws .t a{display:flex;align-items:center;gap:5px;color:var(--ink2);font-weight:600}
+.ws .t a svg{width:14px;height:14px}
+.ws h4{font:400 28px/1 var(--serif);letter-spacing:-.01em;margin:8px 0 14px}
+.ws label{display:block;font:600 12.5px/1.3 var(--sans);color:var(--ink2);margin-bottom:6px}
+.ws .in{height:40px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #CBBDA9,0 0 0 3px rgba(255,212,0,.35);display:flex;align-items:center;padding:0 12px;font:700 18px/1 var(--sans);margin-bottom:14px}
+.ws .in i{font-style:normal;color:var(--ink3);margin-right:4px;font-weight:600}
+.ws .in .cr{width:1.5px;height:20px;background:var(--ink);margin-left:2px}
+.ws .ch{display:flex;gap:6px;margin-bottom:14px}
+.ws .ch span{height:30px;padding:0 10px;border-radius:15px;display:grid;place-items:center;font:700 13px/1 var(--sans);background:#fff;box-shadow:inset 0 0 0 1px #D8CCBB}
+.ws .ch span.on{background:var(--esp);color:var(--sun);box-shadow:none}
+.ws .rs{display:flex;align-items:baseline;gap:10px;padding-top:12px;box-shadow:inset 0 .5px 0 rgba(43,31,18,.2)}
+.ws .rs b{font:800 42px/1 var(--sans);letter-spacing:-.03em}
+.ws .rs span{font:600 14px/1.3 var(--sans);color:var(--ink2)}
+.ws .rs span em{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--ink3);margin-top:2px}
+.ws .sv{margin-top:12px;font:500 12px/1 var(--sans);color:var(--ink3);display:flex;align-items:center;gap:5px}
+.ws .sv svg{width:13px;height:13px;color:var(--green)}
+
+/* ===== iPhone lock screen, the next morning ===== */
+[data-p=lock]{background:#8FB6D6}
+[data-p=lock] .wall{position:absolute;inset:0;background:linear-gradient(#A9CBE6 0%,#CFE2F1 40%,#E8F0F6 62%)}
+[data-p=lock] .wall .sea{position:absolute;left:-100%;width:300%;bottom:270px;-webkit-mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%);mask-image:linear-gradient(transparent 0%,transparent 38%,#000 62%)}
+[data-p=lock] .wall .ledge{position:absolute;left:0;right:0;bottom:0;height:290px;background:#F4EEE4 url(/img/vip/paint/tx-stucco.webp) center/400px;box-shadow:0 -3px 0 #E2D6C4}
+[data-p=lock] .wall .bou{position:absolute;right:-120px;top:-40px;width:420px;transform:rotate(24deg)}
+[data-p=lock] .lk{position:absolute;left:50%;top:60px;margin-left:-8px;width:16px;height:16px;color:#fff;z-index:3}
+[data-p=lock] .date{position:absolute;top:86px;left:0;right:0;text-align:center;font:600 21px/1 var(--sys);color:rgba(255,255,255,.92);z-index:3}
+[data-p=lock] .time{position:absolute;top:104px;left:0;right:0;text-align:center;font:600 96px/1 var(--sys);letter-spacing:-.02em;color:rgba(255,255,255,.95);z-index:3}
+.nt{position:absolute;left:10px;right:10px;border-radius:22px;background:rgba(246,244,240,.72);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+  padding:12px 14px 13px 12px;display:grid;grid-template-columns:38px 1fr;gap:10px;font-family:var(--sys);color:#000;z-index:3;box-shadow:0 .5px 0 rgba(255,255,255,.4) inset}
+.nt .ic{width:38px;height:38px;border-radius:9px;background:var(--sun);display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)}
+.nt .ic svg{width:31px;height:31px}
+.nt .h{display:flex;justify-content:space-between;font:600 15px/1.2 var(--sys)}
+.nt .h small{font:400 13px/1.2 var(--sys);color:rgba(60,60,67,.6)}
+.nt p{font:400 15px/1.3 var(--sys);margin-top:1px}
+.nt.n1{top:600px}
+.nt.n2{top:668px;transform:scale(.95);transform-origin:50% 0;opacity:.9}
+.fb{position:absolute;bottom:52px;width:50px;height:50px;border-radius:50%;background:rgba(30,30,30,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:grid;place-items:center;color:#fff;z-index:3}
+.fb svg{width:22px;height:22px}
+.fb.l{left:46px}.fb.r{right:46px}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev laptop" data-src="p-screen" style="left:70px;top:70px;width:1120px"><div class="lid"><i class="lcam"></i><div class="scr"></div></div><div class="base"></div></div>
+  <div class="dev phone" data-src="p-coach3" style="left:1238px;top:176px;width:312px"><div class="body"><i class="island"></i><div class="scr"></div></div></div>
+</main>
+
+<section class="raw">
+<!-- ===== piece: MacBook screen ===== -->
+<div class="piece mac" id="p-screen" data-p="screen">
+  <div data-mbar="Safari|File,Edit,View,History,Bookmarks,Window,Help|Thu Jan 7  9:58 PM"></div>
+  <div class="mwin" style="--tint:#FBF7F0;--tint2:#EFE8DC">
+    <div data-safari="howwegrowtoday.com/exit-lab/day-3|The Exit Lab · Day 3*;How We Grow;Back to Work"></div>
+    <div class="sf-page"><div class="app" style="height:100%">
+      <aside class="sbar">
+        <div class="br"><svg><use href="#sf"/></svg>The Exit Lab</div>
+        <div class="co">Jan 5 to Feb 1, 2027</div>
+        <div class="pg"><span>Day 3 of 30</span><span>Week 1</span></div><div class="pb"><i></i></div>
+        <span class="nv on"><svg class="i"><use href="#i-sun"/></svg>Today</span>
+        <span class="nv"><svg class="i"><use href="#i-cal"/></svg>Your 30 days</span>
+        <span class="nv"><svg class="i"><use href="#i-video"/></svg>Live review calls</span>
+        <span class="nv"><svg class="i"><use href="#i-chat"/></svg>Ana AI Coach</span>
+        <span class="nv"><svg class="i"><use href="#i-gift"/></svg>Bonuses<span class="bd">3</span></span>
+        <h6>WEEK 1 · YOUR PEOPLE</h6>
+        <span class="dy dn"><i><svg class="i"><use href="#i-check"/></svg></i>Day 1 · Your Exit Number</span>
+        <span class="dy dn"><i><svg class="i"><use href="#i-check"/></svg></i>Day 2 · What people ask you for</span>
+        <span class="dy on"><i></i>Day 3 · Choose your reader</span>
+        <span class="dy lk"><i></i>Day 4 · The topic inside your topic<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 5 · Set up your Substack<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 6 · Your welcome email<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy lk"><i></i>Day 7 · Invite 10 real people<svg class="i"><use href="#i-lock"/></svg></span>
+        <span class="dy call"><i><svg class="i"><use href="#i-video"/></svg></i>Live review call 1 · 60 min</span>
+        <div class="me"><span class="av bw">B</span><span>Back to Work<small>hello@backtowork.co</small></span><svg class="i"><use href="#i-more"/></svg></div>
+      </aside>
+      <div class="main">
+        <div class="top"><span>Week 1 · Your People</span><span>›</span><b>Day 3</b><span class="r"><span class="ask"><svg class="i"><use href="#i-chat"/></svg>Ask Ana AI Coach</span><span class="bl"><svg class="i"><use href="#i-bell"/></svg></span></span></div>
+        <div class="cnt">
+          <div class="cover"><img class="sea" src="/img/lab/lab-view.webp" alt=""><img class="sh l" src="/img/vip/paint/shut-l.webp" alt=""><img class="sh r" src="/img/vip/paint/shut-r.webp" alt=""><img class="bou" src="/img/lab/bou.webp" alt=""><span class="ul"><svg class="i"><use href="#i-unlock"/></svg>Unlocked this morning</span></div>
+          <div>
+            <div class="hd"><div class="k">THURSDAY, JANUARY 7 <span>· Week 1 · Your People</span></div><h1>Day 3 · <span class="hl">Choose your reader</span></h1><p>Out of everyone who already asks you for help, pick the one person you most want to help. Write her down in one line.</p></div>
+            <div class="meta"><span><svg class="i"><use href="#i-clock"/></svg>30 to 60 minutes</span><span><svg class="i"><use href="#i-sheet"/></svg>Worksheet: the working page</span><span><svg class="i"><use href="#i-chat"/></svg>Stuck at 10 pm? The coach answers</span></div>
+            <div class="tk"><h3>Today’s task<small>2 of 3 done</small></h3>
+              <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span><b>List who asks you for help</b><small>From your Day 2 list</small></span></div>
+              <div class="st dn"><i><svg class="i"><use href="#i-check"/></svg></i><span><b>Pick the one you most want to help</b></span></div>
+              <div class="st"><i></i><span><b>Write her in one line</b><small>On the working page</small></span></div>
+            </div>
+            <div class="act"><span class="done"><svg><use href="#sf"/></svg>Mark Day 3 as done</span><span class="nx">A missed day costs nothing.<br>The next task waits.</span></div>
+          </div>
+          <div class="ws"><div class="t"><span>FROM THE WORKSHEET PACK</span><a><svg class="i"><use href="#i-dl"/></svg>PDF</a></div>
+            <h4>The working page</h4>
+            <label>My reader, in one line</label><div class="in" style="height:auto;min-height:40px;padding:8px 12px;font:600 16px/1.35 var(--sans)">Mothers going back to work after a career break.<span class="cr"></span></div>
+            <div class="sv"><svg class="i"><use href="#i-check"/></svg>Saved to your worksheet</div>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ===== piece: the coach, Day 3 (the same app as mock-03) ===== -->
+<div data-embed-coach></div>
+</section>
+<script>
+// the coach app from mock-03, with the Day 3 thread (the page's own lines)
+(async()=>{const d=new DOMParser().parseFromString(await (await fetch('mock-03.html')).text(),'text/html');
+ d.querySelectorAll('style').forEach(st=>{const c=document.createElement('style');c.textContent=st.textContent;document.head.appendChild(c)});
+ const p=d.getElementById('p-coach');p.id='p-coach3';p.dataset.p='coach';
+ p.querySelector('[data-ios-st]').dataset.iosSt='9:58';
+ p.querySelector('.th').innerHTML=`<div class="tm"><b>Today</b> 9:56 PM</div>
+  <div class="b me tail">Is my reader too broad? “Women going back to work.”</div>
+  <div class="b ai tail">Narrow it: mothers going back after a one to five year break. They’re the ones asking you.</div>
+  <div class="b me tail">That’s her. Writing it down.</div>
+  <div class="rd"><b>Read</b> 9:58 PM</div>`;
+ p.querySelector('.cmp .fd').innerHTML='Message';p.querySelector('.cmp .fd').style.color='#8e8e93';
+ p.querySelector('[data-kb]').remove();p.querySelector('.cmp').style.bottom='34px';p.querySelector('.th').style.bottom='86px';
+ document.querySelector('[data-embed-coach]').replaceWith(p);
+ const s=document.createElement('script');s.src='mock.js';document.body.appendChild(s);})();
+</script>
+</body></html>

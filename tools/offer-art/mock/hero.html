@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Hero · Ana live on Day 2</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css">
+<style>
+/* ===== the hero: Ana live on Day 2 of The Exit Plan, a full-screen call on a MacBook (speaker view, her real frame) ===== */
+.hz{width:1440px;height:900px;background:#141414;color:#fff;font-family:var(--sys);position:relative;overflow:hidden}
+.hz .zt{height:30px;display:flex;align-items:center;gap:10px;padding:0 12px;background:#242424;box-shadow:inset 0 -.5px 0 #3a3a3a;font:500 13px/1 var(--sys);color:#e6e6e6}
+.hz .zt .ti{position:absolute;left:0;right:0;text-align:center;pointer-events:none}
+.hz .zt .sh{width:15px;height:15px;color:#22C55E}
+.hz .zt .rec{display:flex;align-items:center;gap:6px;margin-left:8px;background:#2F2F2F;border-radius:6px;padding:4px 8px;font:500 12px/1 var(--sys)}
+.hz .zt .rec i{width:8px;height:8px;border-radius:50%;background:#F04848}
+.hz .zt .vw{margin-left:auto;display:flex;align-items:center;gap:5px;font:500 12.5px/1 var(--sys);background:#333;border-radius:6px;padding:4px 8px}
+.hz .zt .vw svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6}
+.hz .stg{position:absolute;left:0;right:0;top:30px;bottom:64px;display:grid;place-items:center}
+.hz .spk{position:relative;height:100%;aspect-ratio:9/16;overflow:hidden;background:#000}
+.hz .spk img{width:100%;height:100%;object-fit:cover}
+.hz .spk .nm{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;gap:5px;background:rgba(0,0,0,.55);border-radius:5px;padding:4px 8px;font:500 13px/1 var(--sys)}
+.hz .spk .nm svg{width:13px;height:13px;fill:none;stroke:#fff;stroke-width:1.8}
+.hz .self{position:absolute;right:16px;top:16px;width:200px;height:113px;border-radius:8px;background:#2B2B2B;display:grid;place-items:center;box-shadow:0 0 0 .5px #444}
+.hz .self .in{width:52px;height:52px;border-radius:12px;background:#2E6E8E;display:grid;place-items:center;font:600 26px/1 var(--sys)}
+.hz .self .nm{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.55);border-radius:4px;padding:3px 6px;font:500 12px/1 var(--sys)}
+.hz .self .nm svg{width:12px;height:12px;fill:none;stroke:#F04848;stroke-width:1.8}
+.hz .zb{position:absolute;left:0;right:0;bottom:0;height:64px;background:#1A1A1A;box-shadow:inset 0 .5px 0 #333;display:flex;align-items:center;padding:0 16px}
+.hz .zb .b{min-width:72px;display:flex;flex-direction:column;align-items:center;gap:5px;font:400 11.5px/1 var(--sys);color:#E6E6E6}
+.hz .zb .b svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.hz .zb .b.red svg{color:#F04848}
+.hz .zb .mid{margin:0 auto;display:flex;gap:4px}
+.hz .zb .lv{height:30px;padding:0 16px;border-radius:7px;background:#E02D2D;display:grid;place-items:center;font:600 13px/1 var(--sys)}
+</style></head>
+<body>
+<main class="board" id="board">
+  <div class="dev laptop" data-src="p-live" style="left:180px;top:60px;width:1240px"><div class="lid"><i class="lcam"></i><div class="scr"></div></div><div class="base"></div></div>
+</main>
+<section class="raw">
+<div class="piece hz" id="p-live" data-p="live">
+  <div class="zt"><span class="tl3"><i></i><i></i><i></i></span><svg class="i sh" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5.5c0 4.2 3 7.6 7 9 4-1.4 7-4.8 7-9V6z" fill="currentColor" stroke="none"/><path d="m9 12 2.2 2.2L15.5 10" stroke="#242424" stroke-width="2"/></svg><span class="rec"><i></i>Recording</span><span class="ti">The Exit Plan · Day 2 · Live</span><span class="vw"><svg viewBox="0 0 24 24"><use href="#i-apps"/></svg>View</span></div>
+  <div class="stg"><div class="spk"><img src="/img/real/ana-studio.webp" alt=""><span class="nm"><svg viewBox="0 0 24 24"><use href="#i-mic"/></svg>Ana Calin</span></div>
+    <div class="self"><span class="in">B</span><span class="nm"><svg viewBox="0 0 24 24"><use href="#i-micoff"/></svg>You</span></div></div>
+  <div class="zb">
+    <span class="b red"><svg viewBox="0 0 24 24"><use href="#i-micoff"/></svg>Unmute</span>
+    <span class="b red"><svg viewBox="0 0 24 24"><use href="#i-videooff"/></svg>Start Video</span>
+    <span class="mid"><span class="b"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg>Participants</span><span class="b"><svg viewBox="0 0 24 24"><use href="#i-chat"/></svg>Chat</span><span class="b"><svg viewBox="0 0 24 24"><use href="#i-smile"/></svg>React</span><span class="b"><svg viewBox="0 0 24 24"><use href="#i-hand"/></svg>Raise Hand</span></span>
+    <span class="lv">Leave</span>
+  </div>
+</div>
+</section>
+<script src="mock.js"></script>
+</body></html>

@@ -1871,3 +1871,18 @@ h2,h3,.x-proof h2,.x-why h2,.x-bonus h3{text-wrap:balance}
 .or-p small,.tiers .t-b,.t-b{font-size:12px!important}
 .gq8{background:linear-gradient(rgba(255,253,247,.86),rgba(255,253,247,.86)),url(../img/vip/paint/tx-grain.webp) center/240px,#FFFDF7!important;background-blend-mode:normal!important}
 .ev-pm{-webkit-mask:none!important;mask:none!important;z-index:2;background:rgba(255,253,247,.6)}
+
+/* ===== Winnow realism, part 2 (Dec 2): real windows and real objects, no painted frames ===== */
+/* bands 01 to 03: the real window bleeding off, a real window's edge and shadow */
+.ib-pic{border-radius:12px!important;overflow:hidden!important;background:none!important;box-shadow:0 0 0 .5px rgba(0,0,0,.14),0 2px 6px rgba(43,31,18,.08),0 28px 60px -24px rgba(43,31,18,.35)!important}
+.ib-pic img{-webkit-mask-image:none!important;mask-image:none!important;border-radius:0!important}
+/* the still: Safari with Day 3 and the iPhone with the coach */
+.v6 .inside .in-shot.sl2{position:sticky;top:110px;margin:0;width:min(620px,100%)}
+.v6 .inside .in-shot.sl2 img{display:block;width:100%;height:auto;filter:drop-shadow(0 26px 34px rgba(43,31,18,.22))}
+@media (max-width:1100px){.v6 .inside .in-shot.sl2{position:relative;top:auto;margin:0 auto 28px}}
+@media (max-width:760px){.v6 .inside .in-shot.sl2{width:min(320px,86%)}}
+/* the Bonus Vault on an iPad and the printed worksheet */
+.bn-real{display:flex;justify-content:center}
+.bn-vault{width:min(520px,100%);height:auto;display:block;filter:drop-shadow(0 30px 40px rgba(43,31,18,.25))}
+.bn-ws{width:min(480px,100%);height:auto;display:block}
+.b1 .bn-p.bn-real{display:flex!important}

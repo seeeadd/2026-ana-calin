@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Bonus Vault on an iPad (crop)</title>
+<link rel="stylesheet" href="mock.css"><link rel="stylesheet" href="real.css"><link rel="stylesheet" href="band.css">
+<style data-own>
+/* The Bonus Vault (mock-04) on an iPad in portrait, Safari's page zoom at 125% so the library reflows to one column,
+   cropped at the iPad's top-left corner: a real black bezel (18 px), radius 22, a 1 px #3a3a3c ring; it bleeds off
+   the right and bottom. Words 12 px or more when shown about 520 px wide. */
+#band{width:560px;height:690px}
+.ipe{position:absolute;left:0;top:0;width:760px;height:900px;border-radius:22px;background:#0B0B0C;box-shadow:inset 0 0 0 1px #3a3a3c,inset 0 0 0 2px #000}
+.ipe .sc{position:absolute;left:18px;top:18px;right:0;bottom:0;border-radius:6px 0 0 0;overflow:hidden;background:#FFFDF9}
+.ipe .cam{position:absolute;left:380px;top:7px;width:5px;height:5px;border-radius:50%;background:#1f1f22}
+.st{height:24px;display:flex;align-items:center;padding:0 16px 0 18px;font:600 14px/1 var(--sys);color:#000}
+.sfb{height:48px;display:flex;align-items:center;gap:16px;padding:0 16px;background:#FBF7F0;box-shadow:inset 0 -.5px 0 rgba(0,0,0,.14);font-family:var(--sys)}
+.sfb svg{width:21px;height:21px;fill:none;stroke:#1B63A9;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sfb .url{flex:1;height:34px;border-radius:10px;background:rgba(0,0,0,.06);display:flex;align-items:center;gap:7px;padding:0 12px;font:400 15px/1 var(--sys);color:#1d1d1f;white-space:nowrap;overflow:hidden}
+.sfb .url .aa{font:500 15px/1 var(--sys);margin-right:6px}
+.sfb .url svg{width:12px;height:12px;stroke:#6e6e73;stroke-width:2}
+.pg{zoom:1.25;font-family:var(--sans);color:var(--ink);width:433px}
+.pg .nb{height:46px;display:flex;align-items:center;gap:18px;padding:0 18px;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12)}
+.pg .nb .br{display:flex;align-items:center;gap:7px;font:400 19px/1 var(--serif);white-space:nowrap}
+.pg .nb .br svg{width:24px;height:24px}
+.pg .nb a{font:600 12.5px/1 var(--sans);color:var(--ink);position:relative;padding:16px 0}
+.pg .nb a::after{content:"";position:absolute;left:0;right:0;bottom:-.5px;height:2.5px;border-radius:2px;background:var(--sun-d)}
+.pg .nb .av{margin-left:auto;width:26px;height:26px;border-radius:7px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:800 12px/1 var(--sans)}
+.pg .hd{padding:16px 18px 12px}
+.pg h1{font:400 34px/1 var(--serif);letter-spacing:-.02em}
+.pg .hd p{font:500 12.5px/1.4 var(--sans);color:var(--ink2);margin-top:6px}
+.pg .ft{position:relative;margin:0 18px;height:196px;border-radius:11px;overflow:hidden;background:#2B1F12}
+.pg .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+.pg .ft::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(26,18,10,.84) 0%,rgba(26,18,10,.5) 45%,rgba(26,18,10,0) 75%)}
+.pg .ft .tx{position:absolute;left:16px;top:14px;bottom:16px;width:220px;z-index:2;display:flex;flex-direction:column;color:#fff}
+.pg .ft .k{display:flex;gap:5px}
+.pg .ft .k span{height:20px;padding:0 7px;border-radius:5px;display:grid;place-items:center;font:700 10.5px/1 var(--sans);background:rgba(255,255,255,.18)}
+.pg .ft .k span.y{background:var(--sun);color:var(--ink)}
+.pg .ft h2{font:400 32px/.98 var(--serif);letter-spacing:-.015em;margin-top:auto}
+.pg .ft h2 em{color:var(--sun)}
+.pg .ft .pl{display:flex;align-items:center;gap:8px;margin-top:10px;font:700 12px/1 var(--sans)}
+.pg .ft .pl i{width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center}
+.pg .ft .pl i svg{width:14px;height:14px}
+.pg .ls{margin:12px 18px 0;display:flex;flex-direction:column}
+.pg .rw{display:grid;grid-template-columns:96px 1fr 18px;gap:12px;align-items:center;padding:9px 0;box-shadow:inset 0 -.5px 0 rgba(43,31,18,.12)}
+.pg .rw .th{height:54px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 0 0 .5px rgba(43,31,18,.12)}
+.pg .rw .th img{height:46px;width:auto;filter:drop-shadow(0 4px 4px rgba(60,40,20,.18))}
+.pg .rw small{display:block;font:700 10.5px/1 var(--sans);color:var(--ink3)}
+.pg .rw b{display:block;font:700 14px/1.25 var(--sans);margin:4px 0 3px}
+.pg .rw span{font:500 11px/1.3 var(--sans);color:var(--ink3)}
+.pg .rw svg.ch{width:16px;height:16px;color:#A89A8E}
+.c1{background:#FFF1B3}.c2{background:#FFE1EE}
+</style></head>
+<body>
+<div id="band">
+  <div class="ipe"><i class="cam"></i><div class="sc">
+    <div class="st">9:41 AM  Tue Jan 5</div>
+    <div class="sfb"><svg viewBox="0 0 24 24"><use href="#i-side"/></svg><svg viewBox="0 0 24 24"><use href="#i-back"/></svg><span class="url"><span class="aa">AA</span><svg viewBox="0 0 24 24"><use href="#i-lock"/></svg>howwegrowtoday.com/exit-lab/bonuses/vault</span></div>
+    <div class="pg">
+      <div class="nb"><span class="br"><svg><use href="#sf"/></svg>The Exit Lab</span><a>Bonuses</a><span class="av">B</span></div>
+      <div class="hd"><h1>The Bonus Vault</h1><p>15 extra lessons, workshops and prompt packs.</p></div>
+      <div class="ft"><img src="/img/real/ana-cabin-real.webp" alt=""><div class="tx"><div class="k"><span class="y">My full workshop</span><span>Workshop</span></div><h2>Your First $1K <em>After Corporate</em></h2><span class="pl"><i><svg class="i"><use href="#i-play"/></svg></i>Watch the workshop</span></div></div>
+      <div class="ls">
+        <div class="rw"><div class="th c1"><img src="/img/lab/lab-offer.webp" alt=""></div><div><small>LESSON</small><b>Pricing</b><span>In the vault from day 1</span></div><svg class="i ch"><use href="#i-fwd"/></svg></div>
+        <div class="rw"><div class="th c2"><img src="/img/lab/lab-mic.webp" alt=""></div><div><small>WORKSHOP</small><b>Workshops that convert</b><span>In the vault from day 1</span></div><svg class="i ch"><use href="#i-fwd"/></svg></div>
+      </div>
+    </div>
+  </div></div>
+</div>
+<script src="mock.js"></script><script src="band.js"></script>
+</body></html>

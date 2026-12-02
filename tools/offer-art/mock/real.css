@@ -70,3 +70,14 @@
 .ipad-st{position:absolute;left:0;right:0;top:0;height:24px;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;font:600 14px/1 var(--sys)}
 .ipad-st .r{display:flex;gap:6px;align-items:center;font-weight:600}
 .sf-tab .lf{width:14px;height:14px;border-radius:3px;background:#2E6E8E;color:#fff;display:grid;place-items:center;font:700 9px/1 var(--sys);font-style:normal}
+
+/* ---------- a real iPhone 15/16 frame at true ratio, for band and still pictures ----------
+   <div class="iph" style="--k:.86;left:..;top:.."><div class="fr"><div class="sc">(393 x 852 screen)</div></div></div> */
+.iph{position:absolute;width:calc(417px * var(--k));height:calc(876px * var(--k));z-index:5;filter:drop-shadow(0 28px 34px rgba(20,14,8,.34)) drop-shadow(0 4px 6px rgba(20,14,8,.22))}
+.iph .fr{position:absolute;left:0;top:0;width:417px;height:876px;transform:scale(var(--k));transform-origin:0 0;border-radius:66px;background:#0B0B0C;
+  box-shadow:inset 0 0 0 1px #000,0 0 0 1.6px #6E6E73,0 0 0 2.8px #2C2C2E,inset 0 0 0 3.5px #1c1c1e}
+.iph .sc{position:absolute;left:12px;top:12px;width:393px;height:852px;border-radius:55px;overflow:hidden;background:#000}
+.iph .sc>.emb,.iph .sc>.piece{position:absolute;left:0;top:0}
+.iph .di{position:absolute;left:50%;top:11px;width:125px;height:37px;margin-left:-62.5px;border-radius:19px;background:#000;z-index:20}
+.iph .bt{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#3a3a3c,#7a7a7e 60%,#4a4a4c)}
+.iph .bt.a{left:-4px;top:150px;height:32px}.iph .bt.v1{left:-4px;top:215px;height:62px}.iph .bt.v2{left:-4px;top:290px;height:62px}.iph .bt.p{right:-4px;left:auto;top:240px;height:96px}
