@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
 """Brand pass of Ana's 2027 card: her words, questions, links and logic, in the Exit Plan look.
-Reads 2027/index.html (Ana's file) and writes tools/2027-card/index.html (a preview, not linked anywhere)."""
+Reads tools/2027-card/ana-original.html (Ana's file) and writes 2027/index.html (live; Sean: publish, Dec 4)."""
 import re, pathlib
 R = pathlib.Path(__file__).resolve().parents[2]
-t = (R / '2027/index.html').read_text()
+t = (R / 'tools/2027-card/ana-original.html').read_text()
 def sub(a, b):
     global t
     assert t.count(a) == 1, (t.count(a), a[:60]); t = t.replace(a, b)
-t = re.sub(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n', '''<meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FFF8EE">
+t = re.sub(r'<link rel="preconnect"[^\n]*\n<link href="https://fonts[^\n]*\n', '''<meta name="theme-color" content="#FFF8EE">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/fav/vip-favicon-32.png?v=dc986e96">
 ''', t)
 CSS = '''<style>
@@ -151,4 +150,4 @@ if(!reduce){sparks(document.querySelector(".bg"),34,12,30);
   var im=$("img-card"),sw=document.createElement("div");sw.className="shotw";im.parentNode.insertBefore(sw,im);sw.appendChild(im);
   [[8,30,20],[91,28,24],[94,52,16],[6,55,15],[40,17,16],[54,14,12]].forEach(function(k,i){var e=document.createElement("b");e.className="sp";e.style.cssText="left:calc("+k[0]+"% - "+k[2]/2+"px);top:"+k[1]+"%;--s:"+k[2]+"px;--d:"+(1.8+i*.3)+"s;--w:-"+i*.5+"s";sw.appendChild(e);});}
 /* ---------- deck ---------- */''')
-(R / 'tools/2027-card/index.html').write_text(t)
+(R / '2027/index.html').write_text(t)
