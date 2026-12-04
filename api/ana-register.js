@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
     var again = f.status === 200; // 200 = already on the form (signed up before), 201 = first time
     if (again && process.env.KIT_SEQUENCE_ID) await kit('/sequences/' + process.env.KIT_SEQUENCE_ID + '/subscribers', { email_address: email });
     await sheet(again, 'ok');
-    return res.status(200).json({ ok: true, again: again });
+    return res.status(200).json({ ok: true, again: again, created: f.status === 201 });
   } catch (e) {
     await sheet(false, 'unreachable');
     return res.status(502).json({ ok: false, error: 'kit_unreachable' });
