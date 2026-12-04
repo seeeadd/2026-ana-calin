@@ -1,81 +1,111 @@
 <!doctype html>
-<!-- Day 2 and Day 3 promo graphics, round 2 (Dec 4, Winnow's fixes). ?day=2 or ?day=3. 1920x1080, read in email at 600 wide.
-     A video call (no Zoom logo or blue) where Ana shares one slide. The slide holds a flat crop of a real capture of her own
-     page (cap/*.png, 2880x1800, shot after full load). Ana's tile is her real photo. Headlines are the event spine's words. -->
+<!-- Day 2 and Day 3 email headers, round 3 (Dec 4). ?day=2 or ?day=3. 1920x1080, read in email at 600 wide.
+     Sean: "Does she really have to be vertical? Maybe just half of it ... a little bit more design ... live-looking graphics".
+     A live call (no Zoom logo or blue): Ana in a landscape camera window over her shared slide, the slide holding a flat crop of a
+     real capture of her own page (cap/*.png, 2880x1800). Live touches: REC and a running clock, the speaking border and sound bars,
+     her pointer on the page, emoji reactions (no names, no counts). Photos are real (ana-hat, ana-cabin-real). Headlines: the spine. -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:'Instrument Serif';font-style:normal;src:url(../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
 @font-face{font-family:'Instrument Serif';font-style:italic;src:url(../../assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
 @font-face{font-family:'Manrope';font-weight:400 800;src:url(../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
-:root{--ink:#1A1412;--cream:#fffcf7;--sun:#FFD400;--c:#F72585}
+:root{--ink:#1A1412;--cream:#fffcf7;--sun:#FFD400;--c:#F72585;--talk:#3ddc6f}
 body.d3{--c:#1b63a9}
 *{box-sizing:border-box;margin:0}
 html,body{width:1920px;height:1080px;overflow:hidden}
-body{font-family:Manrope,sans-serif;color:var(--ink);position:relative;background:radial-gradient(120% 90% at 100% 0%,#FFE1EE 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFF1B3 0%,transparent 60%),#fcf8f1}
-body.d3{background:radial-gradient(120% 90% at 100% 0%,#dbeaf7 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFF1B3 0%,transparent 60%),#fcf8f1}
+body{font-family:Manrope,sans-serif;color:var(--ink);position:relative;background:radial-gradient(120% 90% at 100% 0%,#FFD3E6 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFEB99 0%,transparent 60%),#fcf6ee}
+body.d3{background:radial-gradient(120% 90% at 100% 0%,#cfe3f6 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFEB99 0%,transparent 60%),#f7f5f0}
 .abs{position:absolute}
-.win{left:40px;top:40px;width:1400px;height:1000px;background:#1c1b1d;border-radius:26px;box-shadow:0 40px 80px -40px rgba(40,20,10,.55)}
-.bar{left:40px;top:40px;width:1400px;height:80px;display:flex;align-items:center;gap:18px;padding:0 24px;color:#e9e6e2;font-size:28px;font-weight:600}
-.live{display:flex;align-items:center;gap:10px;background:#E0263C;color:#fff;padding:6px 16px;border-radius:10px;font-weight:800;letter-spacing:.06em}
-.live i{width:12px;height:12px;border-radius:50%;background:#fff}
-.bar b{color:#fff;font-weight:800}
-.slide{left:56px;top:120px;width:1134px;height:904px;background:var(--cream);border-radius:14px;overflow:hidden}
-.tile{left:1206px;top:120px;width:228px;height:904px;border-radius:14px;overflow:hidden;border:4px solid var(--c)}
-.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
-.tag{left:12px;bottom:12px;background:rgba(0,0,0,.62);color:#fff;font-weight:800;font-size:26px;padding:6px 12px;border-radius:8px}
-h1{left:100px;top:160px;width:1050px;font-family:'Instrument Serif';font-weight:400;line-height:1;letter-spacing:-.02em}
-.hl{background:linear-gradient(transparent 12%,var(--sun) 12%,var(--sun) 92%,transparent 92%);padding:0 6px;margin:0 -6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.sub{left:100px;top:380px;width:1050px;font-weight:700;font-size:40px;line-height:1.2;color:#3D332E}
-.shot{left:100px;width:1050px;border:2px solid var(--ink);border-radius:12px;overflow:hidden;background-repeat:no-repeat}
+.spark{position:absolute;width:var(--s);height:var(--s);fill:var(--f,var(--c))}
+.win{left:40px;top:40px;width:1400px;height:1000px;background:#1c1b1d;border-radius:26px;box-shadow:0 50px 90px -40px rgba(40,20,10,.6),0 0 0 1px rgba(255,255,255,.06) inset}
+.bar{left:40px;top:40px;width:1400px;height:80px;display:flex;align-items:center;gap:14px;padding:0 24px;color:#e9e6e2;font-size:28px;font-weight:600}
+.live{display:flex;align-items:center;gap:10px;background:#E0263C;color:#fff;padding:6px 16px;border-radius:10px;font-weight:800;letter-spacing:.06em;box-shadow:0 0 0 6px rgba(224,38,60,.22),0 0 26px rgba(224,38,60,.55)}
+.live i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.rec{display:flex;align-items:center;gap:10px;background:#2c2a2e;padding:6px 14px;border-radius:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.rec i{width:14px;height:14px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 10px #ff3b4e}
+.bar .who{margin-left:auto}.bar b{color:#fff;font-weight:800}
+.slide{left:56px;top:120px;width:1368px;height:904px;background:var(--cream);border-radius:14px;overflow:hidden}
+.pip{left:980px;top:136px;width:430px;height:318px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 5px var(--talk),0 0 30px rgba(61,220,111,.55),0 24px 40px -18px rgba(0,0,0,.5)}
+.pip img{width:100%;height:100%;object-fit:cover}
+.tag{left:12px;bottom:12px;display:flex;align-items:center;gap:9px;background:rgba(0,0,0,.66);color:#fff;font-weight:800;font-size:24px;padding:6px 12px 6px 10px;border-radius:9px}
+.tag svg{width:22px;height:22px;stroke:var(--talk);fill:none;stroke-width:2.6;stroke-linecap:round}
+.bars{display:flex;align-items:flex-end;gap:3px;height:20px}.bars i{width:4px;border-radius:2px;background:var(--talk)}
+h1{left:100px;top:150px;font-family:'Instrument Serif';font-weight:400;line-height:1;letter-spacing:-.02em}
+.hl{background:linear-gradient(transparent 12%,var(--sun) 12%,var(--sun) 92%,transparent 92%);padding:0 6px;margin:0 -6px}
+.sub{left:100px;top:478px;font-weight:700;font-size:40px;line-height:1.2;color:#3D332E}
+.shot{left:100px;border-radius:12px;overflow:hidden;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ink),0 22px 40px -24px rgba(60,40,20,.5)}
+.ptr{width:46px;height:57px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.ring{width:96px;height:96px;border-radius:50%;border:4px solid var(--c);box-shadow:0 0 0 14px color-mix(in srgb,var(--c) 18%,transparent)}
+.rx{width:68px;height:68px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:40px;box-shadow:0 10px 20px -8px rgba(60,40,20,.45)}
 .card{left:1480px;top:40px;width:400px;height:1000px;display:flex;flex-direction:column;justify-content:center}
 .card > *{width:400px;white-space:nowrap;flex:none}
 .ep{font-weight:800;font-size:28px;letter-spacing:.14em}
 .big{margin-top:16px;font-weight:800;font-size:76px;letter-spacing:-.04em;color:var(--c);line-height:1}
 .prog{margin-top:28px;display:flex;gap:8px}
-.prog i{flex:1;height:12px;border-radius:9px;background:#e6dfd5}
-.prog .d{background:var(--ink)}.prog .on{background:var(--c)}
+.prog i{flex:1;height:12px;border-radius:9px;background:rgba(26,20,18,.12)}
+.prog .d{background:var(--ink)}.prog .on{background:var(--c);box-shadow:0 0 14px var(--c)}
 .when{margin-top:52px;font-weight:800;font-size:52px;line-height:1.1;letter-spacing:-.02em}
 .time{margin-top:6px;font-weight:600;font-size:44px;color:#3D332E}
 .title{margin-top:56px;font-family:'Instrument Serif';font-size:72px;line-height:.98;letter-spacing:-.02em;white-space:normal}
 .title em{color:var(--c)}
-.free{margin-top:64px;height:100px;background:var(--ink);color:#fff;font-weight:800;font-size:40px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:14px}
-.free span{color:var(--sun)}
+.free{margin-top:64px;height:100px;background:var(--ink);color:#fff;font-weight:800;font-size:40px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:16px}
+.free i{width:16px;height:16px;border-radius:50%;background:#ff3b4e;box-shadow:0 0 0 6px rgba(255,59,78,.25),0 0 14px #ff3b4e;flex:none}
 </style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><path id="st" d="M50 0C53 30 70 47 100 50C70 53 53 70 50 100C47 70 30 53 0 50C30 47 47 30 50 0Z"/></defs></svg>
+<div id="sparks"></div>
 <div class="abs win"></div>
-<div class="abs bar"><div class="live"><i></i>LIVE</div><span><b>Ana Calin</b> is sharing her screen</span></div>
+<div class="abs bar"><div class="live"><i></i>LIVE</div><div class="rec"><i></i>REC <span id="clock"></span></div><span class="who"><b>Ana Calin</b> is sharing her screen</span></div>
 <div class="abs slide"></div>
-<div class="abs tile"><img id="ana" alt=""><div class="abs tag">Ana Calin</div></div>
 <h1 class="abs" id="h1"></h1>
 <p class="abs sub" id="sub"></p>
 <div class="abs shot" id="shot"></div>
+<div class="abs ring" id="ring"></div>
+<svg class="abs ptr" id="ptr" viewBox="0 0 29 36"><path d="M2 2v28l7.5-7 4.6 11 5-2.1-4.6-10.8H25z" fill="#fff" stroke="#111" stroke-width="2.2" stroke-linejoin="round"/></svg>
+<div id="rxs"></div>
+<div class="abs pip"><img id="ana" alt=""><div class="abs tag"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span class="bars"><i style="height:9px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:20px"></i></span>Ana Calin</div></div>
 <div class="abs card" id="card"></div>
 <script>
-var day = new URLSearchParams(location.search).get('day') === '3' ? 3 : 2;
+var q = new URLSearchParams(location.search), day = q.get('day') === '3' ? 3 : 2;
 document.body.className = 'd' + day;
-/* crop: [x0, y0, x1, y1] in the 2880x1800 capture, shown 1050 wide at top y */
+/* crop: [x0, y0, x1, y1] in the 2880x1800 capture, shown w wide at (100, top); ptr: where her pointer rests, in the frame */
 var D = {
-  2: { h1: 'Choose a product <span class="hl">worth building</span> a business around.', size: 96,
+  2: { h1: 'Choose a product<br><span class="hl">worth building</span><br>a business around.', size: 96,
        sub: 'Praise is encouraging; a purchase tells you more.',
-       photo: '../../img/ana-hat.webp', ppos: '60% 50%', pic: 'cap/offerstack.png', crop: [95, 440, 1275, 840], top: 560,
-       when: 'Wednesday, Dec 9', title: 'What to <em>sell</em> first', tsize: 72 },
-  3: { h1: 'What would it take for this business<br>to add <span class="hl">meaningful income</span><br>alongside your salary?', size: 86,
-       sub: '', photo: '../../img/real/ana-cabin-real.webp', ppos: '55% 40%', pic: 'cap/calc2.png', crop: [323, 535, 1800, 1185], top: 500, flat: 1,
-       when: 'Thursday, Dec 10', title: 'From your first sale to <em>steady income</em>', tsize: 64 }
+       photo: '../../img/real/ana-real-a.webp', ppos: '50% 38%', clock: '00:38:12',
+       pic: 'cap/offerstack.png', crop: [95, 440, 1275, 840], top: 556, w: 1220, ptr: [1290, 700], ring: [1192, 726] },
+  3: { h1: 'What would it take<br>for this business to add<br><span class="hl">meaningful income</span><br>alongside your salary?', size: 76,
+       sub: '', photo: '../../img/real/ana-studio.webp', ppos: '50% 40%', clock: '00:21:47',
+       pic: 'cap/calc2.png', crop: [323, 535, 1800, 1185], top: 505, w: 1120, ptr: [818, 716], ring: [778, 736] }
 }[day];
-var q = new URLSearchParams(location.search), ana = document.getElementById('ana');
-ana.src = q.get('photo') || D.photo; ana.style.objectPosition = q.get('pos') || D.ppos;
-var h = document.getElementById('h1'); h.innerHTML = D.h1; h.style.fontSize = D.size + 'px';
-document.getElementById('sub').textContent = D.sub;
-var c = D.crop, s = 1050 / (c[2] - c[0]), sh = document.getElementById('shot');
-sh.style.top = D.top + 'px'; if (D.flat) sh.style.border = '0'; sh.style.height = Math.round((c[3] - c[1]) * s) + 'px';
+Object.assign(D, { 2: { when: 'Wednesday, Dec 9', title: 'What to <em>sell</em> first', tsize: 72 },
+                   3: { when: 'Thursday, Dec 10', title: 'From your first sale to <em>steady income</em>', tsize: 64 } }[day]);
+var $ = function (id) { return document.getElementById(id) };
+$('ana').src = q.get('photo') || D.photo; $('ana').style.objectPosition = q.get('pos') || D.ppos;
+$('clock').textContent = D.clock;
+$('h1').innerHTML = D.h1; $('h1').style.fontSize = D.size + 'px';
+$('sub').textContent = D.sub;
+var c = D.crop, s = D.w / (c[2] - c[0]), sh = $('shot');
+sh.style.top = D.top + 'px'; sh.style.width = D.w + 'px'; sh.style.height = Math.round((c[3] - c[1]) * s) + 'px';
 sh.style.backgroundImage = 'url(' + D.pic + ')'; sh.style.backgroundSize = (2880 * s) + 'px ' + (1800 * s) + 'px';
 sh.style.backgroundPosition = (-c[0] * s) + 'px ' + (-c[1] * s) + 'px';
-document.getElementById('card').innerHTML =
+$('ptr').style.left = D.ptr[0] + 'px'; $('ptr').style.top = D.ptr[1] + 'px';
+$('ring').style.left = (D.ring[0] - 48) + 'px'; $('ring').style.top = (D.ring[1] - 48) + 'px';
+/* reactions drifting up the slide's right edge, fading as they rise */
+var rx = day === 2 ? ['❤️', '👏', '🔥', '🙌', '😍'] : ['🔥', '💡', '❤️', '👏', '🙌'];
+$('rxs').innerHTML = rx.map(function (e, i) {
+  var y = 950 - i * 92, x = 1346 + [0, -14, 8, -8, 4][i], sc = 1 - i * .1;
+  return '<div class="abs rx" style="left:' + x + 'px;top:' + y + 'px;opacity:' + (1 - i * .17) + ';transform:scale(' + sc + ') rotate(' + [-8, 6, -4, 8, -6][i] + 'deg)">' + e + '</div>';
+}).join('');
+/* a few sparkles around the window, in the day's colour and sun yellow */
+$('sparks').innerHTML = [[1446, 30, 46, 0], [1890, 470, 30, 1], [1455, 1010, 38, 1], [14, 520, 26, 0], [1850, 990, 52, 0], [760, 1046, 28, 1]].map(function (p) {
+  return '<svg class="spark" viewBox="0 0 100 100" style="left:' + p[0] + 'px;top:' + p[1] + 'px;--s:' + p[2] + 'px;' + (p[3] ? '--f:#FFC400' : '') + '"><use href="#st"/></svg>';
+}).join('');
+$('card').innerHTML =
   '<div class="ep">THE EXIT PLAN</div><div class="big" data-fit>Day ' + day + ' of 3</div>' +
   '<div class="prog"><i class="d"></i><i class="' + (day === 2 ? 'on' : 'd') + '"></i><i class="' + (day === 3 ? 'on' : '') + '"></i></div>' +
   '<div class="when" data-fit>' + D.when + '</div><div class="time" data-fit>12:00 pm New York</div>' +
   '<div class="title" style="font-size:' + D.tsize + 'px">' + D.title + '</div>' +
-  '<div class="free" data-fit>Free · live on Zoom</div>';
+  '<div class="free" data-fit><i></i>Free · live on Zoom</div>';
 /* anything that would run past the card's width shrinks until it fits; the render log says what shrank */
 document.fonts.ready.then(function () {
   document.querySelectorAll('[data-fit]').forEach(function (el) {
