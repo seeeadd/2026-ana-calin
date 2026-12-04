@@ -26,7 +26,7 @@ Outlook shows only the first frame, so the key words are on frame 1 of every GIF
 | GIF | What happens | Use it in |
 |---|---|---|
 | `countdown-7-days` … `countdown-1-day`, `countdown-today` | Her sunflower grows a little more each day and blooms on Dec 8 | The top of each countdown email, one a day; the daily Note |
-| `countdown-today` (Dec 4 redo) | Ana live on a call, sharing the sunflower "Today." slide: LIVE and REC, her camera with the speaking border, reactions rising, the sunflower dropping petals. Built from `tools/day-promo/today.html` | The Dec 8 email |
+| `countdown-today` (Dec 4 redo) | Ana live on a call, sharing the sunflower "Today." slide: LIVE and REC, her camera with the speaking border, reactions rising, the sunflower dropping petals. Then she flips to a Day 1 slide: "Find your first readers and give them a reason to choose you.", "My newsletter started with 12 subscribers." and her real Substack, her pointer clicking Subscribe. Built from `tools/day-promo/today.html` (build: `today-render.js all <frames>`, then `mkgif.py <frames> out.gif still.png 24 69`) | The Dec 8 email |
 | `save-the-date` | A red pencil circles Dec 8, 9 and 10 on her painted calendar | The first email; "save the date" Notes |
 | `newsletter-math` | "$3,000 a month ÷ $500 workshop" is typed, "= 6 sales", then six sunflowers sit at one table | The newsletter-math email; VIP blurbs |
 | `one-workshop-every-month` | Notes float out of a live call and land on a pile: 1 sale, 2 sales … 6 sales. "Example, not a promise" | The day-2 "what we'll do" email; anything about selling a workshop |
