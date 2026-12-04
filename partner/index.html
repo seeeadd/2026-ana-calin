@@ -128,6 +128,26 @@ h1 em{color:var(--blue);white-space:nowrap}
  .btns{grid-template-columns:1fr 1fr}
  .link .cp{width:100%}
 }
+.c27{position:relative;isolation:isolate;display:grid;grid-template-columns:1.02fr .98fr;gap:20px;align-items:center;min-height:470px;padding:34px 30px 34px 38px;border:2px solid var(--ink);border-radius:24px;box-shadow:7px 7px 0 var(--ink);overflow:hidden;text-decoration:none;color:var(--ink);background:#FFDF52}
+.c27-bg,.c27-sp{position:absolute;inset:0;z-index:-1;overflow:hidden}.c27-bg i{position:absolute;width:62%;aspect-ratio:1;border-radius:50%;filter:blur(54px);animation:c27d 11s ease-in-out infinite alternate}
+.c27-bg i:nth-child(1){background:#FF8BBF;right:-14%;top:-40%}.c27-bg i:nth-child(2){background:#FFF6CF;left:8%;top:12%;animation-duration:14s}.c27-bg i:nth-child(3){background:#94CAF7;right:-10%;bottom:-55%;animation-duration:13s}.c27-bg i:nth-child(4){background:#FFA9D0;left:-30%;bottom:-60%;animation-duration:9s}
+@keyframes c27d{to{transform:translate(9%,8%) scale(1.15)}}
+.c27-sp b{position:absolute;width:26px;height:26px;background:#fff;clip-path:polygon(50% 0,57% 43%,100% 50%,57% 57%,50% 100%,43% 57%,0 50%,43% 43%);animation:c27t 2.8s ease-in-out infinite}
+.c27-sp b:nth-child(1){left:46%;top:9%}.c27-sp b:nth-child(2){left:95%;top:12%;animation-delay:-.7s}.c27-sp b:nth-child(3){left:53%;top:84%;animation-delay:-1.3s;width:34px;height:34px}.c27-sp b:nth-child(4){left:3%;top:7%;animation-delay:-2s;width:18px;height:18px}.c27-sp b:nth-child(5){left:93%;top:80%;animation-delay:-1.7s}.c27-sp b:nth-child(6){left:38%;top:90%;animation-delay:-.4s;width:16px;height:16px}.c27-sp b:nth-child(7){left:71%;top:3%;animation-delay:-2.4s;width:20px;height:20px}
+@keyframes c27t{0%,100%{transform:scale(0);opacity:0}50%{transform:scale(1) rotate(45deg);opacity:1}}
+.c27-t{display:flex;flex-direction:column;align-items:flex-start}
+.c27-l{background:var(--pink);color:#fff;font:800 12px/1 MR;letter-spacing:.14em;text-transform:uppercase;padding:9px 12px;border-radius:6px;transform:rotate(-2deg)}
+.c27-h{font:400 clamp(44px,5.6vw,68px)/.95 IS;letter-spacing:-.01em;margin-top:18px}.c27-h i{display:block;color:var(--blue)}
+.c27-p{font-size:17.5px;line-height:1.45;margin:16px 0 22px;max-width:27em;color:var(--ink)}
+.c27:hover .c27-b{transform:translate(2px,2px);box-shadow:3px 3px 0 var(--ink)}.c27:focus-visible{outline:4px solid var(--blue);outline-offset:4px}
+.c27-s{font-weight:800;font-size:14px;margin-top:14px}
+.c27-f{position:relative;align-self:stretch;min-height:400px}
+.c27-f img{position:absolute;left:50%;top:50%;width:58%;max-width:272px;height:auto;border:2.5px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 rgba(26,20,18,.9);transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}
+.c27-f img:nth-child(1){transform:translate(-92%,-50%) rotate(-11deg)}.c27-f img:nth-child(2){transform:translate(-8%,-50%) rotate(10deg)}.c27-f img:nth-child(3){transform:translate(-50%,-52%) rotate(-1.5deg)}
+.c27:hover .c27-f img:nth-child(1){transform:translate(-99%,-49%) rotate(-15deg)}.c27:hover .c27-f img:nth-child(2){transform:translate(-1%,-49%) rotate(14deg)}.c27:hover .c27-f img:nth-child(3){transform:translate(-50%,-55%)}
+.c27-e{position:absolute;right:0;bottom:-18px;font:800 12px/1 MR;background:#FFFDF7;border-radius:99px;padding:6px 10px}
+@media (max-width:860px){.c27{grid-template-columns:1fr;padding:10px 20px 30px;gap:8px}.c27-f{order:-1;min-height:0;height:min(88vw,400px)}.c27-f img{width:54%;max-width:230px}.c27-bg i{width:105%}.c27-bg i:nth-child(1){right:-40%;top:-14%}.c27-bg i:nth-child(3){bottom:-18%;right:-45%}.c27-bg i:nth-child(4){bottom:-16%;left:-55%}.c27-e{right:auto;left:50%;transform:translateX(-50%);bottom:4px;white-space:nowrap}.c27-t{align-items:center;text-align:center}.c27-sp b:nth-child(3){left:88%;top:60%}}
+@media (prefers-reduced-motion:reduce){.c27-bg i,.c27-sp b{animation:none}.c27-sp b{opacity:.9}.c27-f img{transition:none}}
 </style>
 </head>
 <body>
@@ -174,6 +194,17 @@ h1 em{color:var(--blue);white-space:nowrap}
   <h2>Your <em>pictures</em></h2>
   <p class="sub">Each one shows it’s a live event, with Ana teaching on Zoom and the dates. Post the story, send the seat to one friend, put the banner under your emails. On a phone, press and hold a picture to save it.</p>
   <div class="pics">
+    <!-- 2027 card: start (Ana, Dec 4; first and bigger: Sean, Dec 4). It opens /2027/, which reads their name and code from this browser -->
+    <a class="wide c27" href="../2027/">
+      <span class="c27-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="c27-sp" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></span>
+      <span class="c27-t"><em class="c27-l">Start with this one</em>
+        <strong class="c27-h">Your 2027, <i>wrapped early.</i></strong>
+        <span class="c27-p">What would next year pay you? How many weeks would you take off? Tap 6 answers and get a card to share. Your link is already in the caption.</span>
+        <span class="btn c27-b">Make my 2027 card!</span><span class="c27-s">It takes one minute.</span></span>
+      <span class="c27-f" aria-hidden="true"><img src="img/card27-b.webp?v=1" alt="" width="640" height="800"><img src="img/card27-c.webp?v=1" alt="" width="640" height="800"><img src="img/card27-a.webp?v=1" alt="" width="640" height="800"><span class="c27-e">Example cards</span></span>
+    </a>
+    <!-- 2027 card: end -->
     <div class="pic story"><img id="i4" alt="Instagram story: come with me to The Exit Plan, live on Zoom, Dec 8 to 10" width="1080" height="1920">
       <h3>Instagram or WhatsApp story</h3><p>Post it, then add a link sticker with your link on Instagram.</p>
       <div class="row"><a class="dl" id="d4" download="exit-plan-story.png">Download</a><button class="cp" type="button" data-share="4" hidden>Share</button></div></div>
@@ -189,12 +220,6 @@ h1 em{color:var(--blue);white-space:nowrap}
     <div class="pic wide"><img id="i3" alt="Email signature banner: I'll be at The Exit Plan, join me" width="1200" height="240">
       <h3>Email signature</h3><p>Add it under your name in Gmail or Outlook, then link it to your link above. Every email you send this week invites someone.</p>
       <div class="row"><a class="dl" id="d3" download="exit-plan-signature.png">Download</a></div></div>
-    <!-- 2027 card: start -->
-    <div class="pic wide card27"><a class="pv27" href="../2027/" aria-label="Make my 2027 card"><b>$5,000</b><span>a month, from what I know</span><i>my 2027, wrapped early</i></a>
-      <h3>Your 2027 card</h3><p>Tap 6 answers and get a card that says why you are going. Your name is filled in, and your link is already in its caption.</p>
-      <div class="row"><a class="dl" href="../2027/">Make my 2027 card!</a></div>
-      <style>.pv27{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:170px;padding:18px;border-radius:14px;overflow:hidden;text-decoration:none;color:#1A1412;text-align:center;background:radial-gradient(circle at 95% 10%,#FF8BBF,transparent 48%),radial-gradient(circle at 5% 105%,#FF9AC8,transparent 45%),radial-gradient(circle at 90% 105%,#94CAF7,transparent 42%),radial-gradient(circle at 50% 45%,#FFFDF2,transparent 45%),#FFDF52}.pv27::before{content:"";position:absolute;left:-46px;top:-46px;width:130px;height:130px;background:url(img/head.png?v=1) center/contain no-repeat}@media (max-width:600px){.pv27::before{left:-44px;top:-48px;width:100px;height:100px}}.pv27 b{font-size:56px;line-height:1.05;font-weight:800;letter-spacing:-.03em;color:#fff;-webkit-text-stroke:8px #1A1412;paint-order:stroke fill;filter:drop-shadow(3px 3px 0 #1A1412)}.pv27 span{font-weight:800}.pv27 i{margin-top:6px;font-size:13px;font-weight:800;background:#FFFDF7;border:2px solid #1A1412;padding:3px 11px;border-radius:99px;font-style:normal}</style></div>
-    <!-- 2027 card: end -->
   </div>
 </div></section>
 
