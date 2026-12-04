@@ -46,14 +46,14 @@ The two invitation drafts include the proposed $20 commission above their button
 - Emails 1 and 2 may use `share-kit/images/vip-going.png` after the opening, linked to the same partner page. Maximum one graphic. Emails 3 and 4 stay plain.
 - Alt text: “Create your own invitation to The Exit Plan.” The copy must work with images hidden.
 - The Notion share kit is Ana's reference. Send VIPs to the partner page, which contains their tools and assets; they do not need the full Notion kit.
-- Use the established VIP subject markers, 🥂👑. No em dashes, invented results, guilt, false scarcity or assumptions that every VIP will attend.
+- Use the VIP referral subject markers, 👩🏻‍🤝‍👨🏻💌. No em dashes, invented results, guilt, false scarcity or assumptions that every VIP will attend.
 - Do not promise that plain text avoids Spam or Promotions. Keep the message useful and easy to act on.
 
 ## Revised emails
 
 ### 1. Invite for current VIPs | December 2
 
-**Subject:** 🥂👑 Who would you bring to The Exit Plan?
+**Subject:** 👩🏻‍🤝‍👨🏻💌 Who would you bring to The Exit Plan?
 
 **Preview:** Think of someone good at what they do, unsure what to sell.
 
@@ -77,7 +77,7 @@ Ana
 
 ### 2. Invite for new VIPs | 24 hours after purchase
 
-**Subject:** 🥂👑 Put your face on this invitation
+**Subject:** 👩🏻‍🤝‍👨🏻💌 Put your face on this invitation
 
 **Preview:** Make it yours, then invite someone to the free workshop.
 
@@ -99,7 +99,7 @@ Ana
 
 ### 3. Reminder | December 4
 
-**Subject:** 🥂👑 You can send them this
+**Subject:** 👩🏻‍🤝‍👨🏻💌 You can send them this
 
 **Preview:** A message for the friend you’d like to bring.
 
@@ -119,7 +119,7 @@ Ana
 
 ### 4. Final invitation | December 7
 
-**Subject:** 🥂👑 Before we start, bring them along
+**Subject:** 👩🏻‍🤝‍👨🏻💌 Before we start, bring them along
 
 **Preview:** The Exit Plan starts Dec 8 at noon New York time.
 
