@@ -20,7 +20,7 @@ for (const [label, kitStatus, leads, fallback] of [
   ['unexpected Kit success', 202, 0, 0], ['Kit error with direct fallback', 503, 0, 1],
   ['both requests fail', 503, 0, 1], ['registration API offline', 503, 0, 1],
   ['invalid domain', 400, 0, 0], ['server rejects domain', 400, 0, 0],
-  ['no consent', 201, 0, 0], ['declined', 201, 0, 0], ['return after declining', 201, 0, 0],
+  ['no consent', 201, 0, 0], ['declined', 201, 0, 0], ['Escape', 201, 0, 0], ['return after declining', 201, 0, 0],
   ['return after allowing', 201, 1, 0], ['consent withdrawn', 201, 0, 0], ['GPC', 201, 0, 0], ['DNT', 201, 0, 0],
   ['honeypot', 201, 0, 0], ['unreadable API response', 200, 0, 0],
   ['consent toggled back on', 201, 1, 0], ['SDK blocked', 201, 0, 0], ['SDK stalled', 201, 0, 0],
@@ -80,17 +80,27 @@ for (const [label, kitStatus, leads, fallback] of [
     await page.goto(origin + '/?' + new URLSearchParams({ first_name: 'Testperson', email,
       oppref: 'test-click', oaiq_test_session_id: 'test-session', oaiq_test_pixel_id: pixelId }));
     assert.equal(await page.locator('#jEmail').inputValue(), email);
-    const banner = page.getByRole('complementary', { name: 'Can we use cookies to see which ads bring people to this workshop?' });
-    const allow = banner.getByRole('button', { name: 'Allow' });
-    const decline = banner.getByRole('button', { name: 'Decline' });
+    const dialog = page.getByRole('dialog', { name: 'Can we use cookies to see which ads bring people to this workshop?' });
+    const allow = dialog.getByRole('button', { name: 'Allow' });
+    const decline = dialog.getByRole('button', { name: 'Decline' });
     const settings = page.getByRole('button', { name: 'Cookie settings' });
     const privacySignal = label === 'GPC' || label === 'DNT';
     const declines = label === 'declined' || label === 'return after declining';
-    assert.equal(await banner.isVisible(), !privacySignal);
-    assert.equal(await page.locator('#join input[type=checkbox], #join #adsBanner').count(), 0);
+    assert.equal(await dialog.isVisible(), !privacySignal);
+    assert.equal(await page.locator('#join input[type=checkbox], #join #adsDialog').count(), 0);
     assert.equal(sdkLoads, 0);
-    if (declines) await decline.click();
-    else if (!privacySignal && label !== 'no consent') {
+    if (!privacySignal) {
+      assert.ok(await dialog.evaluate(el => el.matches(':modal')));
+      assert.equal(await page.locator('#jEmail').evaluate(el => { el.focus(); return document.activeElement === el; }), false);
+    }
+    if (label === 'no consent') {
+      assert.equal(posts, 0);
+      assert.deepEqual(commands, []);
+      return;
+    }
+    if (label === 'Escape') await page.keyboard.press('Escape');
+    else if (declines) await decline.click();
+    else if (!privacySignal) {
       await allow.click();
       await page.waitForFunction(() => !!document.querySelector('iframe[hidden]')?.contentWindow?.sdkReady);
       if (label === 'consent withdrawn' || label === 'consent toggled back on') {
@@ -99,7 +109,8 @@ for (const [label, kitStatus, leads, fallback] of [
       }
     }
     if (label.startsWith('return after')) await page.reload();
-    assert.equal(await banner.isVisible(), label === 'no consent');
+    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await page.locator('#jEmail').evaluate(el => { el.focus(); return document.activeElement === el; }), true);
     if (label === 'honeypot') await page.locator('[name=ep_check]').evaluate(el => { el.value = 'bot'; });
     assert.equal(commands.filter(c => c[0] === 'measure').length, 0);
     await page.locator('#join').evaluate(form => { form.requestSubmit(); form.requestSubmit(); });
@@ -108,7 +119,7 @@ for (const [label, kitStatus, leads, fallback] of [
     assert.equal(posts, label === 'invalid domain' ? 0 : 1);
     assert.equal(fallbacks, fallback);
     const expectedLoads = label === 'return after allowing' ? 2 : 1;
-    assert.equal(sdkLoads, declines || privacySignal || label === 'no consent' ? 0 : expectedLoads);
+    assert.equal(sdkLoads, declines || privacySignal || label === 'Escape' ? 0 : expectedLoads);
     assert.deepEqual(commands.filter(c => c[0] === 'measure'), leads ?
       [['measure', 'lead_created', { type: 'customer_action' }]] : []);
     if (leads) assert.deepEqual(commands.slice(0, 2), [['consent', true], ['init', { pixelId }]]);

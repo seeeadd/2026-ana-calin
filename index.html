@@ -2730,15 +2730,158 @@ button.ofa-btn{font-size:max(2.3cqi,14px);padding:max(1.6cqi,9px) max(2.4cqi,14p
 <link rel="stylesheet" href="assets/registration-theme.css?v=d3970c488bea">
 <link rel="stylesheet" href="assets/reg-mobile.css?v=1c7c3f97edc1">
 <style>
-.ads-consent:not([hidden]){position:fixed;z-index:61;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;max-width:min(34rem,calc(100% - 28px));padding:7px 15px;border:1px solid var(--line);border-radius:14px;background:#fff8ee;color:var(--ink);box-shadow:0 3px 18px #1a14121a;font-size:14px;line-height:1.4}
-.ads-consent p{flex:1 1 17rem;margin:0}
-.ads-consent button,.ads-settings{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.ads-consent button{min-height:44px;padding:0 6px;font-weight:700}
-.ads-settings{padding:0}
-@media(max-width:767px){.mbar.on ~ .ads-consent{bottom:calc(78px + env(safe-area-inset-bottom))}}
+#adsDialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(29rem, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow: auto;
+  padding: clamp(26px, 5vw, 38px);
+  border: 1px solid rgba(255, 255, 255, .84);
+  border-radius: 30px;
+  color: var(--ink);
+  text-align: center;
+  background: #fcf8ef;
+  box-shadow: 0 20px 54px -14px #191d2680, 0 2px 5px #191d2626;
+}
+#adsDialog:not([open]) { display: none; }
+#adsDialog::backdrop { background: rgba(32, 31, 39, .29); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #adsDialog {
+    background: linear-gradient(135deg, #fffffff0 -24%, #fffdf582 38%, #ffffff66 64%, #fff8e49c);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: inset 1px 2px 2px #fffffff2, inset -2px -3px 4px #ffffff8a,
+                inset 0 0 16px #ffffff61, 0 20px 54px -14px #191d2680, 0 2px 5px #191d2626;
+  }
+  /* Wider highlights at opposite corners give the glass edge thickness. */
+  #adsDialog::before {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 27px;
+    pointer-events: none;
+    box-shadow: inset 3px 2px 4px -2px white, inset -3px -2px 5px -2px white;
+  }
+  #adsDialog::backdrop {
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+  }
+}
+html:has(#adsDialog[open]) { overflow: hidden; }
+#adsDialog .ads-brand { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 20px; font: 700 14px/1.2 var(--sans); }
+#adsDialog h2 { margin: 0; font: 400 clamp(28px, 4vw, 36px)/1.12 var(--serif); text-wrap: balance; }
+#adsQuestion:focus { outline: none; }
+#adsDialog button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+#adsDialog .ads-actions { display: flex; gap: 12px; margin-top: 26px; }
+#adsDialog button {
+  flex: 1;
+  min-height: 46px;
+  border: 1px solid #ffffffbd;
+  border-radius: 100px;
+  font: 700 15px/1.2 var(--sans);
+  color: var(--ink);
+  background: linear-gradient(175deg, #ffffffcf, #ffffff80 53%, #fffaf395);
+  box-shadow: inset 0 1px 1px white, inset 0 -1px 2px #ffffff99, 0 1px 3px #29252024;
+  cursor: pointer;
+}
+#adsDialog button:hover { background: #fffcf0ed; }
+#adsDialog button:active { background: #ffffffb8; box-shadow: inset 0 1px 3px #2827262e; }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  #adsDialog { background: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  #adsDialog::before { display: none; }
+  #adsDialog button { background: #fff; border: 1px solid currentColor; }
+}
+.ads-settings{padding:0;font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
+<dialog id="adsDialog" aria-labelledby="adsQuestion">
+  <p class="ads-brand"><img src="img/o/mark.webp" alt="" width="32" height="32">The Exit Plan</p>
+  <h2 id="adsQuestion" tabindex="-1" autofocus>Can we use cookies to see which ads bring people to this workshop?</h2>
+  <div class="ads-actions">
+    <button type="button" id="adsAllow">Allow</button>
+    <button type="button" id="adsDecline">Decline</button>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dialog = document.getElementById('adsDialog'), adsSettings;
+  if (typeof dialog.showModal !== 'function') return;
+  var qs = new URLSearchParams(location.search);
+  var adsAllow = document.getElementById('adsAllow'), adsDecline = document.getElementById('adsDecline');
+  var preferenceKey = 'ep_ads_consent', adsChoice = null;
+  var pixelFrame, consentVersion = 0;
+  function browserOptsOut() {
+    return !!navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
+  }
+  function allowsAds() { return adsChoice === 'allow' && !browserOptsOut(); }
+  function applyChoice(value) {
+    adsChoice = value === 'allow' || value === 'decline' ? value : null;
+    if (!browserOptsOut() && adsChoice === null) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+    if (adsSettings) adsSettings.hidden = browserOptsOut();
+    consentVersion++;
+    if (!pixelFrame && allowsAds()) {
+      // Keep registration fields and prefill URLs out of the SDK's automatic matching.
+      var src = new URL('assets/registration-pixel.html', location.href);
+      ['oppref', 'oaiq_test_pixel_id', 'oaiq_test_session_id'].forEach(function (key) {
+        var value = qs.get(key);
+        if (value && /^[A-Za-z0-9_.~-]{1,2048}$/.test(value)) src.searchParams.set(key, value);
+      });
+      pixelFrame = new Promise(function (resolve) {
+        var frame = document.createElement('iframe');
+        frame.hidden = true;
+        frame.referrerPolicy = 'no-referrer';
+        frame.onload = function () { resolve(frame.contentWindow); };
+        frame.src = src.href;
+        document.body.appendChild(frame);
+      });
+    }
+    if (pixelFrame) pixelFrame.then(function (win) {
+      win.setMeasurementConsent(allowsAds());
+    }).catch(function () {}); // A blocked frame leaves the form usable.
+  }
+  function choose(value) {
+    try { localStorage.setItem(preferenceKey, value); } catch (e) {}
+    applyChoice(value);
+  }
+  function restoreChoice() {
+    var value = adsChoice;
+    try { value = localStorage.getItem(preferenceKey); } catch (e) {}
+    applyChoice(value);
+  }
+  adsAllow.addEventListener('click', function () { choose('allow'); });
+  adsDecline.addEventListener('click', function () { choose('decline'); });
+  dialog.addEventListener('cancel', function (event) { event.preventDefault(); choose('decline'); });
+  document.addEventListener('DOMContentLoaded', function () {
+    adsSettings = document.getElementById('adsSettings');
+    adsSettings.hidden = browserOptsOut();
+    adsSettings.addEventListener('click', function () { if (!dialog.open) dialog.showModal(); });
+  });
+  addEventListener('storage', function (e) { if (e.key === preferenceKey || e.key === null) restoreChoice(); });
+  addEventListener('pageshow', function (e) { if (e.persisted) restoreChoice(); });
+  restoreChoice();
+  window.measureExitPlanRegistration = function (response) {
+    if (!pixelFrame || !allowsAds()) return;
+    var version = consentVersion, expired = false;
+    var handoff = response.json().then(function (result) {
+      if (!result || result.ok !== true || result.created !== true) return;
+      return pixelFrame.then(function (win) {
+        if (!expired && version === consentVersion && allowsAds()) return win.measureLead();
+      });
+    });
+    // The VIP redirect still works if the response body, frame or SDK stalls.
+    return Promise.race([handoff, new Promise(function (resolve) {
+      setTimeout(function () { expired = true; resolve(); }, 500);
+    })]);
+  };
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -3432,18 +3575,13 @@ button.ofa-btn{font-size:max(2.3cqi,14px);padding:max(1.6cqi,9px) max(2.4cqi,14p
   <div class="wrap">
     <div class="top">
       <div class="brand"><img src="img/o/mark.webp" alt="" width="50" height="50" loading="lazy">how we grow</div>
-      <div class="links"><span>@ANACALIN</span><a href="https://substack.com/privacy" rel="noopener">privacy</a><button type="button" class="ads-settings" id="adsSettings" aria-controls="adsBanner" hidden>Cookie settings</button></div>
+      <div class="links"><span>@ANACALIN</span><a href="https://substack.com/privacy" rel="noopener">privacy</a><button type="button" class="ads-settings" id="adsSettings" aria-controls="adsDialog" hidden>Cookie settings</button></div>
     </div>
     <p class="src">$1.4M and reader count: Ana’s own published figures. Student examples describe individual experiences; results vary.</p>
   </div>
 </footer>
 
 <div class="mbar" id="mbar"><span class="mcd"><span class="ld"><i></i><b class="md"><span class="mx">The Exit Plan · </span>Dec 8 to 10</b></span><b class="md mcd-t">Free and live on Zoom</b></span><button class="btn open" type="button"><span class="sf-b" aria-hidden="true"><svg><use href="#sf"/></svg></span><span class="bt">I’m in, Ana <small class="bq">(it’s free)</small></span><svg class="ar"><use href="#arr"/></svg></button></div>
-
-<aside id="adsBanner" class="ads-consent" aria-labelledby="adsQuestion" hidden>
-  <p id="adsQuestion">Can we use cookies to see which ads bring people to this workshop?</p>
-  <span><button type="button" id="adsAllow">Allow</button><span aria-hidden="true"> · </span><button type="button" id="adsDecline">Decline</button></span>
-</aside>
 
 <!-- Ana's videos play here (YouTube, no cookies) -->
 <div class="vmodal" id="vmodal" aria-hidden="true"><div class="fr" role="dialog" aria-modal="true" aria-label="Video"></div><button class="x" type="button" aria-label="Close video"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A1412" stroke-width="2.2" stroke-linecap="round"><path d="M2 2l10 10M12 2 2 12"/></svg></button></div>
@@ -3635,73 +3773,6 @@ button.ofa-btn{font-size:max(2.3cqi,14px);padding:max(1.6cqi,9px) max(2.4cqi,14p
   var variant = 'on';
   document.documentElement.setAttribute('data-sticky', variant);
   var form = document.getElementById('join');
-  var adsBanner = document.getElementById('adsBanner'), adsSettings = document.getElementById('adsSettings');
-  var adsAllow = document.getElementById('adsAllow'), adsDecline = document.getElementById('adsDecline');
-  var preferenceKey = 'ep_ads_consent', adsChoice = null, openedFromFooter = false;
-  var pixelFrame, consentVersion = 0;
-  function browserOptsOut() {
-    return !!navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1';
-  }
-  function allowsAds() { return adsChoice === 'allow' && !browserOptsOut(); }
-  function applyChoice(value) {
-    adsChoice = value === 'allow' || value === 'decline' ? value : null;
-    adsBanner.hidden = browserOptsOut() || adsChoice !== null;
-    adsSettings.hidden = browserOptsOut();
-    consentVersion++;
-    if (!pixelFrame && allowsAds()) {
-      // Keep registration fields and prefill URLs out of the SDK's automatic matching.
-      var src = new URL('assets/registration-pixel.html', location.href);
-      ['oppref', 'oaiq_test_pixel_id', 'oaiq_test_session_id'].forEach(function (key) {
-        var value = qs.get(key);
-        if (value && /^[A-Za-z0-9_.~-]{1,2048}$/.test(value)) src.searchParams.set(key, value);
-      });
-      pixelFrame = new Promise(function (resolve) {
-        var frame = document.createElement('iframe');
-        frame.hidden = true;
-        frame.referrerPolicy = 'no-referrer';
-        frame.onload = function () { resolve(frame.contentWindow); };
-        frame.src = src.href;
-        document.body.appendChild(frame);
-      });
-    }
-    if (pixelFrame) pixelFrame.then(function (win) {
-      win.setMeasurementConsent(allowsAds());
-    }).catch(function () {}); // A blocked frame leaves the form usable.
-  }
-  function choose(value) {
-    try { localStorage.setItem(preferenceKey, value); } catch (e) {}
-    applyChoice(value);
-    if (openedFromFooter) { openedFromFooter = false; adsSettings.focus(); }
-  }
-  function restoreChoice() {
-    var value = adsChoice;
-    try { value = localStorage.getItem(preferenceKey); } catch (e) {}
-    applyChoice(value);
-  }
-  adsAllow.addEventListener('click', function () { choose('allow'); });
-  adsDecline.addEventListener('click', function () { choose('decline'); });
-  adsSettings.addEventListener('click', function () {
-    openedFromFooter = true;
-    adsBanner.hidden = false;
-    (allowsAds() ? adsAllow : adsDecline).focus({preventScroll:true});
-  });
-  addEventListener('storage', function (e) { if (e.key === preferenceKey || e.key === null) restoreChoice(); });
-  addEventListener('pageshow', function (e) { if (e.persisted) restoreChoice(); });
-  restoreChoice();
-  function measureRegistration(response) {
-    if (!pixelFrame || !allowsAds()) return;
-    var version = consentVersion, expired = false;
-    var handoff = response.json().then(function (result) {
-      if (!result || result.ok !== true || result.created !== true) return;
-      return pixelFrame.then(function (win) {
-        if (!expired && version === consentVersion && allowsAds()) return win.measureLead();
-      });
-    });
-    // The VIP redirect still works if the response body, frame or SDK stalls.
-    return Promise.race([handoff, new Promise(function (resolve) {
-      setTimeout(function () { expired = true; resolve(); }, 500);
-    })]);
-  }
   var hidden = {ref: ref || 'direct', situation: '', sticky_variant: variant,
     utm_source: qs.get('utm_source') || '', utm_medium: qs.get('utm_medium') || '', utm_campaign: qs.get('utm_campaign') || ''};
   Object.keys(hidden).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name='fields['+k+']';i.dataset.h=k;i.value=hidden[k];form.appendChild(i)});
@@ -3993,7 +4064,7 @@ button.ofa-btn{font-size:max(2.3cqi,14px);padding:max(1.6cqi,9px) max(2.4cqi,14p
     var stop = {};
     fetch(REG_URL,{method:'POST',body:data,headers:{'Accept':'application/json'}})
       .then(function(r){
-        if (r.ok) return measureRegistration(r);
+        if (r.ok) return window.measureExitPlanRegistration && window.measureExitPlanRegistration(r);
         if (r.status === 400) return r.json().then(function(j){ if (j && (j.error === 'email_domain' || j.error === 'email')) { emSay(j.error === 'email' ? 'format' : 'domain'); if (window.AnaBusy) AnaBusy.off(sendB); form.querySelector('.send').disabled = false; em.focus(); return stop } return direct() }, direct);
         return direct() }, direct)
       .then(function(x){ if (x !== stop) next() }, next);
