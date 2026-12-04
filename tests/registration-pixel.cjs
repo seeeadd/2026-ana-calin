@@ -102,7 +102,7 @@ for (const [label, kitStatus, leads, fallback] of [
     else if (declines) await decline.click();
     else if (!privacySignal) {
       await allow.click();
-      await page.waitForFunction(() => !!document.querySelector('iframe[hidden]')?.contentWindow?.sdkReady);
+      await page.waitForFunction(() => !!document.querySelector('iframe[src*="assets/registration-pixel.html"]')?.contentWindow?.sdkReady);
       if (label === 'consent withdrawn' || label === 'consent toggled back on') {
         await settings.click(); await decline.click();
         if (label === 'consent toggled back on') { await settings.click(); await allow.click(); }
