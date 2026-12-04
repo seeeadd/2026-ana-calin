@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2027, Wrapped Early</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: frosted glass cards, one at a time, over a slow field of coral, pink and yellow light. Wide rounded display type carries the answers. One loud moment: confetti when the share card appears. Single light theme (Warm Spring brand). */
+:root{color-scheme:light;--cream:#fff3e3;--ink:#2b1b17;--ink-soft:#6a4f47;--coral:#ff6a55;--pink:#ff7fb0;--sun:#ffc73a;--aqua:#5fd3c6;
+--glass:rgba(255,255,255,.44);--glass-strong:rgba(255,255,255,.76);--grad:linear-gradient(100deg,#ef4630,#e8408c);
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--hand:"Caveat","Segoe Print","Comic Sans MS",cursive}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--cream);color:var(--ink);font-family:var(--body);font-weight:500;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:460px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--cream)}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 24s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:560px;height:560px;left:-160px;top:-140px;background:var(--coral);opacity:.85}
+.bg i:nth-child(2){width:520px;height:520px;right:-180px;top:80px;background:var(--pink);opacity:.85;animation-duration:30s;animation-delay:-8s}
+.bg i:nth-child(3){width:640px;height:640px;left:10%;bottom:-300px;background:var(--sun);opacity:.9;animation-duration:27s;animation-delay:-14s}
+.bg i:nth-child(4){width:300px;height:300px;right:6%;bottom:4%;background:var(--aqua);opacity:.55;animation-duration:34s;animation-delay:-5s}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(70px,50px) scale(1.18)}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+</style>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:20px}
+.brand{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:-.01em}
+.pill{font-size:12px;font-weight:700;background:var(--glass-strong);padding:5px 12px;border-radius:999px}
+.bars{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:16px}
+.bars i{height:5px;border-radius:99px;background:rgba(43,27,23,.16);transition:background .25s}
+.bars i.on{background:var(--ink)}
+.status{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;font-weight:700}
+.status span:last-child{font-variant-numeric:tabular-nums}
+</style>
+<header class="wrap">
+  <div class="top">
+    <div class="brand">How We Grow</div>
+    <div class="pill">Prototype</div>
+  </div>
+  <div class="bars" id="bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="status"><span id="part-label">Start here</span><span id="count-label" aria-live="polite">1 / 8</span></div>
+</header>
+
+<style>
+.deck-outer{min-width:0;margin-top:8px}
+.deck{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc(50% - 210px)) 30px;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(420px,calc(100vw - 40px));min-width:0;scroll-snap-align:center;min-height:540px;border-radius:38px;padding:26px 24px 28px;display:flex;flex-direction:column;gap:16px;overflow-wrap:anywhere;
+  background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 26px 60px -28px rgba(206,62,52,.55),inset 0 1px 0 rgba(255,255,255,.85);transition:opacity .3s,transform .3s}
+.card:not(.is-current){opacity:.55;transform:scale(.96)}
+.tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--glass-strong);padding:6px 12px;border-radius:999px}
+.say{font-family:var(--display);font-weight:700;font-size:clamp(19px,5.6vw,23px);line-height:1.25;letter-spacing:-.02em}
+.line{font-size:17px;font-weight:500;max-width:30ch}
+.small{font-size:13px;font-weight:700;color:var(--ink-soft)}
+.hand{font-family:var(--hand);font-weight:700;font-size:32px;line-height:1.1;align-self:flex-start;transform:rotate(-2deg);background:linear-gradient(transparent 54%,rgba(255,199,58,.9) 54%);padding:0 6px;border-radius:4px}
+.push{margin-top:auto}
+.value{background:var(--glass-strong);border-radius:28px;padding:20px 14px 14px;display:flex;flex-direction:column;gap:14px;box-shadow:0 14px 30px -18px rgba(206,62,52,.5)}
+.value output{display:block;font-family:var(--display);font-weight:800;font-size:46px;line-height:1.1;text-align:center;white-space:nowrap;letter-spacing:-.03em;font-variant-numeric:tabular-nums;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.value output.pop{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.86)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pm button{height:54px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--display);font-weight:700;font-size:24px;line-height:1;transition:transform .12s}
+.pm button:active{transform:scale(.95)}
+.pm button:disabled{opacity:.25;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{border:0;background:var(--glass-strong);border-radius:999px;padding:12px 18px;font-weight:700;font-size:16px;transition:transform .15s,background .15s,color .15s;box-shadow:0 8px 18px -12px rgba(206,62,52,.6)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;transform:scale(1.05)}
+.nav{display:flex;justify-content:center;align-items:center;gap:12px;padding-bottom:8px}
+.nav button{border:0;border-radius:999px;padding:15px 30px;font-family:var(--display);font-weight:700;font-size:14px;background:var(--glass-strong);transition:transform .12s}
+.nav button:active{transform:scale(.96)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button.go{background:var(--ink);color:#fff;box-shadow:0 14px 28px -14px rgba(43,27,23,.8)}
+</style>
+<main>
+<div class="deck-outer">
+<div class="deck" id="deck" tabindex="0" aria-label="Your 2027 cards. Use the left and right arrow keys.">
+
+  <style>
+  .hero{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.04em;display:flex;flex-direction:column}
+  .hero span{display:block;white-space:nowrap;font-size:44px}
+  .hero .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:13px;font-weight:700}
+  .field input{padding:14px 16px;border:0;border-radius:18px;background:var(--glass-strong);font-weight:700;min-width:0;width:100%}
+  .field input::placeholder{color:rgba(43,27,23,.38)}
+  </style>
+  <!-- 1. Intro -->
+  <section class="card is-current">
+    <div class="tag">A message from December 2027</div>
+    <h1 class="hero" id="hero"><span>Your 2027,</span><span class="g">wrapped</span><span class="g">early.</span></h1>
+    <p class="line">Tap 6 answers. You get the recap of a year you have not lived yet, ready to post.</p>
+    <div class="field push">
+      <label for="first-name">Your first name, for the card (you can skip it)</label>
+      <input id="first-name" type="text" maxlength="18" autocomplete="given-name" placeholder="Ana">
+    </div>
+    <div class="hand">it takes one minute</div>
+  </section>
+
+  <!-- 2. Income -->
+  <section class="card">
+    <div class="tag">1 / 6 &nbsp;The money</div>
+    <div class="say">In 2027, what I know paid me</div>
+    <div class="value">
+      <output id="g-income"></output>
+      <div class="pm">
+        <button type="button" id="income-down" aria-label="Lower the amount">&minus;</button>
+        <button type="button" id="income-up" aria-label="Raise the amount">+</button>
+      </div>
+    </div>
+    <div class="say" id="g-income-suffix">a month.</div>
+    <p class="small" id="g-income-math"></p>
+    <div class="hand push" id="g-income-hand"></div>
+  </section>
+
+  <!-- 3. Hours -->
+  <section class="card">
+    <div class="tag">2 / 6 &nbsp;The hours</div>
+    <div class="say">I worked</div>
+    <div class="value">
+      <output id="g-hours"></output>
+      <div class="pm">
+        <button type="button" id="hours-down" aria-label="Fewer hours a day">&minus;</button>
+        <button type="button" id="hours-up" aria-label="More hours a day">+</button>
+      </div>
+    </div>
+    <div class="say">a day.</div>
+    <p class="small">Ana runs How We Grow in about 2 hours a day. We start you there.</p>
+    <div class="hand push" id="g-hours-hand"></div>
+  </section>
+
+  <!-- 4. Weeks off -->
+  <section class="card">
+    <div class="tag">3 / 6 &nbsp;The time off</div>
+    <div class="say">I took</div>
+    <div class="value">
+      <output id="g-off"></output>
+      <div class="pm">
+        <button type="button" id="off-down" aria-label="Fewer weeks off">&minus;</button>
+        <button type="button" id="off-up" aria-label="More weeks off">+</button>
+      </div>
+    </div>
+    <div class="say">fully off.</div>
+    <div class="hand push" id="g-off-hand"></div>
+  </section>
+
+  <!-- 5. Place -->
+  <section class="card">
+    <div class="tag">4 / 6 &nbsp;The place</div>
+    <div class="say">I worked from</div>
+    <div class="chips" id="g-place" role="group" aria-label="Where you worked from"></div>
+    <div class="hand push" id="g-place-hand"></div>
+  </section>
+
+  <!-- 6. Purpose -->
+  <section class="card">
+    <div class="tag">5 / 6 &nbsp;The reason</div>
+    <div class="say">The money paid for</div>
+    <div class="chips" id="g-for" role="group" aria-label="What the money paid for"></div>
+    <div class="hand push" id="g-for-hand"></div>
+  </section>
+
+  <!-- 7. Word -->
+  <section class="card">
+    <div class="tag">6 / 6 &nbsp;The word</div>
+    <div class="say">My word for the year was</div>
+    <div class="chips" id="g-word" role="group" aria-label="Your word for 2027"></div>
+    <div class="hand push" id="g-word-hand"></div>
+  </section>
+
+  <style>
+  .shot{width:100%;height:auto;flex:none;border-radius:26px;display:block;background:var(--glass-strong);aspect-ratio:4/5;box-shadow:0 22px 44px -22px rgba(206,62,52,.7)}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{border:0;background:var(--glass-strong);color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:800;font-size:14px;text-decoration:none;display:inline-block}
+  .btn.hot{background:var(--ink);color:#fff}
+  .msg{font-size:13px;font-weight:700;min-height:1.4em}
+  .check{display:flex;gap:9px;align-items:flex-start;font-size:14px;font-weight:700}
+  .check input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ink);flex:none}
+  .who{font-size:13px;font-weight:700;background:var(--glass-strong);border-radius:16px;padding:10px 14px}
+  .demo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;font-weight:800;border-top:1px dashed rgba(43,27,23,.3);padding-top:12px}
+  .demo button{border:0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;background:var(--glass-strong)}
+  .demo button[aria-pressed="true"]{background:var(--ink);color:#fff}
+  </style>
+  <!-- 8. Share -->
+  <section class="card">
+    <div class="tag">Your 2027 card, made to share</div>
+    <img class="shot" id="img-card" alt="Share card with your 2027, written as a recap" width="1080" height="1350">
+    <label class="check" id="exit-wrap" for="exit-line"><input type="checkbox" id="exit-line" checked> <span>Show "I'm joining The Exit Plan to make it happen" on my card</span></label>
+    <div class="row">
+      <a class="btn hot" id="seat-link" href="https://exitplan.howwegrowtoday.com" target="_blank" rel="noopener">Claim your free seat!</a>
+      <button type="button" class="btn" id="save-card">Save image</button>
+      <button type="button" class="btn" id="share-card" hidden>Share</button>
+      <button type="button" class="btn" id="copy-card">Copy caption</button>
+      <a class="btn" id="wa-card" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a>
+    </div>
+    <div class="who" id="who" hidden></div>
+    <div class="msg" id="msg-card" aria-live="polite"></div>
+    <div class="demo" id="demo" hidden>
+      <span>Prototype only. Preview as:</span>
+      <button type="button" id="demo-public" aria-pressed="true">Public visitor</button>
+      <button type="button" id="demo-friend" aria-pressed="false">Invited by a VIP</button>
+      <button type="button" id="demo-vip" aria-pressed="false">VIP with a link</button>
+    </div>
+  </section>
+
+</div>
+</div>
+<div class="wrap nav">
+  <button type="button" id="prev">Back</button>
+  <button type="button" id="next" class="go">Start</button>
+</div>
+</main>
+
+<style>
+.about{margin:22px auto 40px;max-width:460px;padding:0 20px}
+.about details{background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:22px;padding:14px 18px}
+.about summary{font-weight:700;cursor:pointer}
+.about ul{margin:10px 0 0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:6px}
+</style>
+<footer class="about">
+  <details>
+    <summary>Notes on this prototype</summary>
+    <ul>
+      <li><b>No data is read.</b> Every value on the card comes from the reader's own taps. Nothing is stored.</li>
+      <li><b>Placeholder:</b> the address on the card, exitplan.howwegrowtoday.com/2027. The tool must live on the same site as the partner page to read a VIP's saved link.</li>
+      <li><b>Links:</b> a VIP's caption carries their own link. A visitor who came through a VIP's link keeps that VIP's code on every link. The "Preview as" buttons show each case with the demo code ANA27.</li>
+      <li><b>Date switch:</b> the Exit Plan line and the seat button show until Dec 10, 2026. From Dec 11 the card says "I'm building it with How We Grow."</li>
+      <li><b>Save image</b> uses Claude's save box here. On your own site the same file uses a normal download and shows a Share button on phones.</li>
+      <li><b>To confirm:</b> the starting values ($5,000, 2 hours, 6 weeks), the answer lists and the handwritten lines.</li>
+    </ul>
+  </details>
+</footer>
+
+<script>
+/*ENGINE-START*/
+var INCOME_STEPS=[0,500,1000,2000,3000,5000,7500,10000,15000,20000,30000,50000,100000]; // 0 means "My first sale"
+var PLACES=["Home","Anywhere","A new country","By the sea","My kitchen table"];
+var PURPOSES=["Time with my family","Travel","A home I love","Savings and calm","Work on my terms","Giving more"];
+var WORDS=["Freedom","Ownership","Calm","Bold","Enough","Proof"];
+var TOOL_URL="exitplan.howwegrowtoday.com/2027";
+var EVENT_URL="exitplan.howwegrowtoday.com";
+function defaults(){return{name:"",incomeIdx:5,hours:2,weeksOff:6,place:"Anywhere",purpose:"Time with my family",word:"Freedom",exitLine:true};}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+function incomeLabel(idx){var v=INCOME_STEPS[idx];return v===0?"My first sale":"$"+fmt(v);}
+function incomeMath(idx){var v=INCOME_STEPS[idx];
+  if(v===0)return"One person pays you for what you know. Price it at $100 or more.";
+  var sales=v/100,t="That is "+fmt(sales)+" sales of a $100 offer a month";
+  if(v%2500===0){var clients=v/2500;t+=", or "+clients+(clients===1?" client":" clients")+" at $2,500";}
+  return t+".";}
+function incomeHand(idx){var v=INCOME_STEPS[idx];
+  if(v===0)return"the first one changes everything";
+  if(v<=1000)return"that covers real bills";
+  if(v<=3000)return"a second income, from what you already know";
+  if(v<=7500)return"that is a full salary";
+  if(v<=20000)return"more than most jobs pay";
+  return"say it out loud";}
+function hoursLabel(h){return h+(h===1?" hour":" hours");}
+function hoursHand(h){if(h===1)return"one focused hour";if(h===2)return"the rest of the day was mine";if(h<=4)return"done by lunch";return"and I chose every one of them";}
+function offLabel(w){return w+(w===1?" week":" weeks");}
+function offHand(w){if(w===0)return"not even one? add some";if(w<=3)return"a good start";if(w<=8)return"nobody had to approve them";return"almost a quarter of the year";}
+function placeHand(p){return{"Home":"no commute, all year","Anywhere":"a laptop was enough","A new country":"new stamps in the passport","By the sea":"swim first, then work","My kitchen table":"best office I ever had"}[p]||"";}
+function purposeHand(p){return{"Time with my family":"I was there for it","Travel":"and I did not ask for leave","A home I love":"keys in hand","Savings and calm":"I slept better","Work on my terms":"my calendar, my rules","Giving more":"it felt good to say yes"}[p]||"";}
+function wordHand(w){return{"Freedom":"I chose my days","Ownership":"what I built was mine","Calm":"no more Sunday knot","Bold":"I asked for the sale","Enough":"I stopped chasing more","Proof":"now I know it works"}[w]||"";}
+function eventOn(now){return now<Date.UTC(2026,11,11);}
+function lower(s){return s.charAt(0).toLowerCase()+s.slice(1);}
+// p = {code, vip}. code is the "ref" code of the person whose link counts. vip is true when that person is the one sharing.
+function cleanCode(c){return typeof c==="string"&&/^[A-Za-z0-9_-]{1,40}$/.test(c)?c:"";}
+function eventLink(code){return EVENT_URL+(code?"/?ref="+code:"");}
+function toolLink(code){return TOOL_URL+(code?"/?ref="+code:"");}
+function caption(g,now,p){
+  p=p||{};var on=eventOn(now),code=on?cleanCode(p.code):"";
+  var inc=INCOME_STEPS[g.incomeIdx]===0?"my first sale from what I know":incomeLabel(g.incomeIdx)+" a month from what I know";
+  var t="My 2027, wrapped early: "+inc+". "+hoursLabel(g.hours)+" a day. "+offLabel(g.weeksOff)+" fully off. Working from "+lower(g.place)+". My word: "+g.word+".";
+  if(on){if(g.exitLine)t+=p.vip&&code?" I'm joining The Exit Plan to make it happen. Come with me, it's free, Dec 8 to 10: "+eventLink(code)+".":" I'm joining The Exit Plan to make it happen (free, Dec 8 to 10): "+eventLink(code)+".";}
+  else t+=" I'm building it with How We Grow.";
+  return t+" Make yours: "+toolLink(code);}
+function footerLines(g,now){
+  if(eventOn(now))return g.exitLine?["I'm joining The Exit Plan to make it happen.","Free, Dec 8 to 10.  Make yours at "+TOOL_URL]:["Make yours at "+TOOL_URL];
+  return["I'm building it with How We Grow.","Make yours at "+TOOL_URL];}
+function splitTwo(s){var w=s.split(" ");if(w.length<2||s.length<=8)return[s];var best=1,d=Infinity;
+  for(var i=1;i<w.length;i++){var a=w.slice(0,i).join(" ").length,b=w.slice(i).join(" ").length;if(Math.abs(a-b)<d){d=Math.abs(a-b);best=i;}}
+  return[w.slice(0,best).join(" "),w.slice(best).join(" ")];}
+if(typeof module!=="undefined"){module.exports={defaults:defaults,INCOME_STEPS:INCOME_STEPS,incomeLabel:incomeLabel,incomeMath:incomeMath,incomeHand:incomeHand,caption:caption,footerLines:footerLines,cleanCode:cleanCode,eventLink:eventLink,toolLink:toolLink,PLACES:PLACES,PURPOSES:PURPOSES,WORDS:WORDS,placeHand:placeHand,purposeHand:purposeHand,wordHand:wordHand,hoursHand:hoursHand,offHand:offHand,splitTwo:splitTwo};}
+/*ENGINE-END*/
+</script>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id);};
+var g=defaults(),blob=null,partner={code:"",vip:false},LIVE=!window.claude,reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function setText(id,t){$(id).textContent=t;}
+// Shrink a one-line element until it fits its box.
+function fitEl(el,max,min){var s=max;el.style.fontSize=s+"px";while(el.scrollWidth>el.clientWidth+1&&s>min){s-=1;el.style.fontSize=s+"px";}}
+function setValue(id,t){var el=$(id),changed=el.textContent!==t;el.textContent=t;fitEl(el,46,22);
+  if(changed&&!reduce){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}}
+function fitAll(){["g-income","g-hours","g-off"].forEach(function(id){fitEl($(id),46,22);});
+  [].forEach.call($("hero").children,function(s){fitEl(s,48,26);});}
+
+function chips(boxId,list,key,handId,handFn){
+  var box=$(boxId),hadFocus=box.contains(document.activeElement),pressed=null;box.textContent="";
+  list.forEach(function(v){
+    var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",String(g[key]===v));
+    if(g[key]===v)pressed=b;
+    b.addEventListener("click",function(){g[key]=v;render();});
+    box.appendChild(b);
+  });
+  if(hadFocus&&pressed)pressed.focus({preventScroll:true});
+  setText(handId,handFn(g[key]));
+}
+function render(){
+  setValue("g-income",incomeLabel(g.incomeIdx));
+  $("g-income-suffix").style.visibility=INCOME_STEPS[g.incomeIdx]===0?"hidden":"visible";
+  setText("g-income-math",incomeMath(g.incomeIdx));setText("g-income-hand",incomeHand(g.incomeIdx));
+  setValue("g-hours",hoursLabel(g.hours));setText("g-hours-hand",hoursHand(g.hours));
+  setValue("g-off",offLabel(g.weeksOff));setText("g-off-hand",offHand(g.weeksOff));
+  chips("g-place",PLACES,"place","g-place-hand",placeHand);
+  chips("g-for",PURPOSES,"purpose","g-for-hand",purposeHand);
+  chips("g-word",WORDS,"word","g-word-hand",wordHand);
+  $("income-down").disabled=g.incomeIdx<=0;$("income-up").disabled=g.incomeIdx>=INCOME_STEPS.length-1;
+  $("hours-down").disabled=g.hours<=1;$("hours-up").disabled=g.hours>=8;
+  $("off-down").disabled=g.weeksOff<=0;$("off-up").disabled=g.weeksOff>=20;
+  draw();links();
+}
+// Every link on the share card carries the code of the person whose invite counts.
+function links(){
+  var on=eventOn(Date.now()),code=on?cleanCode(partner.code):"";
+  if(on)$("seat-link").href="https://"+eventLink(code);
+  $("wa-card").href="https://wa.me/?text="+encodeURIComponent(caption(g,Date.now(),partner));
+  var who=$("who");who.hidden=!code;
+  if(code)who.textContent=partner.vip?"Your link is in the caption. Every seat claimed through it counts as yours.":"You came through a friend's link. Your seat counts for them.";
+}
+
+/* ---------- share card (drawn on a canvas, shown as an image) ---------- */
+var C={cream:"#fff3e3",ink:"#2b1b17",coral:"#ff6a55",sun:"#ffc73a",aqua:"#5fd3c6",pink:"#ff7fb0",peach:"#ffb48c"};
+var F={display:'"Unbounded","Arial Black",sans-serif',body:'"Plus Jakarta Sans",system-ui,sans-serif',hand:'"Caveat","Segoe Print",cursive'};
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+function fit(ctx,text,weight,family,start,maxW){var size=start;for(;;){ctx.font=weight+" "+size+"px "+family;if(ctx.measureText(text).width<=maxW||size<=20)break;size-=2;}return size;}
+function glow(ctx,x,y,r,color,a){var gr=ctx.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,color);gr.addColorStop(1,"rgba(255,255,255,0)");ctx.globalAlpha=a;ctx.fillStyle=gr;ctx.fillRect(0,0,1080,1350);ctx.globalAlpha=1;}
+function sparkle(ctx,x,y,s){ctx.beginPath();ctx.moveTo(x,y-s);ctx.quadraticCurveTo(x,y,x+s,y);ctx.quadraticCurveTo(x,y,x,y+s);ctx.quadraticCurveTo(x,y,x-s,y);ctx.quadraticCurveTo(x,y,x,y-s);ctx.closePath();ctx.fill();}
+function glass(ctx,x,y,w,h,r,a){ctx.save();ctx.shadowColor="rgba(190,50,45,.28)";ctx.shadowBlur=40;ctx.shadowOffsetY=18;ctx.fillStyle="rgba(255,255,255,"+a+")";rr(ctx,x,y,w,h,r);ctx.fill();ctx.restore();}
+function paint(){
+  var cv=document.createElement("canvas");cv.width=1080;cv.height=1350;var ctx=cv.getContext("2d");
+  ctx.textBaseline="alphabetic";
+  // light field
+  ctx.fillStyle=C.peach;ctx.fillRect(0,0,1080,1350);
+  glow(ctx,120,160,820,C.coral,1);glow(ctx,1000,380,720,C.pink,1);glow(ctx,480,1240,900,C.sun,1);glow(ctx,1060,1290,460,C.aqua,.7);
+  glow(ctx,540,560,470,"#ffffff",.6);
+  ctx.fillStyle="rgba(255,255,255,.9)";sparkle(ctx,120,300,26);sparkle(ctx,960,660,20);sparkle(ctx,95,760,14);sparkle(ctx,150,110,16);
+  // top label
+  var name=g.name.trim();var head=(name?name+(/s$/i.test(name)?"’":"’s"):"My")+" 2027, wrapped early";
+  ctx.font="800 30px "+F.body;var hw=Math.min(ctx.measureText(head).width,760);
+  glass(ctx,540-hw/2-34,70,hw+68,70,35,.78);
+  ctx.fillStyle=C.ink;ctx.textAlign="center";fit(ctx,head,"800",F.body,30,760);ctx.fillText(head,540,116);
+  // the money
+  ctx.font="700 42px "+F.body;ctx.fillText("In 2027, what I know paid me",540,352);
+  var first=INCOME_STEPS[g.incomeIdx]===0,lab=incomeLabel(g.incomeIdx);
+  if(first){fit(ctx,lab,"800",F.display,120,940);ctx.fillText(lab,540,580);}
+  else{fit(ctx,lab,"800",F.display,236,940);ctx.fillText(lab,540,590);ctx.font="700 58px "+F.display;ctx.fillText("a month",540,690);}
+  // the word, on a tilted ink label
+  // It sits above the sentence, with its right end held inside the card for the longest word.
+  ctx.font="800 40px "+F.display;var ww=ctx.measureText(g.word).width;ctx.font="700 44px "+F.hand;var lw=ctx.measureText("my word:").width;
+  var pw=ww+lw+86;ctx.save();ctx.translate(1034-pw/2,232);ctx.rotate(0.1);ctx.fillStyle=C.ink;rr(ctx,-pw/2,-40,pw,80,40);ctx.fill();
+  ctx.textAlign="left";ctx.fillStyle=C.sun;ctx.font="700 44px "+F.hand;ctx.fillText("my word:",-pw/2+34,13);
+  ctx.fillStyle="#ffffff";ctx.font="800 40px "+F.display;ctx.fillText(g.word,-pw/2+34+lw+18,15);ctx.restore();
+  // the reason
+  ctx.textAlign="center";var why="it paid for "+lower(g.purpose);
+  fit(ctx,why,"700",F.hand,88,880);var tw=ctx.measureText(why).width;
+  ctx.fillStyle="rgba(255,199,58,.95)";rr(ctx,540-tw/2-20,772,tw+40,48,12);ctx.fill();
+  ctx.fillStyle=C.ink;ctx.fillText(why,540,806);
+  // three glass tiles
+  var w=296,h=196,gap=22,x0=(1080-(w*3+gap*2))/2,y=880;
+  [[String(g.hours),g.hours===1?"hour a day":"hours a day"],[String(g.weeksOff),g.weeksOff===1?"week fully off":"weeks fully off"],[g.place,"where I worked"]].forEach(function(it,i){
+    var x=x0+i*(w+gap);glass(ctx,x,y,w,h,44,.72);ctx.fillStyle=C.ink;ctx.textAlign="center";
+    if(i<2){ctx.font="800 86px "+F.display;ctx.fillText(it[0],x+w/2,y+112);}
+    else{var ls=splitTwo(it[0]);if(ls.length===1){fit(ctx,ls[0],"800",F.display,46,w-44);ctx.fillText(ls[0],x+w/2,y+100);}
+      else{var s=Math.min(fit(ctx,ls[0],"800",F.display,38,w-44),fit(ctx,ls[1],"800",F.display,38,w-44));ctx.font="800 "+s+"px "+F.display;ctx.fillText(ls[0],x+w/2,y+74);ctx.fillText(ls[1],x+w/2,y+74+s*1.18);}}
+    ctx.font="700 27px "+F.body;ctx.fillText(it[1],x+w/2,y+160);
+  });
+  // footer
+  var lines=footerLines(g,Date.now()),two=lines.length===2;
+  ctx.fillStyle=C.ink;rr(ctx,56,two?1128:1166,968,two?150:96,two?52:48);ctx.fill();
+  ctx.textAlign="center";
+  if(two){ctx.fillStyle="#ffffff";fit(ctx,lines[0],"800",F.body,42,880);ctx.fillText(lines[0],540,1192);ctx.fillStyle=C.sun;fit(ctx,lines[1],"700",F.body,29,880);ctx.fillText(lines[1],540,1242);}
+  else{ctx.fillStyle="#ffffff";ctx.font="800 34px "+F.body;ctx.fillText(lines[0],540,1226);}
+  return cv;
+}
+function draw(){
+  paint().toBlob(function(b){
+    if(!b)return;blob=b;var img=$("img-card");if(img.dataset.url)URL.revokeObjectURL(img.dataset.url);
+    var u=URL.createObjectURL(b);img.dataset.url=u;img.src=u;
+  },"image/png");
+}
+$("save-card").addEventListener("click",async function(){
+  var msg=$("msg-card");
+  if(!blob){msg.textContent="The image is still loading. Try again in a second.";return;}
+  var dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(e){dl=null;}
+  if(!dl&&LIVE){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="my-2027-wrapped-early.png";document.body.appendChild(a);a.click();a.remove();msg.textContent="Saved. On a phone, you can also press and hold the image.";return;}
+  if(!dl){msg.textContent="Press and hold the image (or right-click it), then choose Save.";return;}
+  try{await dl.save({filename:"my-2027-wrapped-early.png",data:blob});msg.textContent="Saved.";}
+  catch(e){msg.textContent=e&&e.code==="declined"?"Not saved. You closed the save box.":"This view cannot save files. Press and hold the image, then choose Save.";}
+});
+// Share button: only on your own site, and only where the device can share an image file.
+function shareFile(){return new File([blob],"my-2027-wrapped-early.png",{type:"image/png"});}
+$("share-card").addEventListener("click",async function(){
+  var msg=$("msg-card");if(!blob)return;
+  try{await navigator.share({files:[shareFile()],text:caption(g,Date.now(),partner)});}
+  catch(e){if(!e||e.name!=="AbortError")msg.textContent="Sharing did not open. Save the image and copy the caption instead.";}
+});
+$("copy-card").addEventListener("click",async function(){
+  var msg=$("msg-card"),t=caption(g,Date.now(),partner);
+  try{await navigator.clipboard.writeText(t);msg.textContent="Caption copied.";}
+  catch(e){msg.textContent=t;}
+});
+$("exit-line").addEventListener("change",function(e){g.exitLine=e.target.checked;draw();links();});
+$("first-name").addEventListener("input",function(e){g.name=e.target.value;draw();});
+if(!eventOn(Date.now())){
+  $("exit-wrap").style.display="none";
+  var s=$("seat-link");s.href="https://howwegrowtoday.substack.com";s.textContent="Read How We Grow!";
+}
+
+/* ---------- confetti: one burst when the share card appears ---------- */
+var cf=$("confetti"),cfx=cf.getContext("2d"),parts=[],raf=0;
+function burst(){
+  if(reduce)return;
+  cf.width=window.innerWidth;cf.height=window.innerHeight;
+  var cols=[C.coral,C.pink,C.sun,C.aqua,"#ffffff",C.ink];parts=[];
+  for(var i=0;i<130;i++){parts.push({x:cf.width/2+(Math.random()-.5)*120,y:cf.height*.42,vx:(Math.random()-.5)*15,vy:-Math.random()*15-4,s:6+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:0});}
+  cancelAnimationFrame(raf);tick();
+}
+function tick(){
+  cfx.clearRect(0,0,cf.width,cf.height);var alive=false;
+  parts.forEach(function(p){p.life++;p.vy+=.42;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+    if(p.y<cf.height+30&&p.life<200){alive=true;cfx.save();cfx.translate(p.x,p.y);cfx.rotate(p.r);cfx.globalAlpha=Math.max(0,1-p.life/200);cfx.fillStyle=p.c;cfx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);cfx.restore();}});
+  if(alive)raf=requestAnimationFrame(tick);else cfx.clearRect(0,0,cf.width,cf.height);
+}
+
+/* ---------- deck ---------- */
+var deck=$("deck"),cards=[].slice.call(deck.querySelectorAll(".card")),bars=[].slice.call($("bars").children),current=0;
+function nearest(){var mid=deck.scrollLeft+deck.clientWidth/2,best=0,d=Infinity;cards.forEach(function(c,i){var x=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(x<d){d=x;best=i;}});return best;}
+function sync(){var was=current,last=cards.length-1;current=nearest();
+  cards.forEach(function(c,i){c.classList.toggle("is-current",i===current);});
+  bars.forEach(function(b,i){b.classList.toggle("on",i<=current);});
+  setText("count-label",(current+1)+" / "+cards.length);
+  setText("part-label",current===0?"Start here":current===last?"Your card":"Finish the sentence");
+  $("prev").disabled=current===0;$("next").disabled=current===last;
+  $("next").textContent=current===0?"Start":current===last-1?"See my card":"Next";
+  if(current===last&&was!==last)burst();
+}
+function go(i){i=Math.max(0,Math.min(cards.length-1,i));var c=cards[i];deck.scrollTo({left:c.offsetLeft+c.offsetWidth/2-deck.clientWidth/2,behavior:reduce?"auto":"smooth"});}
+var ticking=false;deck.addEventListener("scroll",function(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;sync();});});
+$("prev").addEventListener("click",function(){go(current-1);});
+$("next").addEventListener("click",function(){go(current+1);});
+document.addEventListener("keydown",function(e){
+  if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;
+  if(e.key==="ArrowRight"){e.preventDefault();go(current+1);}
+  if(e.key==="ArrowLeft"){e.preventDefault();go(current-1);}
+});
+$("first-name").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go(1);}});
+window.addEventListener("resize",function(){fitAll();sync();});
+
+function step(id,fn){$(id).addEventListener("click",function(){fn();render();});}
+step("income-down",function(){g.incomeIdx--;});step("income-up",function(){g.incomeIdx++;});
+step("hours-down",function(){g.hours--;});step("hours-up",function(){g.hours++;});
+step("off-down",function(){g.weeksOff--;});step("off-up",function(){g.weeksOff++;});
+
+/* ---------- start (keeps a viewer's answers across a republish) ---------- */
+function start(saved){
+  if(saved&&typeof saved==="object"){var d=defaults();Object.keys(d).forEach(function(k){if(typeof saved[k]===typeof d[k])g[k]=saved[k];});
+    g.incomeIdx=Math.max(0,Math.min(INCOME_STEPS.length-1,g.incomeIdx));$("first-name").value=g.name;$("exit-line").checked=g.exitLine;}
+  if(LIVE){
+    document.querySelector(".pill").hidden=true;document.querySelector(".about").hidden=true;
+    try{var me=JSON.parse(localStorage.getItem("ep_partner")||"null");
+      if(me&&cleanCode(me.code)&&me.code!=="kit"){partner={code:me.code,vip:true};if(!g.name&&typeof me.first==="string"){g.name=me.first.slice(0,18);$("first-name").value=g.name;}}}catch(e){}
+    if(!partner.code){try{var r=cleanCode(new URLSearchParams(location.search).get("ref")||"");if(r)partner={code:r,vip:false};}catch(e){}}
+    try{if(navigator.canShare&&window.File)$("share-card").hidden=false;}catch(e){}
+  }else{
+    $("demo").hidden=false;
+    [["demo-public",{code:"",vip:false}],["demo-friend",{code:"ANA27",vip:false}],["demo-vip",{code:"ANA27",vip:true}]].forEach(function(d){
+      $(d[0]).addEventListener("click",function(){partner=d[1];["demo-public","demo-friend","demo-vip"].forEach(function(id){$(id).setAttribute("aria-pressed",String(id===d[0]));});links();});});
+  }
+  render();fitAll();sync();
+  if(document.fonts&&document.fonts.load){
+    Promise.all([document.fonts.load('800 100px "Unbounded"'),document.fonts.load('700 60px "Caveat"'),document.fonts.load('700 30px "Plus Jakarta Sans"')]).then(function(){fitAll();draw();}).catch(function(){});
+  }
+}
+var hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot){try{hot.snapshot(function(){return g;});}catch(e){}}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
+})();
+</script>
+</body>
+</html>
