@@ -6,12 +6,14 @@ METHOD:PUBLISH
 X-WR-CALNAME:Ana Calin · VIP Q&A
 BEGIN:VEVENT
 UID:ana-calin-20261211@howwegrowtoday.com
-DTSTAMP:20261114T172248Z
-SEQUENCE:1
+DTSTAMP:20261204T180000Z
+SEQUENCE:2
 DTSTART:20261211T170000Z
 DTEND:20261211T183000Z
 SUMMARY:VIP Q&A with Ana Calin
-DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
+DESCRIPTION:Join on Zoom: 
+ https://exitplan.howwegrowtoday.com/vip-live
+ \n\n12:00 pm (noon) New York time. Your calendar shows your local d
  ate and time.\n\nDo this first: join the VIP WhatsApp group\, so you don't
   miss the reminders and the Zoom links: https://exitplan.howwegrowtoday.co
  m/vip-whatsapp/\n\nBring your product idea\, price\, sales message or the 
@@ -20,7 +22,8 @@ DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
  ur VIP page (next steps and your bonus): https://exitplan.howwegrowtoday.c
  om/vip-confirmed/\nPrint your Head start page before Day 1: https://exitpl
  an.howwegrowtoday.com/assets/sheet.pdf
-LOCATION:Your Zoom link is in your email from Ana
+LOCATION:https://exitplan.howwegrowtoday.com/vip-live
+URL:https://exitplan.howwegrowtoday.com/vip-live
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:VIP Q&A with Ana Calin

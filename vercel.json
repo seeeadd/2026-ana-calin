@@ -32,6 +32,10 @@
       "permanent": false
     }
   ],
+  "rewrites": [
+    { "source": "/live/", "destination": "/api/ana-live?room=main" },
+    { "source": "/vip-live/", "destination": "/api/ana-live?room=vip" }
+  ],
   "headers": [
     {
       "source": "/img/(.*)",

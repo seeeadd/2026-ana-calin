@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="../assets/conf.css">
 <link rel="stylesheet" href="../assets/confx.css">
 <link rel="stylesheet" href="../assets/conf-reg.css?v=e30c4ca3f1c0">
+<link rel="stylesheet" href="../assets/zoom-join.css?v=1">
 <link rel="stylesheet" href="../assets/conf-mobile.css?v=92e37b2e395d">
 </head>
 <body class="regc">
@@ -83,6 +84,15 @@
   </div>
 </section>
 
+<!-- the Zoom room (Sean, Dec 4): /live and /vip-live forward to Ana's meetings (api/ana-live.js) -->
+<div class="zj" id="zoom" data-vip="0">
+  <div class="zj-c">
+    <span class="zj-i" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.500 5h7A2.500 2.500 0 0 1 15 7.500v9a2.500 2.500 0 0 1-2.500 2.500h-7A2.500 2.500 0 0 1 3 16.500Zm13.500 3 4-2.800c.6-.4 1.500 0 1.500.8v7c0 .8-.9 1.200-1.500.8l-4-2.800Z"/></svg></span>
+    <div class="zj-t"><span class="zj-live"><i></i><b>LIVE NOW</b></span><h2>Your Zoom room</h2><p><span class="zj-p">One link for all three days, 12:00 pm New York. Open it a few minutes early.</span> <span class="zj-u">exitplan.howwegrowtoday.com/live</span> <button class="zj-cp" type="button">Copy link</button></p></div>
+    <a class="zj-b" href="/live/" target="_blank" rel="noopener" data-track="action_zoom">Join on Zoom</a>
+  </div>
+</div>
+
 <!-- 1b. steps 1 to 3, one row each, in order (Sean, Nov 9) -->
 <section class="cxr" id="steps">
   <div class="wrap">
@@ -125,7 +135,7 @@
           <div class="kx-tb"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="kx-today">Today</span><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg><b>December 2026</b><span class="kx-me">T</span></div>
           <div class="kx-days"><span class="kx-tz">GMT-05</span><span><small>MON</small><b>7</b></span><span><small>TUE</small><b>8</b></span><span><small>WED</small><b>9</b></span><span><small>THU</small><b>10</b></span><span><small>FRI</small><b>11</b></span></div>
           <div class="kx-grid"><div class="kx-hrs"><span style="top:calc(-4*var(--u))">10 AM</span><span style="top:calc(34*var(--u))">11 AM</span><span style="top:calc(72*var(--u))">12 PM</span><span style="top:calc(110*var(--u))">1 PM</span><span style="top:calc(148*var(--u))">2 PM</span><span style="top:calc(186*var(--u))">3 PM</span></div><span class="kx-ev kx-e1" style="left:calc(93.5*var(--u))"><b>Day 1</b><small>with Ana Calin</small><small>12 to 1:30pm</small></span><span class="kx-ev kx-e2" style="left:calc(149.5*var(--u))"><b>Day 2</b><small>with Ana Calin</small><small>12 to 1:30pm</small></span><span class="kx-ev kx-e3" style="left:calc(205.5*var(--u))"><b>Day 3</b><small>with Ana Calin</small><small>12 to 1:30pm</small></span><span class="kx-now"></span></div>
-          <div class="kx-note"><span class="kx-bell"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="kx-nt"><b>Day 1 with Ana Calin</b><small>Starts in 10 minutes · 12 to 1:30pm</small><small class="kx-loc"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>Your Zoom link is in your email from Ana</small></span></div>
+          <div class="kx-note"><span class="kx-bell"><svg viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15Z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></span><span class="kx-nt"><b>Day 1 with Ana Calin</b><small>Starts in 10 minutes · 12 to 1:30pm</small><small class="kx-loc"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21Z"/><circle cx="12" cy="10" r="2.3"/></svg>exitplan.howwegrowtoday.com/live</small></span></div>
         </div>
         <div class="cx-go"><a class="btn" href="#actcal" data-gall data-step="cal" data-track="action_calendar"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="13.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>add to Google Calendar</a><a class="cx-ics" href="../assets/ana-calin-workshop.ics" download data-step="cal" data-track="action_calendar">Apple, Outlook or another calendar</a></div>
       </div>
@@ -542,7 +552,8 @@
  /* the city, with a pin, in the top bar */
  var tm=document.querySelector('.fb-dt');if(tm)tm.insertAdjacentHTML('beforeend','<span class="fb-loc">'+'<svg class="vpin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7.1-7-12.2A7 7 0 0 1 19 9.8C19 14.9 12 22 12 22Z"/><circle cx="12" cy="9.6" r="2.6"/></svg>'+city.replace(/[<>&]/g,'')+'</span>');
 }catch(e){}})();</script>
-<script src="../assets/conf.js?v=10"></script>
+<script src="../assets/conf.js?v=11"></script>
+<script src="../assets/zoom-join.js?v=1"></script>
 <script src="../assets/whatsapp-tracking.js?v=1"></script>
 <script>/* Sean, Nov 9: everything that sends them to the questions lights the questions up, so step 4 can't be missed;
    the header link turns into "open my calculator" once the 7 are in (conf.js opens the calculator) */

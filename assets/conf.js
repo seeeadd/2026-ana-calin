@@ -46,18 +46,19 @@
     '20261210': ['Free 3-day live workshop · Day 3 with Ana Calin', 'Day 3: write the ask. You leave with your first ask, written, ready to send. Stay to the end: five people there live win a 1:1 with Ana.'],
     '20261211': ['VIP Q&A with Ana Calin', 'Bring your offer, your price or your ask. Ana works on it with you live.']
   };
-  function gcal(text, d0, details, recur){
+  var ZOOM = 'https://exitplan.howwegrowtoday.com/live', ZVIP = 'https://exitplan.howwegrowtoday.com/vip-live';   /* forward to Zoom: api/ana-live.js */
+  function gcal(text, d0, details, recur, where){
     return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
       + '&text=' + encodeURIComponent(text)
       + '&dates=' + d0 + 'T170000Z/' + d0 + 'T183000Z'
       + (recur ? '&recur=' + encodeURIComponent(recur) : '')
       + '&details=' + encodeURIComponent(details)
-      + '&location=' + encodeURIComponent('Your Zoom link is in your email from Ana');
+      + '&location=' + encodeURIComponent(where || ZOOM);
   }
   /* one Google link for every day: a repeating event (daily, 3 times, or 4 with the VIP Q&A on Fri Dec 11),
      in their own calendar so their usual reminders fire. The notes hold each day, with its own lines and links. */
   var vipCal = C.PAGE === 'vip', days = ['20261208', '20261209', '20261210'].concat(vipCal ? ['20261211'] : []);
-  var notes = 'Every day at 12:00 pm New York, live on Zoom (your calendar shows it in your own time). Your Zoom link is in your email from Ana.\n';
+  var notes = 'Every day at 12:00 pm New York, live on Zoom (your calendar shows it in your own time). Join on Zoom: ' + ZOOM + '\n' + (vipCal ? 'VIP Q&A on Dec 11 has its own link: ' + ZVIP + '\n' : '');
   days.forEach(function(d, i){
     var lab = ['DAY 1 · Tue Dec 8', 'DAY 2 · Wed Dec 9', 'DAY 3 · Thu Dec 10', 'VIP Q&A · Fri Dec 11'][i];
     notes += '\n' + lab + '\n' + EV[d][1] + '\n';
@@ -65,12 +66,12 @@
   notes += '\nPrint your Head start page before Day 1: ' + SHEET;
   var waLink = vipCal ? C.VIP_GROUP_URL : C.CHANNEL_URL;
   if (waLink) notes += '\n' + (vipCal ? 'Your VIP WhatsApp group: ' : 'Reminders on WhatsApp: ') + waLink;
-  var gAll = gcal(vipCal ? 'Ana Calin: live workshop + VIP Q&A (Dec 8 to 11)' : 'Ana Calin: free live workshop (Dec 8 to 10)', '20261208', notes, 'RRULE:FREQ=DAILY;COUNT=' + days.length);
+  var gAll = gcal(vipCal ? 'Ana Calin: live workshop + VIP Q&A (Dec 8 to 11)' : 'Ana Calin: free live workshop (Dec 8 to 10)', '20261208', notes, 'RRULE:FREQ=DAILY;COUNT=' + days.length, vipCal ? 'Dec 8 to 10: ' + ZOOM + ' · Dec 11: ' + ZVIP : ZOOM);
   document.querySelectorAll('a[data-gall]').forEach(function(a){ a.href = gAll; a.target = '_blank'; a.rel = 'noopener' });
   /* a single day (the VIP Q&A card) */
   document.querySelectorAll('a[data-g]').forEach(function(a){
     var d = a.getAttribute('data-g'), e = EV[d];
-    a.href = gcal(e[0], d, e[1] + '\n\nPrint your Head start page before Day 1: ' + SHEET);
+    a.href = gcal(e[0], d, e[1] + '\n\nJoin on Zoom: ' + (d === '20261211' ? ZVIP : ZOOM) + '\nPrint your Head start page before Day 1: ' + SHEET, null, d === '20261211' ? ZVIP : ZOOM);
     a.target = '_blank'; a.rel = 'noopener';
   });
 

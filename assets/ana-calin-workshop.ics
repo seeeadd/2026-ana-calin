@@ -6,12 +6,14 @@ METHOD:PUBLISH
 X-WR-CALNAME:Ana Calin · free 3-day live workshop
 BEGIN:VEVENT
 UID:ana-calin-20261208@howwegrowtoday.com
-DTSTAMP:20261114T172248Z
-SEQUENCE:1
+DTSTAMP:20261204T180000Z
+SEQUENCE:2
 DTSTART:20261208T170000Z
 DTEND:20261208T183000Z
 SUMMARY:Free 3-day live workshop · Day 1 with Ana Calin
-DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
+DESCRIPTION:Join on Zoom: 
+ https://exitplan.howwegrowtoday.com/live
+ \n\n12:00 pm (noon) New York time. Your calendar shows your local d
  ate and time.\n\nDo this first: join Ana's WhatsApp community\, so you don
  't miss the reminders: https://exitplan.howwegrowtoday.com/whatsapp/\nDay 
  1: find your first readers. We'll look at who you want to reach\, what you
@@ -20,7 +22,8 @@ DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
  uestions and your exit number): https://exitplan.howwegrowtoday.com/confir
  med/\nPrint your Head start page before Day 1: https://exitplan.howwegrowt
  oday.com/assets/sheet.pdf
-LOCATION:Your Zoom link is in your email from Ana
+LOCATION:https://exitplan.howwegrowtoday.com/live
+URL:https://exitplan.howwegrowtoday.com/live
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Free 3-day live workshop · Day 1 with Ana Calin
@@ -29,12 +32,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ana-calin-20261209@howwegrowtoday.com
-DTSTAMP:20261114T172248Z
-SEQUENCE:1
+DTSTAMP:20261204T180000Z
+SEQUENCE:2
 DTSTART:20261209T170000Z
 DTEND:20261209T183000Z
 SUMMARY:Free 3-day live workshop · Day 2 with Ana Calin
-DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
+DESCRIPTION:Join on Zoom: 
+ https://exitplan.howwegrowtoday.com/live
+ \n\n12:00 pm (noon) New York time. Your calendar shows your local d
  ate and time.\n\nDo this first: join Ana's WhatsApp community\, so you don
  't miss the reminders: https://exitplan.howwegrowtoday.com/whatsapp/\nDay 
  2: choose a product worth building a business around. Bring your Exit Numb
@@ -43,7 +48,8 @@ DESCRIPTION:12:00 pm (noon) New York time. Your calendar shows your local d
  on page (next steps\, the 7 quick questions and your exit number): https:/
  /exitplan.howwegrowtoday.com/confirmed/\nPrint your Head start page before
   Day 1: https://exitplan.howwegrowtoday.com/assets/sheet.pdf
-LOCATION:Your Zoom link is in your email from Ana
+LOCATION:https://exitplan.howwegrowtoday.com/live
+URL:https://exitplan.howwegrowtoday.com/live
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Free 3-day live workshop · Day 2 with Ana Calin
@@ -52,11 +58,14 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:ana-calin-20261210@howwegrowtoday.com
-DTSTAMP:20261102T120000Z
+DTSTAMP:20261204T180000Z
+SEQUENCE:2
 DTSTART:20261210T170000Z
 DTEND:20261210T183000Z
 SUMMARY:Free 3-day live workshop · Day 3 with Ana Calin
-DESCRIPTION:Do this first: join Ana's WhatsApp community\, so you don't mis
+DESCRIPTION:Join on Zoom: 
+ https://exitplan.howwegrowtoday.com/live
+ \n\nDo this first: join Ana's WhatsApp community\, so you don't mis
  s the reminders: https://exitplan.howwegrowtoday.com/whatsapp/\n(Email rem
  inders can land in spam. WhatsApp ones don't.)\n\nDay 3: write the ask. By
   the end\, the email asking your readers to buy is written. Stay to the en
@@ -64,7 +73,8 @@ DESCRIPTION:Do this first: join Ana's WhatsApp community\, so you don't mis
  ext steps\, the 7 quick questions and your exit number): https://exitplan.
  howwegrowtoday.com/confirmed/\nPrint your Head start page before Day 1: ht
  tps://exitplan.howwegrowtoday.com/assets/sheet.pdf
-LOCATION:Your Zoom link is in your email from Ana
+LOCATION:https://exitplan.howwegrowtoday.com/live
+URL:https://exitplan.howwegrowtoday.com/live
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Free 3-day live workshop · Day 3 with Ana Calin
