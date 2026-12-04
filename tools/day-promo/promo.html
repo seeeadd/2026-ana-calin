@@ -44,7 +44,7 @@ h1{left:100px;top:160px;width:1050px;font-family:'Instrument Serif';font-weight:
 <div class="abs win"></div>
 <div class="abs bar"><div class="live"><i></i>LIVE</div><span><b>Ana Calin</b> is sharing her screen</span></div>
 <div class="abs slide"></div>
-<div class="abs tile"><img src="../../img/real/ana-studio.webp" alt=""><div class="abs tag">Ana Calin</div></div>
+<div class="abs tile"><img id="ana" alt=""><div class="abs tag">Ana Calin</div></div>
 <h1 class="abs" id="h1"></h1>
 <p class="abs sub" id="sub"></p>
 <div class="abs shot" id="shot"></div>
@@ -56,12 +56,14 @@ document.body.className = 'd' + day;
 var D = {
   2: { h1: 'Choose a product <span class="hl">worth building</span> a business around.', size: 96,
        sub: 'Praise is encouraging; a purchase tells you more.',
-       pic: 'cap/offerstack.png', crop: [95, 440, 1275, 840], top: 560,
+       photo: '../../img/ana-hat.webp', ppos: '60% 50%', pic: 'cap/offerstack.png', crop: [95, 440, 1275, 840], top: 560,
        when: 'Wednesday, Dec 9', title: 'What to <em>sell</em> first', tsize: 72 },
   3: { h1: 'What would it take for this business<br>to add <span class="hl">meaningful income</span><br>alongside your salary?', size: 86,
-       sub: '', pic: 'cap/calc2.png', crop: [323, 535, 1800, 1185], top: 500, flat: 1,
+       sub: '', photo: '../../img/real/ana-cabin-real.webp', ppos: '55% 40%', pic: 'cap/calc2.png', crop: [323, 535, 1800, 1185], top: 500, flat: 1,
        when: 'Thursday, Dec 10', title: 'From your first sale to <em>steady income</em>', tsize: 64 }
 }[day];
+var q = new URLSearchParams(location.search), ana = document.getElementById('ana');
+ana.src = q.get('photo') || D.photo; ana.style.objectPosition = q.get('pos') || D.ppos;
 var h = document.getElementById('h1'); h.innerHTML = D.h1; h.style.fontSize = D.size + 'px';
 document.getElementById('sub').textContent = D.sub;
 var c = D.crop, s = 1050 / (c[2] - c[0]), sh = document.getElementById('shot');
