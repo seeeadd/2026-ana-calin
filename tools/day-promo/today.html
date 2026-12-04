@@ -6,7 +6,7 @@
      240x356 each), so it moves exactly as before. Ana: her own live-call frame (cap/ana-call-1.png, live-marni).
      Round 2 (Sean: "put slides text stuff or graphics too like day 2 and 3"): after the sunflower slide she flips to a
      Day 1 slide, the spine headline over a crop of her real Substack (cap/article.png), her pointer clicking Subscribe, and her line from the site, "My newsletter started with 12 subscribers."
-     ?f=0..110 draws one frame: 0..68 the sunflower slide, 69..110 the Day 1 slide. -->
+     ?f=0..76 draws one frame: 0..34 the sunflower slide (sped up), 35..76 the Day 1 slide. -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:'Instrument Serif';font-style:normal;src:url(../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
@@ -73,10 +73,12 @@ h2{left:18px;top:14px;font-family:'Instrument Serif';font-weight:400;font-size:3
 <svg class="abs spark" id="sp3" style="--s:10px;left:394px;top:2px;--f:#1b63a9" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></svg>
 <div class="abs strip"><span class="now"><i id="nowdot"></i>LIVE NOW</span><span>12 pm New York · on Zoom</span><span class="join">Join us live →</span></div>
 <script>
-var N = 111, A = 69, f = +(new URLSearchParams(location.search).get('f') || 0) % N, t = f / N, TAU = Math.PI * 2;
+var N = 77, A = 35, f = +(new URLSearchParams(location.search).get('f') || 0) % N, t = f / N, TAU = Math.PI * 2;
 function $(i) { return document.getElementById(i) }
 /* the sunflower, frame f of the old GIF */
-if (f < A) $('sun').style.backgroundPosition = (-(f % 10) * 196.8) + 'px ' + (-Math.floor(f / 10) * 291.92) + 'px';
+/* Sean: "make sunflower part faster": every second frame of the old GIF, so it plays twice as fast and half as long */
+var sf = Math.min(68, f * 2);
+if (f < A) $('sun').style.backgroundPosition = (-(sf % 10) * 196.8) + 'px ' + (-Math.floor(sf / 10) * 291.92) + 'px';
 else {
   /* the Day 1 slide: her pointer glides to Subscribe and clicks */
   document.body.classList.add('B');
