@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Day 2 and Day 3 promo graphics (Dec 4). ?day=2 or ?day=3. 1920x1080.
+     A video call (no Zoom logo or blue) where Ana shares one slide. The slide holds a real capture of her own page
+     (cap/*.png, shot after full load). Ana's tile is her real photo. Copy from the event spine (Google Doc, Dec 4). -->
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Instrument Serif';font-style:normal;src:url(../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(../../assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-weight:400 800;src:url(../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
+:root{--ink:#1A1412;--cream:#fffcf7;--sun:#FFD400;--pink:#F72585;--blue:#1b63a9;--c:var(--pink)}
+body.d3{--c:var(--blue)}
+*{box-sizing:border-box;margin:0}
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{font-family:Manrope,sans-serif;color:var(--ink);background:radial-gradient(120% 90% at 100% 0%,#FFE1EE 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFF1B3 0%,transparent 60%),#fcf8f1;position:relative}
+body.d3{background:radial-gradient(120% 90% at 100% 0%,#dbeaf7 0%,transparent 55%),radial-gradient(90% 80% at 0% 100%,#FFF1B3 0%,transparent 60%),#fcf8f1}
+
+/* the call window */
+.win{position:absolute;left:44px;top:44px;width:1404px;height:992px;background:#1c1b1d;border-radius:26px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(40,20,10,.55),0 0 0 2px #121113}
+.bar{height:58px;display:flex;align-items:center;gap:16px;padding:0 24px;color:#e9e6e2;font-weight:700;font-size:20px}
+.live{display:flex;align-items:center;gap:9px;background:#E0263C;color:#fff;padding:7px 14px;border-radius:9px;font-weight:800;letter-spacing:.08em;font-size:17px}
+.live i{width:10px;height:10px;border-radius:50%;background:#fff;animation:none}
+.bar .who{margin-left:auto;font-weight:600;color:#b9b4ae;font-size:18px}
+.bar .who b{color:#fff}
+.stage{position:absolute;left:20px;top:58px;right:20px;bottom:96px;display:flex;gap:16px}
+.slide{flex:1;background:var(--cream);border-radius:12px;position:relative;overflow:hidden}
+.side{width:236px;display:flex;flex-direction:column;gap:14px}
+.tile{position:relative;flex:1;border-radius:12px;overflow:hidden;outline:4px solid #2fb36a;outline-offset:-4px}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-weight:700;font-size:17px;padding:6px 10px;border-radius:7px;display:flex;align-items:center;gap:7px}
+.chat{flex:1;background:#262528;border-radius:12px;padding:16px;color:#e9e6e2;display:flex;flex-direction:column;justify-content:flex-end;gap:10px}
+.chat h6{font-size:15px;letter-spacing:.12em;color:#8f8a84;font-weight:800;margin-bottom:auto}
+.chat p{background:#353338;border-radius:10px;padding:10px 12px;font-size:17px;line-height:1.3}
+.chat p b{display:block;color:#ffd400;font-size:13px;letter-spacing:.08em;margin-bottom:3px}
+.tools{position:absolute;left:0;right:0;bottom:0;height:96px;display:flex;align-items:center;justify-content:center;gap:44px;color:#d8d4cf}
+.tools div{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:15px;font-weight:600}
+.tools svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools .leave{position:absolute;right:26px;background:#E0263C;color:#fff;font-weight:800;font-size:18px;padding:11px 22px;border-radius:10px}
+
+/* Ana's slide */
+.top{position:absolute;left:52px;top:40px;right:52px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:19px;letter-spacing:.06em}
+.top img{width:44px;height:44px}
+.top .hw{font-size:24px;letter-spacing:-.01em;font-weight:700}
+.top .day{margin-left:auto;background:var(--c);color:#fff;padding:7px 16px;border-radius:99px}
+.top .ep{margin-left:auto;color:var(--c)}
+.top .ep + .day{margin-left:0}
+h1{position:absolute;left:52px;top:128px;width:590px;font-family:'Instrument Serif';font-weight:400;font-size:96px;line-height:.98;letter-spacing:-.022em}
+h1 em{font-style:italic;color:var(--c)}
+h1 .hl{background:linear-gradient(transparent 12%,var(--sun) 12%,var(--sun) 92%,transparent 92%);padding:0 6px;margin:0 -6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.kick{position:absolute;left:52px;bottom:52px;width:520px;font-size:34px;line-height:1.3;font-weight:600;color:#3D332E}
+.kick b{color:var(--ink);font-weight:800}
+.shot{position:absolute;right:-70px;top:150px;width:520px;border-radius:14px;overflow:hidden;box-shadow:0 2px 2px rgba(60,40,20,.08),0 30px 60px -24px rgba(60,40,20,.45);border:2px solid var(--ink);transform:rotate(2deg);background:#fff}
+.shot .chrome{height:34px;background:#f3efe9;border-bottom:2px solid var(--ink);display:flex;align-items:center;gap:8px;padding:0 12px}
+.shot .chrome i{width:11px;height:11px;border-radius:50%;background:#e6dfd5}
+.shot .chrome span{margin-left:10px;font-size:14px;font-weight:600;color:#7A6A60;background:#fff;border-radius:6px;padding:3px 10px}
+.shot .pic{height:540px;background-size:cover;background-repeat:no-repeat}
+.note{position:absolute;left:600px;top:752px;font-family:'Instrument Serif';font-style:italic;font-size:44px;color:var(--c);transform:rotate(-4deg);white-space:nowrap}
+.note svg{position:absolute;stroke:var(--c);fill:none;stroke-width:3.5;stroke-linecap:round}
+
+/* the side card */
+.card{position:absolute;left:1478px;top:44px;width:398px;height:992px;display:flex;flex-direction:column}
+.big{font-weight:800;font-size:184px;line-height:.8;letter-spacing:-.06em;color:var(--c);margin:18px 0 0 -8px}
+.big small{display:block;font-size:30px;letter-spacing:.14em;color:var(--ink);margin:0 0 14px 10px;line-height:1}
+.when{font-weight:800;font-size:34px;line-height:1.15;margin-top:26px}
+.when span{display:block;font-weight:600;color:#3D332E;font-size:28px;margin-top:4px}
+.title{font-family:'Instrument Serif';font-size:60px;line-height:.98;letter-spacing:-.02em;margin-top:30px}
+.title em{color:var(--c)}
+.learn{margin-top:auto;padding-top:22px;display:flex;flex-direction:column;gap:14px}
+.learn h6{font-size:20px;letter-spacing:.14em;font-weight:800;color:#7A6A60}
+.learn p{font-size:27px;font-weight:700;line-height:1.2;display:flex;gap:12px}
+.learn p::before{content:'';flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);margin-top:9px}
+.free{margin-top:30px;background:var(--ink);color:#fff;font-weight:800;font-size:26px;border-radius:16px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.free span{color:var(--sun)}
+.days{display:flex;gap:8px;margin-top:22px}
+.days div{flex:1;height:12px;border-radius:9px;background:#e6dfd5}
+.days .on{background:var(--c)}
+.days .done{background:var(--ink)}
+</style></head><body>
+<div class="win">
+  <div class="bar"><div class="live"><i></i>LIVE</div><span>The Exit Plan</span><span class="who"><b>Ana Calin</b> is sharing her screen</span></div>
+  <div class="stage">
+    <div class="slide" id="slide"></div>
+    <div class="side">
+      <div class="tile"><img id="ana" alt=""><div class="tag"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Ana Calin</div></div>
+    </div>
+  </div>
+  <div class="tools">
+    <div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Mute</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></svg>Video</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.4 3-5 6-5s5.4 1.6 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14c2.6 0 4.4 1.4 5 4"/></svg>Participants</div>
+    <div><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 14V8m-3 3 3-3 3 3M8 21h8"/></svg>Share</div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.6 2.4 2.4 4 2.4s3-.8 4-2.4M9 9.5h.01M15 9.5h.01"/></svg>Reactions</div>
+    <span class="leave">Leave</span>
+  </div>
+</div>
+<div class="card" id="card"></div>
+<script>
+var day = new URLSearchParams(location.search).get('day') === '3' ? 3 : 2;
+document.body.className = 'd' + day;
+var D = {
+  2: {
+    photo: '../../img/real/ana-studio.webp',
+    h1: 'The <span class="hl">3 questions</span> I ask before I build <em>anything.</em>',
+    kick: 'Praise is nice. <b>A purchase tells you more.</b>',
+    url: 'Ana’s Offer Stack', pic: 'cap/offerstack.png', pos: '0% 27%', size: '250%',
+    note: '↑ my own free tool',
+    when: 'Wednesday, Dec 9<span>12 pm New York</span>',
+    title: 'What to <em>sell</em> first',
+    learn: ['One product worth building around', 'A starting price that fits the work', 'A real way to check interest']
+  },
+  3: {
+    photo: '../../img/real/ana-studio.webp',
+    h1: 'What it would <span class="hl">really take</span> to replace your <em>salary.</em>',
+    kick: 'Your goal, your price, your week. <b>We do the math live.</b>',
+    url: 'The Exit Number', pic: 'cap/calc2.png', pos: '12% 6%', size: '210%',
+    note: '↑ your number, not mine',
+    when: 'Thursday, Dec 10<span>12 pm New York</span>',
+    title: 'From your first sale to <em>steady income</em>',
+    learn: ['The email that offers your product', 'A work cycle you can repeat', 'Your next move, for your situation']
+  }
+}[day];
+document.getElementById('ana').src = D.photo;
+document.getElementById('slide').innerHTML =
+  '<div class="top"><img src="../../img/mark.png" alt=""><span class="hw">how we grow</span><span class="ep">THE EXIT PLAN</span><span class="day">DAY ' + day + '</span></div>' +
+  '<h1>' + D.h1 + '</h1><p class="kick">' + D.kick + '</p>' +
+  '<div class="shot"><div class="chrome"><i></i><i></i><i></i><span>' + D.url + '</span></div><div class="pic" style="background-image:url(' + D.pic + ');background-position:' + D.pos + ';background-size:' + D.size + '"></div></div>' +
+  '<div class="note">' + D.note + '</div>';
+document.getElementById('card').innerHTML =
+  '<div class="big"><small>THE EXIT PLAN</small>DAY ' + day + '</div>' +
+  '<div class="days"><div class="done"></div><div class="' + (day === 2 ? 'on' : 'done') + '"></div><div class="' + (day === 3 ? 'on' : '') + '"></div></div>' +
+  '<div class="when">' + D.when + '</div>' +
+  '<div class="title">' + D.title + '</div>' +
+  '<div class="learn"><h6>YOU LEAVE WITH</h6>' + D.learn.map(function (x) { return '<p>' + x + '</p>' }).join('') + '</div>' +
+  '<div class="free">Free · live on Zoom <span>→</span></div>';
+</script>
+</body></html>
