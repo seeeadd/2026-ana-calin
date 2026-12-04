@@ -32,6 +32,7 @@ body.d3{background:radial-gradient(120% 90% at 100% 0%,#cfe3f6 0%,transparent 55
 .bars{display:flex;align-items:flex-end;gap:3px;height:20px}.bars i{width:4px;border-radius:2px;background:var(--talk)}
 h1{left:100px;top:150px;font-family:'Instrument Serif';font-weight:400;line-height:1;letter-spacing:-.02em}
 .hl{background:linear-gradient(transparent 12%,var(--sun) 12%,var(--sun) 92%,transparent 92%);padding:0 6px;margin:0 -6px}
+body.d2 .hl{--sun:var(--c);color:#fff}
 .sub{left:100px;top:478px;font-weight:700;font-size:40px;line-height:1.2;color:#3D332E}
 .shot{left:100px;border-radius:12px;overflow:hidden;background-repeat:no-repeat;box-shadow:0 0 0 2px var(--ink),0 22px 40px -24px rgba(60,40,20,.5)}
 .ptr{width:46px;height:57px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
@@ -71,10 +72,10 @@ document.body.className = 'd' + day;
 var D = {
   2: { h1: 'Choose a product<br><span class="hl">worth building</span><br>a business around.', size: 96,
        sub: 'Praise is encouraging; a purchase tells you more.',
-       photo: '../../img/real/ana-real-a.webp', ppos: '50% 38%', clock: '00:38:12',
+       photo: 'cap/ana-call-2.png', ppos: '50% 42%', clock: '00:38:12',
        pic: 'cap/offerstack.png', crop: [95, 440, 1275, 840], top: 556, w: 1220, ptr: [1290, 700], ring: [1192, 726] },
   3: { h1: 'What would it take<br>for this business to add<br><span class="hl">meaningful income</span><br>alongside your salary?', size: 76,
-       sub: '', photo: '../../img/real/ana-studio.webp', ppos: '50% 40%', clock: '00:21:47',
+       sub: '', photo: 'cap/ana-call-3.png', ppos: '50% 40%', clock: '00:21:47',
        pic: 'cap/calc2.png', crop: [323, 535, 1800, 1185], top: 505, w: 1120, ptr: [818, 716], ring: [778, 736] }
 }[day];
 Object.assign(D, { 2: { when: 'Wednesday, Dec 9', title: 'What to <em>sell</em> first', tsize: 72 },
