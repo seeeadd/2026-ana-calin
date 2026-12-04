@@ -1,6 +1,6 @@
 # VIP partner emails and send plan | December 2026
 
-Updated December 2. These are revised drafts and an implementation plan. This file does not mean the emails or automation have been created, tested or scheduled in Kit.
+Updated December 4. These are revised drafts and an implementation plan. This file does not mean the emails or automation have been created, tested or scheduled in Kit.
 
 ## Send plan
 
@@ -36,13 +36,7 @@ Ana requested affiliate earnings in Slack, but no amount was found in the recent
 
 Before offering that commission, confirm which purchases qualify, how refunds affect it and when partners are paid. Test that the partner code reaches the sale record. Match the approved terms on the partner page and in the emails.
 
-The four bodies below are complete **share-a-free-invitation versions** with no reward placeholder. They must not be presented as the finished paid-affiliate invitation until the reward is agreed.
-
-If Ana approves $20, add this sentence after the CTA in emails 1 and 2, with the full agreed terms available on the partner page:
-
-> If someone joins through your link and buys the $67 VIP upgrade, you earn $20.
-
-If earnings are the reason for the invitation, revise the subject and preview to make that clear after approval. Never send `[THANK-YOU]` to subscribers.
+The two invitation drafts include the proposed $20 commission above their buttons for review. Ana’s approval of the terms and a successful sale-tracking test are still pending. Keep both invitations in draft until those checks are complete.
 
 ## Link, image and preview setup
 
@@ -69,7 +63,7 @@ Perhaps a friend everyone asks for advice, who still wonders what they could cha
 
 I’ll show them how I’d start a newsletter business with what they know, including where I’d find readers and what I’d sell first.
 
-Their workshop seat is free. VIP is an optional upgrade.
+Your friend can join the workshop free. **If they buy the $67 VIP upgrade through your link, you earn $20.**
 
 [Create my invitation](https://exitplan.howwegrowtoday.com/partner/)
 
@@ -91,11 +85,13 @@ You’ve joined The Exit Plan as a VIP. If you’d like a friend to join you, I�
 
 Add your photo, pick a message and send it with your own sharing link. You can post it for your readers, too.
 
+Your friend can join the workshop free. **If they buy the $67 VIP upgrade through your link, you earn $20.**
+
 [Make my invitation](https://exitplan.howwegrowtoday.com/partner/)
 
 Use the email you bought VIP with.
 
-It’s for someone who wants to build a newsletter business from what they know. Their workshop seat is free, with VIP available separately.
+It’s for someone who wants to build a newsletter business from what they know.
 
 We meet Dec 8 to 10, at noon New York time. Local dates and times may differ.
 
@@ -143,7 +139,7 @@ Ana
 
 Applied Quill's relevant promise, voice, truth and anti-slop checks to these short emails. Sources: `.claude/agents/quill.md`, `packs/youtube-scripts/JUDGE.md`, the linked `review.md`, `anti-slop.md` and `Anti-Slop Prompt.md` in the AH Launch Library. YouTube pacing and channel-specific rules are outside this email task.
 
-Changes from the previous draft: named the newsletter business in the invitation; removed the preview's claim that a personal link already exists; gave the reminder a complete message to use; tied the final send to the real start date; allowed both private invitations and sharing with readers; removed filler. Subject markers and dates follow Sean's instructions. No commission was added because the proposal is still awaiting Ana's decision.
+Changes from the previous draft: named the newsletter business in the invitation; removed the preview's claim that a personal link already exists; gave the reminder a complete message to use; tied the final send to the real start date; allowed both private invitations and sharing with readers; removed filler. Subject markers and dates follow Sean's instructions. The December 4 revision adds the proposed commission to both invitation bodies for review.
 
 ## Before scheduling
 
