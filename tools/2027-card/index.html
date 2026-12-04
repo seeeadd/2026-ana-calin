@@ -444,9 +444,9 @@ function paint(){
   box(ctx,1004-hw-64,70,hw+64,74,37,"#FFFDF7",6);
   ctx.fillStyle=C.ink;ctx.textAlign="right";ctx.fillText(top,1004-32,118);
   // the word
-  ctx.font="800 42px "+F.body;var ww=ctx.measureText(g.word).width;ctx.font="400 36px "+F.hand;var lw=ctx.measureText("my word:").width,pw=ww+lw+80;
+  ctx.font="800 42px "+F.body;var ww=ctx.measureText(g.word).width;ctx.font="italic 400 52px "+F.display;var lw=ctx.measureText("my word:").width,pw=ww+lw+80;
   ctx.save();ctx.translate(1010-pw/2,232);ctx.rotate(.05);ctx.fillStyle=C.pink;rr(ctx,-pw/2,-42,pw,84,12);ctx.fill();
-  ctx.textAlign="left";ctx.fillStyle="#fff";ctx.fillText("my word:",-pw/2+30,10);ctx.font="800 42px "+F.body;ctx.fillText(g.word,-pw/2+30+lw+20,15);ctx.restore();
+  ctx.textAlign="left";ctx.fillStyle="#fff";ctx.fillText("my word:",-pw/2+30,14);ctx.font="800 42px "+F.body;ctx.fillText(g.word,-pw/2+30+lw+16,15);ctx.restore();
   // the money
   ctx.textAlign="center";ctx.fillStyle=C.ink;ctx.font="700 44px "+F.body;ctx.fillText("In 2027, what I know paid me",540,350);
   var first=INCOME_STEPS[g.incomeIdx]===0,lab=incomeLabel(g.incomeIdx);
