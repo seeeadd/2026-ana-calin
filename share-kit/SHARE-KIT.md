@@ -40,10 +40,10 @@ Outlook shows only the first frame, so the key words are on frame 1 of every GIF
 
 ---
 
-**Zoom button (Dec 4):** `buttons/btn-zoom.gif` (1x, transparent, 72 KB; a red camera badge pulses, the arrow nudges) and
-`buttons/btn-zoom.png` (2x) say "Join the live workshop on Zoom". For the confirmation email and page, in place of the
-plain yellow button, linked to the same live link, with "Same link for all three days." under it. Built from
-`tools/day-promo/btn-zoom.html` (`btn-render.js <frames>`, then `btn-render.py <frames> <out>`).
+**Zoom link graphic (Dec 4):** `images/zoom-link.png` (1200x540, show at 600 wide) goes right above the "Join the live
+workshop on Zoom" button in the confirmation email and page: Ana live on a call, "One link for all three days", the three
+days in their colours, 12:00 pm New York, and a red "Join here" arrow pointing down into the button. Built from
+`tools/day-promo/zoomlink.html` (`zoomlink-render.js`).
 
 ## 2. Ana's 7-day email countdown (Kit or Substack)
 
