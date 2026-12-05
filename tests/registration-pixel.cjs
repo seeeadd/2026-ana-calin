@@ -80,27 +80,29 @@ for (const [label, kitStatus, leads, fallback] of [
     await page.goto(origin + '/?' + new URLSearchParams({ first_name: 'Testperson', email,
       oppref: 'test-click', oaiq_test_session_id: 'test-session', oaiq_test_pixel_id: pixelId }));
     assert.equal(await page.locator('#jEmail').inputValue(), email);
-    const dialog = page.getByRole('dialog', { name: 'Can we use cookies to see which ads bring people to this workshop?' });
-    const allow = dialog.getByRole('button', { name: 'Allow' });
-    const decline = dialog.getByRole('button', { name: 'Decline' });
+    const options = page.locator('#adsOptions');
+    const allow = options.getByRole('button', { name: 'Allow' });
+    const decline = options.getByRole('button', { name: 'Decline' });
     const settings = page.getByRole('button', { name: 'Cookie settings' });
     const privacySignal = label === 'GPC' || label === 'DNT';
     const declines = label === 'declined' || label === 'return after declining';
-    assert.equal(await dialog.isVisible(), !privacySignal);
-    assert.equal(await page.locator('#join input[type=checkbox], #join #adsDialog').count(), 0);
+    assert.equal(await options.isVisible(), false);
+    assert.equal(await settings.isVisible(), !privacySignal);
+    assert.equal(await page.locator('footer .cookie-notice').isVisible(), true);
+    assert.equal(await page.locator(':modal').count(), 0);
+    assert.equal(await page.locator('#jEmail').evaluate(el => { el.focus(); return document.activeElement === el; }), true);
     assert.equal(sdkLoads, 0);
-    if (!privacySignal) {
-      assert.ok(await dialog.evaluate(el => el.matches(':modal')));
-      assert.equal(await page.locator('#jEmail').evaluate(el => { el.focus(); return document.activeElement === el; }), false);
+    if (!privacySignal && label !== 'no consent') {
+      await settings.click();
+      assert.equal(await settings.getAttribute('aria-expanded'), 'true');
+      assert.equal(sdkLoads, 0);
     }
-    if (label === 'no consent') {
-      assert.equal(posts, 0);
-      assert.deepEqual(commands, []);
-      return;
-    }
-    if (label === 'Escape') await page.keyboard.press('Escape');
-    else if (declines) await decline.click();
-    else if (!privacySignal) {
+    if (label === 'Escape') {
+      await allow.focus();
+      await page.keyboard.press('Escape');
+      assert.equal(await settings.evaluate(el => document.activeElement === el), true);
+    } else if (declines) await decline.click();
+    else if (!privacySignal && label !== 'no consent') {
       await allow.click();
       await page.waitForFunction(() => !!document.querySelector('iframe[src*="assets/registration-pixel.html"]')?.contentWindow?.sdkReady);
       if (label === 'consent withdrawn' || label === 'consent toggled back on') {
@@ -109,7 +111,7 @@ for (const [label, kitStatus, leads, fallback] of [
       }
     }
     if (label.startsWith('return after')) await page.reload();
-    assert.equal(await dialog.isVisible(), false);
+    assert.equal(await options.isVisible(), false);
     assert.equal(await page.locator('#jEmail').evaluate(el => { el.focus(); return document.activeElement === el; }), true);
     if (label === 'honeypot') await page.locator('[name=ep_check]').evaluate(el => { el.value = 'bot'; });
     assert.equal(commands.filter(c => c[0] === 'measure').length, 0);
@@ -119,7 +121,7 @@ for (const [label, kitStatus, leads, fallback] of [
     assert.equal(posts, label === 'invalid domain' ? 0 : 1);
     assert.equal(fallbacks, fallback);
     const expectedLoads = label === 'return after allowing' ? 2 : 1;
-    assert.equal(sdkLoads, declines || privacySignal || label === 'Escape' ? 0 : expectedLoads);
+    assert.equal(sdkLoads, declines || privacySignal || label === 'Escape' || label === 'no consent' ? 0 : expectedLoads);
     assert.deepEqual(commands.filter(c => c[0] === 'measure'), leads ?
       [['measure', 'lead_created', { type: 'customer_action' }]] : []);
     if (leads) assert.deepEqual(commands.slice(0, 2), [['consent', true], ['init', { pixelId }]]);

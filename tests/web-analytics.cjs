@@ -65,6 +65,7 @@ for (const scenario of ['allow', 'decline', 'GPC', 'DNT']) {
       await page.goto(origin + '/' + prefill);
       assert.equal(sdkLoads, 0);
       if (scenario === 'allow' || scenario === 'decline') {
+        await page.locator('#adsSettings').click();
         await Promise.all([
           scenario === 'allow' ? page.waitForResponse(origin + collector) : Promise.resolve(),
           page.locator(scenario === 'allow' ? '#adsAllow' : '#adsDecline').click(),

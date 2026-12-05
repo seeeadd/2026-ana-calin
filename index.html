@@ -2730,87 +2730,28 @@ button.ofa-btn{font-size:max(2.3cqi,14px);padding:max(1.6cqi,9px) max(2.4cqi,14p
 <link rel="stylesheet" href="assets/registration-theme.css?v=d3970c488bea">
 <link rel="stylesheet" href="assets/reg-mobile.css?v=1c7c3f97edc1">
 <style>
-#adsDialog {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  width: min(29rem, calc(100% - 32px));
-  max-height: calc(100% - 32px);
-  overflow: auto;
-  padding: clamp(26px, 5vw, 38px);
-  border: 1px solid rgba(255, 255, 255, .84);
-  border-radius: 30px;
-  color: var(--ink);
-  text-align: center;
-  background: #fcf8ef;
-  box-shadow: 0 20px 54px -14px #191d2680, 0 2px 5px #191d2626;
+footer .cookie-notice { margin: 14px 0 0; color: #594b3c; font: 400 14px/1.5 var(--sans); }
+footer .cookie-settings {
+  padding: 3px 0; margin-inline-start: 4px; font: inherit; color: inherit;
+  background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
 }
-#adsDialog:not([open]) { display: none; }
-#adsDialog::backdrop { background: rgba(32, 31, 39, .29); }
-@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  #adsDialog {
-    background: linear-gradient(135deg, #fffffff0 -24%, #fffdf582 38%, #ffffff66 64%, #fff8e49c);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-    backdrop-filter: blur(22px) saturate(150%);
-    box-shadow: inset 1px 2px 2px #fffffff2, inset -2px -3px 4px #ffffff8a,
-                inset 0 0 16px #ffffff61, 0 20px 54px -14px #191d2680, 0 2px 5px #191d2626;
-  }
-  /* Wider highlights at opposite corners give the glass edge thickness. */
-  #adsDialog::before {
-    content: "";
-    position: absolute;
-    inset: 2px;
-    border-radius: 27px;
-    pointer-events: none;
-    box-shadow: inset 3px 2px 4px -2px white, inset -3px -2px 5px -2px white;
-  }
-  #adsDialog::backdrop {
-    -webkit-backdrop-filter: blur(1.5px);
-    backdrop-filter: blur(1.5px);
-  }
+footer .cookie-options { max-width: 34rem; margin-top: 6px; color: var(--ink); font: 400 14px/1.5 var(--sans); }
+footer .cookie-options p { margin: 0 0 6px; }
+footer .cookie-options button {
+  margin: 0 6px 0 0; padding: 5px 12px; color: inherit; font: inherit;
+  background: transparent; border: 1px solid currentColor; border-radius: 6px; cursor: pointer;
 }
-html:has(#adsDialog[open]) { overflow: hidden; }
-#adsDialog .ads-brand { display: flex; align-items: center; justify-content: center; gap: 9px; margin: 0 0 20px; font: 700 14px/1.2 var(--sans); }
-#adsDialog h2 { margin: 0; font: 400 clamp(28px, 4vw, 36px)/1.12 var(--serif); text-wrap: balance; }
-#adsQuestion:focus { outline: none; }
-#adsDialog button:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
-#adsDialog .ads-actions { display: flex; gap: 12px; margin-top: 26px; }
-#adsDialog button {
-  flex: 1;
-  min-height: 46px;
-  border: 1px solid #ffffffbd;
-  border-radius: 100px;
-  font: 700 15px/1.2 var(--sans);
-  color: var(--ink);
-  background: linear-gradient(175deg, #ffffffcf, #ffffff80 53%, #fffaf395);
-  box-shadow: inset 0 1px 1px white, inset 0 -1px 2px #ffffff99, 0 1px 3px #29252024;
-  cursor: pointer;
+footer .cookie-options button[aria-pressed="true"] { font-weight: 700; background: #fff; }
+footer .cookie-settings:focus-visible, footer .cookie-options button:focus-visible {
+  outline: 2px solid currentColor; outline-offset: 3px;
 }
-#adsDialog button:hover { background: #fffcf0ed; }
-#adsDialog button:active { background: #ffffffb8; box-shadow: inset 0 1px 3px #2827262e; }
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  #adsDialog { background: #fffcf6; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  #adsDialog::before { display: none; }
-  #adsDialog button { background: #fff; border: 1px solid currentColor; }
-}
-.ads-settings{padding:0;font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 </style>
 </head>
 <body>
-<dialog id="adsDialog" aria-labelledby="adsQuestion">
-  <p class="ads-brand"><img src="img/o/mark.webp" alt="" width="32" height="32">The Exit Plan</p>
-  <h2 id="adsQuestion" tabindex="-1" autofocus>Can we use cookies to see which ads bring people to this workshop?</h2>
-  <div class="ads-actions">
-    <button type="button" id="adsAllow">Allow</button>
-    <button type="button" id="adsDecline">Decline</button>
-  </div>
-</dialog>
 <script>
 (function () {
-  var dialog = document.getElementById('adsDialog'), adsSettings;
-  if (typeof dialog.showModal !== 'function') return;
+  var adsSettings, adsOptions, adsAllow, adsDecline;
   var qs = new URLSearchParams(location.search);
-  var adsAllow = document.getElementById('adsAllow'), adsDecline = document.getElementById('adsDecline');
   var preferenceKey = 'ep_ads_consent', adsChoice = null;
   var pixelFrame, consentVersion = 0;
   function browserOptsOut() {
@@ -2819,12 +2760,12 @@ html:has(#adsDialog[open]) { overflow: hidden; }
   function allowsAds() { return adsChoice === 'allow' && !browserOptsOut(); }
   function applyChoice(value) {
     adsChoice = value === 'allow' || value === 'decline' ? value : null;
-    if (!browserOptsOut() && adsChoice === null) {
-      if (!dialog.open) dialog.showModal();
-    } else if (dialog.open) {
-      dialog.close();
+    if (adsSettings) {
+      adsSettings.hidden = browserOptsOut();
+      if (adsSettings.hidden) setOptionsOpen(false);
+      adsAllow.setAttribute('aria-pressed', String(allowsAds()));
+      adsDecline.setAttribute('aria-pressed', String(adsChoice === 'decline'));
     }
-    if (adsSettings) adsSettings.hidden = browserOptsOut();
     consentVersion++;
     if (!pixelFrame && allowsAds()) {
       // Keep registration fields and prefill URLs out of the SDK's automatic matching.
@@ -2846,22 +2787,38 @@ html:has(#adsDialog[open]) { overflow: hidden; }
       win.setMeasurementConsent(allowsAds());
     }).catch(function () {}); // A blocked frame leaves the form usable.
   }
+  function setOptionsOpen(open) {
+    adsOptions.hidden = !open;
+    adsSettings.setAttribute('aria-expanded', String(open));
+  }
   function choose(value) {
     try { localStorage.setItem(preferenceKey, value); } catch (e) {}
     applyChoice(value);
+    setOptionsOpen(false);
+    adsSettings.focus();
   }
   function restoreChoice() {
     var value = adsChoice;
     try { value = localStorage.getItem(preferenceKey); } catch (e) {}
     applyChoice(value);
   }
-  adsAllow.addEventListener('click', function () { choose('allow'); });
-  adsDecline.addEventListener('click', function () { choose('decline'); });
-  dialog.addEventListener('cancel', function (event) { event.preventDefault(); choose('decline'); });
   document.addEventListener('DOMContentLoaded', function () {
     adsSettings = document.getElementById('adsSettings');
+    adsOptions = document.getElementById('adsOptions');
+    adsAllow = document.getElementById('adsAllow');
+    adsDecline = document.getElementById('adsDecline');
     adsSettings.hidden = browserOptsOut();
-    adsSettings.addEventListener('click', function () { if (!dialog.open) dialog.showModal(); });
+    adsAllow.setAttribute('aria-pressed', String(allowsAds()));
+    adsDecline.setAttribute('aria-pressed', String(adsChoice === 'decline'));
+    adsSettings.addEventListener('click', function () { setOptionsOpen(adsOptions.hidden); });
+    adsAllow.addEventListener('click', function () { choose('allow'); });
+    adsDecline.addEventListener('click', function () { choose('decline'); });
+    adsOptions.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        setOptionsOpen(false);
+        adsSettings.focus();
+      }
+    });
   });
   addEventListener('storage', function (e) { if (e.key === preferenceKey || e.key === null) restoreChoice(); });
   addEventListener('pageshow', function (e) { if (e.persisted) restoreChoice(); });
@@ -3575,7 +3532,13 @@ html:has(#adsDialog[open]) { overflow: hidden; }
   <div class="wrap">
     <div class="top">
       <div class="brand"><img src="img/o/mark.webp" alt="" width="50" height="50" loading="lazy">how we grow</div>
-      <div class="links"><span>@ANACALIN</span><a href="https://substack.com/privacy" rel="noopener">privacy</a><button type="button" class="ads-settings" id="adsSettings" aria-controls="adsDialog" hidden>Cookie settings</button></div>
+      <div class="links"><span>@ANACALIN</span><a href="https://substack.com/privacy" rel="noopener">privacy</a></div>
+    </div>
+    <p class="cookie-notice">We use cookies to improve our service. <button type="button" class="cookie-settings" id="adsSettings" aria-expanded="false" aria-controls="adsOptions" hidden>Cookie settings</button></p>
+    <div class="cookie-options" id="adsOptions" hidden>
+      <p>Optional cookies help us count page visits and see which ads bring people to the workshop.</p>
+      <button type="button" id="adsAllow">Allow</button>
+      <button type="button" id="adsDecline">Decline</button>
     </div>
     <p class="src">$1.4M and reader count: Ana’s own published figures. Student examples describe individual experiences; results vary.</p>
   </div>
