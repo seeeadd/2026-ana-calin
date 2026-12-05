@@ -104,14 +104,14 @@ real one and readable, no invented words or logos on screen. If the face drifts,
 ## 3. The Exit Lab buyer email
 
 For everyone who buys The Exit Lab, sent by Ana as soon as they pay. Header graphic: `img/email/lab-receipt.jpg`.
-Every line is from `/program`. The one gap is how buyers get into the bonuses: it is marked **[Ana]** below, and
-the email should not go out until it is filled in.
+Every line is from `/program` and `/welcome`. "How to get in" says only what the site says: the access comes in a
+separate email from Ana. So that email must go out to every buyer.
 
 **Ready-made HTML for Kit:** `tools/emails/kit-buyer-email.html` is this email, designed (the receipt header graphic, a
 receipt with torn edges, PAID, the bonuses with their pictures, the guarantee certificate, the calendar button, Ana's
 sign-off). In Kit, paste everything between `<!-- START -->` and `<!-- END -->` into an HTML block. The first name uses
 Kit's `{{ subscriber.first_name }}`. The images load from `exitplan.howwegrowtoday.com/img/email/kit/`, so they show once
-the site is published. Fill in the yellow **[Ana]** box before it goes out.
+the site is published.
 
 **Subject options**
 1. You’re in. Here’s everything that’s yours
@@ -133,7 +133,7 @@ the site is published. Fill in the yellow **[Ana]** box before it goes out.
 > - **The recordings** of The Exit Plan.
 > - **The worksheet pack:** a worksheet for every step, your Exit Number, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates.
 >
-> **[Ana: how to get in. For example, the link to the Bonus Vault, or "your login arrives in the next email".]**
+> **How to get in:** your access comes in a separate email from me (anaxcalin@gmail.com): the Bonus Vault, the recordings and the worksheet pack. Can't see it? Look in Promotions or Spam, or write to anaxcalin@gmail.com.
 >
 > **From Tue Jan 5**
 > - **30 days, one task a day.** Every morning one task unlocks: 30 to 60 minutes, with a worksheet for it. A missed day costs nothing; the next task waits.
