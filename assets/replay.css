@@ -122,6 +122,12 @@ em{font-style:italic}
 .rp-vipup{padding:20px 20px 16px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink),0 24px 40px -32px rgba(40,25,15,.55)}
 .rp-vipup h3,.rp-offer h3{font:400 28px/1.05 var(--serif);margin:0 0 12px}
 .rp-vipup h3 em{color:var(--blue)}
+/* Sean (Dec 5): "add infinity". Drawn once when the table arrives, in the VIP blue */
+.inf{display:inline-block;width:1.35em;height:.66em;margin-left:.22em;vertical-align:.05em;color:var(--blue)}
+.inf path{stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.4s var(--ease) .3s}
+.js .rp-vipup:not(.in) .inf path{stroke-dashoffset:1}
+.vt-inf{display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.1}
+.vt-inf .inf{width:30px;height:15px;margin:0}
 .vt{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px;line-height:1.35}
 .vt th{font:800 12.5px/1.2 var(--sans);padding:0 6px 8px;text-align:left}
 .vt th.c{text-align:center;color:var(--mut)}

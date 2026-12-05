@@ -222,7 +222,7 @@
   if ($('.wc')) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }
 
   /* ---- the table, the slides and the highlight arrive as they come into view */
-  var seen = $$('.vt, .rp-slides, .rp-keep');
+  var seen = $$('.vt, .rp-slides, .rp-keep, .rp-vipup');
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .35 });
     seen.forEach(function (e) { io.observe(e) });

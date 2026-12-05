@@ -72,6 +72,7 @@ PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" 
 CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 TICK = '<svg class="tk" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 10.5 3.4 3.4L15 6.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PAINT = '../img/vip/paint/'
+INF = '<svg class="inf" viewBox="0 0 64 30" aria-hidden="true"><path pathLength="1" d="M32 15c-5-7-10-11-16-11C9 4 4 9 4 15s5 11 12 11c6 0 11-4 16-11s10-11 16-11c7 0 12 5 12 11s-5 11-12 11c-6 0-11-4-16-11z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
 def img(poster):
@@ -151,7 +152,7 @@ def offer_card(d, where):
 def vip_table(d):
     """Jason (V01 29:59): free and VIP as a table, built row by row. The free column is honest: '48 hours', 'no'."""
     rows = [
-        ('mini-rec', 'The three workshop recordings', '48 hours each', 'For life'),
+        ('mini-rec', 'The three workshop recordings', '48 hours each', '<span class="vt-inf">' + INF + 'For life</span>'),
         ('mini-rev', 'VIP Q&amp;A and selected-work review <small>90 min · Fri Dec 11</small>', 'no', CHECK),
         ('mini-wa', 'Private WhatsApp group with me <small>Dec 8 to 11</small>', 'no', CHECK),
         ('mini-spr', 'My Offer Clarity Sprint course', 'no', CHECK),
@@ -159,7 +160,7 @@ def vip_table(d):
     tr = ''.join(f'<tr style="--i:{i}"><td><span class="vt-n"><img src="{PAINT}{ic}.webp" alt="" width="64" height="80" loading="lazy"><span>{a}</span></span></td><td class="c">{b}</td><td class="c v">{c}</td></tr>'
                  for i, (ic, a, b, c) in enumerate(rows))
     return f'''<aside class="rp-vipup" data-vipup hidden>
-  <h3>Keep this replay <em>for life.</em></h3>
+  <h3>Keep this replay <em>for life.</em>{INF}</h3>
   <table class="vt"><thead><tr><th scope="col"><span class="sr">What you get</span></th><th class="c" scope="col">Free</th><th class="c v" scope="col">VIP</th></tr></thead><tbody>{tr}</tbody></table>
   <a class="rp-btn yl" href="../vip/" data-cta="replay-{d}-vip">Keep every recording <small>$67, once</small>{ARR}</a>
   <p class="of-s">VIP closes in <b data-vipclose-cd>0h 00m</b></p>

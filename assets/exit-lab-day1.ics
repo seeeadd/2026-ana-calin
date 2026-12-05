@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//how we grow//The Exit Lab//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:The Exit Lab · Day 1
+BEGIN:VEVENT
+UID:exit-lab-day1-20270105@howwegrowtoday.com
+DTSTAMP:20261205T180000Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270105
+DTEND;VALUE=DATE:20270106
+SUMMARY:The Exit Lab: Day 1 with Ana Calin
+DESCRIPTION:Day 1 of The Exit Lab opens today. Everyone starts the same ta
+ sk\, with Ana AI Coach from the first morning.\n\nQuestions: anaxcalin@gma
+ il.com
+URL:https://exitplan.howwegrowtoday.com/welcome/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:The Exit Lab: Day 1 opens today
+TRIGGER;RELATED=START:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
