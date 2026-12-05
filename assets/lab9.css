@@ -425,3 +425,86 @@ body[data-v="9"] .bn9-g a{color:#B0125F}
 body[data-v="9"] .bn9:nth-child(n){transform:none}
 body[data-v="9"] .bn9:hover{transform:translateY(-8px)}
 body[data-v="9"] .bn9-sp.s1{left:-3%;top:58%}
+
+/* =====================================================================================================================
+   Brighter grounds (Sean, Dec 5: "fix design and how it looks (bg, design, etc)" + "not a fan of that color it looks sad").
+   The beige/linen goes everywhere. Ana's own palette instead: crisp cream, a soft sunflower, sky blue, soft pink, and the
+   deep pink of the bonuses. Neighbours never share a ground.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-cream:#FFFDF8;--g-sun:#FFF3C2;--g-sky:#E2EEFB;--g-rose:#FFE9F3;--g-linen:var(--g-sky);--linen:var(--g-sun)}
+body[data-v="9"] .v9-or{background:linear-gradient(180deg,#FFF6D3,#FFEFB3)!important}
+body[data-v="9"] .v6 .inside,body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec,body[data-v="9"] .v9-sum{background:var(--g-sky)!important}
+body[data-v="9"] .v6 .dec-end{background:var(--g-cream)!important}
+body[data-v="9"] .x-dm{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .eve{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .v9-pc,body[data-v="9"] .v9-mt{background:var(--g-sun)!important}
+body[data-v="9"] .x-fit{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-rose)!important}
+body[data-v="9"] .x-proof{background:var(--g-cream)!important}
+body[data-v="9"] .x-gq{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .fin{background:var(--g-sun)!important}
+/* January: no stray hairline inside the heading, less empty room above the slides */
+body[data-v="9"] .v6 .dec-h{border-top:1px solid rgba(26,20,18,.08)!important;padding-top:96px!important}
+body[data-v="9"] .v6 .dec-h .wrap,body[data-v="9"] .v6 .dec-h .dh-g{border-top:0!important}
+body[data-v="9"] .v6 .dec-h:before,body[data-v="9"] .v6 .dec-h:after{display:none!important}
+
+/* ---- Why listen to me: on sunflower yellow, Ana's photo with a white frame and a blue offset, the numbers in white tiles ---- */
+body[data-v="9"] .x-why{background:radial-gradient(70% 90% at 85% 10%,#FFF1A8 0%,transparent 60%),#FFE065!important;color:var(--ink)!important}
+body[data-v="9"] .x-why:before,body[data-v="9"] .x-why:after{display:none!important}
+body[data-v="9"] .x-why .why-ph{border:10px solid #fff!important;border-radius:14px!important;box-shadow:14px 14px 0 #1B63A9,0 30px 50px -20px rgba(80,50,0,.45)!important}
+body[data-v="9"] .x-why h2{font-size:clamp(44px,4.6vw,66px)!important}
+body[data-v="9"] .x-why h2 em{font-style:italic!important;color:#1B63A9!important}
+body[data-v="9"] .x-why .tip{color:#3A2E1F!important}
+body[data-v="9"] .x-why .why-q{border-left-color:#1A1412!important;color:var(--ink)!important}
+body[data-v="9"] .x-why .why-q b{background:#fff!important;box-shadow:none!important}
+body[data-v="9"] .x-why .why-cards{gap:12px!important;border:0!important}
+body[data-v="9"] .x-why .why-cards .ic{background:#fff!important;border:0!important;border-radius:14px!important;padding:20px 18px!important;box-shadow:0 2px 0 rgba(80,50,0,.12),0 16px 28px -18px rgba(80,50,0,.5)!important}
+body[data-v="9"] .x-why .why-cards .ic b{color:#1A1412!important}
+body[data-v="9"] .x-why .why-cards .ic.c1 b{color:#1B63A9!important}
+body[data-v="9"] .x-why .why-cards .ic.c4 b{color:#DF098A!important}
+body[data-v="9"] .x-why .why-cards .ic figcaption{color:#4A3E33!important}
+
+/* ---- People like you, getting paid: on sky blue, the tiled halftone gone (its tile edges showed as bands), the three
+   results as bright white tiles with a coloured number ---- */
+body[data-v="9"] .x-wall{background:linear-gradient(180deg,#D8E8FA,#EAF3FC)!important}
+body[data-v="9"] .x-wall:before,body[data-v="9"] .x-wall:after{display:none!important}
+body[data-v="9"] .x-wall .wl-3 figure{border-radius:18px!important;box-shadow:0 2px 0 rgba(20,60,110,.08),0 24px 40px -22px rgba(20,60,110,.45)!important;border:0!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(1) b{color:#1B63A9!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(2) b{color:#DF098A!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(3) b{color:#1A1412!important;background:linear-gradient(transparent 60%,#FFD400 60%)}
+body[data-v="9"] .x-wall .wl-cols:before,body[data-v="9"] .x-wall .wl-cols:after{background:none!important}
+
+/* ---- Join in two minutes: on a soft sunflower, the receipt lifted, the right side as two white cards with a timeline ---- */
+body[data-v="9"] .v9-or .rc-paper{box-shadow:0 2px 0 rgba(80,50,0,.1),0 40px 60px -30px rgba(80,50,0,.5)!important}
+body[data-v="9"] .v9-or .or9-t h2 em{font-style:normal!important;background:linear-gradient(transparent 58%,#fff 58%,#fff 92%,transparent 92%);padding:0 .06em;color:inherit!important}
+body[data-v="9"] .v9-or .or9-b{background:#fff!important;border:0!important;border-radius:16px!important;padding:26px 28px!important;box-shadow:0 2px 0 rgba(80,50,0,.08),0 18px 34px -22px rgba(80,50,0,.4)!important}
+body[data-v="9"] .v9-or .or9-b h3{margin-top:0!important}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows{position:relative}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div{position:relative;padding-left:22px!important}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div:before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:#FFD400;box-shadow:0 0 0 2px #1A1412}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div:not(:last-child):after{content:"";position:absolute;left:5px;top:calc(.45em + 12px);bottom:-14px;border-left:2px dotted rgba(26,20,18,.3)}
+body[data-v="9"] .v9-or .or9-g{background:#FFE9F3!important}
+body[data-v="9"] .x-why .why-cards .ic b{font-size:clamp(28px,2.5vw,36px)!important;line-height:1.05!important;overflow-wrap:anywhere}
+body[data-v="9"] .v9-or .or9-t h2 em{background:linear-gradient(transparent 58%,#FFD400 58%,#FFD400 92%,transparent 92%)}
+
+/* =====================================================================================================================
+   Breathing room (Sean, Dec 5: "not all should be colored use cream or bone too for contrast and breathing", then
+   "i meant cream + peach not bone"). Colour, then cream or peach, then colour: the neutrals carry the long reading
+   sections, colour marks the big moments. Peach never touches the rose sections.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-peach:#FFEADB}
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-peach)!important}
+body[data-v="9"] .v9-sum{background:var(--g-peach)!important}
+body[data-v="9"] .v6 .dec-end{background:var(--g-cream)!important}
+body[data-v="9"] .v9-mt{background:var(--g-peach)!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-sky)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-peach)!important}
+body[data-v="9"] .x-gq{background:var(--g-peach)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+/* the old Three ways lanes, back on v9 */
+body[data-v="9"] .v6 .cross.v9-cr{padding:104px 0!important;border-top:0}
+body[data-v="9"] .v6 .cross.v9-cr .cta2{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+body[data-v="9"] .v6 .cross.v9-cr .cta2 small{font-size:15px;color:#5b4e46}
+@media (max-width:760px){body[data-v="9"] .v6 .cross.v9-cr{padding:72px 0!important}}
