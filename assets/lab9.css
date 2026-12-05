@@ -306,3 +306,18 @@ body[data-v="9"] .hx .hx-cd .lcd-u small{color:rgba(255,255,255,.85)!important}
 body[data-v="9"] .hx .hx-cd .lcd-c{color:rgba(255,255,255,.7)!important}
 body[data-v="9"] .hx .hx-cd.last{background:#B3121B!important}
 body[data-v="9"] .hx.min .hx-cd .lcd-u b{font-size:17px!important;min-width:30px!important}
+
+/* ---- January, round 4 (Sean Dec 5: "isn't the horizontal slides before better" + "just make it vertical for phones") ----
+   The v6 slides are back: pinned and moving sideways on a laptop (lab8.js, 1101 px wide and up). Wherever they aren't
+   pinned (phones, tablets, short windows) the weeks stack one under another: no sideways swipe anywhere. */
+body[data-v="9"] .v6 .dec-h{background:var(--g-linen)!important;border-top:1px solid rgba(26,20,18,.09);padding-top:104px!important;padding-bottom:8px!important}
+body[data-v="9"] .v6 .dec{background:var(--g-linen)!important}
+body[data-v="9"] .v6 .dec-h .m-only{display:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-vp,body[data-v="9"] .v6 .dec:not(.is-pin) .dec-pin{overflow:visible!important;height:auto!important;position:static!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-track{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;scroll-snap-type:none!important;gap:20px!important;padding:8px 0 64px!important;margin:0 auto!important;max-width:1140px;transform:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .fr{flex:none!important;width:auto!important;max-width:none!important;margin:0 max(4vw,16px)!important;opacity:1!important;transform:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-dots{display:none!important}
+/* the four summaries under the slides: no screens (the slides show them), on the same ground, only beside the pinned slides */
+body[data-v="9"] .v9-sum{background:var(--g-linen)!important;border-top:0!important;padding-top:24px!important}
+body[data-v="9"] .v9-sum .jn-s{display:none}
+body[data-v="9"]:has(.v6 .dec:not(.is-pin)) .v9-sum{display:none}

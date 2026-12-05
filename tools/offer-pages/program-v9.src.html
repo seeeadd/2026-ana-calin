@@ -70,11 +70,13 @@ document.querySelectorAll('[data-ev-kick]').forEach(function(e){e.textContent=k}
 {{INC:v9-inside-b}}
 
 <!-- 8 · January, the month moving sideways, one frame per week (v6) -->
-<section class="v9-jan" id="weeks">
+<!-- January (Sean, Dec 5: "isn't the horizontal slides before better" + "just make it vertical for phones"): the v6 month moving
+     sideways, pinned on a laptop; stacked one week under another wherever it isn't pinned; the four week summaries under it -->
+{{INC:v6-dec-h}}
+{{INC:v6-dec}}
+<section class="v9-jan v9-sum" id="weeks-sum">
   <div class="wrap">
-    <div class="jn-h"><h2>Your January, <em>30 to 60 minutes at a time.</em></h2><p>Four weeks, a win every week, every task in view. Everyone starts together on Tue Jan 5.</p></div>
     <div class="jn-row">{{WEEKS9}}</div>
-    <div class="jn-all" data-jn-all><div class="jn-allh"><h3>All 30 days</h3><button type="button" class="jn-tg" data-jn-tg aria-expanded="false">See all 30 days</button></div><div class="jn-cols" id="jn-cols">{{DAYS9}}</div></div>
   </div>
 </section>
 {{INC:v9-dec-end}}
