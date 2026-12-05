@@ -967,3 +967,10 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .ep.locked [data-watch]{flex-wrap:wrap;white-space:normal}
 .ep [data-watch] .clk{flex-basis:100%;margin:5px 0 0}
 .ep [data-watch] .clk b{min-width:1.9em;padding:4px 4px;font-size:.92em}
+/* the player's countdown before a day opens, big (Sean, Dec 5: "make timer big on day 2/3") */
+.fs-cd{margin-top:22px;gap:12px}
+.fs-cd span{min-width:96px;padding:16px 10px 12px;gap:8px;border-radius:16px;background:rgba(255,248,238,.96);box-shadow:0 14px 30px -12px rgba(0,0,0,.6)}
+.fs-cd b{font:800 52px/1 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.fs-cd small{font:800 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+@media (max-width:760px){.fs-cd{gap:8px}.fs-cd span{min-width:66px;padding:12px 6px 9px;border-radius:12px}.fs-cd b{font-size:34px}}
+@media (max-width:400px){.fs-cd span{min-width:58px}.fs-cd b{font-size:28px}}
