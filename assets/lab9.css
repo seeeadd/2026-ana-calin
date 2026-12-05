@@ -17,8 +17,6 @@ body[data-v="9"] .x-gq h2 em{font-style:italic}
 body[data-v="9"] .tip,body[data-v="9"] .v6 .pc-h p,body[data-v="9"] .jn-h p,body[data-v="9"] .ways3-s{font-size:18px;line-height:1.5;color:var(--ink2)}
 
 /* ---- 1 hero: no sky band, no mast; the event strip calmer; four facts; the promise in two columns ---- */
-body[data-v="9"] .v6 .hero:before{display:none!important}
-body[data-v="9"] .v6 .hero .ed-wrap{padding-top:92px!important}
 body[data-v="9"] .v6 .hero-tl:before{border-top-style:solid!important;opacity:.5}
 body[data-v="9"] .v6 .hero-tl .ev-you{font-size:0!important;width:10px;height:10px;padding:0!important;background:var(--pink)!important;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(247,37,133,.35)!important;top:-5px!important}
 body[data-v="9"] .v6 .ed-facts.ed-f4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -169,7 +167,6 @@ body[data-v="9"] .v6 .faq details,body[data-v="9"] .v6 .faq .qa{padding-top:12px
   body[data-v="9"] .v9-prom{grid-template-columns:1fr}
   body[data-v="9"] .v9-prom .v9-sig{grid-column:1}
   body[data-v="9"] .v9-or,body[data-v="9"] .v9-bn,body[data-v="9"] .v9-jan{padding:56px 0}
-  body[data-v="9"] .v6 .hero .ed-wrap{padding-top:72px!important}
   body[data-v="9"] .jn-row{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 14px;margin:0 -4px}
   body[data-v="9"] .jn{scroll-snap-align:start}
   body[data-v="9"] .ways3-l li{grid-template-columns:1fr;gap:8px}
@@ -192,14 +189,12 @@ body[data-v="9"] .v6 .hero-tl .ev-you{display:none!important}
 body[data-v="9"] .v6 .hero-tl li.nx b,body[data-v="9"] .v6 .hero-tl li.now b{color:var(--pink-ink)}
 body[data-v="9"] .v6 .hero-tl li.nx b:before,body[data-v="9"] .v6 .hero-tl li.now b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin:0 6px 1px 0;vertical-align:middle}
 body[data-v="9"] .v6 .hero-tl li.nx b:after{content:" · next";font-weight:600;color:var(--ink3)}
-body[data-v="9"] .v6 .hero .ed-wrap{padding-top:78px!important}
 /* 4 phones: three stops, nothing cut at the edge */
 @media (max-width:600px){
   body[data-v="9"] .v6 .hero-tl{overflow:visible!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:auto!important}
   body[data-v="9"] .v6 .hero-tl li[data-k="1"],body[data-v="9"] .v6 .hero-tl li[data-k="3"]{display:none!important}
   body[data-v="9"] .v6 .hero-tl li{flex:initial!important;min-width:0!important}
   body[data-v="9"] .v6 .hero-tl li.nx b:after{content:""}
-  body[data-v="9"] .v6 .hero .ed-wrap{padding-top:70px!important}
 }
 /* 1 phones: the wall is six whole cards, standing still, so every quote sits above its own name */
 @media (max-width:640px){
@@ -232,3 +227,35 @@ body[data-v="9"] .nb8{transform:none!important;rotate:0deg!important}
 body[data-v="9"] .jn-hd{min-height:112px;box-sizing:border-box}
 @media (max-width:600px){body[data-v="9"] .x-gq .ev-pm{display:none!important}}
 @media (max-width:600px){body[data-v="9"] .v6 .hero-tl:before,body[data-v="9"] .v6 .hero-tl li:before,body[data-v="9"] .v6 .hero-tl li:after{display:none!important}}
+
+/* ===== Sean, Dec 5 after publish: "keep the wallpaper on the top part" (the painted sky is back: the hide rule is gone)
+   and "the sections need to be more distinct ... they look like they're combining ... they need separation".
+   Every section gets its own ground, a hairline edge and the same generous padding; no two neighbours share a ground. */
+body[data-v="9"]{--g-cream:#FFFCF7;--g-linen:#F3EADC;--g-pink:#FFF0F6;--g-blue:#EDF4FB}
+body[data-v="9"] :is(.v9-or,.v6 .inside,.v9-bn,.v9-jan,.x-dm,.v6 .eve,.v6 .v9-pc,.x-fit,.x-why,.v6 .ana,.x-wall,.x-proof,.x-gq,.v6 .faq,.v6 .fin){border-top:1px solid rgba(26,20,18,.09)!important;padding-top:104px!important;padding-bottom:104px!important}
+body[data-v="9"] .v9-or{background:var(--g-linen)!important}
+body[data-v="9"] .v6 .inside{background:var(--g-cream)!important}
+body[data-v="9"] .v9-bn{background:var(--g-pink)!important}
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v9-jan{background:var(--g-linen)!important}
+body[data-v="9"] .x-dm{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .eve{background:var(--g-blue)!important;border-bottom:0!important}
+body[data-v="9"] .v6 .v9-pc{background:var(--g-linen)!important;padding-bottom:16px!important}
+body[data-v="9"] .v9-mt{background:var(--g-linen)!important;padding-top:24px!important;padding-bottom:104px!important;border-top:0!important}
+body[data-v="9"] .x-fit{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-cream)!important}
+body[data-v="9"] .x-wall{background:var(--g-linen)!important}
+body[data-v="9"] .x-proof{background:var(--g-cream)!important}
+body[data-v="9"] .x-gq{background:var(--g-blue)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .fin{background:var(--g-linen)!important}
+/* the method sits on the bonuses' edge: its card needs room, not a second frame */
+body[data-v="9"] .v6 .inside.in-b{padding-top:96px!important}
+/* "Join in two minutes": the receipt reads as a card on the linen, the right column has air between its blocks */
+body[data-v="9"] .or9-rc .rc-paper{box-shadow:0 1px 2px rgba(26,20,18,.06),0 18px 40px -18px rgba(26,20,18,.28)!important}
+body[data-v="9"] .or9-b{margin-top:30px;padding-top:24px;border-top-color:rgba(26,20,18,.14)}
+@media (max-width:760px){
+  body[data-v="9"] :is(.v9-or,.v6 .inside,.v9-bn,.v9-jan,.x-dm,.v6 .eve,.v6 .v9-pc,.x-fit,.x-why,.v6 .ana,.x-wall,.x-proof,.x-gq,.v6 .faq,.v6 .fin){padding-top:64px!important;padding-bottom:64px!important}
+  body[data-v="9"] .v6 .v9-pc{padding-bottom:8px!important}
+  body[data-v="9"] .v9-mt{padding-top:16px!important}
+}
