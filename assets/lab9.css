@@ -792,3 +792,34 @@ html body[data-v="9"] .x-why .why-cards .ic-k{top:14px}
 /* Safari never splits a number or a word in these cards */
 html body[data-v="9"] .x-why .why-cards .ic b{word-break:normal!important;-webkit-hyphens:none!important;hyphens:none!important}
 @media (max-width:760px){html body[data-v="9"] .x-why .why-cards .ic b{font-size:clamp(26px,7.6vw,34px)!important}}
+
+/* ---- Sean, Dec 5: "for the offer page, can you put the timer already present before scrolling on phones?" ----
+   The phone bar is there from the first screen (it used to wait for the hero to pass) and the time ticks in
+   days, hours, minutes and seconds on the red plate. The page starts below it. */
+@media (max-width:760px){
+  html body[data-v="9"] #pbar.lab-pbar{transform:none!important;opacity:1!important;visibility:visible!important}
+  html body[data-v="9"]{padding-top:calc(56px + env(safe-area-inset-top))!important}
+  html:has(body[data-v="9"]){scroll-padding-top:72px}
+}
+/* the phone bar's time, both pages: d h m s ticking, the seconds a touch lighter */
+@media (max-width:760px){
+  html body[data-v="9"] .lab-pbar .pb-cd{min-width:0!important;height:42px!important;padding:0 10px!important;border-radius:11px!important;box-shadow:0 6px 14px -8px rgba(194,31,40,.8)!important}
+  html body[data-v="9"] .lab-pbar .pb-cd small{font-size:10.5px!important;letter-spacing:.08em}
+  html body[data-v="9"] .lab-pbar .pb-n{display:flex;align-items:baseline;gap:3px;font-size:16px!important;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  html body[data-v="9"] .lab-pbar .pb-n i{font-style:normal;font-size:.72em;font-weight:700;opacity:.85;margin-left:-1px}
+  html body[data-v="9"] .lab-pbar .pb-n span[data-cd="s"]{display:inline-block;min-width:1.2em}
+}
+@media (max-width:379px){
+  html body[data-v="9"] .lab-pbar .pb-t small{display:none}
+  html body[data-v="9"] .lab-pbar .pb-n{font-size:14.5px!important}
+  html body[data-v="9"] .lab-pbar .pb-cd{padding:0 8px!important}
+}
+@media (max-width:379px){html body[data-v="9"] .lab-pbar .pb-cd{display:flex!important}html body[data-v="9"] .lab-pbar .pb-t b{font-size:14px!important}}
+
+/* ---- Sean, Dec 5: "put the Exit Lab word mark on the wallpaper on the top" (phones: the painted harbour above the
+   hero carries the wordmark, centred, with a soft cream halo so it reads on the sky) ---- */
+body[data-v="9"] .hero-wm{display:none}
+@media (max-width:760px){
+  html body[data-v="9"] .v6 .hero .hero-wm{display:block;position:absolute;left:50%;top:34px;z-index:2;width:min(52vw,210px);height:auto;transform:translateX(-50%);
+    filter:drop-shadow(0 0 10px rgba(255,248,232,.95)) drop-shadow(0 0 3px rgba(255,248,232,.9));pointer-events:none}
+}

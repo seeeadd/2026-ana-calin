@@ -298,7 +298,7 @@ HX = ('<!-- the header (/program\'s): one cream bar, her mark and the name, the 
       '<div class="pbar lab-pbar" id="pbar" role="region" aria-label="The Exit Lab, doors close">\n'
       '  <img class="pb-ic" src="../img/mark.png" alt="" width="38" height="38">\n'
       '  <span class="pb-t"><small data-pb-note><span>The Exit Lab</span><span class="pb-x"> · with Ana Calin</span></small><b class="pb-d">Jan 5 to Feb 1</b></span>\n'
-      '  <span class="pb-cd"><small data-cd-label>Doors close in</small><b data-pb-cd>00d 00h</b></span>\n'
+      '  <span class="pb-cd"><small data-cd-label>Doors close in</small><b class="pb-n"><span data-cd="d">00</span><i>d</i> <span data-cd="h">00</span><i>h</i> <span data-cd="m">00</span><i>m</i> <span data-cd="s">00</span><i>s</i></b></span>\n'
       '</div>\n')
 sub(r'<div class="sticky-wrap">.*?<a class="sticky-cta"[^>]*>[^<]*</a>\n</div></div>\n', HX)
 # the brand line and the facts ticker under it (a news crawl of real lines; it stops under the pointer)

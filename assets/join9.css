@@ -125,3 +125,16 @@ body[data-v="9"] :is(.u-hd small,.u-head small,.u-thread small,.u-tb small) {col
 body[data-v="9"] :is(.aw-hd small,.u-app small){color:#5E5852!important}
 html body[data-v="9"] .hx .btn.sm{flex-direction:row!important;align-items:center!important;gap:10px}
 body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!important}
+/* the phone bar's time, both pages: d h m s ticking, the seconds a touch lighter */
+@media (max-width:760px){
+  html body[data-v="9"] .lab-pbar .pb-cd{min-width:0!important;height:42px!important;padding:0 10px!important;border-radius:11px!important;box-shadow:0 6px 14px -8px rgba(194,31,40,.8)!important}
+  html body[data-v="9"] .lab-pbar .pb-cd small{font-size:10.5px!important;letter-spacing:.08em}
+  html body[data-v="9"] .lab-pbar .pb-n{display:flex;align-items:baseline;gap:3px;font-size:16px!important;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  html body[data-v="9"] .lab-pbar .pb-n i{font-style:normal;font-size:.72em;font-weight:700;opacity:.85;margin-left:-1px}
+  html body[data-v="9"] .lab-pbar .pb-n span[data-cd="s"]{display:inline-block;min-width:1.2em}
+}
+@media (max-width:379px){
+  html body[data-v="9"] .lab-pbar .pb-t small{display:none}
+  html body[data-v="9"] .lab-pbar .pb-n{font-size:14.5px!important}
+  html body[data-v="9"] .lab-pbar .pb-cd{padding:0 8px!important}
+}
