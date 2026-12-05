@@ -496,6 +496,10 @@ import hashlib, os
 # the layout stays; colour now says what each part is. Styles: assets/join9.css (loaded last).
 rep('<link rel="stylesheet" href="../assets/join-lab.css">', '<link rel="stylesheet" href="../assets/join-lab.css">\n<link rel="stylesheet" href="../assets/join9.css">')
 s = s.replace('<body>', '<body data-v="9">', 1)
+# Sean (Dec 5): "Shouldn't the first option be 1,500?" Pay in full comes first and is chosen when the page opens (offer-lab.js reads data-plan0)
+s = s.replace('<body data-v="9">', '<body data-v="9" data-plan0="full">', 1)
+s = re.sub(r'(<div class="tg"[^>]*>)(<button type="button" data-plan="plan" aria-pressed="true">.*?</button>)(<button type="button" data-plan="full" aria-pressed="false">.*?</button>)',
+           lambda m: m.group(1) + m.group(3).replace('aria-pressed="false"', 'aria-pressed="true"') + m.group(2).replace('aria-pressed="true"', 'aria-pressed="false"'), s)
 rep('<div class="band"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>')
 rep('<div class="band">Three bonuses, yours on day 1</div>', '<div class="band b-bonus">Three bonuses, yours on day 1</div>')   # soft pink: the bonuses never outrank the core (Winnow round 2)
 def _wk(n):   # the Lab's weeks run Tuesday to Monday: Jan 5 to 11, 12 to 18, 19 to 25, Jan 26 to Feb 1

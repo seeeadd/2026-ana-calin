@@ -23,3 +23,24 @@
   }
   mark(); setInterval(mark, 60000);
 })(document);
+/* January list and the pay-in-full default (Sean, Dec 5) */
+(function (d) {
+
+  /* January: the "All 30 days" list, open on desktop, behind one button on phones (Sean Dec 5: no sideways scroll; Winnow) */
+  var ja = d.querySelector('[data-jn-all]'), jt = d.querySelector('[data-jn-tg]');
+  if (ja && jt) jt.addEventListener('click', function () {
+    var o = ja.classList.toggle('open');
+    jt.setAttribute('aria-expanded', o); jt.textContent = o ? 'Hide the 30 days' : 'See all 30 days';
+  });
+
+  /* pay in full is the first option and chosen on load (Sean, Dec 5); the click keeps every button line in step */
+  var pf = d.querySelector('.tiers button[data-plan="full"]');
+  function bq(full) { d.querySelectorAll('.bq').forEach(function (e) { if (e.textContent.indexOf('$') > -1) e.textContent = full ? '$1,500 today' : '$850 today' }) }   /* the header and phone-bar buttons follow the receipt */
+  d.querySelectorAll('.tiers button[data-plan]').forEach(function (x) { x.addEventListener('click', function () { bq(x.getAttribute('data-plan') === 'full') }) });
+  if (pf) {
+    pf.click();
+    d.querySelectorAll('[data-btnp]').forEach(function (e) { e.textContent = '$1,500 today' });
+    d.querySelectorAll('[data-ctaline]').forEach(function (e) { e.textContent = 'or 2 payments of $850' });
+    d.querySelectorAll('[data-payline]').forEach(function (e) { e.textContent = '$1,500 today, in one payment.' });
+  }
+})(document);

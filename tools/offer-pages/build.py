@@ -119,15 +119,22 @@ board = ''.join(week(w) for w in WEEKS)
 WK9ALT = {'1': 'Replies to your invitations', '2': 'A checkout that works', '3': 'Your offer page and launch emails', '4': 'Launch day, sent'}   # the four week screens from /join (example newsletter Back to Work), exported to img/lab/wk9-N.webp
 
 
-def week9(w):   # v9 (Winnow Dec 5, part 6): January as four plain week cards, one colour band each, no pinned scroller
+def week9(w):   # v9 (Winnow Dec 5, part 6; Sean Dec 5 "no horizontal scroll"): each week a summary card, the day titles in one list under all four
+    n, name, dates, art, days, call, win, stamp = w
+    k = sum(len(d.split(',')) for d, _ in days)   # tasks in the week (week 4 has 9: Days 22 to 30)
+    return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
+            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure>'
+            f'<p class="jn-call"><b>{k} tasks · live review call {n}</b>{call}, 60 minutes</p><p class="jn-win">{win}</p></article>')
+
+
+def days9(w):   # one week's day titles, for the "All 30 days" list under the cards
     n, name, dates, art, days, call, win, stamp = w
     li = ''.join(f'<li><span>{"Days" if "," in d else "Day"} {d}</span>{x}</li>' for d, x in days)
-    return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
-            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure><ol class="jn-d">{li}</ol>'
-            f'<p class="jn-call"><b>Live review call {n}</b>{call}, 60 minutes</p><p class="jn-win">{win}</p></article>')
+    return f'<div class="jd w{n}"><h4>Week {n} · {name}</h4><ol class="jn-d">{li}</ol></div>'
 
 
 weeks9 = ''.join(week9(w) for w in WEEKS)
+days9all = ''.join(days9(w) for w in WEEKS)
 
 SRC = os.environ.get('SRC', 'program-v9.src.html')   # v9 (Dec 5, Winnow's simpler page); v8 is kept as a page at /program-v8/
 src = open(os.path.join(P, SRC)).read()
@@ -178,7 +185,7 @@ src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-
 for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
-src = src.replace('{{WEEKS9}}', weeks9)
+src = src.replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
 if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
     src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))

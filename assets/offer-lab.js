@@ -103,7 +103,7 @@
     hrefs();
   }
   document.querySelectorAll('.tg button,.tiers button').forEach(function(x){ x.addEventListener('click', function(){ setPlan(x.getAttribute('data-plan')) }) });
-  setPlan('plan');
+  setPlan(b.getAttribute('data-plan0') || 'plan');   /* /join v9 opens on pay in full (Sean, Dec 5); older pages on the payment plan */
 
   /* checkout: email prefilled, the partner ref (30% commission), which page */
   var toast = document.createElement('div'); toast.className = 'demo'; toast.setAttribute('role', 'status'); b.appendChild(toast);
