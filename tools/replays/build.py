@@ -10,7 +10,7 @@ Pages (the VIP slugs are fixed here; never change them once sent):
 Copy comes from Ana's own pages (the home page day sections, the VIP page); nothing here is new information.
 Settings (times, Wistia ids, links): assets/replay-settings.js. Look and behaviour: assets/replay.css, assets/replay.js.
 """
-import hashlib, html, pathlib
+import hashlib, html, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SLUG = {
@@ -258,7 +258,9 @@ def page(d, vip):
                   + f'<figcaption>From the Day {d} slides</figcaption></figure>')
     nxt = ''
     if D['next'] and d < 3:
-        nxt = f'<p class="rp-next rp-next-p"><small>Next · Day {d + 1} · {DAYS[d + 1]["date"]}</small><b>{D["next"]}</b></p>'
+        nxt = (f'<a class="rp-next rp-nx" href="{href(d + 1, vip)}" data-ep="{d + 1}" style="--c:{COL[d + 1]}">'
+               f'<span class="nx-n" aria-hidden="true">{d + 1}</span>'
+               f'<span class="nx-b"><small>Next · Day {d + 1} · {DAYS[d + 1]["date"]}</small><b>{D["next"]}</b><span class="nx-w" data-watch="{d + 1}"></span></span>{ARR}</a>')
     elif D['next']:
         nxt = f'<p class="rp-next rp-next-p"><b>{D["next"]}</b></p>'
     up = []
@@ -275,7 +277,7 @@ def page(d, vip):
 </div></header>
 <div class="rp-tick" data-tick hidden aria-hidden="true"><span class="tk-now"><i></i>Here now</span><div class="tk-run"><div class="tk-tr" data-tick-track></div></div></div>
 <main class="rp-w rp-main">
-  {episodes(d, vip)}
+  <div class="rp-gcol">{episodes(d, vip)}{take_away(vip)}</div>
   <div class="rp-lead">
     <div class="rp-top">
       <p class="rp-k">{D["label"]} · {D["date"]} · <span data-rec>recorded live</span><span data-dur hidden></span></p>
@@ -297,9 +299,11 @@ def page(d, vip):
       <h2>In this session</h2>
       <p class="rp-intro">{D["intro"]}</p>
       {slides}
+    </section>
+    <section class="rp-sec rp-sec-cov">
+      <h2>What we covered</h2>
       <ul class="rp-cov">{covered}</ul>
     </section>
-    {take_away(vip)}
     <section class="rp-keep"><p>{D["keep"]}</p></section>
     {nxt}
     <figure class="rp-ana"><img src="../img/real/ana-face.webp" alt="Ana Calin" width="160" height="160" loading="lazy"><figcaption><p>“I started with 12 subscribers, and my first workshop sold two copies. What changed everything was the order I did things in.”</p><b>Ana Calin</b> <small>How We Grow</small></figcaption></figure>
@@ -312,14 +316,16 @@ def kit():
     four = [('mini-rec', 'Recordings for life'), ('mini-rev', 'VIP Q&amp;A and review'), ('mini-wa', 'WhatsApp group'), ('mini-spr', 'Offer Clarity Sprint')]
     four_html = ''.join(f'<li><img src="{PAINT}{a}.webp" alt="" width="64" height="80">{b}</li>' for a, b in four)
     rows = []
+    DESC = {4: 'Selected work reviewed live, and your questions answered.'}
     for d in (1, 2, 3, 4):
         D = DAYS[d]
         lab = 'Bonus · ' + D['date'] if d == 4 else 'Day %d · %s' % (d, D['date'])
-        rows.append(f'''<a class="kr" href="{href(d, True)}" data-ep="{d}">
-  <span class="kr-th" style="background-image:url({img(D["poster"])})"><span class="kr-pl" aria-hidden="true">{PLAY}</span></span>
-  <span class="kr-b"><small>{lab}</small><b>{D["name"]}</b><span class="kr-bar"><i data-prog="{d}"></i></span><span class="kr-w" data-watch="{d}">Not started</span></span>
-  <span class="kr-go"><span class="kr-c" aria-hidden="true">{TICK}</span><em class="kr-btn">Watch</em></span>
-</a>''')
+        desc = DESC.get(d) or re.sub(r'<[^>]+>', '', D['h1'])
+        badge = 'VIP Q&amp;A' if d == 4 else 'Day %d' % d
+        rows.append(f"""<a class="kr kv-c" href="{href(d, True)}" data-ep="{d}" style="--c:{COL[d]}" data-t="{html.escape(D['name'])}" data-d="{lab}" data-p="{html.escape(desc)}" data-b="{badge}">
+  <span class="kr-th" style="background-image:url({img(D["poster"])})"><span class="kr-pl" aria-hidden="true">{PLAY}</span><span class="kv-badge">{badge}</span><span class="kr-n" style="--c:{COL[d]}" aria-hidden="true">{"Q" if d == 4 else d}</span></span>
+  <span class="kv-cb"><small>{lab}</small><b>{D["name"]}</b><span class="kv-p">{desc}</span><span class="kr-bar"><i data-prog="{d}"></i></span><span class="kv-st"><span class="kr-w" data-watch="{d}">Not started</span><em class="kr-btn">Watch</em></span></span>
+</a>""")
     tools = [
         ('/vip-whatsapp/', PAINT + 'mini-wa.webp', 'Private WhatsApp group', 'I’m in there Dec 8 to 11: for 30 minutes after each session, and one morning slot.', ''),
         ('/vip-live/', PAINT + 'mini-rev.webp', 'VIP Q&amp;A on Zoom', '<span data-qa-when>Fri Dec 11, 12:00 to 1:30 pm New York</span>', ' data-qa-live'),
@@ -346,12 +352,25 @@ def kit():
     <img class="ks-badge" src="../img/badges/lifetime.webp" alt="Lifetime access to the recordings" width="640" height="602">
   </div>
 </section>
-<main class="rp-w kit-main">
-  <div class="kit-cols">
-    <section class="kit-sec"><h2>Your recordings <small data-kit-count></small></h2><div class="kit-list" data-kit>{"".join(rows)}</div></section>
-    <section class="kit-sec"><h2>Your tools</h2><div class="kit-tools">{t}</div></section>
+<main class="rp-w kit-main kv">
+  <div class="kv-top">
+    <a class="kv-feat" data-feat href="{href(1, True)}">
+      <span class="kv-th" data-feat-th style="background-image:url({img(DAYS[1]["poster"])})"><span class="kv-play" aria-hidden="true">{PLAY}</span><span class="kv-badge" data-feat-b>Day 1</span></span>
+      <span class="kv-fb"><small class="kv-k" data-feat-k>Start here</small><small class="kv-d" data-feat-d>Day 1 · {DAYS[1]["date"]}</small><b data-feat-t>{DAYS[1]["name"]}</b><span class="kv-p" data-feat-p></span><em class="kv-go" data-feat-go>Start watching</em></span>
+    </a>
+    <div class="kv-aside">
+      <section class="kv-tools"><h2><span>Your tools</span></h2><div class="kit-tools">{t}</div></section>
+      <section class="kv-prog"><small>Your progress</small><p><b data-kv-done>0</b><span>/4 watched</span></p><span class="kv-seg">{''.join(f'<i style="--c:{COL[n]}"><u data-kv-seg="{n}"></u></i>' for n in (1, 2, 3, 4))}</span><small class="kv-note" data-kv-note>No rush. Start wherever you like.</small></section>
+    </div>
   </div>
-  <section class="kit-sec kit-lab">{offer_card(3, 'kit')}</section>
+  <section class="kv-reps">
+    <div class="kv-hd"><h2>Your replays</h2><span class="kv-hs">Every session · yours for life · <b data-kit-count></b></span></div>
+    <div class="kv-fl" role="group" aria-label="Show"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="prog" aria-pressed="false">In progress</button><button type="button" data-f="done" aria-pressed="false">Watched</button><button type="button" data-f="new" aria-pressed="false">Not started</button></div>
+    <div class="kv-grid" data-kit data-f="all">
+      <div class="kv-lab">{offer_card(3, 'kit')}</div>
+      {"".join(rows)}
+    </div>
+  </section>
 </main>
 ''' + foot()
 

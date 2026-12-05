@@ -143,6 +143,7 @@
     if (st !== lastSt) {
       var tk = $('[data-here]'); if (tk) tk.hidden = st !== 'ready';
       var tb = $('[data-tick]'); if (tb) { tb.hidden = st === 'expired'; buildTick(st) }
+      var nt = $('.rp-note'); if (nt) nt.hidden = st !== 'ready';
       var rc = $('[data-rec]'); if (rc) rc.textContent = st === 'pre' ? 'live on Zoom' : st === 'live' ? 'live on Zoom now' : 'recorded live';
       lastSt = st;
     }
@@ -198,16 +199,43 @@
     var qw = $('[data-qa-when]'); if (qw) qw.textContent = when(T(R.days[4].live));
   }
 
-  /* ---- the kit: the one to watch now gets the big row (resume first, then the next ready one) */
+  /* ---- the kit, on Jay's vault layout (Sean, Dec 5): the feature card shows the one to watch now (resume first, then the
+     next ready one, else Day 1), progress counts what is watched, the filters show a slice of the replays */
   function paintSpot() {
     var list = $('[data-kit]'); if (!list) return;
-    var pick = 0, ready = 0;
-    [1, 2, 3, 4].forEach(function (n) { var st = stateOf(n), p = prog(n); if (st === 'ready') ready++; if (st === 'ready' && p.pos > 20 && !p.done && !pick) pick = n });
+    var pick = 0, ready = 0, done = 0, started = 0;
+    [1, 2, 3, 4].forEach(function (n) { var st = stateOf(n), p = prog(n); if (st === 'ready') ready++; if (p.done) done++; if (p.pos > 20) started++; if (st === 'ready' && p.pos > 20 && !p.done && !pick) pick = n });
     if (!pick) [1, 2, 3, 4].some(function (n) { if (stateOf(n) === 'ready' && !prog(n).done) { pick = n; return true } });
-    var resume = pick && prog(pick).pos > 20;
-    $$('.kr', list).forEach(function (r) { var on = +r.getAttribute('data-ep') === pick; r.classList.toggle('now', on); if (on) $('.kr-b small', r).setAttribute('data-k', resume ? 'Continue watching · ' : 'Up next · ') });
+    if (!pick) [1, 2, 3, 4].some(function (n) { if (stateOf(n) !== 'ready') { pick = n; return true } });
+    if (!pick) pick = 1;
+    var card = $('.kv-c[data-ep="' + pick + '"]', list), f = $('[data-feat]'), pr = prog(pick), st = stateOf(pick);
+    if (card && f) {
+      f.href = card.getAttribute('href');
+      $('[data-feat-th]', f).style.backgroundImage = $('.kr-th', card).style.backgroundImage;
+      $('[data-feat-b]', f).innerHTML = card.getAttribute('data-b');
+      $('[data-feat-d]', f).textContent = card.getAttribute('data-d');
+      $('[data-feat-t]', f).textContent = card.getAttribute('data-t');
+      $('[data-feat-p]', f).textContent = card.getAttribute('data-p');
+      $('[data-feat-k]', f).textContent = pr.pos > 20 && !pr.done ? 'Continue watching' : started ? 'Up next' : 'Start here';
+      var lb = label(pick, st, pr);
+      $('[data-feat-go]', f).textContent = lb === 'Watch' ? 'Start watching' : lb === 'Resume' ? 'Resume where you left off' : lb;
+      f.classList.toggle('locked', st !== 'ready');
+      f.style.setProperty('--c', card.style.getPropertyValue('--c'));
+    }
+    [1, 2, 3, 4].forEach(function (n) {
+      var p = prog(n), c = $('.kv-c[data-ep="' + n + '"]', list), sg = $('[data-kv-seg="' + n + '"]');
+      if (c) c.setAttribute('data-s', p.done ? 'done' : p.pos > 20 ? 'prog' : 'new');
+      if (sg) sg.style.width = Math.round((p.done ? 1 : p.pct) * 100) + '%';
+    });
+    var dn = $('[data-kv-done]'); if (dn) dn.textContent = done;
+    var nt = $('[data-kv-note]'); if (nt) nt.textContent = done === 4 ? 'All four watched. They stay here for life.' : started ? 'Pick up where you left off, any time.' : 'No rush. Start wherever you like.';
     var c = $('[data-kit-count]'); if (c) c.textContent = ready + ' of 4 ready';
   }
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.kv-fl button'); if (!b) return;
+    $$('.kv-fl button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false') });
+    var g = $('[data-kit]'); if (g) g.setAttribute('data-f', b.getAttribute('data-f'));
+  });
 
   /* ---- "watching with you" (Sean's call, Dec 5, after Jay's pages): a number that drifts inside a range, one name at a time */
   var W = R.watching || {}, n = W.start || 168, ni = 0, line = $('[data-here-line]');

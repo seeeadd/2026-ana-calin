@@ -721,3 +721,217 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 @keyframes ofSt2{0%,35%{text-decoration-color:transparent;color:var(--ink2)}41%,90%{text-decoration-color:#9A8C82;color:#9A8C82}96%,100%{text-decoration-color:transparent;color:var(--ink2)}}
 .of-tx:before{inset:-30px -30px -90px -30px;background:linear-gradient(180deg,rgba(10,42,78,.78),rgba(12,48,88,.6) 62%,rgba(12,48,88,0))}
 @container (min-width:620px){.of-tx:before{inset:-40px -60px -40px -40px;background:radial-gradient(ellipse 80% 75% at 30% 50%,rgba(10,42,78,.82),rgba(12,48,88,.6) 55%,transparent 80%)}}
+
+/* ==== Winnow's design pass on the replay pages and the kit (Sean, Dec 5: "make the replay pages look a bit better and
+   more well-designed ... reviewed by Winnow ... also replay kit") ==== */
+:root{--card-bg:#FFFEFA;--card-sh:0 0 0 1px rgba(26,20,18,.10),0 18px 36px -24px rgba(40,25,15,.35)}
+.rp-note[hidden]{display:none}
+/* 1 and 2: one measure (the player's width) and one rhythm below the player: 64px between sections, 20px inside */
+.jay .rp-rest{display:flex;flex-direction:column;gap:64px;margin-top:56px}
+.jay .rp-rest > *{margin:0!important;width:100%;max-width:none}
+.jay .rp-sec h2{font:400 36px/1.08 var(--serif);margin:0 0 20px;letter-spacing:-.005em}
+.jay .rp-intro{max-width:64ch;font-size:18.5px;line-height:1.6}
+.jay .rp-slides{margin:24px 0 0;gap:18px}
+.jay .rp-cov{max-width:none;margin:0}
+.jay .rp-cov li{padding:17px 0;font-size:17px}
+.jay .rp-sec-cov{margin-top:-24px!important}
+/* 4: the takeaway as a card */
+.jay .rp-keep{padding:28px 32px;border-radius:18px;background:var(--card-bg);box-shadow:inset 4px 0 0 var(--sun),var(--card-sh)}
+.jay .rp-keep p{font:400 30px/1.22 var(--serif);max-width:38ch}
+/* 5: Next, in the guide's language */
+.rp-nx{display:grid;grid-template-columns:auto minmax(0,1fr) 20px;gap:18px;align-items:center;margin:0;padding:22px 24px 22px 22px;border-radius:18px;background:var(--card-bg);box-shadow:inset 0 6px 0 var(--c),var(--card-sh);color:var(--ink);text-decoration:none;transition:transform .25s var(--ease),box-shadow .25s}
+.rp-nx:hover{transform:translateY(-2px)}
+.rp-nx .nx-n{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c);font:400 30px/1 var(--serif);color:var(--ink);box-shadow:0 0 0 3px #fff,0 0 0 4.5px rgba(26,20,18,.12)}
+.rp-nx[data-ep="2"] .nx-n{color:#fff}
+.rp-nx small{display:block;margin-bottom:4px;font:700 13px/1.3 var(--sans);color:var(--mut)}
+.rp-nx b{display:block;font:400 24px/1.2 var(--serif)}
+.rp-nx .nx-w{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font:700 13px/1.2 var(--sans);color:var(--ink2)}
+.rp-nx.locked{background:var(--card-bg);box-shadow:inset 0 6px 0 var(--c),var(--card-sh)}
+.rp-nx.locked .nx-w:before{content:"";width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.5' fill='%236B5E56'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%236B5E56' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat}
+.rp-nx .ar{width:20px;height:20px;color:var(--mut)}
+/* Ana's note: same card finish */
+.jay .rp-ana{padding:24px 28px;background:var(--card-bg)!important;box-shadow:var(--card-sh)}
+.jay .rp-ana p{font-size:22px}
+/* 6: the guide column holds the days and "Yours, as a VIP" */
+.jay .rp-gcol{grid-area:guide;min-width:0;display:grid;gap:28px;align-content:start}
+.jay .rp-gcol .rp-eps{position:static}
+.jay .rp-res{padding:16px 14px 6px;background:var(--card-bg);box-shadow:var(--card-sh)}
+.jay .rp-res h3{margin:0 4px 8px;font:400 22px/1.1 var(--serif);color:var(--ink)}
+.jay .rp-res a{grid-template-columns:32px 1fr 14px;gap:10px;min-height:56px;padding:8px 4px}
+.jay .rp-res img{width:32px;height:38px}
+.jay .rp-res b{font-size:14px}
+.jay .rp-res small{font-size:12.5px}
+@media (min-width:1021px){.jay .rp-gcol{align-self:start}}
+@media (min-width:1021px) and (min-height:980px){.jay .rp-gcol{position:sticky;top:132px}}
+/* 7: locked days read as locked, not broken: the slide faint on cream, an ink padlock disc */
+.jay .ep.locked .ep-th{filter:none;opacity:1}
+.jay .ep.locked .ep-th:after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%231A1412'/%3E%3Crect x='7.6' y='11' width='8.8' height='6.6' rx='1.6' fill='%23fff'/%3E%3Cpath d='M9.7 11V9.4a2.3 2.3 0 0 1 4.6 0V11' fill='none' stroke='%23fff' stroke-width='1.6'/%3E%3C/svg%3E") center/20px no-repeat,rgba(255,252,247,.66);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:inset 0 0 0 1px rgba(26,20,18,.08)}
+/* the "You're watching" pill off the slide's headline: bottom-left, above the colour bar */
+.jay .ep.here .ep-th{background-position:center top!important}
+.jay .ep.here .ep-now{top:auto;bottom:12px;left:auto;right:12px}
+/* 9: one card finish for the guide rows too */
+.jay .ep:not(.here):not(.locked){background:var(--card-bg);box-shadow:var(--card-sh)}
+/* the Q&A poster: Ana, not the blurred sides of a vertical video */
+.ep[data-ep="4"] .ep-th,.kr[data-ep="4"] .kr-th{background-size:185%!important;background-position:50% 38%!important}
+/* 8 and 10: the kit */
+.rp-kit .kr{background:var(--card-bg);box-shadow:var(--card-sh)}
+.rp-kit .kr.locked,.rp-kit .kr.proc{background:var(--bone) url(../img/vip/paint/tx-linen.webp) 0 0/256px;box-shadow:none}
+.kr-n{position:absolute;left:8px;bottom:8px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--ink);font:400 18px/1 var(--serif);box-shadow:0 0 0 2.5px #fff}
+.kr[data-ep="2"] .kr-n,.kr[data-ep="4"] .kr-n{color:#fff}
+.kr.now .kr-n{width:40px;height:40px;font-size:24px;left:14px;bottom:14px}
+.rp-kit .kr:not(.now) .kr-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);font-size:14px}
+.rp-kit .kr:not(.now):hover .kr-btn{background:var(--ink);color:#fff}
+.rp-kit .kr.locked .kr-btn,.rp-kit .kr.proc .kr-btn{box-shadow:none;padding:0;color:var(--mut)}
+.rp-kit .kit-tools{background:var(--card-bg);box-shadow:var(--card-sh)}
+.kit-sec h2{font-size:36px}
+.kit-cols{gap:44px}
+.kit-lab{margin-top:56px}
+.kit-lab .rp-offer{max-width:none}
+@media (max-width:760px){
+  .jay .rp-rest{gap:48px;margin-top:40px}
+  .jay .rp-sec h2,.kit-sec h2{font-size:30px}
+  .jay .rp-sec-cov{margin-top:-16px!important}
+  .jay .rp-keep{padding:22px 20px}
+  .jay .rp-keep p{font-size:24px}
+  .rp-nx{grid-template-columns:auto minmax(0,1fr);padding:20px 18px 18px}
+  .rp-nx .ar{display:none}
+  .rp-nx .nx-n{width:44px;height:44px;font-size:26px}
+  .rp-nx b{font-size:21px}
+  .jay .rp-ana{padding:20px}
+}
+.jay .rp-gcol > *{grid-area:auto}
+.rp-kit .kr.now{background:url(../img/vip/sea/waves-b.webp) 60% 40%/700px 470px,linear-gradient(176deg,#1f69b0,#134a7d)}
+.of-gl{-webkit-mask-image:radial-gradient(closest-side,#000 40%,transparent);mask-image:radial-gradient(closest-side,#000 40%,transparent)}
+.jay .rp-rest{margin-top:40px}
+/* the sea textures sway instead of scrolling: centred, wider than any card, so a tile edge never comes into view */
+.of-sea:before{inset:0 -80px;background:url(../img/vip/sea/streaks.webp) center/1500px 750px;animation:ofSway 30s ease-in-out infinite alternate}
+.of-w1{inset:0 -80px;background:url(../img/vip/sea/waves-a.webp) center/1700px 1170px;animation:ofSway 22s ease-in-out infinite alternate}
+.of-w2{inset:0 -80px;background:url(../img/vip/sea/waves-b.webp) center 70%/1560px 1050px;animation:ofSway 17s ease-in-out infinite alternate-reverse}
+@keyframes ofSway{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+/* Sean (Dec 5): "what glow is that, looks cheap and broken" → no light patch behind the phone (it rendered as a blurred
+   rectangle) and no yellow ring round the card. The phone carries its own soft halo; the button and the logo keep theirs. */
+.of-stage:before{content:none}
+.rp-offer,.rp-offer.pop{animation:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px -30px rgba(16,58,99,.85)}
+.rp-offer.pop{animation:rpPop .7s var(--ease)}
+.of-ph{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 30px 50px -18px rgba(5,25,50,.75),0 0 0 1px rgba(0,0,0,.4),0 0 70px 6px rgba(255,236,170,.28)}
+
+/* ==== the VIP kit on Jay's vault layout (Sean, Dec 5: "you can also use jay's kit vip as layout"), in Ana's brand:
+   the feature card and its two side cards, then "Your replays" with filters and a grid of session cards, the Exit Lab
+   card as the tall first tile. Cards: an ink line and an offset shadow in the day's colour, as in the replay guide. */
+.kv{padding-top:44px}
+.kv-top{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:26px;align-items:stretch}
+.kv-feat{--c:var(--sun);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border-radius:20px;overflow:hidden;background:var(--card-bg);color:var(--ink);text-decoration:none;box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--c);transition:transform .25s var(--ease),box-shadow .25s}
+.kv-feat:hover{transform:translate(-2px,-2px);box-shadow:0 0 0 2px var(--ink),10px 10px 0 var(--c)}
+.kv-th{position:relative;min-height:260px;background:#222 center/cover no-repeat;border-right:2px solid var(--ink)}
+.kv-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;display:grid;place-items:center;border-radius:50%;background:rgba(255,252,247,.94);color:var(--ink);box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:transform .25s var(--ease)}
+.kv-play svg{width:28px;height:28px;margin-left:3px}
+.kv-feat:hover .kv-play{transform:scale(1.08)}
+.kv-badge{position:absolute;left:12px;top:12px;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font:800 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.kv-fb{display:flex;flex-direction:column;gap:6px;padding:26px 26px 24px}
+.kv-k{display:inline-flex;align-items:center;gap:8px;font:800 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#B0066D}
+.kv-k:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 4px rgba(223,9,138,.18)}
+.kv-d{font:700 13px/1.3 var(--sans);color:var(--mut);margin-top:6px}
+.kv-fb b{font:400 38px/1.05 var(--serif)}
+.kv-fb .kv-p{font-size:16px;line-height:1.5;color:var(--ink2)}
+.kv-go{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--sun);color:var(--ink);font:800 15.5px/1 var(--sans);font-style:normal;box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--ink)}
+.kv-feat.locked .kv-go{background:#fff}
+.kv-aside{display:grid;gap:22px;align-content:start}
+.kv-tools{padding:18px 18px 8px;border-radius:20px;color:#fff;background:url(../img/vip/sea/waves-b.webp) 70% 30%/900px 605px,linear-gradient(176deg,#1f69b0,#134a7d);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--ink)}
+.kv-tools h2{margin:0 0 6px;font:800 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.rp-kit .kv-tools .kit-tools{padding:0;background:none;box-shadow:none;border-radius:0}
+.kv-tools .kt{min-height:56px;padding:8px 0;grid-template-columns:34px minmax(0,1fr) 16px;color:#fff}
+.kv-tools .kt+.kt{border-top:1px solid rgba(255,255,255,.18)}
+.kv-tools .kt img{width:34px;height:40px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.kv-tools .kt b{color:#fff;font-size:14.5px}
+.kv-tools .kt small{color:rgba(255,248,238,.78);font-size:12.5px}
+.kv-tools .kt .ar{color:var(--sun)}
+.kv-tools .kt:hover b{text-decoration:underline}
+.kv-prog{padding:18px 20px;border-radius:20px;background:var(--card-bg);box-shadow:0 0 0 2px var(--ink)}
+.kv-prog > small{font:800 12.5px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.kv-prog p{margin:8px 0 12px;display:flex;align-items:baseline;gap:6px}
+.kv-prog p b{font:400 56px/1 var(--serif)}
+.kv-prog p span{font:700 15px/1 var(--sans);color:var(--mut)}
+.kv-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.kv-seg i{height:8px;border-radius:8px;background:rgba(26,20,18,.1);overflow:hidden}
+.kv-seg u{display:block;height:100%;width:0;background:var(--c);border-radius:inherit;transition:width .6s var(--ease)}
+.kv-note{display:block;margin-top:12px;font:600 13.5px/1.4 var(--sans);color:var(--ink2)}
+/* Your replays */
+.kv-reps{margin-top:60px}
+.kv-hd{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.kv-hd h2{margin:0;font:400 40px/1.05 var(--serif)}
+.kv-hs{font:700 13px/1.3 var(--sans);color:var(--mut)}
+.kv-hs b{color:var(--ink)}
+.kv-fl{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.kv-fl button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:700 14px/1 var(--sans);box-shadow:inset 0 0 0 1.5px var(--ink);cursor:pointer}
+.kv-fl button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.kv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.kv-lab{grid-row:span 2;display:flex}
+.kv-lab .rp-offer{width:100%;max-width:none}
+.kv-grid[data-f="prog"] .kv-c:not([data-s="prog"]),.kv-grid[data-f="done"] .kv-c:not([data-s="done"]),.kv-grid[data-f="new"] .kv-c:not([data-s="new"]){display:none}
+.rp-kit .kv-c{display:flex;flex-direction:column;padding:0;gap:0;border-radius:18px;overflow:hidden;background:var(--card-bg);color:var(--ink);text-decoration:none;box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--c);transition:transform .25s var(--ease),box-shadow .25s}
+.rp-kit .kv-c:hover{transform:translate(-2px,-2px);box-shadow:0 0 0 2px var(--ink),8px 8px 0 var(--c)}
+.rp-kit .kv-c .kr-th{aspect-ratio:16/9;border-radius:0;border-bottom:2px solid var(--ink);filter:none;opacity:1}
+.rp-kit .kv-c .kr-pl{opacity:1}
+.rp-kit .kv-c .kr-n{left:auto;right:12px;bottom:12px;top:auto;width:34px;height:34px;font-size:21px;box-shadow:0 0 0 2.5px #fff}
+.kv-cb{display:flex;flex-direction:column;gap:5px;flex:1;padding:16px 18px 18px}
+.kv-cb small{font:700 12.5px/1.3 var(--sans);color:var(--mut)}
+.kv-cb b{font:400 26px/1.1 var(--serif)}
+.kv-cb .kv-p{font-size:15px;line-height:1.5;color:var(--ink2)}
+.rp-kit .kv-c .kr-bar{display:block;margin-top:auto;padding-top:12px;height:auto;background:none}
+.rp-kit .kv-c .kr-bar i{display:block;height:5px;border-radius:5px;background:var(--c);box-shadow:-200px 0 0 0 rgba(26,20,18,.08)}
+.kv-st{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding-top:12px;border-top:1px dashed rgba(26,20,18,.18)}
+.kv-st .kr-w{font:700 13px/1.3 var(--sans);color:var(--ink2)}
+.rp-kit .kv-c .kr-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;box-shadow:none;font:800 14px/1 var(--sans)}
+.rp-kit .kv-c:hover .kr-btn{background:var(--ink)}
+.rp-kit .kv-c.locked,.rp-kit .kv-c.proc{background:var(--card-bg);box-shadow:0 0 0 2px rgba(26,20,18,.35),6px 6px 0 rgba(26,20,18,.12)}
+.rp-kit .kv-c.locked .kr-th{filter:grayscale(.4);opacity:.7}
+.rp-kit .kv-c.locked .kr-btn,.rp-kit .kv-c.proc .kr-btn{background:transparent;color:var(--mut);padding:0}
+.rp-kit .kv-c.live .kr-btn{background:var(--red);color:#fff}
+@media (max-width:1020px){
+  .kv-top{grid-template-columns:minmax(0,1fr)}
+  .kv-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kv-lab{grid-row:auto;grid-column:1/-1}
+}
+@media (max-width:640px){
+  .kv{padding-top:28px}
+  .kv-feat{grid-template-columns:minmax(0,1fr)}
+  .kv-th{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:2px solid var(--ink)}
+  .kv-fb{padding:20px 18px}
+  .kv-fb b{font-size:32px}
+  .kv-go{align-self:stretch;justify-content:center}
+  .kv-hd h2{font-size:32px}
+  .kv-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+  .kv-lab{order:9}
+}
+/* the card thumbnails fill the card's width (the old row grid centred them to nothing); the feature still shows the
+   slide's headline side */
+.rp-kit .kv-c{align-items:stretch}
+.rp-kit .kv-c .kr-th{display:block;width:100%;flex:none}
+.kv-th{background-position:left center}
+.rp-kit .kv-c .kv-badge{z-index:2}
+.kv-prog .kv-note{text-transform:none;letter-spacing:0;font:600 13.5px/1.4 var(--sans);color:var(--ink2)}
+@media (max-width:640px){.kv-fl{gap:6px}.kv-fl button{min-height:38px;padding:0 12px;font-size:13px}}
+.kv-top{align-items:start}
+.kv-th{background-position:left top;min-height:300px}
+.kv-st{flex-wrap:wrap;row-gap:6px}
+.rp-kit .kv-c.locked .kv-st .kr-w,.rp-kit .kv-c.proc .kv-st .kr-w{flex-basis:100%}
+@media (max-width:640px){.kv-th{min-height:0}}
+/* the feature as a column: the whole slide on top, the words under it; the progress card fills the side column */
+.kv-top{align-items:stretch}
+.kv-feat{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+.kv-th{min-height:0;aspect-ratio:16/9;border-right:0;border-bottom:2px solid var(--ink);background-position:center}
+.kv-fb{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:6px;align-content:start;padding:22px 26px 24px}
+.kv-fb > *{grid-column:1}
+.kv-fb .kv-go{grid-column:2;grid-row:1/span 4;align-self:center;margin:0}
+.kv-fb b{font-size:36px}
+.kv-aside{grid-template-rows:auto 1fr}
+.kv-prog{display:flex;flex-direction:column}
+.kv-prog .kv-note{margin-top:auto;padding-top:12px}
+@media (max-width:640px){
+  .kv-fb{grid-template-columns:minmax(0,1fr);padding:20px 18px}
+  .kv-fb .kv-go{grid-column:1;grid-row:auto;margin-top:10px;align-self:stretch}
+}
+.kv-grid[data-f="prog"]:not(:has(.kv-c[data-s="prog"]))::after,.kv-grid[data-f="done"]:not(:has(.kv-c[data-s="done"]))::after,.kv-grid[data-f="new"]:not(:has(.kv-c[data-s="new"]))::after{align-self:start;padding:22px 24px;border-radius:18px;background:var(--card-bg);box-shadow:0 0 0 1.5px rgba(26,20,18,.25);font:600 15px/1.4 var(--sans);color:var(--ink2)}
+.kv-grid[data-f="prog"]:not(:has(.kv-c[data-s="prog"]))::after{content:"Nothing in progress yet. Press play on any replay and it shows up here."}
+.kv-grid[data-f="done"]:not(:has(.kv-c[data-s="done"]))::after{content:"Nothing watched to the end yet."}
+.kv-grid[data-f="new"]:not(:has(.kv-c[data-s="new"]))::after{content:"You have started every replay."}
