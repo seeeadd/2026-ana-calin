@@ -388,3 +388,40 @@ body[data-v="9"] .x-gq .ev-pm.pm9{display:block!important;border:0!important;bor
 body[data-v="9"] .x-gq .ev-pm.pm9 svg{display:block;width:100%;height:100%}
 body[data-v="9"] .x-gq .ev-pm.pm9 text{font-family:Manrope,var(--sans),sans-serif}
 body[data-v="9"] .x-gq .ev-pm.pm9{opacity:1!important;color:#1A5C9E!important}
+
+/* ---- the bonuses, a bigger deal (Sean, Dec 5: "treat this more of a big deal at least"): a deep pink gift section with
+   sparkles, an "Included" kicker, the promise in a sunflower highlight, numbered gift tags, cards that lift ---- */
+body[data-v="9"] .v9-bn{position:relative;overflow:hidden;background:radial-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.6px) 0 0/26px 26px,radial-gradient(120% 90% at 50% 0%,#E8209A 0%,#C40C78 55%,#A20A64 100%)!important;color:#FFF8EE}
+body[data-v="9"] .bn9-h{position:relative;max-width:980px;margin:0 auto 56px}
+body[data-v="9"] .bn9-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:#FFF8EE;color:#B0125F;font:800 14px/1.2 var(--sans);letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(60,0,30,.6)}
+body[data-v="9"] .bn9-kick:before{content:"";width:18px;height:18px;background:url(../img/vip/paint/dk-box.webp) center/contain no-repeat}
+body[data-v="9"] .v9-bn .bn9-h h2{color:#FFF8EE!important;font-size:clamp(44px,5.4vw,78px)!important;line-height:1!important}
+body[data-v="9"] .v9-bn .bn9-h h2 em{font-style:normal!important;color:#1A1412!important;background:linear-gradient(transparent 12%,#FFD400 12%,#FFD400 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body[data-v="9"] .bn9-sp{position:absolute;color:#FFD400;width:34px;height:34px;animation:bnTw 2.6s ease-in-out infinite}
+body[data-v="9"] .bn9-sp svg{width:100%;height:100%;fill:currentColor;display:block}
+body[data-v="9"] .bn9-sp.s1{left:2%;top:46%}
+body[data-v="9"] .bn9-sp.s2{right:3%;top:8%;width:24px;height:24px;color:#FFF8EE;animation-delay:.8s}
+body[data-v="9"] .bn9-sp.s3{right:8%;bottom:-6%;width:44px;height:44px;animation-delay:1.5s}
+@keyframes bnTw{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+body[data-v="9"] .bn9-row{gap:28px}
+body[data-v="9"] .bn9{position:relative;overflow:visible;border:0;border-radius:16px;background:#FFFDF8;box-shadow:0 2px 0 rgba(60,0,30,.15),0 30px 50px -26px rgba(60,0,30,.75);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+body[data-v="9"] .bn9:nth-child(1){transform:rotate(-1deg)}body[data-v="9"] .bn9:nth-child(3){transform:rotate(1deg)}
+body[data-v="9"] .bn9:hover{transform:translateY(-8px) rotate(0)}
+body[data-v="9"] .bn9-p{border-radius:16px 16px 0 0;background:#F6E9EF}
+body[data-v="9"] .bn9-k.bk{position:absolute;left:18px;top:-16px;z-index:2;padding:9px 16px 9px 26px;border-radius:6px 999px 999px 6px;background:#FFD400;color:#1A1412;font:800 15px/1 var(--sans);letter-spacing:0;box-shadow:0 6px 14px -6px rgba(60,0,30,.55)}
+body[data-v="9"] .bn9-k.bk:before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#C40C78;box-shadow:inset 0 0 0 2px #FFD400}
+body[data-v="9"] .bn9 h3{font-size:34px;margin:4px 0 10px}
+body[data-v="9"] .bn9 p{font-size:16.5px}
+body[data-v="9"] .bn9-t{padding:24px 26px 28px}
+body[data-v="9"] .bn9-g{width:max-content;max-width:100%;margin:48px auto 0;padding:12px 22px 12px 14px;border-radius:999px;background:#FFF8EE;color:var(--ink2);box-shadow:0 12px 24px -14px rgba(60,0,30,.7)}
+body[data-v="9"] .bn9-g a{color:#B0125F}
+@media (max-width:760px){
+  body[data-v="9"] .bn9-sp{display:none}
+  body[data-v="9"] .bn9:nth-child(n){transform:none}
+  body[data-v="9"] .bn9-row{gap:36px}
+  body[data-v="9"] .bn9-g{width:auto;border-radius:16px;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .bn9-sp{animation:none}body[data-v="9"] .bn9{transition:none}}
+body[data-v="9"] .bn9:nth-child(n){transform:none}
+body[data-v="9"] .bn9:hover{transform:translateY(-8px)}
+body[data-v="9"] .bn9-sp.s1{left:-3%;top:58%}
