@@ -457,36 +457,6 @@ em{font-style:italic}
 @media (prefers-reduced-motion:reduce){.tk-tr{animation:none}}
 @media (max-width:760px){.rp-tick{top:56px;height:36px;font-size:13px}}
 
-/* ---- the Exit Lab card, premium (Sean, Dec 5: "the gradient as the whole background ... a premium, expensive-looking
-   block"): a deep Greek-blue ground with slow pink and sun light moving in it, a fine grain, a hairline inner edge,
-   cream type, a solid sun button with a soft glow and a slow light sweep. No rainbow border. */
-.rp-offer{position:relative;isolation:isolate;overflow:hidden;padding:26px 24px 22px;border:0;border-radius:22px;color:#FFF8EE;
-  background:radial-gradient(120% 90% at 100% 0%,rgba(223,9,138,.55) 0%,rgba(223,9,138,0) 55%),
-             radial-gradient(90% 80% at 0% 100%,rgba(255,212,0,.28) 0%,rgba(255,212,0,0) 55%),
-             linear-gradient(160deg,#0C2442 0%,#14477E 48%,#1B63A9 100%);
-  background-size:160% 160%,160% 160%,100% 100%;background-position:100% 0,0 100%,0 0;
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(12,36,66,.9),0 18px 40px -26px rgba(223,9,138,.55);
-  animation:ofLight 14s ease-in-out infinite alternate}
-.rp-offer:after{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/vip/paint/tx-grain.webp) 0 0/420px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
-.rp-offer.pop{animation:rpPop .7s var(--ease),ofLight 14s ease-in-out infinite alternate}
-@keyframes ofLight{to{background-position:60% 30%,30% 70%,0 0}}
-.rp-offer .of-wm{filter:brightness(0) invert(1);opacity:.95}
-.rp-offer h3{color:#FFF8EE}
-.rp-offer h3 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sun)}
-.rp-offer .of-stack li{color:rgba(255,248,238,.82)}
-.rp-offer .of-stack b{color:#fff}
-.rp-offer .of-stack svg{color:var(--sun)}
-.rp-offer .rp-btn{position:relative;overflow:hidden;min-height:58px;font-size:17px;color:var(--ink);background:linear-gradient(180deg,#FFE04A 0%,#FFD400 60%,#F5C400 100%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 30px -10px rgba(255,212,0,.55),0 0 26px -6px rgba(255,212,0,.45)}
-.rp-offer .rp-btn:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:ofSweep 4.2s ease-in-out infinite}
-@keyframes ofSweep{0%,60%{left:-40%}100%{left:130%}}
-.rp-offer .rp-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 18px 36px -10px rgba(255,212,0,.7),0 0 34px -4px rgba(255,212,0,.6)}
-.rp-offer .rp-btn .ar{transition:transform .25s var(--ease)}
-.rp-offer .rp-btn:hover .ar{transform:translateX(4px)}
-.rp-offer .of-s{color:rgba(255,248,238,.72)}
-.rp-offer .of-s b{color:#fff}
-@media (prefers-reduced-motion:reduce){.rp-offer,.rp-offer.pop,.rp-offer .rp-btn:before{animation:none}}
-
 /* ---- Winnow, round on Jay's layout (Dec 5) */
 /* the guide: no outer frame, no progress bar; the current day is the card Sean liked, the others compact rows */
 .jay .rp-eps{padding:0;background:none;box-shadow:none;border-radius:0}
@@ -586,3 +556,168 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .rp-hd{background-image:url(../img/vip/paint/tx-grain.webp);background-size:256px}
 .jay .ep.locked,.rp-ana,.kr.locked,.kr.proc,.rp-next.locked{background:var(--bone) url(../img/vip/paint/tx-linen.webp) 0 0/256px}
 .jay .ep:not(.locked),.jay .ep.here .ep-b{background:linear-gradient(rgba(255,253,248,.8),rgba(255,253,248,.8)),url(../img/vip/paint/paper.webp) 0 0/512px}
+
+/* ---- the Exit Lab card on the sea (Sean, Dec 5: "looks bad use the sea, be creative, make it animated, add a mockup
+   picture"). The VIP page's painted sea drifting slowly, a sun glow, glints, the Lab's boat bobbing on the horizon,
+   and the Lab itself (Day 1 on the laptop and phone) rising out of the water at the bottom edge. Each texture drifts
+   by exactly its own tile width, so the loop has no seam. */
+.rp-offer{position:relative;isolation:isolate;overflow:hidden;container-type:inline-size;padding:0;border:0;border-radius:24px;color:#FFF8EE;
+  background:radial-gradient(ellipse 70% 60% at 88% -6%,rgba(255,240,196,.55),rgba(255,226,150,.14) 42%,transparent 70%),linear-gradient(178deg,#2a7cc6 0%,#1d64a7 38%,#164f88 70%,#103a63 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px -30px rgba(16,58,99,.85)}
+.rp-offer.pop{animation:rpPop .7s var(--ease)}
+.of-sea{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.of-sea:before{content:"";position:absolute;inset:0;opacity:.4;mix-blend-mode:soft-light;background:url(../img/vip/sea/streaks.webp) 0 0/900px 450px;animation:ofS 60s linear infinite}
+.of-w1,.of-w2,.of-gl{position:absolute;inset:0}
+.of-w1{background:url(../img/vip/sea/waves-a.webp) 0 0/1600px 1100px;opacity:.26;animation:ofA 120s linear infinite;
+  -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 75%);mask-image:linear-gradient(180deg,rgba(0,0,0,.25),#000 75%)}
+.of-w2{background:url(../img/vip/sea/waves-b.webp) 0 160px/1130px 760px;opacity:.22;animation:ofB 90s linear infinite reverse;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 60%);mask-image:linear-gradient(180deg,transparent,#000 60%)}
+.of-gl{left:auto;width:62%;height:46%;background:url(../img/vip/sea/glints.webp) center/240px 160px;mix-blend-mode:screen;opacity:.5;animation:ofGlint 3.4s ease-in-out infinite alternate}
+@keyframes ofS{to{background-position:-900px 0}}
+@keyframes ofA{to{background-position:-1600px 0}}
+@keyframes ofB{to{background-position:-1130px 160px}}
+@keyframes ofGlint{from{opacity:.15}to{opacity:.7}}
+.of-boat{position:absolute;top:16px;right:20px;width:70px;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22));transform-origin:50% 90%;animation:ofBoat 5s ease-in-out infinite,ofSail 24s ease-in-out infinite alternate}
+@keyframes ofBoat{0%,100%{rotate:-3deg;translate:0 0}50%{rotate:3deg;translate:0 4px}}
+@keyframes ofSail{from{margin-right:0}to{margin-right:60px}}
+.of-in{display:flex;flex-direction:column}
+.of-tx{order:1;position:relative;padding:24px 22px 18px}
+.rp-offer .of-wm{filter:brightness(0) invert(1);opacity:.96;width:128px}
+.rp-offer h3{color:#fff;font-size:30px;max-width:14ch;text-shadow:0 2px 14px rgba(10,40,80,.35)}
+.rp-offer h3 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sun)}
+.rp-offer .of-stack{margin-bottom:18px}
+.rp-offer .of-stack li{color:rgba(255,248,238,.88)}
+.rp-offer .of-stack b{color:#fff}
+.rp-offer .of-stack svg{color:var(--sun)}
+.rp-offer .rp-btn{position:relative;overflow:hidden;min-height:58px;font-size:17px;color:var(--ink);background:linear-gradient(180deg,#FFE04A 0%,#FFD400 60%,#F5C400 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 30px -10px rgba(255,212,0,.55),0 0 26px -6px rgba(255,212,0,.45)}
+.rp-offer .rp-btn:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:ofSweep 4.2s ease-in-out infinite}
+@keyframes ofSweep{0%,60%{left:-40%}100%{left:130%}}
+.rp-offer .rp-btn:hover{transform:translateY(-2px)}
+.rp-offer .rp-btn .ar{transition:transform .25s var(--ease)}
+.rp-offer .rp-btn:hover .ar{transform:translateX(4px)}
+.rp-offer .of-s{color:rgba(255,248,238,.8)}
+.rp-offer .of-s b{color:#fff}
+
+/* the Lab, drawn in code (Sean, Dec 5: "make your own animation graphic, don't just put images"): a phone on the sea
+   showing Day 1. One 10s loop: the notification drops in, the three tasks tick off one by one, Day 1 of 30 fills,
+   two chips float beside it. Sun on the water with its own shimmer. */
+.of-stage{order:2;position:relative;height:330px;--L:10s}
+.of-sun{position:absolute;right:16%;top:20px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#FFF6C8,#FFD400 58%,#F5B800);box-shadow:0 0 40px 14px rgba(255,212,0,.35),0 0 110px 40px rgba(255,230,140,.22);animation:ofSun 6s ease-in-out infinite alternate}
+.of-sun i{position:absolute;left:50%;height:3px;border-radius:3px;background:rgba(255,236,150,.75);translate:-50% 0;animation:ofShim 2.6s ease-in-out infinite alternate}
+.of-sun i:nth-child(1){top:104px;width:96px}
+.of-sun i:nth-child(2){top:116px;width:70px;animation-delay:-.7s}
+.of-sun i:nth-child(3){top:127px;width:48px;animation-delay:-1.3s}
+.of-sun i:nth-child(4){top:137px;width:28px;animation-delay:-1.9s}
+@keyframes ofSun{to{box-shadow:0 0 50px 18px rgba(255,212,0,.45),0 0 130px 50px rgba(255,230,140,.28)}}
+@keyframes ofShim{from{opacity:.25;scale:.8 1}to{opacity:.9;scale:1.1 1}}
+.of-ph{position:absolute;left:50%;top:26px;width:190px;height:380px;margin-left:-95px;padding:7px;border-radius:34px;background:linear-gradient(145deg,#2b2522,#0d0a09);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18),0 30px 50px -18px rgba(5,25,50,.75),0 0 0 1px rgba(0,0,0,.4);rotate:-5deg;animation:ofPh 7s ease-in-out infinite}
+@keyframes ofPh{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.of-scr{position:relative;height:100%;overflow:hidden;border-radius:28px;background:#FFFCF7;color:var(--ink);padding:34px 12px 0;font-family:var(--sans)}
+.of-isl{position:absolute;left:50%;top:8px;width:58px;height:17px;margin-left:-29px;border-radius:10px;background:#0d0a09;z-index:3}
+.of-scr p{margin:0}
+.of-ntf{position:absolute;left:7px;right:7px;top:30px;z-index:2;display:flex;gap:7px;align-items:center;padding:8px 9px;border-radius:13px;background:rgba(255,255,255,.92);box-shadow:0 10px 24px -10px rgba(0,0,0,.35),0 0 0 1px rgba(26,20,18,.06);font-size:9.5px;line-height:1.3;color:var(--ink2);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:ofNtf var(--L) var(--ease) infinite}
+.of-ntf img{border-radius:6px;flex:none}
+.of-ntf b{display:block;font-size:10px;color:var(--ink)}
+@keyframes ofNtf{0%{translate:0 -130%;opacity:0}6%,26%{translate:0 0;opacity:1}32%,100%{translate:0 -130%;opacity:0}}
+.of-ah{display:flex;align-items:center;gap:6px;font:400 15px/1 var(--serif);color:var(--ink)}
+.of-ah img{border-radius:5px}
+.of-dk{margin-top:12px!important;font:800 8.5px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.of-tt{margin-top:5px!important;font:400 23px/1 var(--serif);color:var(--ink)}
+.of-tt span{background:linear-gradient(transparent 58%,rgba(255,212,0,.65) 58%) no-repeat 0 0/0 100%;animation:ofHl var(--L) ease infinite}
+@keyframes ofHl{0%,8%{background-size:0 100%}16%,100%{background-size:100% 100%}}
+.of-task{margin-top:12px;padding:9px 9px 4px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(26,20,18,.08),0 6px 14px -10px rgba(26,20,18,.3)}
+.of-th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px!important;font-size:10px}
+.of-th small{font-size:8.5px;color:var(--mut)}
+.of-r{display:grid;grid-template-columns:15px 1fr;gap:7px;align-items:start;padding:5px 0;border-top:1px solid rgba(26,20,18,.07);font-size:9.5px;line-height:1.3;color:var(--ink2)}
+.of-cb{width:15px;height:15px;border-radius:4px;box-shadow:inset 0 0 0 1.5px #C9BEAE;display:grid;place-items:center;color:var(--ink);animation:ofCb var(--L) var(--ease) infinite;animation-delay:inherit}
+.of-cb svg{width:11px;height:11px;stroke-dasharray:24;stroke-dashoffset:24;animation:ofTk var(--L) ease infinite;animation-delay:inherit}
+.of-l{background:linear-gradient(currentColor,currentColor) no-repeat 0 55%/0 1.2px;animation:ofSt var(--L) ease infinite;animation-delay:inherit}
+.r1{animation-delay:0s}.r2{animation-delay:1.3s}.r3{animation-delay:2.6s}
+.r1 *,.r2 *,.r3 *{animation-delay:inherit}
+@keyframes ofCb{0%,30%{background:transparent;box-shadow:inset 0 0 0 1.5px #C9BEAE;scale:1}33%{scale:1.25}36%,90%{background:#FFD400;box-shadow:none;scale:1}96%,100%{background:transparent;box-shadow:inset 0 0 0 1.5px #C9BEAE}}
+@keyframes ofTk{0%,31%{stroke-dashoffset:24}37%,90%{stroke-dashoffset:0}96%,100%{stroke-dashoffset:24}}
+@keyframes ofSt{0%,35%{background-size:0 1.2px;color:var(--ink2)}41%,90%{background-size:100% 1.2px;color:#9A8C82}96%,100%{background-size:0 1.2px;color:var(--ink2)}}
+.of-30{margin-top:11px;padding:9px;border-radius:12px;background:var(--ink);color:#fff}
+.of-30 p{display:flex;justify-content:space-between;align-items:baseline;font-size:10px}
+.of-30 small{font-size:8.5px;color:rgba(255,255,255,.65)}
+.of-dn:after{content:"1";font-style:normal;animation:ofDn var(--L) steps(1) infinite}
+@keyframes ofDn{0%,62%{content:"1"}63%,90%{content:"2"}91%,100%{content:"1"}}
+.of-bar{display:block;height:6px;margin-top:7px;border-radius:6px;background:rgba(255,255,255,.16);overflow:hidden}
+.of-bar i{display:block;height:100%;width:3.3%;border-radius:6px;background:linear-gradient(90deg,#FFD400,#FFE45C);animation:ofBar var(--L) var(--ease) infinite}
+@keyframes ofBar{0%,58%{width:3.3%}64%,90%{width:6.6%}96%,100%{width:3.3%}}
+/* the chips beside the phone */
+.of-chip{position:absolute;display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 7px;border-radius:999px;background:rgba(255,252,247,.96);color:var(--ink);font:700 11.5px/1 var(--sans);white-space:nowrap;
+  box-shadow:0 12px 24px -12px rgba(5,25,50,.6),0 0 0 1px rgba(255,255,255,.5);animation:ofChip 6s ease-in-out infinite}
+.of-chip i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--sun)}
+.of-chip i svg{width:13px;height:13px}
+.of-chip i.cam{background:var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='7' width='12' height='10' rx='2.5' fill='%23fff'/%3E%3Cpath d='M15 11l5-3v8l-5-3z' fill='%23fff'/%3E%3C/svg%3E") center/14px no-repeat}
+.of-chip.c1{left:4%;top:150px;rotate:-3deg}
+.of-chip.c2{right:3%;top:250px;rotate:2deg;animation-delay:-3s}
+@keyframes ofChip{0%,100%{translate:0 0}50%{translate:0 -7px}}
+.rp-offer .of-tx{position:relative;z-index:1}
+/* wide: the words on the left, the phone on the sea to the right */
+@container (min-width:620px){
+  .of-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);min-height:430px}
+  .of-tx{padding:30px 0 26px 30px}
+  .of-stage{height:auto}
+  .of-ph{top:36px}
+  .of-chip.c1{left:-2%;top:170px}
+  .of-chip.c2{right:2%;top:300px}
+  .of-boat{top:auto;bottom:22px;right:auto;left:52%;width:76px}
+  .rp-offer h3{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){.of-sea:before,.of-w1,.of-w2,.of-gl,.of-boat,.of-sun,.of-sun i,.of-ph,.of-ntf,.of-chip,.of-tt span,.of-cb,.of-cb svg,.of-l,.of-bar i,.of-dn:after,.rp-offer .rp-btn:before{animation:none}
+  .of-ntf{display:none}.of-tt span{background-size:100% 100%}}
+
+/* Sean (Dec 5): "make sure the texts are very readable, put the logo of Exit Lab, make it glow and everything".
+   A deep, smooth scrim under the words (the sea's dashes stay on the picture side), bigger white type, the full Lab
+   logo (badge and wordmark) with a breathing sun glow, a glow that breathes around the whole card, light behind the
+   phone. The chips moved off the phone's tasks. */
+.rp-offer{animation:ofGlow 4.8s ease-in-out infinite alternate}
+.rp-offer.pop{animation:rpPop .7s var(--ease),ofGlow 4.8s ease-in-out infinite alternate}
+@keyframes ofGlow{from{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px -30px rgba(16,58,99,.85),0 0 0 0 rgba(255,212,0,0),0 0 30px -6px rgba(42,124,198,.45)}
+  to{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.34),0 30px 60px -30px rgba(16,58,99,.85),0 0 0 3px rgba(255,212,0,.35),0 0 46px 4px rgba(255,212,0,.32)}}
+.of-tx:before{content:"";position:absolute;z-index:-1;inset:-40px -60px -40px -40px;background:radial-gradient(ellipse 80% 75% at 30% 50%,rgba(10,42,78,.82),rgba(12,48,88,.6) 55%,transparent 80%);pointer-events:none}
+.of-logo{display:flex;align-items:center;gap:11px;margin:0 0 14px}
+.of-ic{width:44px;height:44px;border-radius:11px;box-shadow:0 0 0 2px rgba(255,255,255,.85);animation:ofIc 3.2s ease-in-out infinite alternate}
+@keyframes ofIc{from{filter:drop-shadow(0 0 6px rgba(255,212,0,.35))}to{filter:drop-shadow(0 0 16px rgba(255,212,0,.85))}}
+.rp-offer .of-logo .of-wm{width:142px;margin:0;filter:brightness(0) invert(1) drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.rp-offer h3{font-size:32px;line-height:1.06;max-width:none;text-wrap:balance;text-shadow:0 2px 18px rgba(5,25,50,.55)}
+.rp-offer h3 em{text-shadow:0 0 22px rgba(255,212,0,.45)}
+.rp-offer .of-stack{gap:9px}
+.rp-offer .of-stack li{font-size:15.5px;line-height:1.45;color:#fff;text-shadow:0 1px 8px rgba(5,25,50,.55)}
+.rp-offer .of-stack b{font-weight:800}
+.rp-offer .of-stack svg{width:20px;height:20px;color:var(--sun);filter:drop-shadow(0 0 6px rgba(255,212,0,.6))}
+.rp-offer .of-s{font-size:14px;color:#fff;opacity:.92;text-shadow:0 1px 8px rgba(5,25,50,.6)}
+.rp-offer .rp-btn{animation:ofBtn 2.4s ease-in-out infinite alternate}
+@keyframes ofBtn{from{box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 30px -10px rgba(255,212,0,.5),0 0 20px -6px rgba(255,212,0,.4)}to{box-shadow:0 0 0 1px rgba(255,255,255,.5) inset,0 16px 36px -10px rgba(255,212,0,.75),0 0 40px 0 rgba(255,212,0,.6)}}
+/* the phone: right of its stage, light behind it; the sun to its left; the chips to its left, off its tasks */
+.of-stage:before{content:"";position:absolute;right:0;top:10px;width:290px;height:320px;background:radial-gradient(closest-side,rgba(255,240,190,.55),rgba(255,212,0,.12) 60%,transparent);filter:blur(6px);animation:ofSun 4s ease-in-out infinite alternate}
+.of-ph{left:auto;right:26px;margin-left:0;width:196px;height:392px}
+.of-sun{right:auto;left:14%;top:8px;width:64px;height:64px}
+.of-sun i:nth-child(1){top:90px;width:86px}.of-sun i:nth-child(2){top:101px;width:62px}.of-sun i:nth-child(3){top:111px;width:42px}.of-sun i:nth-child(4){top:120px;width:24px}
+.of-chip{align-items:center;padding:8px 13px 8px 8px;border-radius:16px;font-size:12px;line-height:1.25;white-space:normal}
+.of-chip i{flex:none;width:26px;height:26px}
+.of-chip.c1{left:10px;right:auto;top:150px}
+.of-chip.c2{left:22px;right:auto;top:232px}
+.of-boat{top:auto;bottom:14px;right:auto;left:20px;width:66px}
+.of-stage{height:430px}
+@container (min-width:620px){
+  .of-stage{height:auto}
+  .of-ph{top:22px;right:34px}
+  .of-sun{left:4%;top:20px}
+  .of-chip.c1{left:-4px;top:168px}
+  .of-chip.c2{left:12px;top:262px}
+  .of-boat{left:calc(50% + 24px);bottom:16px}
+  .rp-offer h3{font-size:36px}
+  .rp-offer .of-stack li{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.rp-offer,.rp-offer.pop,.of-ic,.rp-offer .rp-btn,.of-stage:before{animation:none}}
+/* the strike follows every line of a wrapped task; the scrim fades out softly on phones */
+.of-l{background:none;text-decoration:line-through 1.2px;text-decoration-color:transparent;animation:ofSt2 var(--L) ease infinite;animation-delay:inherit}
+@keyframes ofSt2{0%,35%{text-decoration-color:transparent;color:var(--ink2)}41%,90%{text-decoration-color:#9A8C82;color:#9A8C82}96%,100%{text-decoration-color:transparent;color:var(--ink2)}}
+.of-tx:before{inset:-30px -30px -90px -30px;background:linear-gradient(180deg,rgba(10,42,78,.78),rgba(12,48,88,.6) 62%,rgba(12,48,88,0))}
+@container (min-width:620px){.of-tx:before{inset:-40px -60px -40px -40px;background:radial-gradient(ellipse 80% 75% at 30% 50%,rgba(10,42,78,.82),rgba(12,48,88,.6) 55%,transparent 80%)}}
