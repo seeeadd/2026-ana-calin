@@ -1,0 +1,249 @@
+/* The Exit Plan replays, the VIP Q&A and the VIP kit: what each page shows at this moment (tools/replays/build.py).
+   One clock for everything, from assets/replay-settings.js. A day is, in turn:
+     pre      before the live session          frame: "goes live at", a countdown
+     live     during the session               frame: "live now", the Zoom button
+     wait     after it, before the unlock      frame: "unlocks at 2:30 pm", a countdown
+     proc     unlocked, no Wistia id yet       frame: "processing, check back" (the settings are checked every minute)
+     ready    unlocked with a video            the player, the place kept, "watching with you"
+     expired  free pages only, 48 hours on     the upgrade (VIP while it's on sale, then The Exit Lab)
+   ?now=2026-12-09T20:00:00Z tests any moment and keeps ticking from it. */
+(function () {
+  var d = document, B = d.body, R = window.REPLAY;
+  if (!R) return;
+  var DAY = +B.getAttribute('data-day') || 0, VIP = B.getAttribute('data-kind') === 'vip', KIT = B.classList.contains('rp-kit');
+  var off = 0, qn = new URLSearchParams(location.search).get('now');
+  if (qn && !isNaN(Date.parse(qn))) off = Date.parse(qn) - Date.now();
+  function now() { return Date.now() + off }
+  function T(s) { return Date.parse(s) }
+  function $(s, r) { return (r || d).querySelector(s) }
+  function $$(s, r) { return [].slice.call((r || d).querySelectorAll(s)) }
+  var NY = 'America/New_York', TZ = 'America/New_York';
+  try { TZ = Intl.DateTimeFormat().resolvedOptions().timeZone || NY } catch (e) {}
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v) } catch (e) { return null } }
+
+  /* ---- times, in the visitor's city first, New York beside it */
+  function fmt(ms, tz, withDay) {
+    var o = { hour: 'numeric', minute: '2-digit', timeZone: tz };
+    if (withDay) { o.weekday = 'short'; o.month = 'short'; o.day = 'numeric' }
+    return new Intl.DateTimeFormat('en-US', o).format(ms).replace(/\s?AM/, ' am').replace(/\s?PM/, ' pm').replace(/^(\w{3}),/, '$1').replace(/, (\d+:)/, ', $1');
+  }
+  function when(ms) {
+    var loc = fmt(ms, TZ, true);
+    return TZ === NY ? loc + ' New York time' : loc + ' your time (' + fmt(ms, NY, false) + ' New York)';
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n }
+  function parts(ms) { ms = Math.max(0, ms); return { d: Math.floor(ms / 864e5), h: Math.floor(ms / 36e5) % 24, m: Math.floor(ms / 6e4) % 60, s: Math.floor(ms / 1e3) % 60, H: Math.floor(ms / 36e5) } }
+  function short(ms) { var p = parts(ms); return p.d ? p.d + 'd ' + pad(p.h) + 'h ' + pad(p.m) + 'm' : p.H ? p.H + 'h ' + pad(p.m) + 'm ' + pad(p.s) + 's' : p.m + 'm ' + pad(p.s) + 's' }
+  function boxes(ms) {
+    var p = parts(ms), a = p.d ? [['d', p.d], ['h', p.h], ['m', p.m], ['s', p.s]] : [['h', p.H], ['m', p.m], ['s', p.s]];
+    return a.map(function (x) { return '<span><b>' + pad(x[1]) + '</b><small>' + { d: 'days', h: 'hours', m: 'min', s: 'sec' }[x[0]] + '</small></span>' }).join('');
+  }
+
+  /* ---- the state of a day */
+  var LIVE = (R.liveMinutes || 90) * 6e4, FREE = (R.freeHours || 48) * 36e5;
+  function stateOf(n) {
+    var D = R.days[n], t = now(), lv = T(D.live), un = T(D.unlock);
+    if (t < lv) return 'pre';
+    if (t < lv + LIVE) return 'live';
+    if (t < un) return 'wait';
+    if (!VIP && t >= un + FREE) return 'expired';
+    return D.wistia ? 'ready' : 'proc';
+  }
+  function key(n) { return 'ep-day' + n + '-' }
+  function prog(n) {
+    var p = +store(key(n) + 'pos') || 0, du = +store(key(n) + 'dur') || 0;
+    return { pos: p, dur: du, pct: du ? Math.min(1, p / du) : 0, done: du && p >= du * .97 }
+  }
+
+  /* ---- the list of days: the tracker, the "next" card, the kit rows. Done ticked and small, now big, next faded. */
+  function label(n, st, pr) {
+    var D = R.days[n], t = now();
+    return st === 'live' ? 'Live now'
+      : st === 'pre' || st === 'wait' ? 'Opens in ' + short(T(D.unlock) - t)
+      : st === 'expired' ? 'Ended'
+      : st === 'proc' ? 'Processing'
+      : pr.done ? 'Rewatch' : pr.pos > 20 ? 'Resume' : 'Watch';
+  }
+  function paintList() {
+    $$('[data-ep]').forEach(function (a) {
+      var n = +a.getAttribute('data-ep'), st = stateOf(n), D = R.days[n], cur = n === DAY && !KIT && a.classList.contains('ts');
+      var lock = st === 'pre' || st === 'wait', pr = prog(n), lb = label(n, st, pr);
+      a.classList.toggle('locked', lock && !cur);
+      a.classList.toggle('live', st === 'live');
+      a.classList.toggle('expired', st === 'expired');
+      a.classList.toggle('proc', st === 'proc');
+      a.classList.toggle('done', !lock && !!pr.done && !cur);
+      if (lock && !cur) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
+      var s = a.querySelector('.ts-st');
+      if (s) s.textContent = cur || lb === 'Watch' || lb === 'Rewatch' ? '' : lb;
+      var k = a.querySelector('.kr-btn'); if (k) k.textContent = lb;
+      var w = a.querySelector('[data-watch]');
+      if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
+      var bar = a.querySelector('[data-prog]'); if (bar) { bar.style.width = Math.round(pr.pct * 100) + '%'; bar.parentNode.classList.toggle('zero', !pr.pct) }
+    });
+  }
+  d.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-ep].locked');
+    if (!a) return;
+    e.preventDefault();
+    a.classList.remove('nope'); void a.offsetWidth; a.classList.add('nope');
+  });
+
+  /* ---- the frame */
+  var frame = $('[data-frame]'), stBox = $('.fr-state'), vidBox = $('[data-vid]'), expBox = $('[data-expired]'), VIDEO = null, mounted = '', lastSt = '';
+  function setText(s, v) { var e = $(s); if (e && e.innerHTML !== v) e.innerHTML = v }
+  function paintFrame() {
+    if (!frame) return;
+    var D = R.days[DAY], st = stateOf(DAY), t = now(), btn = $('[data-fs-btn]');
+    stBox.setAttribute('data-state', st);
+    frame.classList.toggle('st-on', st !== 'ready');
+    stBox.hidden = st === 'ready' || st === 'expired';
+    expBox.hidden = st !== 'expired';
+    btn.hidden = st !== 'live';
+    var cd = $('[data-fs-cd]'), bar = $('.fs-bar', stBox);
+    if (st === 'proc' && !bar) { bar = d.createElement('div'); bar.className = 'fs-bar'; bar.innerHTML = '<i></i>'; stBox.appendChild(bar) }
+    if (st !== 'proc' && bar) bar.remove();
+    var name = DAY === 4 ? 'The VIP Q&amp;A' : 'Day ' + DAY;
+    if (st === 'pre') {
+      setText('[data-fs-k]', 'Coming up · ' + (DAY === 4 ? 'VIP Q&amp;A' : 'Day ' + DAY));
+      setText('[data-fs-h]', name + ' goes live soon');
+      setText('[data-fs-t]', 'Live on Zoom ' + when(T(D.live)) + '. The replay unlocks here right after.');
+      cd.innerHTML = boxes(T(D.live) - t);
+    } else if (st === 'live') {
+      setText('[data-fs-k]', '● Live now');
+      setText('[data-fs-h]', name + ' is live right now');
+      setText('[data-fs-t]', 'Come and join us on Zoom. The replay unlocks here at ' + fmt(T(D.unlock), TZ, false) + (TZ === NY ? '' : ' your time') + '.');
+      btn.href = DAY === 4 ? R.links.vipLive : R.links.live;
+      cd.innerHTML = '';
+    } else if (st === 'wait') {
+      setText('[data-fs-k]', 'Just finished live');
+      setText('[data-fs-h]', 'The replay unlocks at ' + fmt(T(D.unlock), TZ, false));
+      setText('[data-fs-t]', when(T(D.unlock)) + '. Keep this page open: it opens by itself.');
+      cd.innerHTML = boxes(T(D.unlock) - t);
+    } else if (st === 'proc') {
+      setText('[data-fs-k]', 'Processing');
+      setText('[data-fs-h]', 'Your replay is still processing');
+      setText('[data-fs-t]', 'We just uploaded it, and it takes a few minutes to be ready. Check back soon. This page checks again every minute and plays it as soon as it’s in.');
+      cd.innerHTML = '';
+    } else if (st === 'ready') {
+      cd.innerHTML = '';
+      if (mounted !== D.wistia) mount(D.wistia);
+    } else if (st === 'expired') {
+      if (VIDEO) try { VIDEO.pause() } catch (e) {}
+      var eb = $('[data-exp-btn]'), et = $('[data-exp-t]');
+      if (t < T(R.vipClose)) { et.textContent = 'VIP keeps all three recordings for life, plus the VIP Q&A and its recording. $67, once.'; eb.hidden = false; eb.href = R.links.vip; eb.firstChild.nodeValue = 'Keep every recording with VIP' }
+      else if (t < T(R.doorsClose)) { et.textContent = 'Every Exit Plan recording comes with The Exit Lab, my 30 days with you from Jan 5. Rewatch any part, any time.'; eb.hidden = false; eb.href = R.links.program; eb.firstChild.nodeValue = 'See The Exit Lab' }
+      else { et.textContent = 'Thank you for watching. I hope it helped.'; eb.hidden = true }
+    }
+    if (st !== lastSt) {
+      var tk = $('[data-here]'); if (tk) tk.hidden = st !== 'ready';
+      lastSt = st;
+    }
+  }
+
+  /* ---- Wistia: the player, the place kept, the Exit Lab card at its moment */
+  function load(src) { var s = d.createElement('script'); s.src = src; s.async = true; d.head.appendChild(s) }
+  function mount(id) {
+    mounted = id;
+    vidBox.hidden = false;
+    vidBox.innerHTML = '<div class="wistia_embed wistia_async_' + id + ' playsinline=true resumable=false playerColor=1A1412 fitStrategy=contain" style="width:100%;height:100%"></div>';
+    load('https://fast.wistia.com/embed/medias/' + id + '.jsonp');
+    load('https://fast.wistia.com/assets/external/E-v1.js');
+    window._wq = window._wq || [];
+    window._wq.push({ id: id, onReady: function (v) {
+      VIDEO = v;
+      var k = key(DAY), pos = +store(k + 'pos') || 0, du = v.duration();
+      if (du) { store(k + 'dur', du); var dd = $('[data-dur]'); if (dd) { dd.hidden = false; dd.textContent = (du >= 3600 ? Math.floor(du / 3600) + 'h ' : '') + Math.round((du % 3600) / 60) + 'm' } }
+      if (pos > 20 && pos < du - 20) { v.time(pos); var sv = $('[data-saved]'); if (sv) { sv.hidden = false; sv.textContent = 'Picking up where you left off.' } }
+      var rs = $('[data-restart]'); if (rs) { rs.hidden = false; rs.onclick = function () { v.time(0); v.play() } }
+      v.bind('secondchange', function (s) { store(k + 'pos', s); reveal(s) });
+      v.bind('end', function () { store(k + 'pos', v.duration()) });
+      v.bind('play', function () { if (stateOf(DAY) === 'expired') v.pause() });
+    } });
+  }
+  var offer = $('[data-offer][data-reveal]');
+  function reveal(s) {
+    if (!offer || !offer.hidden) return;
+    var at = (R.offerAt || {})[DAY];
+    if (store('ep-offer-' + DAY) === '1' || (at && s >= at)) {
+      offer.hidden = false; store('ep-offer-' + DAY, '1');
+      if (!reduce && s) offer.classList.add('pop');
+    }
+  }
+  reveal(0);
+
+  /* ---- the strip, the fact line, the side cards */
+  function paintStrip() {
+    var t = now(), D = R.days[DAY];
+    if (!VIP && D) {
+      var st = stateOf(DAY), end = T(D.unlock) + FREE, el = $('[data-acc]');
+      el.classList.toggle('ended', st === 'expired');
+      el.textContent = st === 'expired' ? 'Free access ended'
+        : st === 'ready' || st === 'proc' ? 'Free replay · ' + short(end - t) + ' left'
+        : 'Free for 48 hours after it unlocks';
+    }
+    $$('[data-close-cd]').forEach(function (e) { e.textContent = short(T(R.doorsClose) - t) });
+    $$('[data-offer]').forEach(function (e) { if (t >= T(R.doorsClose)) e.hidden = true });
+    var vu = $('[data-vipup]');
+    if (vu) { var open = t < T(R.vipClose); vu.hidden = !open; if (open) $('[data-vipclose-cd]', vu).textContent = short(T(R.vipClose) - t) }
+    $$('[data-qa-live]').forEach(function (e) { e.hidden = t >= T(R.days[4].live) + LIVE });
+    var qw = $('[data-qa-when]'); if (qw) qw.textContent = when(T(R.days[4].live));
+  }
+
+  /* ---- the kit: the one to watch now gets the big row (resume first, then the next ready one) */
+  function paintSpot() {
+    var list = $('[data-kit]'); if (!list) return;
+    var pick = 0, ready = 0;
+    [1, 2, 3, 4].forEach(function (n) { var st = stateOf(n), p = prog(n); if (st === 'ready') ready++; if (st === 'ready' && p.pos > 20 && !p.done && !pick) pick = n });
+    if (!pick) [1, 2, 3, 4].some(function (n) { if (stateOf(n) === 'ready' && !prog(n).done) { pick = n; return true } });
+    var resume = pick && prog(pick).pos > 20;
+    $$('.kr', list).forEach(function (r) { var on = +r.getAttribute('data-ep') === pick; r.classList.toggle('now', on); if (on) $('.kr-b small', r).setAttribute('data-k', resume ? 'Continue watching · ' : 'Up next · ') });
+    var c = $('[data-kit-count]'); if (c) c.textContent = ready + ' of 4 ready';
+  }
+
+  /* ---- "watching with you" (Sean's call, Dec 5, after Jay's pages): a number that drifts inside a range, one name at a time */
+  var W = R.watching || {}, n = W.start || 168, ni = 0, line = $('[data-here-line]');
+  var says = [' is watching with you', ' just came in', ' pressed play', ' is here too'];
+  function paintW() { $$('.wc').forEach(function (e) { e.textContent = n }) }
+  function drift() {
+    setTimeout(function () {
+      n += Math.floor(Math.random() * 9) - 4;
+      if (n < W.lo) n = W.lo + Math.floor(Math.random() * 6);
+      if (n > W.hi) n = W.hi - Math.floor(Math.random() * 6);
+      paintW(); drift();
+    }, 2200 + Math.random() * 3200);
+  }
+  function nameLine() {
+    var names = W.names || []; if (!line || !names.length) return;
+    line.classList.add('out');
+    setTimeout(function () { line.textContent = names[ni % names.length] + says[ni % says.length]; ni++; line.classList.remove('out') }, reduce ? 0 : 500);
+  }
+  if ($('.wc')) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }
+
+  /* ---- the table, the slides and the highlight arrive as they come into view */
+  var seen = $$('.vt, .rp-slides, .rp-keep');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }) }, { threshold: .35 });
+    seen.forEach(function (e) { io.observe(e) });
+  } else seen.forEach(function (e) { e.classList.add('in') });
+
+  /* ---- while a replay is processing, read the settings again each minute, so it plays as soon as its id is in */
+  var lastPoll = 0;
+  function poll() {
+    if (Date.now() - lastPoll < 6e4) return;
+    lastPoll = Date.now();
+    var s = d.createElement('script'); s.src = '../assets/replay-settings.js?t=' + Date.now();
+    s.onload = function () { R = window.REPLAY; s.remove(); tick() };
+    d.head.appendChild(s);
+  }
+
+  function tick() {
+    paintFrame(); paintList(); paintStrip(); paintSpot();
+    var wanting = KIT ? [1, 2, 3, 4].some(function (x) { return stateOf(x) === 'proc' }) : (DAY && stateOf(DAY) === 'proc');
+    if (wanting) poll();
+  }
+  lastPoll = Date.now();
+  tick(); setInterval(tick, 1000);
+  d.addEventListener('visibilitychange', function () { if (!d.hidden) tick() });
+})();

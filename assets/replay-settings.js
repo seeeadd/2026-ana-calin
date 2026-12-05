@@ -1,0 +1,32 @@
+/* The Exit Plan replays, the VIP kit and the Q&A: the one file to edit.
+   Times are UTC ("Z"). New York is UTC-5 in December, so 12:00 pm New York = 17:00Z.
+   After each session: upload the recording to Wistia, paste its media id into `wistia` below, publish. Until an id is
+   here, the page shows "processing, check back" in the video frame and checks this file again every minute, so an open
+   page picks the video up without a reload.
+   Test any moment with ?now=2026-12-09T20:00:00Z on any replay page. */
+window.REPLAY = {
+  days: {
+    1: { live: '2026-12-08T17:00:00Z', unlock: '2026-12-08T19:30:00Z', wistia: '' },   /* Tue Dec 8, unlocks 2:30 pm New York */
+    2: { live: '2026-12-09T17:00:00Z', unlock: '2026-12-09T19:30:00Z', wistia: '' },   /* Wed Dec 9 */
+    3: { live: '2026-12-10T17:00:00Z', unlock: '2026-12-10T19:30:00Z', wistia: '' },   /* Thu Dec 10 */
+    4: { live: '2026-12-11T17:00:00Z', unlock: '2026-12-11T19:30:00Z', wistia: '' }    /* VIP Q&A, Fri Dec 11 */
+  },
+  liveMinutes: 90,
+  freeHours: 48,                              /* free replays: 48 hours from each unlock, the same window for everyone */
+  vipClose: '2026-12-09T18:30:00Z',           /* VIP sales close Wed Dec 9, 1:30 pm New York */
+  doorsClose: '2026-12-25T04:59:00Z',         /* The Exit Lab: Thu Dec 24, 11:59 pm New York */
+  offerAt: { 2: 3300 },                       /* seconds into the Day 2 recording where The Exit Lab card comes up (about 55 minutes in) */
+  /* "watching with you": Sean's call (Dec 5), modelled on Jay's pages. A drifting number between lo and hi, and these names. */
+  watching: { start: 168, lo: 120, hi: 235, names: ['Sarah', 'Maria', 'Elena', 'Jess', 'Nadia', 'Claire', 'Priya', 'Hannah'] },
+  links: {
+    program: '../program/',
+    vip: '../vip/',
+    live: '/live/',
+    vipLive: '/vip-live/',
+    vipWhatsapp: '/vip-whatsapp/',
+    calculator: '../exit-number/',
+    sprint: 'https://creatingowners.thrivecart.com/the-offer-clarity-sprint/?coupon=SPRINTFREE',
+    qaCalendar: '../assets/ana-calin-vip-qa.ics',
+    support: 'mailto:anaxcalin@gmail.com'
+  }
+};
