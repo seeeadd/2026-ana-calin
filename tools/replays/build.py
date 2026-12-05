@@ -244,12 +244,14 @@ def page(d, vip):
         up.append(offer_card(d, 'page'))
     access = 'Yours for life' if vip else 'Free for 48 hours'
     who = 'VIP' if vip else 'Free replay'
-    return head(title, vip) + f'''<body class="rp rp-{kind}" data-day="{d}" data-kind="{kind}">
+    return head(title, vip) + f'''<body class="rp rp-{kind} jay" data-day="{d}" data-kind="{kind}">
 <header class="rp-hd"><div class="rp-w">
   <a class="rp-brand" href="{href(1, vip)}" aria-label="The Exit Plan, Day 1"><img src="../img/mark.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>{who} · with Ana Calin</small></span></a>
   {'<span class="rp-acc vip">Yours for life</span>' if vip else '<a class="rp-hbtn" href="../vip/" data-cta="replay-%d-hd">Keep every recording</a>' % d}
 </div></header>
+<div class="rp-tick" data-tick hidden aria-hidden="true"><span class="tk-now"><i></i>Here now</span><div class="tk-run"><div class="tk-tr" data-tick-track></div></div></div>
 <main class="rp-w rp-main">
+  {episodes(d, vip)}
   <div class="rp-lead">
     <div class="rp-top">
       <p class="rp-k">{D["label"]} · {D["date"]} · recorded live<span data-dur hidden></span></p>
@@ -258,11 +260,10 @@ def page(d, vip):
     </div>
     {frame(D)}
     <div class="rp-under">
-      <p class="rp-here" data-here hidden><i aria-hidden="true"></i><span><b class="wc">168</b> watching with you</span><span class="hr-n" data-here-line></span></p>
+      <p class="rp-note">The full recording. Pause, rewind, jump ahead, and pick up where you left off.</p>
       <button class="rp-restart" type="button" data-restart hidden>Restart</button>
     </div>
     <p class="rp-saved" data-saved hidden></p>
-    {episodes(d, vip)}
   </div>
   <div class="rp-side">
     {''.join(up)}

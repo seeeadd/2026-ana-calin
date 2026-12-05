@@ -11,14 +11,6 @@
   var d = document, B = d.body, R = window.REPLAY;
   if (!R) return;
   var DAY = +B.getAttribute('data-day') || 0, VIP = B.getAttribute('data-kind') === 'vip', KIT = B.classList.contains('rp-kit');
-  /* Jay's layout, to compare (Sean, Dec 5: "how it's going to look if we use Jay's layout"): ?layout=jay puts the day
-     blocks in a sticky guide on the left, as on membershipsummit. ?layout=ana goes back. Remembered on this device. */
-  (function () {
-    var q = new URLSearchParams(location.search).get('layout');
-    try { if (q) localStorage.setItem('rp-layout', q); q = q || localStorage.getItem('rp-layout') } catch (e) {}
-    var g = d.querySelector('.rp-eps'), m = d.querySelector('.rp-main');
-    if (q === 'jay' && g && m) { B.classList.add('jay'); m.insertBefore(g, m.firstChild) }
-  })();
   var off = 0, qn = new URLSearchParams(location.search).get('now');
   if (qn && !isNaN(Date.parse(qn))) off = Date.parse(qn) - Date.now();
   function now() { return Date.now() + off }
@@ -148,6 +140,7 @@
     }
     if (st !== lastSt) {
       var tk = $('[data-here]'); if (tk) tk.hidden = st !== 'ready';
+      var tb = $('[data-tick]'); if (tb) tb.hidden = st !== 'ready';
       lastSt = st;
     }
   }
@@ -228,6 +221,17 @@
     var names = W.names || []; if (!line || !names.length) return;
     line.classList.add('out');
     setTimeout(function () { line.textContent = names[ni % names.length] + says[ni % says.length]; ni++; line.classList.remove('out') }, reduce ? 0 : 500);
+  }
+  /* the ticker under the header (Sean, Dec 5: "add the ticker too", after Jay's): names and the count run past,
+     twice over so the loop is seamless */
+  var track = $('[data-tick-track]');
+  if (track && (W.names || []).length) {
+    var bits = [], nm = W.names;
+    for (var i = 0; i < nm.length; i++) {
+      if (i % 3 === 0) bits.push('<span><b class="wc">' + n + '</b> watching with you</span>');
+      bits.push('<span>' + nm[i] + says[(i + 1) % says.length] + '</span>');
+    }
+    track.innerHTML = '<div>' + bits.join('') + '</div><div>' + bits.join('') + '</div>';
   }
   if ($('.wc')) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }
 
