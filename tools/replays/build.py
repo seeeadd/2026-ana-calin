@@ -132,6 +132,27 @@ def tracker(cur, vip):
     return '<nav class="rp-trk" aria-label="The sessions">' + ''.join(out) + '</nav>'
 
 
+COL = {1: '#FFD400', 2: '#DF098A', 3: '#7FB4E6', 4: '#1B63A9'}
+
+
+def episodes(cur, vip):
+    """Sean (Dec 5): "Where are the blocks for day one, day two and day three?" Jay's episode guide, in Ana's colours
+    (the email headers' day colours): one block per day under the player, the one you're on marked, done ticked,
+    locked ones say when they open. This replaces the header tracker, so the days still appear once."""
+    out = []
+    for d in (1, 2, 3) + ((4,) if vip else ()):
+        D = DAYS[d]
+        lab = 'VIP · ' + D['date'] if d == 4 else 'Day %d · %s' % (d, D['date'])
+        here = d == cur
+        out.append(f'''<a class="ep{" here" if here else ""}" href="{href(d, vip)}" data-ep="{d}" style="--c:{COL[d]}"{" aria-current=\"page\"" if here else ""}>
+  <span class="ep-th" style="background-image:url({img(D["poster"])})"><span class="ep-n" aria-hidden="true"><b>{"Q" if d == 4 else d}</b>{TICK}</span>{"<em class=\"ep-now\">You’re watching</em>" if here else ""}</span>
+  <span class="ep-b"><small>{lab}</small><b>{D["step"]}</b><span class="ep-bar"><i data-prog="{d}"></i></span><span class="ep-w" data-watch="{d}"></span></span>
+</a>''')
+    n = 4 if vip else 3
+    return (f'<nav class="rp-eps" aria-label="The sessions"><p class="eps-h">{"Every session" if vip else "The three days"}'
+            f'<span>{"VIP bonus" if cur == 4 else "Day %d of 3" % cur}</span></p><div class="eps eps-{n}">' + ''.join(out) + '</div></nav>')
+
+
 def offer_card(d, where):
     """Jason (V01 41:47): what you get, the promise big, the price small, one button."""
     hide = ' data-reveal hidden' if d == 2 and where == 'page' else ''
@@ -225,7 +246,7 @@ def page(d, vip):
     return head(title, vip) + f'''<body class="rp rp-{kind}" data-day="{d}" data-kind="{kind}">
 <header class="rp-hd"><div class="rp-w">
   <a class="rp-brand" href="{href(1, vip)}" aria-label="The Exit Plan, Day 1"><img src="../img/mark.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>{who} · with Ana Calin</small></span></a>
-  {tracker(d, vip)}
+  {'<span class="rp-acc vip">Yours for life</span>' if vip else '<a class="rp-hbtn" href="../vip/" data-cta="replay-%d-hd">Keep every recording</a>' % d}
 </div></header>
 <main class="rp-w rp-main">
   <div class="rp-lead">
@@ -240,6 +261,7 @@ def page(d, vip):
       <button class="rp-restart" type="button" data-restart hidden>Restart</button>
     </div>
     <p class="rp-saved" data-saved hidden></p>
+    {episodes(d, vip)}
   </div>
   <div class="rp-side">
     {''.join(up)}
@@ -254,7 +276,7 @@ def page(d, vip):
     </section>
     <section class="rp-keep"><p>{D["keep"]}</p></section>
     {nxt}
-    <figure class="rp-ana"><img src="../img/real/ana-real-b.webp" alt="Ana Calin" width="160" height="160" loading="lazy"><figcaption><p>“I started with 12 subscribers, and my first workshop sold two copies. What changed everything was the order I did things in.”</p><b>Ana Calin</b> <small>How We Grow</small></figcaption></figure>
+    <figure class="rp-ana"><img src="../img/real/ana-face.webp" alt="Ana Calin" width="160" height="160" loading="lazy"><figcaption><p>“I started with 12 subscribers, and my first workshop sold two copies. What changed everything was the order I did things in.”</p><b>Ana Calin</b> <small>How We Grow</small></figcaption></figure>
   </div>
 </main>
 ''' + foot()

@@ -107,6 +107,12 @@ For everyone who buys The Exit Lab, sent by Ana as soon as they pay. Header grap
 Every line is from `/program`. The one gap is how buyers get into the bonuses: it is marked **[Ana]** below, and
 the email should not go out until it is filled in.
 
+**Ready-made HTML for Kit:** `tools/emails/kit-buyer-email.html` is this email, designed (the receipt header graphic, a
+receipt with torn edges, PAID, the bonuses with their pictures, the guarantee certificate, the calendar button, Ana's
+sign-off). In Kit, paste everything between `<!-- START -->` and `<!-- END -->` into an HTML block. The first name uses
+Kit's `{{ subscriber.first_name }}`. The images load from `exitplan.howwegrowtoday.com/img/email/kit/`, so they show once
+the site is published. Fill in the yellow **[Ana]** box before it goes out.
+
 **Subject options**
 1. You’re in. Here’s everything that’s yours
 2. Your seat in The Exit Lab is confirmed

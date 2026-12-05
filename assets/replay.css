@@ -362,3 +362,50 @@ em{font-style:italic}
   .vt td.c{width:60px}
 }
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
+
+/* ---- the episode blocks (Sean, Dec 5: "Where are the blocks for day one, day two and day three?"): Jay's episode guide
+   in Ana's day colours, under the player; replaces the header tracker so the days appear once */
+.rp-hbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:11px;background:var(--sun);color:var(--ink);font:800 14px/1 var(--sans);text-decoration:none;white-space:nowrap}
+.rp-hbtn:hover{background:#FFE14D}
+.rp-hd .rp-acc{margin:0}
+.rp-eps{margin-top:26px}
+.eps-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px;font:400 26px/1.1 var(--serif)}
+.eps-h span{font:700 13px/1.2 var(--sans);color:var(--mut)}
+.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.eps-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.ep{position:relative;display:flex;flex-direction:column;border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line);overflow:hidden;color:var(--ink);text-decoration:none;transition:box-shadow .2s,transform .2s var(--ease)}
+.ep:hover{box-shadow:0 0 0 1.5px var(--ink);transform:translateY(-2px)}
+.ep-th{position:relative;display:block;aspect-ratio:16/9;background:#222 center/cover no-repeat;border-bottom:5px solid var(--c)}
+.ep-n{position:absolute;left:12px;bottom:-21px;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--ink);font:400 25px/1 var(--serif);box-shadow:0 0 0 3px #fff}
+.ep[data-ep="4"] .ep-n{color:#fff}
+.ep-n .tk{display:none;width:20px;height:20px;color:#fff}
+.ep-now{position:absolute;left:10px;top:10px;padding:5px 10px;border-radius:999px;background:var(--ink);color:#fff;font:800 12px/1.2 var(--sans);font-style:normal}
+.ep-b{display:flex;flex-direction:column;gap:4px;padding:28px 14px 14px;min-width:0}
+.ep-b small{font:700 12.5px/1.2 var(--sans);color:var(--mut)}
+.ep-b b{font:400 23px/1.08 var(--serif)}
+.ep-bar{display:block;height:4px;margin-top:4px;border-radius:9px;background:rgba(26,20,18,.09);overflow:hidden}
+.ep-bar i{display:block;height:100%;width:0;border-radius:inherit;background:var(--c);transition:width .6s var(--ease)}
+.ep-bar.zero{display:none}
+.ep-w{font:700 12.5px/1.3 var(--sans);color:var(--mut);font-variant-numeric:tabular-nums}
+.ep.here{box-shadow:0 0 0 2.5px var(--ink),6px 6px 0 var(--c)}
+.ep.here .ep-w{color:var(--ink)}
+.ep.done .ep-n{background:var(--ink)}
+.ep.done .ep-n b{display:none}
+.ep.done .ep-n .tk{display:block}
+.ep.live .ep-w{color:var(--red)}
+.ep.locked{background:var(--bone);box-shadow:none;cursor:default}
+.ep.locked:hover{transform:none}
+.ep.locked .ep-th{filter:grayscale(.75) brightness(.92)}
+.ep.expired .ep-b b{text-decoration:line-through;text-decoration-thickness:1.5px}
+@media (max-width:760px){
+  .eps,.eps-4{grid-template-columns:1fr;gap:10px}
+  .ep{flex-direction:row;align-items:center}
+  .ep-th{width:132px;flex:none;border-bottom:0;border-right:5px solid var(--c)}
+  .ep-n{left:auto;right:-23px;bottom:auto;top:50%;margin-top:-18px;width:36px;height:36px;font-size:22px}
+  .ep-now{left:6px;top:6px;padding:4px 8px;font-size:11px}
+  .ep-b{padding:10px 12px 10px 30px}
+  .ep-b b{font-size:21px}
+  .ep.here{box-shadow:0 0 0 2.5px var(--ink),4px 4px 0 var(--c)}
+  .rp-hbtn{min-height:38px;padding:0 13px;font-size:13px}
+}
+@media (max-width:760px){.rp-vip .rp-hd .rp-acc{display:none}}

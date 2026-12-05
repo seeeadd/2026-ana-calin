@@ -67,7 +67,7 @@
   }
   function paintList() {
     $$('[data-ep]').forEach(function (a) {
-      var n = +a.getAttribute('data-ep'), st = stateOf(n), D = R.days[n], cur = n === DAY && !KIT && a.classList.contains('ts');
+      var n = +a.getAttribute('data-ep'), st = stateOf(n), D = R.days[n], cur = n === DAY && !KIT && (a.classList.contains('ts') || a.classList.contains('here'));
       var lock = st === 'pre' || st === 'wait', pr = prog(n), lb = label(n, st, pr);
       a.classList.toggle('locked', lock && !cur);
       a.classList.toggle('live', st === 'live');
@@ -79,7 +79,8 @@
       if (s) s.textContent = cur || lb === 'Watch' || lb === 'Rewatch' ? '' : lb;
       var k = a.querySelector('.kr-btn'); if (k) k.textContent = lb;
       var w = a.querySelector('[data-watch]');
-      if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
+      if (w && cur && !lock && st !== 'expired' && st !== 'live') w.textContent = pr.pos > 20 && !pr.done ? Math.round(pr.pct * 100) + '% watched' : 'Playing above';
+      else if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
       var bar = a.querySelector('[data-prog]'); if (bar) { bar.style.width = Math.round(pr.pct * 100) + '%'; bar.parentNode.classList.toggle('zero', !pr.pct) }
     });
   }
