@@ -546,3 +546,24 @@ em{font-style:italic}
   .jay .ep.here .ep-bar{display:none}
   .tk-now{padding-right:12px;font-size:12.5px}
 }
+
+/* ---- the ticker, light liquid glass (Sean, Dec 5: "light and kind of like liquid glass-ish"): a floating capsule of
+   frosted glass under the header, a bright top edge, the page showing through, text fading at both ends */
+.rp-tick{position:sticky;top:72px;z-index:29;width:min(1140px,calc(100% - 32px));height:42px;margin:8px auto 0;padding:4px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.46) 100%);
+  -webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(26,20,18,.06),0 0 0 1px rgba(26,20,18,.07),0 10px 30px -14px rgba(26,20,18,.28);
+  color:var(--ink2);font:600 14px/1 var(--sans)}
+.rp-tick:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(60% 120% at 12% -30%,rgba(255,212,0,.22),transparent 60%),radial-gradient(50% 120% at 92% 130%,rgba(223,9,138,.12),transparent 60%)}
+.tk-now{height:100%;padding:0 14px;border-radius:999px;color:var(--ink);font-weight:800;
+  background:linear-gradient(180deg,#FFE45C 0%,#FFD400 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 4px 12px -6px rgba(200,160,0,.7)}
+.tk-now i{width:7px;height:7px;background:var(--ink)}
+.tk-run{position:relative;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-tr span:before{background:var(--pink);opacity:.7}
+.tk-tr b{color:var(--ink);font-weight:800}
+.jay .rp-main{padding-top:22px}
+.jay .rp-eps{top:132px}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.rp-tick{background:rgba(255,252,247,.96)}}
+@media (max-width:760px){.rp-tick{top:62px;height:38px;width:calc(100% - 20px);margin-top:6px;font-size:13px}.tk-now{padding:0 11px}}
+.rp-tick{background:linear-gradient(180deg,rgba(255,255,255,.88) 0%,rgba(255,253,248,.7) 100%);-webkit-backdrop-filter:blur(24px) saturate(1.9);backdrop-filter:blur(24px) saturate(1.9)}
