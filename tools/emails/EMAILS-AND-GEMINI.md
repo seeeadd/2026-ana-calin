@@ -15,10 +15,10 @@ Use `name.jpg` (1200 × 630) in emails, at 600 px wide, and `name@2x.jpg` (2400 
 | `replay-day2.jpg` | Day 2 replay email | Replay of Day 2 of The Exit Plan with Ana Calin: What to sell |
 | `replay-day3.jpg` | Day 3 replay email | Replay of Day 3 of The Exit Plan with Ana Calin: The path |
 | `replay-qa.jpg` | VIP Q&A replay email (VIPs only) | Replay of the VIP Q&A and group review with Ana Calin |
-| `vip-kit.jpg` | The "your VIP kit is ready" email | Your VIP kit: every Exit Plan recording, yours for life |
+| `vip-kit.jpg` | The "your VIP kit is ready" email | Your VIP kit: every Exit Plan replay, yours for life |
 | `lab-receipt.jpg` | The Exit Lab buyer email (section 3) | Your seat in The Exit Lab, paid: what is yours |
 
-The replay graphics use the day's real slide and a real frame of Ana in the speaker window. When the real Zoom
+The replay graphics show the replay page itself in a browser window (the replay link in the address bar, the day tracker, the player with the day's real slide and a real frame of Ana), so the email reads as "a replay I can go back to" at a glance. The Day 1 to 3 graphics show the free link; the Q&A and kit show only the domain, because the VIP links are private. When the real Zoom
 recordings exist, a frame from each day can go in instead: send it and the graphic can be made again in a minute.
 The receipt graphic shows no price, so the same picture works for both ways to pay.
 
