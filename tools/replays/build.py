@@ -286,13 +286,19 @@ def kit():
   <a class="rp-brand" href="./"><img src="../img/mark.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>VIP · with Ana Calin</small></span></a>
   <span class="rp-acc vip">Yours for life</span>
 </div></header>
+<section class="kit-sea">
+  <span class="ks-waves" aria-hidden="true"></span>
+  <div class="rp-w">
+    <div class="ks-x">
+      <p class="rp-k">★ Your VIP kit</p>
+      <h1>Everything you bought, <em>in one place.</em></h1>
+      <p class="kit-sub">Bookmark this page. It’s your way back to every recording and every tool.</p>
+      <ul class="kit-four" aria-label="What VIP includes">{four_html}</ul>
+    </div>
+    <img class="ks-badge" src="../img/badges/lifetime.webp" alt="Lifetime access to the recordings" width="640" height="602">
+  </div>
+</section>
 <main class="rp-w kit-main">
-  <section class="kit-hero">
-    <p class="rp-k">Your VIP kit</p>
-    <h1>Everything you bought, <em>in one place.</em></h1>
-    <p class="kit-sub">Bookmark this page. It’s your way back to every recording and every tool.</p>
-    <ul class="kit-four" aria-label="What VIP includes">{four_html}</ul>
-  </section>
   <div class="kit-cols">
     <section class="kit-sec"><h2>Your recordings <small data-kit-count></small></h2><div class="kit-list" data-kit>{"".join(rows)}</div></section>
     <section class="kit-sec"><h2>Your tools</h2><div class="kit-tools">{t}</div></section>

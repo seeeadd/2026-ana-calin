@@ -199,12 +199,28 @@ em{font-style:italic}
 .rp-ana small{font:600 13px/1.3 var(--sans);color:var(--mut)}
 
 /* ---- the VIP kit */
+/* Sean (Dec 5): "more like VIP, more blue ... not the whole background". The VIP page's sea, in the top band only */
+.kit-sea{position:relative;overflow:hidden;color:#FFF8EE;padding:34px 0 30px;
+  background:radial-gradient(ellipse 46% 60% at 88% 0%,rgba(255,246,214,.3),rgba(255,238,180,.1) 45%,transparent 72%),linear-gradient(176deg,#1f69b0 0%,#195b9b 48%,#134a7d 100%)}
+.kit-sea:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:soft-light;background:url(../img/vip/sea/streaks.webp) 0 0/900px 450px}
+.ks-waves{position:absolute;inset:0;pointer-events:none;background:url(../img/vip/sea/waves-a.webp) 0 0/1600px 1100px,url(../img/vip/sea/waves-b.webp) 410px 160px/1130px 760px;-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%);mask-image:linear-gradient(180deg,rgba(0,0,0,.35),#000 70%)}
+.kit-sea .rp-w{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.kit-sea .rp-k{color:var(--sun)}
+.kit-sea h1{font:400 clamp(34px,4.4vw,54px)/1.02 var(--serif);color:#fff}
+.kit-sea h1 em{color:var(--sun)}
+.kit-sea .kit-sub{color:rgba(255,248,238,.88)}
+.kit-sea .kit-four li{padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,252,247,.95);color:var(--ink);box-shadow:0 8px 18px -12px rgba(0,0,0,.6)}
+.ks-badge{width:150px;height:auto;transform:rotate(6deg);filter:drop-shadow(0 14px 18px rgba(0,0,0,.3))}
 .kit-main{padding-top:30px;padding-bottom:64px}
-.kit-hero h1{font:400 clamp(34px,4.4vw,54px)/1.02 var(--serif)}
 .kit-sub{margin:10px 0 0;font-size:18px;color:var(--ink2);max-width:62ch}
-.kit-four{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.kit-four{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
 .kit-four li{display:flex;align-items:center;gap:8px;font:700 14px/1.25 var(--sans)}
-.kit-four img{width:30px;height:38px;object-fit:contain;transform:rotate(-3deg)}
+.kit-four img{width:28px;height:35px;object-fit:contain;transform:rotate(-3deg)}
+.rp-kit .kit-sec h2{color:#134a7d}
+.rp-kit .kr-btn{background:#E3EEF8;color:#134a7d}
+.rp-kit .kr-bar i{background:var(--blue)}
+.rp-kit .kr.now:hover{box-shadow:0 0 0 2px var(--sun),0 30px 50px -34px rgba(19,74,125,.8)}
+.rp-kit .kr:not(.now):hover,.rp-kit .kt:hover{box-shadow:0 0 0 1.5px var(--blue)}
 .kit-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;margin-top:34px;align-items:start}
 .kit-sec h2 small{font:700 14px/1 var(--sans);color:var(--mut);margin-left:6px}
 .kit-list{display:grid;gap:10px}
@@ -223,7 +239,7 @@ em{font-style:italic}
 .kr-c{display:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center}
 .kr-c .tk{width:15px;height:15px}
 .kr-btn{font:800 13px/1 var(--sans);font-style:normal;padding:9px 12px;border-radius:10px;background:var(--bone);white-space:nowrap;font-variant-numeric:tabular-nums}
-.kr.now{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"t b" "t g";gap:0;padding:0;border-radius:18px;overflow:hidden;background:var(--ink);box-shadow:0 30px 50px -34px rgba(40,25,15,.8)}
+.kr.now{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:"t b" "t g";gap:0;padding:0;border-radius:18px;overflow:hidden;background:url(../img/vip/sea/waves-b.webp) 60% 40%/700px 470px,linear-gradient(176deg,#1f69b0,#134a7d);box-shadow:0 30px 50px -34px rgba(40,25,15,.8)}
 .kr.now:hover{box-shadow:0 0 0 2px var(--sun),0 30px 50px -34px rgba(40,25,15,.8)}
 .kr.now .kr-th{grid-area:t;aspect-ratio:16/9;border-radius:0}
 .kr.now .kr-pl{width:58px;height:58px;margin:-29px 0 0 -29px}
@@ -313,6 +329,18 @@ em{font-style:italic}
   .rp-ana img{width:56px;height:56px}
   .rp-ana p{font-size:18.5px}
   .kit-main{padding-top:22px}
+  .kit-sea{padding:24px 0 22px}
+  .kit-sea .rp-w{grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:start}
+  .ks-badge{width:84px;margin-top:4px}
+  .kit-sea .kit-sub{font-size:16px}
+  .kit-sea h1{font-size:clamp(30px,8.6vw,38px)}
+  .kit-sea .kit-four{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .kit-sea .kit-four li{font-size:12.5px;padding:4px 10px 4px 4px;line-height:1.2}
+  .kit-sea .kit-four img{width:22px;height:28px}
+  .ks-x{display:contents}
+  .kit-sea .ks-x>*:not(.kit-four){grid-column:1}
+  .kit-sea .rp-k{grid-row:1}
+  .ks-badge{grid-column:2;grid-row:1/3}
   .kit-four{gap:10px 16px}
   .kit-four li{font-size:13px}
   .kr{grid-template-columns:96px minmax(0,1fr);gap:4px 12px}
