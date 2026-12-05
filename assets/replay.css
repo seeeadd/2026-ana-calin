@@ -409,3 +409,38 @@ em{font-style:italic}
   .rp-hbtn{min-height:38px;padding:0 13px;font-size:13px}
 }
 @media (max-width:760px){.rp-vip .rp-hd .rp-acc{display:none}}
+
+/* ---- ?layout=jay: Jay's episode guide on the left, sticky; the same blocks, compact, the current one filled in its colour */
+.eps-prog{display:none}
+.jay .rp-eps{grid-area:guide;margin:0;padding:16px 14px 14px;border-radius:18px;background:#fff;box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--sun)}
+.jay .eps-h{font-size:22px;margin-bottom:12px}
+.jay .eps,.jay .eps-4{grid-template-columns:1fr;gap:10px}
+.jay .ep{flex-direction:row;align-items:center;gap:12px;padding:10px;border-radius:14px;box-shadow:0 0 0 1.5px var(--line)}
+.jay .ep:hover{transform:none;box-shadow:0 0 0 1.5px var(--ink)}
+.jay .ep-th{width:46px;height:46px;aspect-ratio:auto;flex:none;border:0;border-radius:12px;background:var(--c)!important}
+.jay .ep-n{position:static;margin:0;width:100%;height:100%;border-radius:12px;box-shadow:none;background:none;font-size:26px}
+.jay .ep-now{display:none}
+.jay .ep-b{padding:0;gap:2px}
+.jay .ep-b small{font-size:12px}
+.jay .ep-b b{font-size:20px}
+.jay .ep-bar{display:none}
+.jay .ep-w{font-size:12px}
+.jay .ep.here{background:var(--c);box-shadow:0 0 0 2px var(--ink)}
+.jay .ep.here .ep-th{background:#fff!important}
+.jay .ep.here .ep-b small,.jay .ep.here .ep-w{color:inherit;opacity:.85}
+.jay .ep.here[data-ep="2"],.jay .ep.here[data-ep="4"]{color:#fff}
+.jay .ep.here[data-ep="4"] .ep-n{color:var(--ink)}
+.jay .ep.done .ep-th{background:var(--ink)!important}
+.jay .ep.locked .ep-th{filter:grayscale(.8)}
+.jay .eps-prog{display:flex;align-items:center;gap:10px;margin:14px 2px 0;font:700 12.5px/1 var(--sans);color:var(--mut)}
+.jay .eps-prog i{flex:1;height:5px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
+.jay .eps-prog i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--pink);border-radius:inherit}
+@media (min-width:1021px){
+  .jay .rp-main,.jay .rp-main:not(:has(.rp-side > :not([hidden]))){grid-template-columns:250px minmax(0,1fr);grid-template-areas:"guide lead" "guide side" "guide rest";justify-content:stretch;column-gap:40px}
+  .jay .rp-eps{position:sticky;top:84px;align-self:start}
+  .jay .rp-side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start;margin-top:26px}
+}
+@media (max-width:1020px){
+  .jay .rp-main{grid-template-areas:"lead" "guide" "side" "rest"}
+  .jay.rp-vip .rp-main{grid-template-areas:"lead" "guide" "rest" "side"}
+}

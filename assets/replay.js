@@ -11,6 +11,14 @@
   var d = document, B = d.body, R = window.REPLAY;
   if (!R) return;
   var DAY = +B.getAttribute('data-day') || 0, VIP = B.getAttribute('data-kind') === 'vip', KIT = B.classList.contains('rp-kit');
+  /* Jay's layout, to compare (Sean, Dec 5: "how it's going to look if we use Jay's layout"): ?layout=jay puts the day
+     blocks in a sticky guide on the left, as on membershipsummit. ?layout=ana goes back. Remembered on this device. */
+  (function () {
+    var q = new URLSearchParams(location.search).get('layout');
+    try { if (q) localStorage.setItem('rp-layout', q); q = q || localStorage.getItem('rp-layout') } catch (e) {}
+    var g = d.querySelector('.rp-eps'), m = d.querySelector('.rp-main');
+    if (q === 'jay' && g && m) { B.classList.add('jay'); m.insertBefore(g, m.firstChild) }
+  })();
   var off = 0, qn = new URLSearchParams(location.search).get('now');
   if (qn && !isNaN(Date.parse(qn))) off = Date.parse(qn) - Date.now();
   function now() { return Date.now() + off }
@@ -80,6 +88,7 @@
       var k = a.querySelector('.kr-btn'); if (k) k.textContent = lb;
       var w = a.querySelector('[data-watch]');
       if (w && cur && !lock && st !== 'expired' && st !== 'live') w.textContent = pr.pos > 20 && !pr.done ? Math.round(pr.pct * 100) + '% watched' : 'Playing above';
+      else if (w && lock && a.classList.contains('ep')) w.textContent = lb;
       else if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
       var bar = a.querySelector('[data-prog]'); if (bar) { bar.style.width = Math.round(pr.pct * 100) + '%'; bar.parentNode.classList.toggle('zero', !pr.pct) }
     });

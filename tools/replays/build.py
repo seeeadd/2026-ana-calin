@@ -150,7 +150,8 @@ def episodes(cur, vip):
 </a>''')
     n = 4 if vip else 3
     return (f'<nav class="rp-eps" aria-label="The sessions"><p class="eps-h">{"Every session" if vip else "The three days"}'
-            f'<span>{"VIP bonus" if cur == 4 else "Day %d of 3" % cur}</span></p><div class="eps eps-{n}">' + ''.join(out) + '</div></nav>')
+            f'<span>{"VIP bonus" if cur == 4 else "Day %d of 3" % cur}</span></p><div class="eps eps-{n}">' + ''.join(out) + '</div>'
+            f'<p class="eps-prog" aria-hidden="true"><span>{"Q" if cur == 4 else "Day %d" % cur}</span><i style="--w:{round(cur / n * 100)}%"></i><span>{n}</span></p></nav>')
 
 
 def offer_card(d, where):
