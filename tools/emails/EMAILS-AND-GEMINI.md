@@ -104,8 +104,7 @@ real one and readable, no invented words or logos on screen. If the face drifts,
 ## 3. The Exit Lab buyer email
 
 For everyone who buys The Exit Lab, sent by Ana as soon as they pay. Header graphic: `img/email/lab-receipt.jpg`.
-Every line is from `/program` and `/welcome`. "How to get in" says only what the site says: the access comes in a
-separate email from Ana. So that email must go out to every buyer.
+Every line is from `/program` and `/welcome`. Sean took the how-to-get-in box out (Dec 5).
 
 **Ready-made HTML for Kit:** `tools/emails/kit-buyer-email.html` is this email, designed (the receipt header graphic, a
 receipt with torn edges, PAID, the bonuses with their pictures, the guarantee certificate, the calendar button, Ana's
@@ -132,8 +131,6 @@ the site is published.
 > - **The Bonus Vault:** 15 extra lessons, workshops and prompt packs, including my full workshop Your First $1K After Corporate.
 > - **The recordings** of The Exit Plan.
 > - **The worksheet pack:** a worksheet for every step, your Exit Number, the offer builder, pricing, 5 launch email templates, objection scripts and trust templates.
->
-> **How to get in:** your access comes in a separate email from me (anaxcalin@gmail.com): the Bonus Vault, the recordings and the worksheet pack. Can't see it? Look in Promotions or Spam, or write to anaxcalin@gmail.com.
 >
 > **From Tue Jan 5**
 > - **30 days, one task a day.** Every morning one task unlocks: 30 to 60 minutes, with a worksheet for it. A missed day costs nothing; the next task waits.
