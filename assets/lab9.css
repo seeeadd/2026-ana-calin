@@ -321,3 +321,37 @@ body[data-v="9"] .v6 .dec:not(.is-pin) .dec-dots{display:none!important}
 body[data-v="9"] .v9-sum{background:var(--g-linen)!important;border-top:0!important;padding-top:24px!important}
 body[data-v="9"] .v9-sum .jn-s{display:none}
 body[data-v="9"]:has(.v6 .dec:not(.is-pin)) .v9-sum{display:none}
+/* the four week summaries, bigger and calmer, under their own headline (Sean, Dec 5: "make this bigger ... put a headline" + "make it look nicer"):
+   the week's colour on top with its painting, the win as the big line, the tasks and the live call as two chips at the foot */
+body[data-v="9"] .v9-sum{padding-top:72px!important}
+body[data-v="9"] .v9-sum .sum-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
+body[data-v="9"] .v9-sum .sum-h h2{margin:0}
+body[data-v="9"] .v9-sum .sum-h h2 em{font:italic 400 1em/1 var(--serif);color:var(--blue)}
+body[data-v="9"] .v9-sum .sum-h p{margin:0 0 6px;font-size:19px;line-height:1.5;color:var(--ink2)}
+body[data-v="9"] .v9-sum .jn-row{gap:24px}
+body[data-v="9"] .v9-sum .jn{border-radius:16px;border:0;box-shadow:0 1px 2px rgba(26,20,18,.06),0 22px 40px -24px rgba(26,20,18,.35);transition:transform .3s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+body[data-v="9"] .v9-sum .jn:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(26,20,18,.06),0 30px 50px -24px rgba(26,20,18,.4)}
+body[data-v="9"] .v9-sum .jn-hd{position:relative;display:block;min-height:0;padding:26px 26px 24px}
+body[data-v="9"] .v9-sum .jn-hd img{position:absolute;right:16px;top:14px;width:86px;height:86px;transform:rotate(6deg)}
+body[data-v="9"] .v9-sum .jn-hd small{font-size:15px;font-weight:700;opacity:.8;padding-right:90px}
+body[data-v="9"] .v9-sum .jn-hd h3{font-size:clamp(34px,2.8vw,42px);line-height:1;margin:46px 0 0}
+body[data-v="9"] .v9-sum .jn-win{flex:1;padding:26px 26px 18px;font-size:clamp(25px,2vw,29px);line-height:1.18}
+body[data-v="9"] .v9-sum .jn-ft{margin:0 26px;padding:16px 0 24px;border-top:1px solid var(--l9)}
+body[data-v="9"] .v9-sum .jn-ch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+body[data-v="9"] .v9-sum .jn-ch span{padding:5px 12px;border-radius:999px;font:800 14px/1.3 var(--sans);background:#F3EDE3;color:var(--ink)}
+body[data-v="9"] .v9-sum .jn-ch span:first-child{background:#FFE27A}
+body[data-v="9"] .v9-sum .w2 .jn-ch span:first-child{background:#BFD7EC}
+body[data-v="9"] .v9-sum .w3 .jn-ch span:first-child{background:#FFC6DE}
+body[data-v="9"] .v9-sum .w4 .jn-ch span:first-child{background:#1A1412;color:#FFF8EE}
+body[data-v="9"] .v9-sum .jn-call{margin:0;padding:0;border:0;font-size:16px;line-height:1.45;color:var(--ink2)}
+@media (max-width:1300px){body[data-v="9"] .v9-sum .jn-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .v9-sum .jn{transition:none}body[data-v="9"] .v9-sum .jn:hover{transform:none}}
+body[data-v="9"] .v9-sum .jn-hd{min-height:196px;display:flex;flex-direction:column;justify-content:space-between}
+body[data-v="9"] .v9-sum .jn-hd small{padding-right:0;font-size:15px;line-height:1.35}
+body[data-v="9"] .v9-sum .jn-hd small .jn-dt{display:block;font-weight:600;opacity:.85}
+body[data-v="9"] .v9-sum .jn-hd h3{margin:28px 0 0}
+body[data-v="9"] .v9-sum .jn-hd>div{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+body[data-v="9"] .v9-sum .jn-call b{display:inline;color:var(--ink);font-weight:800}
+body[data-v="9"] .v9-sum .jn-hd{align-items:stretch;min-height:214px}
+body[data-v="9"] .v9-sum .jn-hd>div{align-items:flex-start}
+@media (max-width:1300px){body[data-v="9"] .v9-sum .jn-hd{min-height:150px}body[data-v="9"] .v9-sum .jn-win{padding-bottom:14px}}

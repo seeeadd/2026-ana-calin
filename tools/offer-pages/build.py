@@ -123,8 +123,8 @@ def week9(w):   # v9 (Winnow Dec 5, part 6; Sean Dec 5 "no horizontal scroll"): 
     n, name, dates, art, days, call, win, stamp = w
     k = sum(len(d.split(',')) for d, _ in days)   # tasks in the week (week 4 has 9: Days 22 to 30)
     return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
-            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure>'
-            f'<p class="jn-call"><b>{k} tasks · live review call {n}</b>{call}, 60 minutes</p><p class="jn-win">{win}</p></article>')
+            f'<div><small>Week {n}<span class="jn-dt">{dates}</span></small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure>'
+            f'<p class="jn-win">{win}</p><div class="jn-ft"><p class="jn-ch"><span>{k} tasks</span></p><p class="jn-call"><b>Live review call {n}.</b> {call}, 60 minutes.</p></div></article>')
 
 
 def days9(w):   # one week's day titles, for the "All 30 days" list under the cards
