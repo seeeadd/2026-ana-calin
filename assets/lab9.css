@@ -508,3 +508,21 @@ body[data-v="9"] .v6 .cross.v9-cr{padding:104px 0!important;border-top:0}
 body[data-v="9"] .v6 .cross.v9-cr .cta2{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 body[data-v="9"] .v6 .cross.v9-cr .cta2 small{font-size:15px;color:#5b4e46}
 @media (max-width:760px){body[data-v="9"] .v6 .cross.v9-cr{padding:72px 0!important}}
+
+/* =====================================================================================================================
+   No pastel blue grounds (Sean, Dec 5: "ew dont use paste blue as bg"). Blue stays in the shapes and the type only.
+   Pastel blue becomes rose (January, Three ways, the results wall); sun, cream and peach share out the rest so no
+   colour runs and peach never touches rose.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-sky:var(--g-rose);--g-linen:var(--g-cream)}
+/* the yellow is shared out too: rose for January, Three ways and the wall; sun for the order, the picker, the price and the close */
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec{background:var(--g-rose)!important}
+body[data-v="9"] .v9-sum{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .dec-end{background:var(--g-peach)!important}
+body[data-v="9"] .x-dm{background:var(--g-sun)!important}
+body[data-v="9"] .v9-mt{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-rose)!important}
+body[data-v="9"] .x-fit{background:var(--g-peach)!important}
+body[data-v="9"] .x-wall{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-cream)!important}
