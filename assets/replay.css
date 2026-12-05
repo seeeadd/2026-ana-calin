@@ -935,3 +935,35 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .kv-grid[data-f="prog"]:not(:has(.kv-c[data-s="prog"]))::after{content:"Nothing in progress yet. Press play on any replay and it shows up here."}
 .kv-grid[data-f="done"]:not(:has(.kv-c[data-s="done"]))::after{content:"Nothing watched to the end yet."}
 .kv-grid[data-f="new"]:not(:has(.kv-c[data-s="new"]))::after{content:"You have started every replay."}
+
+/* free replay countdown (Sean, Dec 5: "add countdown timer on free"): hours, minutes, seconds to the end of the
+   48-hour window, under the headline; turns pink in the last 6 hours */
+.rp-cd{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px 14px 20px;border-radius:16px;background:var(--card-bg);box-shadow:0 0 0 2px var(--ink),5px 5px 0 var(--sun)}
+.rp-cd[hidden]{display:none}
+.rp-acc[hidden]{display:none}
+.cd-l{margin:0;display:flex;flex-direction:column;gap:3px}
+.cd-l b{font:400 24px/1.1 var(--serif);color:var(--ink)}
+.cd-l small{font:600 13px/1.35 var(--sans);color:var(--mut)}
+.cd-n{margin:0;display:flex;align-items:flex-start;gap:6px}
+.cd-n span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd-n b{display:grid;place-items:center;min-width:58px;height:54px;padding:0 6px;border-radius:10px;background:var(--ink);color:#fff;font:800 28px/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.cd-n small{font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cd-n i{font:800 24px/54px var(--sans);font-style:normal;color:var(--ink)}
+.rp-cd.soon{box-shadow:0 0 0 2px var(--ink),5px 5px 0 var(--pink)}
+.rp-cd.soon .cd-n b{background:var(--pink)}
+@media (max-width:640px){
+  .rp-cd{padding:14px;gap:12px}
+  .cd-l b{font-size:21px}
+  .cd-n b{min-width:50px;height:48px;font-size:24px}
+  .cd-n i{line-height:48px;font-size:20px}
+}
+
+/* locked days tick down to the second */
+.clk{display:inline-flex;align-items:baseline;gap:1px;margin-left:4px;font-variant-numeric:tabular-nums}
+.clk b{display:inline-grid;place-items:center;min-width:1.7em;padding:3px 4px;border-radius:6px;background:var(--ink);color:#fff;font-weight:800;font-size:.95em;line-height:1}
+.clk i{margin:0 4px 0 2px;font-style:normal;font-weight:700;font-size:.85em;color:var(--mut)}
+.clk i:last-child{margin-right:0}
+.rp-kit .kv-c.locked .kr-btn{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px;color:var(--ink2)}
+.ep.locked [data-watch]{flex-wrap:wrap;white-space:normal}
+.ep [data-watch] .clk{flex-basis:100%;margin:5px 0 0}
+.ep [data-watch] .clk b{min-width:1.9em;padding:4px 4px;font-size:.92em}

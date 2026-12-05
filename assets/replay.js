@@ -65,6 +65,12 @@
       : st === 'proc' ? 'Processing'
       : pr.done ? 'Rewatch' : pr.pos > 20 ? 'Resume' : 'Watch';
   }
+  /* a ticking clock for a locked day (Sean, Dec 5: "timer per each before they get unlocked for intrigue") */
+  function clk(ms) {
+    var q = parts(ms), h = '<span class="clk">';
+    if (q.d) h += '<b>' + q.d + '</b><i>d</i>';
+    return h + '<b>' + pad(q.h) + '</b><i>h</i><b>' + pad(q.m) + '</b><i>m</i><b>' + pad(q.s) + '</b><i>s</i></span>';
+  }
   function paintList() {
     $$('[data-ep]').forEach(function (a) {
       var n = +a.getAttribute('data-ep'), st = stateOf(n), D = R.days[n], cur = n === DAY && !KIT && (a.classList.contains('ts') || a.classList.contains('here'));
@@ -77,10 +83,10 @@
       if (lock && !cur) a.setAttribute('aria-disabled', 'true'); else a.removeAttribute('aria-disabled');
       var s = a.querySelector('.ts-st');
       if (s) s.textContent = cur || lb === 'Watch' || lb === 'Rewatch' ? '' : lb;
-      var k = a.querySelector('.kr-btn'); if (k) k.textContent = lb;
+      var k = a.querySelector('.kr-btn'); if (k) { if (lock) k.innerHTML = 'Opens in ' + clk(T(D.unlock) - now()); else k.textContent = lb }
       var w = a.querySelector('[data-watch]');
       if (w && cur && !lock && st !== 'expired' && st !== 'live') w.textContent = pr.pos > 20 && !pr.done ? Math.round(pr.pct * 100) + '% watched' : 'Playing above';
-      else if (w && lock && a.classList.contains('ep')) w.textContent = lb;
+      else if (w && lock && (a.classList.contains('ep') || a.classList.contains('rp-nx'))) w.innerHTML = 'Opens in ' + clk(T(D.unlock) - now());
       else if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'expired' ? 'Free window ended' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
       /* the pill on the current day says what is true now: not "You're watching" before it opens (Sean, Dec 5) */
       var nw = a.querySelector('.ep-now'); if (nw) nw.textContent = lock ? 'Coming up' : st === 'live' ? 'Live now' : st === 'expired' ? 'Ended' : 'You\u2019re watching';
@@ -189,6 +195,17 @@
       el.textContent = st === 'expired' ? 'Free access ended'
         : st === 'ready' || st === 'proc' ? 'Free replay · ' + short(end - t) + ' left'
         : 'Free for 48 hours after it unlocks';
+    }
+    var cd = $('[data-cd]');
+    if (cd && !VIP && D) {
+      var cst = stateOf(DAY), cend = T(D.unlock) + FREE, on = cst === 'ready' || cst === 'proc';
+      cd.hidden = !on; $('[data-acc]').hidden = on;
+      if (on) {
+        var q = parts(cend - t);
+        $('[data-cd-h]', cd).textContent = pad(q.H); $('[data-cd-m]', cd).textContent = pad(q.m); $('[data-cd-s]', cd).textContent = pad(q.s);
+        $('[data-cd-at]', cd).textContent = 'Ends ' + when(cend);
+        cd.classList.toggle('soon', cend - t < 6 * 36e5);
+      }
     }
     $$('[data-close-cd]').forEach(function (e) { e.textContent = short(T(R.doorsClose) - t) });
     $$('[data-offer]').forEach(function (e) { if (t >= T(R.doorsClose)) e.hidden = true });

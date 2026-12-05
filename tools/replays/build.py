@@ -283,6 +283,7 @@ def page(d, vip):
       <p class="rp-k">{D["label"]} · {D["date"]} · <span data-rec>recorded live</span><span data-dur hidden></span></p>
       <h1>{D["h1"]}</h1>
       <p class="rp-acc{" vip" if vip else ""}" data-acc>{access}</p>
+      {"" if vip else '<div class="rp-cd" data-cd hidden role="timer" aria-live="off"><p class="cd-l"><b>Your free replay closes in</b><small data-cd-at></small></p><p class="cd-n"><span><b data-cd-h>00</b><small>hours</small></span><i>:</i><span><b data-cd-m>00</b><small>min</small></span><i>:</i><span><b data-cd-s>00</b><small>sec</small></span></p></div>'}
     </div>
     {frame(D)}
     <div class="rp-under">
