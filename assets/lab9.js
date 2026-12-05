@@ -61,3 +61,15 @@
     b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); dd.hidden = !o; });
   });
 })(document);
+/* January on a laptop: the ground follows the slide in the middle, one of Ana's colours per slide (Sean Dec 5:
+   "you can make the background different for each") */
+(function (d) {
+  var dec = d.querySelector('section[data-dec]');
+  if (!dec) return;
+  var frs = [].slice.call(dec.querySelectorAll('.fr'));
+  function set() { var i = frs.findIndex(function (f) { return f.classList.contains('on') }); if (dec.classList.contains('is-pin') && i > -1) dec.setAttribute('data-wk', i); else dec.removeAttribute('data-wk') }
+  var mo = new MutationObserver(set);
+  frs.forEach(function (f) { mo.observe(f, { attributes: true, attributeFilter: ['class'] }) });
+  mo.observe(dec, { attributes: true, attributeFilter: ['class'] });
+  set();
+})(document);

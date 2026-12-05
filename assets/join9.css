@@ -123,3 +123,5 @@ body[data-v="9"] .dn small{color:#6E625A!important}
 body[data-v="9"] .band.b-get b{color:#FFE45C!important;font-size:15px}
 body[data-v="9"] :is(.u-hd small,.u-head small,.u-thread small,.u-tb small) {color:#5E5852!important}
 body[data-v="9"] :is(.aw-hd small,.u-app small){color:#5E5852!important}
+html body[data-v="9"] .hx .btn.sm{flex-direction:row!important;align-items:center!important;gap:10px}
+body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!important}

@@ -136,13 +136,11 @@ def days9(w):   # one week's day titles, for the "All 30 days" list under the ca
 weeks9 = ''.join(week9(w) for w in WEEKS)
 
 
-def sum9(w):   # the month at a glance under the January slides (Sean Dec 5: "make it look better"): four stops on one line, the painting big
+def sum9(w):
     n, name, dates, art, days, call, win, stamp = w
     k = sum(len(d.split(',')) for d, _ in days)
-    return (f'<li class="sm w{n}"><span class="sm-n"><img src="../img/vip/paint/{art}.webp" alt="" width="120" height="120" loading="lazy"><i>{n}</i></span>'
-            f'<small>Week {n} · {dates}</small><h3>{name}</h3><p class="sm-win">{win}</p><p class="sm-t">{k} tasks · live review call {n}</p></li>')
-
-
+    return (f'<li class="sm w{n}"><figure class="sm-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[str(n)]}" width="760" height="874" loading="lazy"></figure>'
+            f'<div class="sm-b"><small><b>Week {n}</b> · {dates}</small><h3>{name}</h3><p class="sm-win">{win}</p><p class="sm-t">{k} tasks · live review call {n}</p></div></li>')
 sum9all = '<ol class="sm-row">' + ''.join(sum9(w) for w in WEEKS) + '</ol>'
 days9all = ''.join(days9(w) for w in WEEKS)
 
@@ -174,14 +172,14 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
 PROOF = [('lab-jessy', 'Jessy'), ('highticket', 'The High-Ticket Closer'), ('suzanne', 'Suzanne Harrison'), ('asteria', 'Asteria Rose'), ('lab-juliana', 'Juliana S.'), ('kwame', 'Kwame Twumasi-Ankrah'), ('jessica', 'Jessica Donovan'), ('jenna', 'Jenna Garagiola'), ('andrea', 'Andrea Dell'), ('stephanie', 'Stephanie Frank'), ('malinda', 'Malinda Zarate')]   # all 12, once (Winnow 3)
 TAG = {x[0]: x[1] for x in SHOTS}
-PROOF_MORE = {n for n, _ in PROOF[6:]}   # v9: six screenshots, then "See all" (Winnow Dec 5, part 12)
+PROOF_MORE = set()   # v9: every screenshot shows, no "See all" (Sean Dec 5: "put full ss no toggle")
 DIM = {x[0]: (x[3], x[4]) for x in SHOTS}
 def pf(n, w):
     more = ' data-more' if SRC.startswith('program-v9') and n in PROOF_MORE else ''
     return f'<button type="button" class="pf"{more}><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
 cols, hts = [[], [], []], [0, 0, 0]   # balanced columns: each card goes to the shortest one (Winnow 23.1)
 for i, (n, w) in enumerate(PROOF):
-    ok = [j for j in range(3) if not (SRC.startswith('program-v9') and i < 6 and len(cols[j]) >= 2)]   # v9: two of the first six per column, so the shown grid ends even
+    ok = [0, 1, 2]
     k = min(ok, key=lambda j: hts[j]); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
 src = src.replace('{{PROOFGRID}}', ''.join('<div class="pf-c">' + ''.join(c) + '</div>' for c in cols))
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)

@@ -663,3 +663,52 @@ body[data-v="9"] .band.b-get b{color:#FFE45C!important;font-size:15px}
 body[data-v="9"] :is(.u-hd small,.u-head small,.u-thread small,.u-tb small) {color:#5E5852!important}
 body[data-v="9"] :is(.aw-hd small,.u-app small){color:#5E5852!important}
 body[data-v="9"] :is(.jlk-dt,.why-ph figcaption){text-shadow:0 1px 10px rgba(0,0,0,.35)}
+
+/* ---- Sean, Dec 5 (round with the screenshots) ---- */
+/* the header Join button keeps Join, the price and the arrow on one line */
+body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!important;flex-wrap:nowrap!important}
+body[data-v="9"] .btn.sm .ar{flex:none}
+/* January on a laptop: every slide solid (the side ones dimmed, not see-through), the ground changes with the slide */
+body[data-v="9"] .v6 .dec.is-pin .fr{opacity:1!important}
+body[data-v="9"] .v6 .dec.is-pin .fr:not(.on):after{content:"";position:absolute;inset:0;z-index:5;background:rgba(255,253,248,.62);border-radius:inherit;pointer-events:none}
+body[data-v="9"] .v6 .dec.is-pin{transition:background-color .6s ease}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="0"]{background:#FFD400!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="1"]{background:#1B63A9!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="2"]{background:#DF098A!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="3"]{background:#1A1412!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="4"]{background:#FFD400!important}
+body[data-v="9"] .v6 .dec .fr:nth-child(5){--wk:#1A1412}
+/* "Here's your January, at a glance": four compact cards, each with the real screen from that week */
+html body[data-v="9"] .v9-sum .sm-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;margin:0!important;padding:0!important;list-style:none}
+html body[data-v="9"] .v9-sum .sm-row:before{display:none!important}
+html body[data-v="9"] .v9-sum .sm{--c:#FFD400;display:flex!important;flex-direction:column;text-align:left!important;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,20,18,.08),0 22px 40px -26px rgba(40,25,15,.45);padding:0!important}
+html body[data-v="9"] .v9-sum .sm.w2{--c:#1B63A9}html body[data-v="9"] .v9-sum .sm.w3{--c:#DF098A}html body[data-v="9"] .v9-sum .sm.w4{--c:#1A1412}
+html body[data-v="9"] .v9-sum .sm-s{margin:0;height:210px;padding:16px 16px 0;background:var(--c);overflow:hidden}
+html body[data-v="9"] .v9-sum .sm-s img{display:block;width:100%;height:auto;border-radius:10px 10px 0 0;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+html body[data-v="9"] .v9-sum .sm-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+html body[data-v="9"] .v9-sum .sm-b small{font:600 13px/1.3 var(--sans);color:#5E5852}
+html body[data-v="9"] .v9-sum .sm-b small b{color:#1A1412}
+html body[data-v="9"] .v9-sum .sm-b h3{font:400 26px/1.05 var(--serif);margin:0;color:#1A1412}
+html body[data-v="9"] .v9-sum .sm-win{font-size:15px!important;line-height:1.45!important;margin:0!important;color:#3D332E!important;flex:1}
+html body[data-v="9"] .v9-sum .sm-t{align-self:flex-start;margin:4px 0 0!important;padding:5px 10px!important;border-radius:999px;background:#F6F1E8!important;font:700 12.5px/1.2 var(--sans)!important;color:#1A1412!important;box-shadow:none!important}
+@media (max-width:1100px){html body[data-v="9"] .v9-sum .sm-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){html body[data-v="9"] .v9-sum .sm-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}html body[data-v="9"] .v9-sum .sm-s{height:180px}}
+/* "What it costs" and "How to think about $1,500" are one block again, on one ground */
+body[data-v="9"] .v9-mt{background:#F3EADC!important}
+/* "Who The Exit Lab is for" on black (Sean: "use black bg") */
+body[data-v="9"] .x-fit{background:#0E0B0A!important;border-top:0!important}
+html body[data-v="9"] .hx .btn.sm{flex-direction:row!important;align-items:center!important;gap:10px}
+/* The bonuses, still a big moment but not pink (Sean, Dec 5: "too pink"): Ana's sunflower with warm ink accents,
+   pink only in the small dots */
+html body[data-v="9"] .v9-bn{background:radial-gradient(rgba(26,20,18,.07) 1.5px,transparent 1.6px) 0 0/26px 26px,radial-gradient(120% 90% at 50% 0%,#FFE14D 0%,#FFD400 55%,#F5C800 100%)!important;color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-h h2{color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-h h2 em{color:#FFD400!important;background:linear-gradient(transparent 10%,#1A1412 10%,#1A1412 94%,transparent 94%)!important}
+html body[data-v="9"] .v9-bn .bn9-kick{background:#1A1412!important;color:#FFF8EE!important}
+html body[data-v="9"] .v9-bn .bn9-sp{color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-sp.s2{color:#fff!important}
+html body[data-v="9"] .v9-bn .bn9-k.bk{background:#1A1412!important;color:#FFD400!important}
+html body[data-v="9"] .v9-bn .bn9-k.bk:before{background:#DF098A!important;box-shadow:inset 0 0 0 2px #1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-p{background:#FFF6D6!important}
+html body[data-v="9"] .v9-bn .bn9-g{background:#1A1412!important;color:#FFF8EE!important;box-shadow:0 12px 24px -14px rgba(60,40,0,.6)!important}
+html body[data-v="9"] .v9-bn .bn9-g a{color:#FFD400!important}
+html body[data-v="9"] .v9-bn .bn9-g :is(b,strong){color:#FFF8EE!important}
