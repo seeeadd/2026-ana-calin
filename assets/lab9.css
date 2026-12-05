@@ -435,7 +435,6 @@ body[data-v="9"]{--g-cream:#FFFDF8;--g-sun:#FFF3C2;--g-sky:#E2EEFB;--g-rose:#FFE
 body[data-v="9"] .v9-or{background:linear-gradient(180deg,#FFF6D3,#FFEFB3)!important}
 body[data-v="9"] .v6 .inside,body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
 body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec,body[data-v="9"] .v9-sum{background:var(--g-sky)!important}
-body[data-v="9"] .v6 .dec-end{background:var(--g-cream)!important}
 body[data-v="9"] .x-dm{background:var(--g-rose)!important}
 body[data-v="9"] .v6 .eve{background:var(--g-cream)!important}
 body[data-v="9"] .v6 .v9-pc,body[data-v="9"] .v9-mt{background:var(--g-sun)!important}
@@ -497,7 +496,6 @@ body[data-v="9"] .v9-or .or9-t h2 em{background:linear-gradient(transparent 58%,
 body[data-v="9"]{--g-peach:#FFEADB}
 body[data-v="9"] .v6 .inside.in-b{background:var(--g-peach)!important}
 body[data-v="9"] .v9-sum{background:var(--g-peach)!important}
-body[data-v="9"] .v6 .dec-end{background:var(--g-cream)!important}
 body[data-v="9"] .v9-mt{background:var(--g-peach)!important}
 body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-sky)!important}
 body[data-v="9"] .v6 .ana{background:var(--g-peach)!important}
@@ -519,10 +517,16 @@ body[data-v="9"]{--g-sky:var(--g-rose);--g-linen:var(--g-cream)}
 body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
 body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec{background:var(--g-rose)!important}
 body[data-v="9"] .v9-sum{background:var(--g-cream)!important}
-body[data-v="9"] .v6 .dec-end{background:var(--g-peach)!important}
 body[data-v="9"] .x-dm{background:var(--g-sun)!important}
 body[data-v="9"] .v9-mt{background:var(--g-cream)!important}
 body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-rose)!important}
 body[data-v="9"] .x-fit{background:var(--g-peach)!important}
 body[data-v="9"] .x-wall{background:var(--g-rose)!important}
 body[data-v="9"] .v6 .ana{background:var(--g-cream)!important}
+
+/* Put back (Sean, Dec 5: "wait only this put back, also all the yellow pastel bgs"): "That's the month" keeps its own
+   deep blue (lab8), and the soft yellow grounds go back to what they were before: the order, the picker, the price, the close. */
+body[data-v="9"] .v9-or{background:#F3EADC!important}
+body[data-v="9"] .x-dm{background:#FFFCF7!important}
+body[data-v="9"] .v6 .v9-pc{background:#F3EADC!important}
+body[data-v="9"] .v6 .fin{background:#F3EADC!important}
