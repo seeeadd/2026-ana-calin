@@ -146,6 +146,18 @@ body{margin:0;background:#ddd;font-family:var(--sans);color:var(--ink);-webkit-f
 .bw .pl .play.rpl{width:124px;height:124px;margin:-62px 0 0 -62px;background:var(--sun);box-shadow:0 0 0 6px rgba(255,252,247,.95),0 20px 36px -12px rgba(0,0,0,.6)}
 .bw .pl .play.rpl svg{width:72px;height:72px;margin:0}
 .qa .bw .pl .play.rpl{background:#fff;left:22%}
+
+/* kit, Sean "fix too": numerals in the label row (not over the slide), the replay icon on each window, bigger headline */
+.vk h2{font-size:86px;margin-top:16px}
+.vk .badge{width:230px;right:64px;top:44px}
+.vk .in{margin-top:40px}
+.vk .row{bottom:36px;gap:26px}
+.mw .sc:after{display:none}
+.mw .sc .rb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' fill='%231A1412'/%3E%3Cpath d='M10.6 10.3v5.4l4.3-2.7z' fill='%231A1412'/%3E%3C/svg%3E") center/38px no-repeat;box-shadow:0 0 0 4px rgba(255,252,247,.95),0 12px 20px -8px rgba(0,0,0,.55)}
+.mw p{display:flex;align-items:center;gap:10px;padding:12px 14px;font:800 22px/1.1 var(--sans)}
+.mw p b{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--ink);font:400 30px/1 var(--serif)}
+.mw:last-child p b{background:var(--blue);color:#fff}
+.mw:last-child .sc .rb{left:19%}
 </style>
 </head>
 <body>
@@ -213,10 +225,10 @@ body{margin:0;background:#ddd;font-family:var(--sans);color:var(--ink);-webkit-f
   <div class="in"><span class="chip">Your VIP kit</span><h2>Every replay, <em>yours for life.</em></h2></div>
   <img class="badge" src="../../img/badges/lifetime.webp" alt="">
   <div class="row">
-    <div class="mw" style="--c:#FFD400"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day1b.webp)"><b>1</b></div><p>Your people</p></div>
-    <div class="mw" style="--c:#DF098A"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day2a.webp)"><b>2</b></div><p>What to sell</p></div>
-    <div class="mw" style="--c:#7FB4E6"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day3b.webp)"><b>3</b></div><p>The path</p></div>
-    <div class="mw" style="--c:#FFF3DA"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/real/ana-studio.webp);background-position:50% 22%"><b>Q</b></div><p>VIP Q&amp;A</p></div>
+    <div class="mw" style="--c:#FFD400"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day1b.webp)"><span class="rb"></span></div><p><b>1</b>Your people</p></div>
+    <div class="mw" style="--c:#DF098A"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day2a.webp)"><span class="rb"></span></div><p><b>2</b>What to sell</p></div>
+    <div class="mw" style="--c:#7FB4E6"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day3b.webp)"><span class="rb"></span></div><p><b>3</b>The path</p></div>
+    <div class="mw" style="--c:#FFF3DA"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/real/ana-studio.webp);background-position:50% 40%"><span class="rb"></span></div><p><b>Q</b>VIP Q&amp;A</p></div>
   </div>
 </section>
 
