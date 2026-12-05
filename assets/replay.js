@@ -81,7 +81,9 @@
       var w = a.querySelector('[data-watch]');
       if (w && cur && !lock && st !== 'expired' && st !== 'live') w.textContent = pr.pos > 20 && !pr.done ? Math.round(pr.pct * 100) + '% watched' : 'Playing above';
       else if (w && lock && a.classList.contains('ep')) w.textContent = lb;
-      else if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
+      else if (w) w.textContent = lock ? 'Unlocks ' + when(T(D.unlock)) : st === 'live' ? 'Live on Zoom right now' : st === 'expired' ? 'Free window ended' : st === 'proc' ? 'Processing, check back soon' : pr.done ? 'Watched' : pr.pos > 20 ? Math.round(pr.pct * 100) + '% watched · ' + Math.max(1, Math.round((pr.dur - pr.pos) / 60)) + ' min left' : 'Ready when you are';
+      /* the pill on the current day says what is true now: not "You're watching" before it opens (Sean, Dec 5) */
+      var nw = a.querySelector('.ep-now'); if (nw) nw.textContent = lock ? 'Coming up' : st === 'live' ? 'Live now' : st === 'expired' ? 'Ended' : 'You\u2019re watching';
       var bar = a.querySelector('[data-prog]'); if (bar) { bar.style.width = Math.round(pr.pct * 100) + '%'; bar.parentNode.classList.toggle('zero', !pr.pct) }
     });
   }
