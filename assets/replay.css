@@ -579,3 +579,10 @@ em{font-style:italic}
 .jay .ep.locked .ep-b b{color:#6B5E56}
 .jay .ep.locked .ep-w{display:inline-flex;align-items:center;gap:5px;color:var(--mut)}
 .jay .ep.locked .ep-w:before{content:"";flex:none;width:11px;height:11px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2.5' fill='%23fff'/%3E%3Cpath d='M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E") center/contain no-repeat;filter:brightness(0) opacity(.5)}
+
+/* a little more texture (Sean, Dec 5), from the VIP page's own set: stucco on the page, a fine grain in the header,
+   linen on the bone surfaces, paper on the white cards. Kept faint so text and thumbnails stay crisp. */
+body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),url(../img/vip/paint/tx-grain.webp) 0 0/256px,url(../img/vip/paint/tx-stucco.webp) 0 0/640px,var(--cream)}
+.rp-hd{background-image:url(../img/vip/paint/tx-grain.webp);background-size:256px}
+.jay .ep.locked,.rp-ana,.kr.locked,.kr.proc,.rp-next.locked{background:var(--bone) url(../img/vip/paint/tx-linen.webp) 0 0/256px}
+.jay .ep:not(.locked),.jay .ep.here .ep-b{background:linear-gradient(rgba(255,253,248,.8),rgba(255,253,248,.8)),url(../img/vip/paint/paper.webp) 0 0/512px}

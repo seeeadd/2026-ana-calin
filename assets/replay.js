@@ -142,7 +142,8 @@
     }
     if (st !== lastSt) {
       var tk = $('[data-here]'); if (tk) tk.hidden = st !== 'ready';
-      var tb = $('[data-tick]'); if (tb) tb.hidden = st !== 'ready';
+      var tb = $('[data-tick]'); if (tb) { tb.hidden = st === 'expired'; buildTick(st) }
+      var rc = $('[data-rec]'); if (rc) rc.textContent = st === 'pre' ? 'live on Zoom' : st === 'live' ? 'live on Zoom now' : 'recorded live';
       lastSt = st;
     }
   }
@@ -228,20 +229,28 @@
   /* the ticker under the header (Sean, Dec 5: "add the ticker too", after Jay's): names and the count run past,
      twice over so the loop is seamless */
   var track = $('[data-tick-track]');
-  if (track && (W.names || []).length) {
+  /* Sean (Dec 5, "where's the ticker?"): it runs from today, not only once the replay is open; the lines fit the moment */
+  function buildTick(st) {
+    if (!track || !(W.names || []).length) return;
+    var DT = { 1: 'Tue Dec 8', 2: 'Wed Dec 9', 3: 'Thu Dec 10', 4: 'Fri Dec 11' }, tn = now(), nx = R.days[DAY + 1];
+    var soon = st === 'pre' || st === 'live' || st === 'wait' || st === 'proc';
+    var cnt = st === 'pre' ? ' waiting for Day ' + (DAY === 4 ? 'the Q&amp;A' : DAY) : soon ? ' waiting for the replay' : ' watching with you';
+    var ss = soon ? [' is here too', ' just came in', ' is waiting too'] : says;
     var bits = [], nm = W.names;
     for (var i = 0; i < nm.length; i++) {
-      if (i % 3 === 0) bits.push('<span><b class="wc">' + n + '</b> watching with you</span>');
-      bits.push('<span>' + nm[i] + says[(i + 1) % says.length] + '</span>');
+      if (i % 3 === 0) bits.push('<span><b class="wc">' + n + '</b>' + cnt + '</span>');
+      bits.push('<span>' + nm[i] + ss[(i + 1) % ss.length] + '</span>');
     }
-    /* and true lines between them (Winnow): when the session was recorded, what opens next, when VIP closes */
-    var DT = { 1: 'Tue Dec 8', 2: 'Wed Dec 9', 3: 'Thu Dec 10', 4: 'Fri Dec 11' }, Dd = R.days[DAY], tn = now(), nx = R.days[DAY + 1];
-    if (Dd) bits.splice(2, 0, '<span>Recorded live on Zoom, ' + DT[DAY] + '</span>');
-    if (nx && DAY < 3 && tn < T(nx.unlock)) bits.splice(5, 0, '<span>Day ' + (DAY + 1) + ' opens ' + DT[DAY + 1] + '</span>');
+    /* true lines between them (Winnow): when it is or was live, what opens next, when VIP closes */
+    var lv = st === 'pre' ? (DAY === 4 ? 'VIP Q&amp;A' : 'Day ' + DAY) + ' is live on Zoom ' + DT[DAY] + ', 12:00 pm New York'
+           : st === 'live' ? 'Live on Zoom right now' : st === 'wait' || st === 'proc' ? 'The replay unlocks here soon' : 'Recorded live on Zoom, ' + DT[DAY];
+    bits.splice(2, 0, '<span>' + lv + '</span>');
+    if (!soon && nx && DAY < 3 && tn < T(nx.unlock)) bits.splice(5, 0, '<span>Day ' + (DAY + 1) + ' opens ' + DT[DAY + 1] + '</span>');
     if (!VIP && tn < T(R.vipClose)) bits.push('<span>VIP closes in <b data-tick-vip>' + short(T(R.vipClose) - tn) + '</b></span>');
     track.innerHTML = '<div>' + bits.join('') + '</div><div>' + bits.join('') + '</div>';
+    paintW();
   }
-  if ($('.wc')) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }
+  if ((W.names || []).length) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }
 
   /* ---- the table, the slides and the highlight arrive as they come into view */
   var seen = $$('.vt, .rp-slides, .rp-keep, .rp-vipup');

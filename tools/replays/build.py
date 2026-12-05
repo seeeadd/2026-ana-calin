@@ -253,7 +253,7 @@ def page(d, vip):
   {episodes(d, vip)}
   <div class="rp-lead">
     <div class="rp-top">
-      <p class="rp-k">{D["label"]} · {D["date"]} · recorded live<span data-dur hidden></span></p>
+      <p class="rp-k">{D["label"]} · {D["date"]} · <span data-rec>recorded live</span><span data-dur hidden></span></p>
       <h1>{D["h1"]}</h1>
       <p class="rp-acc{" vip" if vip else ""}" data-acc>{access}</p>
     </div>
