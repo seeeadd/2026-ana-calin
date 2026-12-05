@@ -189,6 +189,7 @@
     $$('[data-close-cd]').forEach(function (e) { e.textContent = short(T(R.doorsClose) - t) });
     $$('[data-offer]').forEach(function (e) { if (t >= T(R.doorsClose)) e.hidden = true });
     var vu = $('[data-vipup]');
+    $$('[data-tick-vip]').forEach(function (e) { e.textContent = short(T(R.vipClose) - t) });
     if (vu) { var open = t < T(R.vipClose); vu.hidden = !open; if (open) $('[data-vipclose-cd]', vu).textContent = short(T(R.vipClose) - t) }
     $$('[data-qa-live]').forEach(function (e) { e.hidden = t >= T(R.days[4].live) + LIVE });
     var qw = $('[data-qa-when]'); if (qw) qw.textContent = when(T(R.days[4].live));
@@ -231,6 +232,11 @@
       if (i % 3 === 0) bits.push('<span><b class="wc">' + n + '</b> watching with you</span>');
       bits.push('<span>' + nm[i] + says[(i + 1) % says.length] + '</span>');
     }
+    /* and true lines between them (Winnow): when the session was recorded, what opens next, when VIP closes */
+    var DT = { 1: 'Tue Dec 8', 2: 'Wed Dec 9', 3: 'Thu Dec 10', 4: 'Fri Dec 11' }, Dd = R.days[DAY], tn = now(), nx = R.days[DAY + 1];
+    if (Dd) bits.splice(2, 0, '<span>Recorded live on Zoom, ' + DT[DAY] + '</span>');
+    if (nx && DAY < 3 && tn < T(nx.unlock)) bits.splice(5, 0, '<span>Day ' + (DAY + 1) + ' opens ' + DT[DAY + 1] + '</span>');
+    if (!VIP && tn < T(R.vipClose)) bits.push('<span>VIP closes in <b data-tick-vip>' + short(T(R.vipClose) - tn) + '</b></span>');
     track.innerHTML = '<div>' + bits.join('') + '</div><div>' + bits.join('') + '</div>';
   }
   if ($('.wc')) { paintW(); drift(); nameLine(); setInterval(nameLine, 5200) }

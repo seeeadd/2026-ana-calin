@@ -417,8 +417,6 @@ em{font-style:italic}
 .jay .eps,.jay .eps-4{grid-template-columns:1fr;gap:10px}
 .jay .ep{flex-direction:row;align-items:center;gap:12px;padding:10px;border-radius:14px;box-shadow:0 0 0 1.5px var(--line)}
 .jay .ep:hover{transform:none;box-shadow:0 0 0 1.5px var(--ink)}
-.jay .ep-th{width:46px;height:46px;aspect-ratio:auto;flex:none;border:0;border-radius:12px;background:var(--c)!important}
-.jay .ep-n{position:static;margin:0;width:100%;height:100%;border-radius:12px;box-shadow:none;background:none;font-size:26px}
 .jay .ep-now{display:none}
 .jay .ep-b{padding:0;gap:2px}
 .jay .ep-b small{font-size:12px}
@@ -426,12 +424,9 @@ em{font-style:italic}
 .jay .ep-bar{display:none}
 .jay .ep-w{font-size:12px}
 .jay .ep.here{background:var(--c);box-shadow:0 0 0 2px var(--ink)}
-.jay .ep.here .ep-th{background:#fff!important}
 .jay .ep.here .ep-b small,.jay .ep.here .ep-w{color:inherit;opacity:.85}
 .jay .ep.here[data-ep="2"],.jay .ep.here[data-ep="4"]{color:#fff}
 .jay .ep.here[data-ep="4"] .ep-n{color:var(--ink)}
-.jay .ep.done .ep-th{background:var(--ink)!important}
-.jay .ep.locked .ep-th{filter:grayscale(.8)}
 .jay .eps-prog{display:flex;align-items:center;gap:10px;margin:14px 2px 0;font:700 12.5px/1 var(--sans);color:var(--mut)}
 .jay .eps-prog i{flex:1;height:5px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}
 .jay .eps-prog i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--pink);border-radius:inherit}
@@ -462,21 +457,92 @@ em{font-style:italic}
 @media (prefers-reduced-motion:reduce){.tk-tr{animation:none}}
 @media (max-width:760px){.rp-tick{top:56px;height:36px;font-size:13px}}
 
-/* ---- the Exit Lab card, made to be looked at (Sean, Dec 5: "a gradient, a subtle glow, animation ... very clickable"):
-   a moving sun-pink-blue border, a soft glow that breathes, a warm wash inside, a gradient button with a light sweep */
-.rp-offer{border:3px solid transparent;box-shadow:0 24px 50px -24px rgba(223,9,138,.5),0 0 0 6px rgba(255,212,0,.16);
-  background:linear-gradient(180deg,#FFF6D6 0%,#FFFBF2 46%,#FFFCF7 100%) padding-box,
-             linear-gradient(115deg,#FFD400,#DF098A,#1B63A9,#FFD400) 0 0/300% 300% border-box;
-  animation:ofBorder 7s linear infinite,ofGlow 3.2s ease-in-out infinite}
-.rp-offer.pop{animation:rpPop .7s var(--ease),ofBorder 7s linear infinite,ofGlow 3.2s ease-in-out infinite}
-@keyframes ofBorder{to{background-position:0 0,300% 0}}
-@keyframes ofGlow{50%{box-shadow:0 28px 60px -22px rgba(223,9,138,.62),0 0 0 9px rgba(255,212,0,.24)}}
-.rp-offer .rp-btn{position:relative;overflow:hidden;min-height:58px;font-size:17px;color:#fff;
-  background:linear-gradient(100deg,#1B63A9 0%,#7A2FA0 52%,#DF098A 100%);box-shadow:0 14px 28px -12px rgba(223,9,138,.75),inset 0 1px 0 rgba(255,255,255,.25)}
-.rp-offer .rp-btn:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:ofSweep 3.6s ease-in-out infinite}
-@keyframes ofSweep{0%,55%{left:-40%}100%{left:130%}}
-.rp-offer .rp-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(223,9,138,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+/* ---- the Exit Lab card, premium (Sean, Dec 5: "the gradient as the whole background ... a premium, expensive-looking
+   block"): a deep Greek-blue ground with slow pink and sun light moving in it, a fine grain, a hairline inner edge,
+   cream type, a solid sun button with a soft glow and a slow light sweep. No rainbow border. */
+.rp-offer{position:relative;isolation:isolate;overflow:hidden;padding:26px 24px 22px;border:0;border-radius:22px;color:#FFF8EE;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(223,9,138,.55) 0%,rgba(223,9,138,0) 55%),
+             radial-gradient(90% 80% at 0% 100%,rgba(255,212,0,.28) 0%,rgba(255,212,0,0) 55%),
+             linear-gradient(160deg,#0C2442 0%,#14477E 48%,#1B63A9 100%);
+  background-size:160% 160%,160% 160%,100% 100%;background-position:100% 0,0 100%,0 0;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 1px 0 rgba(255,255,255,.18),0 30px 60px -30px rgba(12,36,66,.9),0 18px 40px -26px rgba(223,9,138,.55);
+  animation:ofLight 14s ease-in-out infinite alternate}
+.rp-offer:after{content:"";position:absolute;inset:0;z-index:-1;background:url(../img/vip/paint/tx-grain.webp) 0 0/420px;opacity:.16;mix-blend-mode:overlay;pointer-events:none}
+.rp-offer.pop{animation:rpPop .7s var(--ease),ofLight 14s ease-in-out infinite alternate}
+@keyframes ofLight{to{background-position:60% 30%,30% 70%,0 0}}
+.rp-offer .of-wm{filter:brightness(0) invert(1);opacity:.95}
+.rp-offer h3{color:#FFF8EE}
+.rp-offer h3 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--sun)}
+.rp-offer .of-stack li{color:rgba(255,248,238,.82)}
+.rp-offer .of-stack b{color:#fff}
+.rp-offer .of-stack svg{color:var(--sun)}
+.rp-offer .rp-btn{position:relative;overflow:hidden;min-height:58px;font-size:17px;color:var(--ink);background:linear-gradient(180deg,#FFE04A 0%,#FFD400 60%,#F5C400 100%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 14px 30px -10px rgba(255,212,0,.55),0 0 26px -6px rgba(255,212,0,.45)}
+.rp-offer .rp-btn:before{content:"";position:absolute;top:0;bottom:0;left:-40%;width:26%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-18deg);animation:ofSweep 4.2s ease-in-out infinite}
+@keyframes ofSweep{0%,60%{left:-40%}100%{left:130%}}
+.rp-offer .rp-btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,255,255,.45) inset,0 18px 36px -10px rgba(255,212,0,.7),0 0 34px -4px rgba(255,212,0,.6)}
 .rp-offer .rp-btn .ar{transition:transform .25s var(--ease)}
 .rp-offer .rp-btn:hover .ar{transform:translateX(4px)}
-.rp-offer h3 em{background:linear-gradient(100deg,#1B63A9,#DF098A);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.rp-offer .of-s{color:rgba(255,248,238,.72)}
+.rp-offer .of-s b{color:#fff}
 @media (prefers-reduced-motion:reduce){.rp-offer,.rp-offer.pop,.rp-offer .rp-btn:before{animation:none}}
+
+/* ---- Winnow, round on Jay's layout (Dec 5) */
+/* the guide: no outer frame, no progress bar; the current day is the card Sean liked, the others compact rows */
+.jay .rp-eps{padding:0;background:none;box-shadow:none;border-radius:0}
+.jay .eps-prog{display:none}
+.jay .eps-h{font-size:22px;margin:0 2px 12px}
+.jay .eps,.jay .eps-4{gap:8px}
+.jay .ep{flex-direction:row;align-items:center;gap:14px;padding:8px 10px 8px 8px;min-height:64px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.jay .ep-th{position:relative;width:64px;height:36px;flex:none;border:0;border-radius:7px;background-size:cover!important;background-position:center!important}
+.jay .ep:not(.here) .ep-th{background-color:#222}
+.jay .ep-n{position:absolute;left:auto;right:-9px;bottom:-7px;top:auto;margin:0;width:24px;height:24px;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #fff;font-size:15px}
+.jay .ep-n .tk{width:13px;height:13px}
+.jay .ep-b{padding:0;gap:1px}
+.jay .ep-b small{font-size:11.5px}
+.jay .ep-b b{font-size:18px}
+.jay .ep-w{font-size:11.5px}
+.jay .ep.locked{background:var(--bone);box-shadow:none}
+.jay .ep.locked .ep-th{filter:none;background:#EDE4D6!important}
+.jay .ep.locked .ep-n{background:#fff;color:var(--mut);box-shadow:0 0 0 1.5px #CFC3B2}
+.jay .ep.done .ep-th{background-color:#222}
+.jay .ep.done .ep-n{background:var(--ink)}
+.jay .ep.here{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;background:#fff;color:var(--ink);box-shadow:0 0 0 2px var(--ink),6px 6px 0 var(--c)}
+.jay .ep.here[data-ep]{color:var(--ink)}
+.jay .ep.here .ep-th{width:100%;height:auto;aspect-ratio:16/9;border-radius:0;border-bottom:5px solid var(--c)}
+.jay .ep.here .ep-n{left:12px;right:auto;bottom:-20px;width:38px;height:38px;font-size:24px;box-shadow:0 0 0 3px #fff;color:var(--ink)}
+.jay .ep.here[data-ep="4"] .ep-n{color:#fff}
+.jay .ep.here .ep-now{display:block}
+.jay .ep.here .ep-b{padding:26px 14px 14px;gap:3px}
+.jay .ep.here .ep-b small{color:var(--mut);opacity:1}
+.jay .ep.here .ep-b b{font-size:22px}
+.jay .ep.here .ep-w{color:var(--ink);opacity:1}
+.jay .ep.here .ep-bar{display:block}
+/* the ticker: ink, a sun chip, cream text, sun dots */
+.rp-tick{height:38px;background:var(--ink);font:600 14px/1 var(--sans)}
+.tk-now{background:var(--sun);color:var(--ink);box-shadow:12px 0 14px -6px var(--ink)}
+.tk-now i{background:var(--ink);animation:none;box-shadow:none;width:7px;height:7px}
+.tk-tr b{color:var(--sun)}
+.jay .rp-eps{top:122px}
+@media (max-width:760px){.rp-tick{height:34px;font-size:13px}}
+/* the access pill: sun for free, blue for VIP */
+.rp-acc{background:var(--sun)}
+.rp-acc.vip{background:var(--blue);color:#fff}
+.rp-acc.vip:before{background:#fff}
+/* Restart as a bordered button */
+.rp-restart{padding:0 14px;min-height:38px;border-radius:10px;border:1.5px solid var(--ink);text-decoration:none;color:var(--ink);background:#fff}
+.rp-restart:hover{background:var(--bone)}
+.rp-next-p small{display:block;margin-bottom:4px;font:700 12.5px/1.2 var(--sans);color:var(--mut)}
+/* phones: the name beside the mark */
+@media (max-width:760px){.rp-brand span{display:flex}.rp-brand small{display:none}.rp-brand b{font-size:15px}}
+/* phones: every day a compact row; the current one outlined in ink with its colour behind (Winnow) */
+@media (max-width:760px){
+  .jay .ep.here{flex-direction:row;align-items:center;gap:14px;padding:8px 10px 8px 8px;box-shadow:0 0 0 2px var(--ink),4px 4px 0 var(--c)}
+  .jay .ep.here .ep-th{width:64px;height:36px;aspect-ratio:auto;border-radius:7px;border-bottom:0}
+  .jay .ep.here .ep-n{left:auto;right:-9px;bottom:-7px;width:24px;height:24px;font-size:15px;box-shadow:0 0 0 2px #fff}
+  .jay .ep.here .ep-now{display:none}
+  .jay .ep.here .ep-b{padding:0;gap:1px}
+  .jay .ep.here .ep-b b{font-size:18px}
+  .jay .ep.here .ep-bar{display:none}
+  .tk-now{padding-right:12px;font-size:12.5px}
+}

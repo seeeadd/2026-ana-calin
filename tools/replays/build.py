@@ -30,7 +30,7 @@ DAYS = {
             ('The responses I’d pay attention to.', 'What would make me keep going with a direction, and what a few likes wouldn’t tell me.'),
         ],
         keep='You’ll leave knowing <mark>who to reach, what you want to be known for, and where to start finding those people.</mark>',
-        next='Then we get to the decision that turns this into a business: what would you sell them?'),
+        next='Then we get to the decision that turns this into a business: what would you sell them? Bring your Exit Number.'),
     2: dict(
         name='What to sell', step='What to sell', date='Wed Dec 9', poster='day2a', slides=('day2a', 'day2b'), label='Day 2 of 3',
         h1='Choose a product <em>worth building a business around.</em>',
@@ -42,7 +42,7 @@ DAYS = {
             ('The step AI lets you move earlier.', 'The order I use now, and what to hold off on.'),
         ],
         keep='You’ll leave with <mark>a product direction, the result someone would buy it for, a starting price,</mark> and what you still need to check with potential customers.',
-        next='Bring your Exit Number. You’ll have your own target in front of you while we work out what to sell.'),
+        next='Bring your notes from the first two days.'),
     3: dict(
         name='First sale to steady income', step='The path', date='Thu Dec 10', poster='day3a', slides=('day3a', 'day3b'), label='Day 3 of 3',
         h1='From your first sale <em>to steady income.</em>',
@@ -53,7 +53,7 @@ DAYS = {
             ('The route from your starting point.', 'What needs to happen next, what can wait, and what building toward your income goal could involve.'),
         ],
         keep='Come away with <mark>the route from your starting point to a business you could keep growing.</mark>',
-        next='Bring your notes from the first two days.'),
+        next=''),
     4: dict(
         name='VIP Q&A and group review', step='VIP Q&amp;A', date='Fri Dec 11', poster='real/ana-live-a', slides=(), label='VIP bonus',
         h1='VIP Q&A and <em>group review.</em>',
@@ -233,8 +233,7 @@ def page(d, vip):
                   + f'<figcaption>From the Day {d} slides</figcaption></figure>')
     nxt = ''
     if D['next'] and d < 3:
-        nxt = (f'<a class="rp-next" href="{href(d + 1, vip)}" data-ep="{d + 1}"><span><small>Next · Day {d + 1} · {DAYS[d + 1]["date"]}</small>'
-               f'<b>{D["next"]}</b></span><em class="ts-st" data-st="{d + 1}"></em>{ARR}</a>')
+        nxt = f'<p class="rp-next rp-next-p"><small>Next · Day {d + 1} · {DAYS[d + 1]["date"]}</small><b>{D["next"]}</b></p>'
     elif D['next']:
         nxt = f'<p class="rp-next rp-next-p"><b>{D["next"]}</b></p>'
     up = []
@@ -267,7 +266,6 @@ def page(d, vip):
   </div>
   <div class="rp-side">
     {''.join(up)}
-    {take_away(vip)}
   </div>
   <div class="rp-rest">
     <section class="rp-sec">
@@ -276,6 +274,7 @@ def page(d, vip):
       {slides}
       <ul class="rp-cov">{covered}</ul>
     </section>
+    {take_away(vip)}
     <section class="rp-keep"><p>{D["keep"]}</p></section>
     {nxt}
     <figure class="rp-ana"><img src="../img/real/ana-face.webp" alt="Ana Calin" width="160" height="160" loading="lazy"><figcaption><p>“I started with 12 subscribers, and my first workshop sold two copies. What changed everything was the order I did things in.”</p><b>Ana Calin</b> <small>How We Grow</small></figcaption></figure>
