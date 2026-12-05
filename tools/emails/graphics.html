@@ -158,6 +158,35 @@ body{margin:0;background:#ddd;font-family:var(--sans);color:var(--ink);-webkit-f
 .mw p b{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--ink);font:400 30px/1 var(--serif)}
 .mw:last-child p b{background:var(--blue);color:#fff}
 .mw:last-child .sc .rb{left:19%}
+
+/* ---- VIP kit v3 */
+.vk2{display:flex;align-items:center;padding:40px 56px 0;background:linear-gradient(176deg,#1f69b0 0%,#195b9b 48%,#134a7d 100%);color:#fff}
+.vk2:before{background:url(../../img/vip/sea/streaks.webp) 0 0/900px 450px;opacity:.5;mix-blend-mode:soft-light}
+.vk2 .wv{position:absolute;inset:0;background:url(../../img/vip/sea/waves-a.webp) 0 0/1600px 1100px,url(../../img/vip/sea/waves-b.webp) 410px 260px/1130px 760px}
+.vk2 .hd{position:relative;z-index:2;width:470px;flex:none}
+.vk2 .chip{background:var(--sun);color:var(--ink)}
+.vk2 .chip:before{content:"★";width:auto;height:auto;background:none;box-shadow:none;font-size:22px}
+.vk2 h2{margin:18px 0 0;font:400 84px/.94 var(--serif);letter-spacing:-.01em}
+.vk2 h2 em{display:block;color:var(--sun)}
+.vk2 .pr{margin:22px 0 0;font:600 28px/1.3 var(--sans);max-width:20ch;color:#E6EEF7}
+.vk2 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:20px 30px;border-radius:16px;background:var(--sun);color:var(--ink);font:800 26px/1 var(--sans)}
+.vk2 .btn svg{width:26px;height:26px}
+.kw{right:56px;top:58px;width:600px;transform:rotate(1.2deg);box-shadow:0 0 0 3px #FFF8EE,16px 16px 0 var(--sun),0 40px 60px -30px rgba(0,0,0,.6)}
+.kp{border-radius:0 0 18px 18px;overflow:hidden;background:var(--cream)}
+.ksea{position:relative;padding:20px 24px 22px;background:linear-gradient(176deg,#1f69b0,#134a7d);color:#fff;font:400 34px/1 var(--serif)}
+.ksea:after{content:"";position:absolute;inset:0;background:url(../../img/vip/sea/waves-b.webp) 0 0/700px 470px;opacity:.9;pointer-events:none}
+.ksea small{display:block;margin-bottom:8px;font:800 18px/1 var(--sans);color:var(--sun)}
+.ksea em{color:var(--sun)}
+.kl{padding:8px 16px 14px}
+.kr{display:flex;align-items:center;gap:16px;padding:10px 4px;border-bottom:1.5px solid rgba(26,20,18,.1)}
+.kr:last-child{border:0}
+.kt{flex:none;width:112px;height:63px;border-radius:8px;background-size:cover;box-shadow:0 0 0 4px var(--c)}
+.kb{flex:1;font:800 24px/1.1 var(--sans);color:var(--ink)}
+.kb small{display:flex;align-items:center;gap:8px;margin-bottom:5px;font:700 20px/1 var(--sans);color:var(--mut)}
+.kb small b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ink);font:400 20px/1 var(--serif)}
+.kr:last-child .kb small b{color:#fff}
+.kr .rb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' fill='%231A1412'/%3E%3Cpath d='M10.6 10.3v5.4l4.3-2.7z' fill='%231A1412'/%3E%3C/svg%3E") center/32px no-repeat}
+.kw .seal{position:absolute;right:-46px;top:-40px;width:170px;transform:rotate(10deg);filter:drop-shadow(0 14px 20px rgba(0,0,0,.4));z-index:3}
 </style>
 </head>
 <body>
@@ -218,18 +247,21 @@ body{margin:0;background:#ddd;font-family:var(--sans);color:var(--ink);-webkit-f
     <img class="prop" src="../../img/vip/paint/pencil.webp" alt=""></div>
 </section>
 
-<!-- the VIP kit -->
-<section class="g vk" id="vip-kit">
+<!-- the VIP kit (Sean: "fix that entire layout"): the same system as the replay headers, text on the VIP sea at
+     left, the kit page itself in a browser window at right (domain only: the kit link is private), the lifetime seal on it -->
+<section class="g vk2" id="vip-kit">
   <span class="wv"></span>
   <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan · VIP</div>
-  <div class="in"><span class="chip">Your VIP kit</span><h2>Every replay, <em>yours for life.</em></h2></div>
-  <img class="badge" src="../../img/badges/lifetime.webp" alt="">
-  <div class="row">
-    <div class="mw" style="--c:#FFD400"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day1b.webp)"><span class="rb"></span></div><p><b>1</b>Your people</p></div>
-    <div class="mw" style="--c:#DF098A"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day2a.webp)"><span class="rb"></span></div><p><b>2</b>What to sell</p></div>
-    <div class="mw" style="--c:#7FB4E6"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/slides/day3b.webp)"><span class="rb"></span></div><p><b>3</b>The path</p></div>
-    <div class="mw" style="--c:#FFF3DA"><div class="ch"><i></i><i></i><i></i></div><div class="sc" style="background-image:url(../../img/real/ana-studio.webp);background-position:50% 40%"><span class="rb"></span></div><p><b>Q</b>VIP Q&amp;A</p></div>
+  <div class="hd">
+    <span class="chip">Your VIP kit</span>
+    <h2>Every replay, <em>yours for life.</em></h2>
+    <p class="pr">Days 1 to 3 and the VIP Q&amp;A, in one place.</p>
+    <span class="btn">Open my VIP kit<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   </div>
+  <div class="bw kw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com</span></span></div>
+    <div class="kp"><div class="ksea"><small>★ Your VIP kit</small>Everything you bought, <em>in one place.</em></div>
+      <div class="kl"><div class="kr" style="--c:#FFD400"><span class="kt" style="background-image:url(../../img/slides/day1b.webp);background-position:0 0"></span><span class="kb"><small><b>1</b>Day 1 · Tue Dec 8</small>Your people</span><span class="rb"></span></div><div class="kr" style="--c:#DF098A"><span class="kt" style="background-image:url(../../img/slides/day2a.webp);background-position:0 0"></span><span class="kb"><small><b>2</b>Day 2 · Wed Dec 9</small>What to sell</span><span class="rb"></span></div><div class="kr" style="--c:#7FB4E6"><span class="kt" style="background-image:url(../../img/slides/day3b.webp);background-position:0 0"></span><span class="kb"><small><b>3</b>Day 3 · Thu Dec 10</small>The path</span><span class="rb"></span></div><div class="kr" style="--c:#1B63A9"><span class="kt" style="background-image:url(../../img/real/ana-studio.webp);background-position:50% 38%"></span><span class="kb"><small><b>Q</b>VIP · Fri Dec 11</small>Q&amp;A and group review</span><span class="rb"></span></div></div></div>
+    <img class="seal" src="../../img/badges/lifetime.webp" alt=""></div>
 </section>
 
 <!-- the Exit Lab receipt: the parcel opened, what's in it (no price: one picture for both ways to pay) -->
