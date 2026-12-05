@@ -530,3 +530,104 @@ body[data-v="9"] .v9-or{background:#F3EADC!important}
 body[data-v="9"] .x-dm{background:#FFFCF7!important}
 body[data-v="9"] .v6 .v9-pc{background:#F3EADC!important}
 body[data-v="9"] .v6 .fin{background:#F3EADC!important}
+
+/* A bit more compact (Sean, Dec 5: "can you make the page a bit more compact"): about 30% less room above and below
+   each section, on laptop and phone; the content and its order stay as they are. */
+@media (min-width:761px){
+html body[data-v="9"] section.x-order.x-order{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.inside.inside{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-bonus.x-bonus{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.dec-end.dec-end{padding-top:68px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-dm.x-dm{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.eve.eve{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.cross.cross{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-fit.x-fit{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-why.x-why{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.ana.ana{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-wall.x-wall{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-proof.x-proof{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-gq.x-gq{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.faq.faq{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.fin.fin{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.inside.in-b.inside{padding-top:68px!important}
+html body[data-v="9"] section.dec-h.dec-h{padding-top:68px!important}
+html body[data-v="9"] section.v9-sum.v9-sum{padding-top:48px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.price.v9-pc.price{padding-top:72px!important}
+html body[data-v="9"] section.x-math.v9-mt.x-math{padding-bottom:72px!important}
+}
+@media (max-width:760px){
+html body[data-v="9"] section.x-order.x-order{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.inside.inside{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-bonus.x-bonus{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.dec-end.dec-end{padding-top:72px!important;padding-bottom:80px!important}
+html body[data-v="9"] section.x-dm.x-dm{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.eve.eve{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.cross.cross{padding-top:56px!important;padding-bottom:56px!important}
+html body[data-v="9"] section.x-fit.x-fit{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-why.x-why{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.ana.ana{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-wall.x-wall{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-proof.x-proof{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-gq.x-gq{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.faq.faq{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.fin.fin{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.inside.in-b.inside,html body[data-v="9"] section.dec-h.dec-h{padding-top:64px!important}
+html body[data-v="9"] section.price.v9-pc.price{padding-top:48px!important}
+html body[data-v="9"] section.x-math.v9-mt.x-math{padding-bottom:72px!important}
+}
+
+/* the restored Three ways and the inner gaps, a little tighter too */
+html body[data-v="9"] .v6 section.cross.v9-cr.cross{padding:72px 0!important}
+html body[data-v="9"] .v6 .inside .ib+.ib{margin-top:64px!important}
+html body[data-v="9"] .v6 .price .pc-h{margin-bottom:56px!important}
+@media (max-width:760px){html body[data-v="9"] .v6 section.cross.v9-cr.cross{padding:48px 0!important}html body[data-v="9"] .v6 .inside .ib+.ib{margin-top:48px!important}}
+
+/* =====================================================================================================================
+   No pastels, Ana's own colours only (Sean, Dec 5: "also not a fan of pastel pink and blue and yellow. use other
+   colors..." then "NOOOO use ana's branding still"). The three sections that were pastel pink take her strong brand
+   colours: January on sunflower, Three ways on warm ink, the results wall on Greek blue. Everything else stays.
+   ===================================================================================================================== */
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec{background:#FFD400!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:#1A1412!important;color:#FFF8EE}
+body[data-v="9"] .v6 .cross.v9-cr .cr-h h2{color:#FFF8EE!important}
+body[data-v="9"] .v6 .cross.v9-cr .cr-h p,body[data-v="9"] .v6 .cross.v9-cr .t3-ticks span,body[data-v="9"] .v6 .cross.v9-cr .cta2 small{color:rgba(255,248,238,.78)!important}
+body[data-v="9"] .x-wall{background:linear-gradient(160deg,#2373BE 0%,#1B63A9 45%,#134A7D 100%)!important}
+body[data-v="9"] .x-wall .wl-h h2,body[data-v="9"] .x-wall .wl-h h2 *{color:#FFF8EE!important}
+body[data-v="9"] .x-wall .wl-h h2 em{color:#FFD400!important}
+body[data-v="9"] .x-wall .wl-h .tip,body[data-v="9"] .x-wall .wl-src,body[data-v="9"] .x-wall .cta2 small,body[data-v="9"] .x-wall .eyebrow{color:rgba(255,248,238,.82)!important}
+
+/* =====================================================================================================================
+   More compact looking, not just spacing (Sean, Dec 5: "can you make the page a bit more compact", then "more compact
+   looking not just spacing"): one tighter heading scale, the FAQ folds, Ana's letter in two columns on laptops,
+   the feature pictures and the tall phone mockups smaller, body copy a size down.
+   ===================================================================================================================== */
+html body[data-v="9"] section h2{font-size:clamp(34px,3.3vw,48px)!important;line-height:1.02!important}
+html body[data-v="9"] :is(.v6 .inside .in-h,.v6 .dec-h,.v6 .cross,.x-why,.x-gq,.v6 .faq) h2{font-size:clamp(36px,3.9vw,56px)!important}
+html body[data-v="9"] .v9-bn h2{font-size:clamp(38px,4.4vw,64px)!important}
+html body[data-v="9"] section :is(.tip,.in-h p,.cr-h p,.pc-h p,.sum-h p){font-size:17px!important;line-height:1.5!important}
+/* the FAQ, folded */
+html body[data-v="9"] .faq .qa8.fold>div{border-bottom:1px solid rgba(26,20,18,.12)}
+html body[data-v="9"] .faq .qa8.fold dt{margin:0!important;padding:0!important}
+html body[data-v="9"] .faq .qa8.fold .qa-b{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:16px 0;cursor:pointer;font:700 17px/1.35 var(--sans,Manrope,sans-serif);color:#1A1412}
+html body[data-v="9"] .faq .qa8.fold .qa-b:focus-visible{outline:3px solid #1B63A9;outline-offset:2px;border-radius:4px}
+html body[data-v="9"] .faq .qa8.fold .qa-b i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:#FFD400}
+html body[data-v="9"] .faq .qa8.fold .qa-b i:before,html body[data-v="9"] .faq .qa8.fold .qa-b i:after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#1A1412;transition:transform .2s}
+html body[data-v="9"] .faq .qa8.fold .qa-b i:after{transform:rotate(90deg)}
+html body[data-v="9"] .faq .qa8.fold .qa-b[aria-expanded="true"] i:after{transform:rotate(0)}
+html body[data-v="9"] .faq .qa8.fold dd{margin:0 0 18px!important;padding:0 44px 0 0!important}
+/* Ana's letter: wider paper, two columns on laptops */
+@media (min-width:961px){
+  html body[data-v="9"] .v6 .ana .lt{max-width:1040px!important}
+  html body[data-v="9"] .v6 .ana .lt-paper{max-width:none!important;width:100%!important}
+  html body[data-v="9"] .v6 .ana .lt-body{columns:2;column-gap:56px}
+  html body[data-v="9"] .v6 .ana .lt-body>*{break-inside:avoid}
+}
+/* the feature rows: the picture a little smaller */
+@media (min-width:961px){
+  html body[data-v="9"] .v6 .inside .ib{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:48px!important}
+  html body[data-v="9"] .v6 .inside .ib-pic img{max-height:440px;width:auto;margin:0 auto;display:block}
+}
+html body[data-v="9"] .v6 .faq .qa8.fold>div{padding:0!important;margin:0!important;border-top:0!important}
+html body[data-v="9"] .v6 .faq .qa8.fold>div:first-child{border-top:1px solid rgba(26,20,18,.12)!important}
+html body[data-v="9"] .v6 .faq .qa8.fold .qa-b{padding:15px 0!important}
+html body[data-v="9"] .v6 .faq .fq-g{align-items:start!important}

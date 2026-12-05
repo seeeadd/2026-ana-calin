@@ -44,3 +44,20 @@
     d.querySelectorAll('[data-payline]').forEach(function (e) { e.textContent = '$1,500 today, in one payment.' });
   }
 })(document);
+/* the FAQ folds: each question opens its answer (Sean Dec 5: "more compact looking not just spacing"). v9 only; with no
+   script every answer simply shows. */
+(function (d) {
+  var dl = d.querySelector('.faq .qa8');
+  if (!dl) return;
+  dl.classList.add('fold');
+  [].forEach.call(dl.querySelectorAll('div'), function (row, i) {
+    var dt = row.querySelector('dt'), dd = row.querySelector('dd');
+    if (!dt || !dd) return;
+    var b = d.createElement('button');
+    b.type = 'button'; b.className = 'qa-b'; b.id = 'qa' + i; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'qd' + i);
+    b.innerHTML = dt.innerHTML + '<i aria-hidden="true"></i>';
+    dt.innerHTML = ''; dt.appendChild(b);
+    dd.id = 'qd' + i; dd.hidden = true;
+    b.addEventListener('click', function () { var o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', o); dd.hidden = !o; });
+  });
+})(document);
