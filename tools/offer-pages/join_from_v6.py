@@ -491,6 +491,24 @@ s = s.replace('This post will be emailed to 1,214 subscribers and published on B
 s = re.sub(r'<b>Sent</b><span>to 1,214 subscribers, ', '<b>Sent</b><span>to your subscribers, ', s)
 assert '1,214' not in s
 import hashlib, os
+
+# ---- Dec 5 (Sean: "a little bit more design distinction ... more colors, but still focused"; Winnow's plan, part B):
+# the layout stays; colour now says what each part is. Styles: assets/join9.css (loaded last).
+rep('<link rel="stylesheet" href="../assets/join-lab.css">', '<link rel="stylesheet" href="../assets/join-lab.css">\n<link rel="stylesheet" href="../assets/join9.css">')
+s = s.replace('<body>', '<body data-v="9">', 1)
+rep('<div class="band"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>')
+rep('<div class="band">Three bonuses, yours on day 1</div>', '<div class="band b-bonus">Three bonuses, yours on day 1</div>')
+def _wk(n):   # the Lab's weeks run Tuesday to Monday: Jan 5 to 11, 12 to 18, 19 to 25, Jan 26 to Feb 1
+    return 4 if n < 5 else 1 if n <= 11 else 2 if n <= 18 else 3 if n <= 25 else 4   # 1 is Feb 1
+s = re.sub(r'<div class="dc on([^"]*)"><span class="dn">(\d+)</span>', lambda m: '<div class="dc on' + m.group(1) + ' k' + str(_wk(int(m.group(2)))) + '"><span class="dn">' + m.group(2) + '</span>', s)
+# the photos Sean makes in Gemini (assets/offer/GEMINI-PHYSICAL-dec5.md) go in as soon as they exist in img/lab/real/
+R9 = 'img/lab/real/'
+if os.path.exists(R9 + 'kit.webp'):
+    rep('<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div><figure class="j9-kit"><img src="../' + R9 + 'kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>')
+for k, f in (('01', '01-days'), ('02', '02-calls'), ('03', '03-coach'), ('04', '04-vault'), ('05', '05-recordings'), ('06', '06-worksheets')):
+    if os.path.exists(R9 + f + '.webp'):
+        s = re.sub(r'<img class="inc-art" src="[^"]+"([^>]*)><div><span class="inc-m"><b>' + k + '</b>', '<img class="inc-art inc-ph" src="../' + R9 + f + '.webp"\\1><div><span class="inc-m"><b>' + k + '</b>', s, count=1)
+
 def _ver(m):   # every asset link carries a hash of the file, so a CDN never serves a stale copy (as on /program)
     f = os.path.join('assets', m.group(1))
     return '../assets/' + m.group(1) + ('?v=' + hashlib.md5(open(f, 'rb').read()).hexdigest()[:10] if os.path.exists(f) else '')

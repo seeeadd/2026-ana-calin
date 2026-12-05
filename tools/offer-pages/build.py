@@ -175,6 +175,8 @@ for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
 src = src.replace('{{WEEKS9}}', weeks9)
+if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
+    src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left

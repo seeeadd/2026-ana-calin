@@ -1,0 +1,46 @@
+/* /join, Dec 5 (Sean: "a little bit more design distinction ... more colors, but still focused"). Winnow's plan part B:
+   the layout is Sean's and stays. Colour gets a job: blue = what you get, pink = the bonuses and the coach,
+   the week colours (yellow, blue, pink, linen) mark the four weeks wherever they appear. */
+body[data-v="9"]{--wk1:#FFE27A;--wk1s:#FFF6D1;--wk2:#BFD7EC;--wk2s:#EAF2FA;--wk3:#FFC6DE;--wk3s:#FFF0F6;--wk4:#E9DFCF;--wk4s:#F7F1E7}
+/* B2 the two bars */
+body[data-v="9"] .band.b-get{background:#1B63A9!important;border-color:#1B63A9!important;color:#fff}
+body[data-v="9"] .band.b-get b{color:#FFD400}
+body[data-v="9"] .band.b-bonus{background:#F72585!important;border-color:#F72585!important;color:#fff}
+body[data-v="9"] .inc-m i{background:#FFC6DE!important;color:#B0125F!important;box-shadow:none!important}
+body[data-v="9"] .inc-art{border-radius:10px;padding:6px;box-sizing:border-box}
+body[data-v="9"] .inc:nth-of-type(-n+3) .inc-art,body[data-v="9"] .band.b-get~.inc .inc-art{background:#EAF2FA}
+body[data-v="9"] .band.b-bonus~.inc .inc-art{background:#FFF0F6}
+body[data-v="9"] .inc-art.inc-ph{padding:0;object-fit:cover}
+body[data-v="9"] .j9-kit{margin:0 0 18px}
+body[data-v="9"] .j9-kit img{display:block;width:100%;height:auto;border-radius:10px}
+body[data-v="9"] .j9-kit figcaption{font-size:13px;color:var(--ink3,#7A6A60);margin-top:8px}
+/* B3 the four mini week pages, one colour each */
+body[data-v="9"] .pages .pg:nth-child(1){background:var(--wk1)}
+body[data-v="9"] .pages .pg:nth-child(2){background:var(--wk2)}
+body[data-v="9"] .pages .pg:nth-child(3){background:var(--wk3)}
+body[data-v="9"] .pages .pg:nth-child(4){background:#fff}
+/* B4 the week splits: the week's tint on the words side, its colour on the chip; the 28 little bars go */
+body[data-v="9"] .wrs .wr .mbar{display:none!important}
+body[data-v="9"] .wrs .wr:nth-child(1) .wr-t{background:var(--wk1s)}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-t{background:var(--wk2s)}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-t{background:var(--wk3s)}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-t{background:var(--wk4s)}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-k{background:var(--wk2)!important}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-k{background:var(--wk3)!important}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-k{background:var(--wk4)!important}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk2) 58%)!important}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk3) 58%)!important}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk4) 58%)!important}
+body[data-v="9"] .wrs .wr-keep{margin-top:18px}
+/* B5 the coach and the promises on a soft pink ground */
+body[data-v="9"] .a-sec.perks{background:#FFF0F6!important}
+/* B6 January, start to finish: each week's days in its colour */
+body[data-v="9"] .dcal .dc.on.k1{background:var(--wk1s)}
+body[data-v="9"] .dcal .dc.on.k2{background:var(--wk2s)}
+body[data-v="9"] .dcal .dc.on.k3{background:var(--wk3s)}
+body[data-v="9"] .dcal .dc.on.k4{background:var(--wk4s)}
+/* D4 the coach phone: the whole phone and the whole thread, inside the card (it was cut off by the card's edge) */
+body[data-v="9"] .perks .coach{align-items:center}
+@media (min-width:761px){body[data-v="9"] .perks .coach-s{margin:0!important}body[data-v="9"] .perks .coach{padding-bottom:28px}}
+@media (max-width:760px){body[data-v="9"] .perks .coach-s{width:min(300px,88%)!important;height:auto!important;margin:18px auto 24px!important;-webkit-mask:none!important;mask:none!important;overflow:visible!important}}
+@media (max-width:760px){body[data-v="9"] .perks .u-coach .u-b.ai[style*="2.3s"]{display:none}}   /* phones: the thread fits the screen (the short "Nearly" reply goes) */
