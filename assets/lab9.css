@@ -712,3 +712,53 @@ html body[data-v="9"] .v9-bn .bn9-p{background:#FFF6D6!important}
 html body[data-v="9"] .v9-bn .bn9-g{background:#1A1412!important;color:#FFF8EE!important;box-shadow:0 12px 24px -14px rgba(60,40,0,.6)!important}
 html body[data-v="9"] .v9-bn .bn9-g a{color:#FFD400!important}
 html body[data-v="9"] .v9-bn .bn9-g :is(b,strong){color:#FFF8EE!important}
+
+/* ---- Sean, Dec 5: "make the frame nicer for this section, it's a bit generic, per block" ----
+   January on a laptop: each week's screen sits on its own stage in the week's colour, with its own pattern and a big
+   numeral; the day list takes a tint of that colour. The thin strip on top goes. */
+html body[data-v="9"] .v6 .dec.is-pin .fr{--pat:none;--psz:auto;--frn:rgba(26,20,18,.1);--num:"";--tag:"";--tagbg:#1A1412;--tagc:#FFF8EE;
+  padding:14px 40px 14px 14px!important;gap:40px!important;align-items:stretch!important;border-radius:30px!important;
+  box-shadow:0 0 0 1px rgba(26,20,18,.08),0 2px 0 rgba(255,255,255,.6) inset,0 60px 90px -50px rgba(20,12,8,.6)!important}
+html body[data-v="9"] .v6 .dec.is-pin .fr:before{display:none!important}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s{position:relative;isolation:isolate;width:auto!important;justify-self:stretch!important;align-self:stretch;
+  display:flex;align-items:center;justify-content:center;padding:44px 34px 34px;border-radius:20px;overflow:hidden;
+  background-color:var(--wk,#FFD400);background-image:var(--pat);background-size:var(--psz);
+  box-shadow:inset 0 0 0 1px rgba(26,20,18,.08),inset 0 -40px 80px -40px rgba(0,0,0,.18)}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s .jw{width:min(100%,calc((100vh - 290px) * 64 / 44))!important;margin:0 auto;z-index:1}
+/* the numeral, low in the corner, and the tag, top left */
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s:before{content:var(--num);position:absolute;right:-6px;bottom:-34px;z-index:-1;
+  font:italic 400 230px/1 var(--serif);letter-spacing:-.04em;color:var(--frn);pointer-events:none}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s:after{content:var(--tag);position:absolute;left:16px;top:14px;z-index:2;padding:5px 11px 5px 10px;border-radius:999px;
+  background:var(--tagbg);color:var(--tagc);font:800 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-t{align-self:center;padding:22px 0}
+/* Day 1: sunflower rays on yellow */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(1){--wk:#FFD400;--num:"1";--tag:"Day 1";
+  --pat:repeating-conic-gradient(from 0deg at 82% 112%,rgba(255,255,255,.28) 0deg 5deg,transparent 5deg 15deg);--psz:100% 100%}
+/* Week 1: a fine grid on blue (the list, the inbox) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(2){--wk:#1B63A9;--num:"01";--tag:"Week 1";--frn:rgba(255,255,255,.12);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);--psz:28px 28px}
+/* Week 2: receipt stripes on yellow (the offer, the checkout) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(3){--wk:#FFD400;--num:"02";--tag:"Week 2";--tagbg:#DF098A;--tagc:#fff;
+  --pat:repeating-linear-gradient(-45deg,rgba(26,20,18,.055) 0 2px,transparent 2px 16px);--psz:auto}
+/* Week 3: halftone dots on pink (the launch) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(4){--wk:#DF098A;--num:"03";--tag:"Week 3";--frn:rgba(255,255,255,.16);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 2px);--psz:18px 18px}
+/* Week 4: rings on deep blue, a light from the corner (the replies coming in) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(5){--wk:#1A1412;--num:"04";--tag:"Week 4";--frn:rgba(255,255,255,.1);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:radial-gradient(circle at 100% 100%,rgba(255,255,255,.14),transparent 55%),repeating-radial-gradient(circle at 100% 100%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px);--psz:100% 100%}
+/* the text side carries the week too: the day list and the first chip in a tint of it */
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-days li{background:#F7F2EA;background:color-mix(in srgb,var(--wk) 9%,#FFFDF8)!important;box-shadow:inset 3px 0 0 var(--wk)}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-call{box-shadow:0 14px 26px -16px var(--wk)}
+@media (min-width:1101px) and (min-height:620px) and (max-height:880px){
+  html body[data-v="9"] .v6 .dec.is-pin .fr{padding:12px 36px 12px 12px!important}
+  html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s{padding:40px 26px 26px}
+  html body[data-v="9"] .v6 .dec.is-pin .fr .fr-t{padding:12px 0}
+}
+
+/* ---- Sean, Dec 5: "change the background color of this" (the First Sale Guarantee): Ana's ink, a warm light behind
+   the signed certificate, so it sits like a framed document. Peach goes. */
+html body[data-v="9"] section.x-gq.x-gq{background:radial-gradient(55% 65% at 50% 45%,rgba(255,212,0,.24),transparent 72%),radial-gradient(rgba(255,248,238,.05) 1.2px,transparent 1.6px) 0 0/22px 22px,#1A1412!important;border-top:0!important}
+html body[data-v="9"] section.x-gq .gq8{box-shadow:0 0 0 1px rgba(255,212,0,.25),0 40px 90px -30px rgba(0,0,0,.75),0 0 120px -20px rgba(255,212,0,.22)!important}
+/* the stamp on phones sat over the wordmark and the eyebrow: smaller, tucked in the corner of the certificate */
+@media (max-width:600px){html body[data-v="9"] section.x-gq .ev-pm.pm9{width:64px!important;height:64px!important;left:auto!important;right:10px!important;top:10px!important;padding:0!important}
+  html body[data-v="9"] section.x-gq .gq8-wm{margin-top:30px!important}}
