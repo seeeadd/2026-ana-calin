@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>The Exit Lab · printed faces for the Gemini physical mockups (Dec 5)</title>
+<!-- The printed faces Gemini needs for the physical photos (assets/offer/GEMINI-PHYSICAL-dec5.md):
+     #pad1 / #pad2 the tear-off day pad (01), #print the offer page Ana marked on call 2 (02), #tabs and #lid the Bonus
+     Vault box (04). Every word is from the pages (the January board in tools/offer-pages/build.py, band-02, the bonuses).
+     Rendered at 2x by tools/offer-art/physical/render-flats.js into tools/offer-art/physical/attach/. -->
+<link rel="stylesheet" href="../mock/mock.css">
+<style>
+body{margin:0;background:#d9d2c7;padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.f{background:#FFFDF8;color:#1A1412;position:relative;flex:none}
+/* ---- the day pad: one sheet, 120 x 150 mm feel ---- */
+.pad{width:600px;height:750px;padding:44px 46px 40px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFDF8 radial-gradient(#00000005 1px,transparent 1px) 0 0/6px 6px}
+.pad .hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1.5px solid #1A1412}
+.pad .hd img.wm{height:22px}
+.pad .hd span{font:600 14px var(--sans);color:#7A6A60}
+.pad .day{display:flex;align-items:baseline;gap:16px;margin:34px 0 0}
+.pad .day b{font:400 150px/.8 var(--serif);letter-spacing:-.03em}
+.pad .day span{font:700 20px/1.25 var(--sans)}
+.pad .day span small{display:block;font-weight:500;color:#7A6A60;font-size:17px}
+.pad h2{font:400 54px/1 var(--serif);margin:34px 0 8px;letter-spacing:-.01em}
+.pad h2 em{font-style:normal;background:linear-gradient(transparent 58%,#FFE27A 58%)}
+.pad .min{font:600 17px var(--sans);color:#3D332E;margin:0 0 26px}
+.pad ul{list-style:none;margin:0;padding:0;border-top:1px solid #e6dccd}
+.pad li{display:flex;gap:14px;align-items:flex-start;padding:15px 0;border-bottom:1px solid #e6dccd;font:500 19px/1.3 var(--sans)}
+.pad li i{flex:none;width:22px;height:22px;border:2px solid #1A1412;border-radius:5px;margin-top:1px}
+.pad .ft{margin-top:auto;display:flex;justify-content:space-between;font:500 14px var(--sans);color:#7A6A60}
+.pad .ft .sf{width:24px;height:24px}
+.pad.w2 .day b{font-size:150px}
+/* ---- the printed offer page, A4 portrait, marked in Ana's pink pen ---- */
+.a4{width:794px;height:1123px;padding:64px 72px;box-sizing:border-box;font-family:var(--sans)}
+.a4 .url{display:flex;justify-content:space-between;font:400 11px var(--sans);color:#8a7d73;margin:-34px -40px 40px}
+.a4 .pub{display:flex;align-items:center;gap:12px;margin-bottom:34px}
+.a4 .pub i{width:44px;height:44px;border-radius:10px;background:#2E6E8E;color:#fff;font:800 20px/44px var(--sans);text-align:center;font-style:normal}
+.a4 .pub b{display:block;font:700 18px var(--sans)}
+.a4 .pub span{font:500 14px var(--sans);color:#7A6A60}
+.a4 .k{font:800 13px var(--sans);letter-spacing:.08em;color:#2E6E8E;text-transform:uppercase}
+.a4 h1{font:800 44px/1.08 var(--sans);letter-spacing:-.02em;margin:10px 0 18px;max-width:600px}
+.a4 p.l{font:400 20px/1.5 var(--sans);color:#3D332E;margin:0 0 30px;max-width:600px}
+.a4 ul{list-style:none;margin:0 0 34px;padding:0}
+.a4 li{position:relative;display:flex;gap:14px;align-items:center;font:500 20px/1.3 var(--sans);padding:12px 0}
+.a4 li i{width:22px;height:22px;border-radius:50%;background:#E4EEF3;color:#2E6E8E;font:800 14px/22px var(--sans);text-align:center;font-style:normal}
+.a4 .btn{display:inline-block;background:#2E6E8E;color:#fff;font:700 19px var(--sans);padding:17px 30px;border-radius:9px}
+.a4 .sub{font:500 15px var(--sans);color:#7A6A60;margin-top:12px}
+.a4 .pen{position:absolute;font:400 34px/1 var(--hand);color:#E0157A;white-space:nowrap}
+.a4 svg.mk{position:absolute;overflow:visible;fill:none;stroke:#E0157A;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.a4 .note{position:absolute;left:72px;top:760px;right:72px;border-top:1px dashed #d9cbbb;padding-top:18px;font:400 28px/1.35 var(--hand);color:#E0157A}
+/* ---- the Bonus Vault: folder tab labels and the front folder's label ---- */
+.tabs{width:900px;padding:40px;box-sizing:border-box;display:flex;flex-direction:column;gap:28px;background:#F4EEE4}
+.tab{display:flex;align-items:center;gap:14px;height:64px;padding:0 24px;border-radius:10px 10px 0 0;font:700 24px var(--sans);color:#1A1412;width:max-content}
+.tab.y{background:#FFE27A}.tab.b{background:#BFD7EC}.tab.p{background:#FFC6DE}
+.front{width:820px;padding:38px 40px;box-sizing:border-box;background:#E9D9BE;border-radius:4px}
+.front .lb{background:#FFFDF8;padding:26px 30px;border-radius:3px;box-shadow:0 1px 0 #0001}
+.front .lb small{font:700 14px var(--sans);color:#DF098A}
+.front .lb b{display:block;font:400 46px/1.05 var(--serif);margin:8px 0 6px}
+.front .lb span{font:500 17px var(--sans);color:#7A6A60}
+.lid{width:900px;height:420px;background:#C9A77C;display:grid;place-items:center}
+.lid .st{display:flex;align-items:center;gap:22px;opacity:.82;filter:brightness(.42) sepia(.5)}
+.lid .st img.fl{height:150px}.lid .st img.wm{height:58px}
+.seal{width:520px;height:520px;display:grid;place-items:center;background:#FFFDF8}
+.seal img{height:420px}
+</style></head>
+<body data-ready>
+
+<div class="f pad" id="pad1">
+  <div class="hd"><img class="wm" src="../../../img/lab/brand/wordmark.svg" alt="The Exit Lab"><span>Week 1 · Your People</span></div>
+  <div class="day"><b>5</b><span>Tuesday<small>January</small></span></div>
+  <h2>Day 1 · <em>Your Exit Number</em></h2>
+  <p class="min">One task · 30 to 60 minutes</p>
+  <ul>
+    <li><i></i>Write the monthly income that would give you a choice</li>
+    <li><i></i>Pick what you could charge for one thing</li>
+    <li><i></i>See what it takes to get there</li>
+  </ul>
+  <div class="ft"><span>Tue Jan 5 to Mon Feb 1</span><span>Ana Calin · How We Grow</span></div>
+</div>
+
+<div class="f pad w2" id="pad2">
+  <div class="hd"><img class="wm" src="../../../img/lab/brand/wordmark.svg" alt="The Exit Lab"><span>Week 1 · Your People</span></div>
+  <div class="day"><b>6</b><span>Wednesday<small>January</small></span></div>
+  <h2>Day 2 · <em>What people already ask you for</em></h2>
+  <p class="min">One task · 30 to 60 minutes</p>
+  <div class="ft" style="margin-top:auto"><span>Tue Jan 5 to Mon Feb 1</span><span>Ana Calin · How We Grow</span></div>
+</div>
+
+<div class="f a4" id="print">
+  <div class="url"><span>The Return · Back to Work</span><span>backtowork.substack.com/p/the-return</span></div>
+  <div class="pub"><i>B</i><div><b>Back to Work</b><span>The Return</span></div></div>
+  <div class="k">The Return</div>
+  <h1>Your first paid role after a career break.</h1>
+  <p class="l">The Return is a six-week program for mothers going back after one to five years out.</p>
+  <ul>
+    <li id="l1"><i>✓</i>Your CV rewritten for the role you want</li>
+    <li><i>✓</i>Ten applications, sent with feedback</li>
+    <li><i>✓</i>Two practice interviews</li>
+  </ul>
+  <span class="btn" id="bt">Join The Return · $149</span>
+  <div class="sub">Six weeks, one payment</div>
+  <svg class="mk" style="left:88px;top:384px"  width="470" height="70" viewBox="0 0 470 70"><path d="M24 14 C120 -4 360 0 448 18 C474 26 468 52 430 58 C320 72 110 70 30 56 C4 50 2 26 40 12"/></svg>
+  <svg class="mk" style="left:582px;top:402px" width="60" height="30" viewBox="0 0 60 30"><path d="M56 15 H6 M18 4 L5 15 L18 26"/></svg>
+  <span class="pen" style="left:644px;top:394px;font-size:30px">Lead with</span><span class="pen" style="left:656px;top:428px;font-size:30px">this</span>
+  <svg class="mk" style="left:410px;top:560px" width="120" height="70" viewBox="0 0 120 70"><path d="M6 36 L34 64 L114 4"/></svg>
+  <span class="pen" style="left:530px;top:548px">Keep $149</span>
+  <div class="note">Call 2 · lead with the CV, they asked for it. Price stays.</div>
+</div>
+
+<div class="f tabs" id="tabs">
+  <div class="tab y">Your First $1K After Corporate</div>
+  <div class="tab b">Pricing</div>
+  <div class="tab p">Workshops that convert</div>
+</div>
+
+<div class="f front" id="front">
+  <div class="lb"><small>My full workshop</small><b>Your First $1K After Corporate</b><span>The Bonus Vault · The Exit Lab</span></div>
+</div>
+
+<div class="f lid" id="lid"><div class="st"><img class="fl" src="../../../img/lab/brand/flask.svg" alt=""><img class="wm" src="../../../img/lab/brand/wordmark.svg" alt="The Exit Lab"></div></div>
+
+<div class="f seal" id="seal"><img src="../../../img/lab/brand/seal-arch.svg" alt="The Exit Lab seal"></div>
+
+</body></html>
