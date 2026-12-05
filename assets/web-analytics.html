@@ -18,7 +18,23 @@
     try { return localStorage.getItem(consentKey) === 'allow'; } catch (e) { return false; }
   }
 
+  var xFrame;
+  function syncXPixel() {
+    if (!hasConsent()) {
+      if (xFrame) xFrame.remove();
+      xFrame = null;
+      return;
+    }
+    if (xFrame) return;
+    xFrame = document.createElement('iframe');
+    xFrame.hidden = true;
+    xFrame.referrerPolicy = 'no-referrer';
+    xFrame.src = '/assets/x-pixel.html';
+    document.body.appendChild(xFrame);
+  }
+
   function start() {
+    syncXPixel();
     if (script || !hasConsent()) return;
     var page;
     try { page = parent.location.origin + parent.location.pathname; } catch (e) { return; }
