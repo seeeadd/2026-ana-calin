@@ -2828,6 +2828,8 @@ footer .cookie-settings:focus-visible, footer .cookie-options button:focus-visib
     var version = consentVersion, expired = false;
     var handoff = response.json().then(function (result) {
       if (!result || result.ok !== true || result.created !== true) return;
+      var analytics = document.querySelector('iframe[src="/assets/web-analytics.html"]');
+      if (analytics && analytics.contentWindow.metaRegistration) analytics.contentWindow.metaRegistration();
       return pixelFrame.then(function (win) {
         if (!expired && version === consentVersion && allowsAds()) return win.measureLead();
       });
