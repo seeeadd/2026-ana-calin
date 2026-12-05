@@ -116,11 +116,14 @@ def week(w):
 board = ''.join(week(w) for w in WEEKS)
 
 
+WK9ALT = {'1': 'Replies to your invitations', '2': 'A checkout that works', '3': 'Your offer page and launch emails', '4': 'Launch day, sent'}   # the four week screens from /join (example newsletter Back to Work), exported to img/lab/wk9-N.webp
+
+
 def week9(w):   # v9 (Winnow Dec 5, part 6): January as four plain week cards, one colour band each, no pinned scroller
     n, name, dates, art, days, call, win, stamp = w
     li = ''.join(f'<li><span>{"Days" if "," in d else "Day"} {d}</span>{x}</li>' for d, x in days)
     return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
-            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><ol class="jn-d">{li}</ol>'
+            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure><ol class="jn-d">{li}</ol>'
             f'<p class="jn-call"><b>Live review call {n}</b>{call}, 60 minutes</p><p class="jn-win">{win}</p></article>')
 
 
@@ -160,8 +163,9 @@ def pf(n, w):
     more = ' data-more' if SRC.startswith('program-v9') and n in PROOF_MORE else ''
     return f'<button type="button" class="pf"{more}><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
 cols, hts = [[], [], []], [0, 0, 0]   # balanced columns: each card goes to the shortest one (Winnow 23.1)
-for n, w in PROOF:
-    k = hts.index(min(hts)); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
+for i, (n, w) in enumerate(PROOF):
+    ok = [j for j in range(3) if not (SRC.startswith('program-v9') and i < 6 and len(cols[j]) >= 2)]   # v9: two of the first six per column, so the shown grid ends even
+    k = min(ok, key=lambda j: hts[j]); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
 src = src.replace('{{PROOFGRID}}', ''.join('<div class="pf-c">' + ''.join(c) + '</div>' for c in cols))
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
 for when, n in CHIPS.items():

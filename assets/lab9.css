@@ -185,3 +185,50 @@ body[data-v="9"] .v6 .faq details,body[data-v="9"] .v6 .faq .qa{padding-top:12px
   body[data-v="9"] .or9-t .or9-b,body[data-v="9"] .or9-t .or-me{order:4;margin-top:0}
   body[data-v="9"] .or9{gap:22px}
 }
+
+/* ===== Winnow round 2 (Dec 5) ===== */
+/* 3 the hero: the "now" marker on a stop (lab9.js marks the next stop), the card closer to the header */
+body[data-v="9"] .v6 .hero-tl .ev-you{display:none!important}
+body[data-v="9"] .v6 .hero-tl li.nx b,body[data-v="9"] .v6 .hero-tl li.now b{color:var(--pink-ink)}
+body[data-v="9"] .v6 .hero-tl li.nx b:before,body[data-v="9"] .v6 .hero-tl li.now b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin:0 6px 1px 0;vertical-align:middle}
+body[data-v="9"] .v6 .hero-tl li.nx b:after{content:" · next";font-weight:600;color:var(--ink3)}
+body[data-v="9"] .v6 .hero .ed-wrap{padding-top:78px!important}
+/* 4 phones: three stops, nothing cut at the edge */
+@media (max-width:600px){
+  body[data-v="9"] .v6 .hero-tl{overflow:visible!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:auto!important}
+  body[data-v="9"] .v6 .hero-tl li[data-k="1"],body[data-v="9"] .v6 .hero-tl li[data-k="3"]{display:none!important}
+  body[data-v="9"] .v6 .hero-tl li{flex:initial!important;min-width:0!important}
+  body[data-v="9"] .v6 .hero-tl li.nx b:after{content:""}
+  body[data-v="9"] .v6 .hero .ed-wrap{padding-top:70px!important}
+}
+/* 1 phones: the wall is six whole cards, standing still, so every quote sits above its own name */
+@media (max-width:640px){
+  body[data-v="9"] .wl-cols{height:auto!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;grid-template-columns:1fr!important}
+  body[data-v="9"] .wl-cols .wl-col:not(.wl-one){display:none!important}
+  body[data-v="9"] .wl-cols .wl-one{display:block!important;height:auto!important;overflow:visible!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-colt{animation:none!important;transform:none!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-set[aria-hidden]{display:none!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-set>.wc:nth-child(n+7){display:none!important}
+}
+/* 5 January: each week's real screen at the top of its card */
+body[data-v="9"] .jn-s{margin:0;height:208px;overflow:hidden;background:#F1EBE1;border-bottom:1px solid var(--l9)}
+body[data-v="9"] .jn-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+/* 6 why: the four numbers as data, one row, no props */
+body[data-v="9"] .why-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin-top:26px!important;border-top:1px solid rgba(26,20,18,.14);border-bottom:1px solid rgba(26,20,18,.14)}
+body[data-v="9"] .why-cards .ic{all:unset;display:block;padding:20px 16px 18px;border-left:1px solid rgba(26,20,18,.14)}
+body[data-v="9"] .why-cards .ic:first-child{border-left:0;padding-left:0}
+body[data-v="9"] .why-cards :is(.ic-o,.ic-call,.ic-clip,.ic-pin){display:none!important}
+body[data-v="9"] .why-cards .ic b{display:block;font:800 40px/1.02 var(--sans)!important;color:var(--ink);letter-spacing:-.02em}
+body[data-v="9"] .why-cards .ic figcaption{display:block;font:500 14px/1.4 var(--sans)!important;color:var(--ink2);margin-top:6px}
+@media (max-width:760px){body[data-v="9"] .why-cards{grid-template-columns:1fr 1fr!important}body[data-v="9"] .why-cards .ic:nth-child(3){border-left:0;padding-left:0}body[data-v="9"] .why-cards .ic:nth-child(n+3){border-top:1px solid rgba(26,20,18,.14)}}
+/* 7 the method: one plain sentence, no swatches */
+body[data-v="9"] .rd-note .rd-key{display:none!important}
+/* 8 sentence case, no tilt */
+body[data-v="9"] .v6 .dec-end .de-after{text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:800!important}
+body[data-v="9"] .nb8-c h3{text-transform:none!important;letter-spacing:0!important;font:800 17px/1.3 var(--sans)!important}
+body[data-v="9"] .nb8{transform:none!important;rotate:0deg!important}
+/* 9 the certificate stamp inside the frame on phones */
+@media (max-width:760px){body[data-v="9"] .x-gq .ev-pm{width:72px!important;height:72px!important;left:auto!important;right:12px!important;top:12px!important}body[data-v="9"] .x-gq .ev-pm b{font-size:7px!important}body[data-v="9"] .x-gq .ev-pm i{font-size:7px!important}}
+body[data-v="9"] .jn-hd{min-height:112px;box-sizing:border-box}
+@media (max-width:600px){body[data-v="9"] .x-gq .ev-pm{display:none!important}}
+@media (max-width:600px){body[data-v="9"] .v6 .hero-tl:before,body[data-v="9"] .v6 .hero-tl li:before,body[data-v="9"] .v6 .hero-tl li:after{display:none!important}}

@@ -10,3 +10,16 @@
     if (!open) s.scrollIntoView({ block: 'start' });
   });
 })(document);
+/* the hero strip: the next stop carries the marker (Winnow round 2, 3) */
+(function (d) {
+  var tl = d.querySelector('[data-ev-tl]');
+  if (!tl) return;
+  function mark() {
+    var lis = [].slice.call(tl.querySelectorAll('li'));
+    lis.forEach(function (li) { li.classList.remove('nx') });
+    if (lis.some(function (li) { return li.classList.contains('now') })) return;
+    var n = lis.filter(function (li) { return !li.classList.contains('past') })[0];
+    if (n) n.classList.add('nx');
+  }
+  mark(); setInterval(mark, 60000);
+})(document);

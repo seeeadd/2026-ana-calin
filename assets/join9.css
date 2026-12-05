@@ -5,7 +5,7 @@ body[data-v="9"]{--wk1:#FFE27A;--wk1s:#FFF6D1;--wk2:#BFD7EC;--wk2s:#EAF2FA;--wk3
 /* B2 the two bars */
 body[data-v="9"] .band.b-get{background:#1B63A9!important;border-color:#1B63A9!important;color:#fff}
 body[data-v="9"] .band.b-get b{color:#FFD400}
-body[data-v="9"] .band.b-bonus{background:#F72585!important;border-color:#F72585!important;color:#fff}
+body[data-v="9"] .band.b-bonus{background:#FFC6DE!important;border-color:#FFC6DE!important;color:#B0125F}
 body[data-v="9"] .inc-m i{background:#FFC6DE!important;color:#B0125F!important;box-shadow:none!important}
 body[data-v="9"] .inc-art{border-radius:10px;padding:6px;box-sizing:border-box}
 body[data-v="9"] .inc:nth-of-type(-n+3) .inc-art,body[data-v="9"] .band.b-get~.inc .inc-art{background:#EAF2FA}

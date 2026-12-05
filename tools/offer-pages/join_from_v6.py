@@ -497,7 +497,7 @@ import hashlib, os
 rep('<link rel="stylesheet" href="../assets/join-lab.css">', '<link rel="stylesheet" href="../assets/join-lab.css">\n<link rel="stylesheet" href="../assets/join9.css">')
 s = s.replace('<body>', '<body data-v="9">', 1)
 rep('<div class="band"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>')
-rep('<div class="band">Three bonuses, yours on day 1</div>', '<div class="band b-bonus">Three bonuses, yours on day 1</div>')
+rep('<div class="band">Three bonuses, yours on day 1</div>', '<div class="band b-bonus">Three bonuses, yours on day 1</div>')   # soft pink: the bonuses never outrank the core (Winnow round 2)
 def _wk(n):   # the Lab's weeks run Tuesday to Monday: Jan 5 to 11, 12 to 18, 19 to 25, Jan 26 to Feb 1
     return 4 if n < 5 else 1 if n <= 11 else 2 if n <= 18 else 3 if n <= 25 else 4   # 1 is Feb 1
 s = re.sub(r'<div class="dc on([^"]*)"><span class="dn">(\d+)</span>', lambda m: '<div class="dc on' + m.group(1) + ' k' + str(_wk(int(m.group(2)))) + '"><span class="dn">' + m.group(2) + '</span>', s)
