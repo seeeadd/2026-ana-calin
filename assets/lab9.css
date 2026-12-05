@@ -355,3 +355,36 @@ body[data-v="9"] .v9-sum .jn-call b{display:inline;color:var(--ink);font-weight:
 body[data-v="9"] .v9-sum .jn-hd{align-items:stretch;min-height:214px}
 body[data-v="9"] .v9-sum .jn-hd>div{align-items:flex-start}
 @media (max-width:1300px){body[data-v="9"] .v9-sum .jn-hd{min-height:150px}body[data-v="9"] .v9-sum .jn-win{padding-bottom:14px}}
+
+/* ---- the month at a glance, round 3 (Sean Dec 5: "nah that one, make it look better"): not four boxes but one journey.
+   Four stops on a line, each a big painting on a circle of the week's colour, then the week, its title, the win and a chip. */
+body[data-v="9"] .v9-sum{padding-bottom:112px!important}
+body[data-v="9"] .v9-sum .sum-h{display:block;text-align:center;max-width:760px;margin:0 auto 64px}
+body[data-v="9"] .v9-sum .sum-h p{margin:16px auto 0;max-width:52ch}
+body[data-v="9"] .sm-row{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:none}
+body[data-v="9"] .sm-row:before{content:"";position:absolute;left:12.5%;right:12.5%;top:78px;height:0;border-top:3px dashed rgba(26,20,18,.22)}
+body[data-v="9"] .sm{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+body[data-v="9"] .sm-n{--c:#FFE27A;position:relative;display:grid;place-items:center;width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,transparent 60%),var(--c);box-shadow:0 0 0 10px var(--g-linen),0 18px 30px -16px rgba(26,20,18,.45);margin-bottom:26px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+body[data-v="9"] .sm.w2 .sm-n{--c:#BFD7EC}body[data-v="9"] .sm.w3 .sm-n{--c:#FFC6DE}body[data-v="9"] .sm.w4 .sm-n{--c:#2B2220}
+body[data-v="9"] .sm-n img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(26,20,18,.25));transform:rotate(-4deg)}
+body[data-v="9"] .sm:nth-child(even) .sm-n img{transform:rotate(5deg)}
+body[data-v="9"] .sm:hover .sm-n{transform:translateY(-6px) rotate(-3deg)}
+body[data-v="9"] .sm-n i{position:absolute;right:2px;top:6px;width:40px;height:40px;border-radius:50%;background:#1A1412;color:#FFF8EE;font:400 24px/40px var(--serif);font-style:normal;text-align:center;box-shadow:0 0 0 4px var(--g-linen)}
+body[data-v="9"] .sm.w4 .sm-n i{background:#FFD400;color:#1A1412}
+body[data-v="9"] .sm small{font:700 15px/1.3 var(--sans);color:var(--ink2)}
+body[data-v="9"] .sm h3{font:400 clamp(32px,2.6vw,40px)/1.02 var(--serif);margin:8px 0 14px;text-wrap:balance}
+body[data-v="9"] .sm-win{margin:0 0 18px;max-width:24ch;font-size:19px;line-height:1.45;color:var(--ink);text-wrap:balance;flex:1}
+body[data-v="9"] .sm-t{margin:0;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid rgba(26,20,18,.12);font:800 14px/1.3 var(--sans);color:var(--ink)}
+@media (max-width:1100px){
+  body[data-v="9"] .sm-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+  body[data-v="9"] .sm-row:before{display:none}
+}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .sm-n{transition:none}body[data-v="9"] .sm:hover .sm-n{transform:none}}
+body[data-v="9"] .sm.w4 .sm-n{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.12) 0 20%,transparent 62%),#1A1412}
+body[data-v="9"] .v9-sum .sum-h p{max-width:62ch;text-wrap:balance}
+/* the Exit Plan postmark on the guarantee, redrawn as a rubber stamp (Sean, Dec 5: "fix this, looks like ass"):
+   two rings, the words curved round the band, FREE / LIVE in the middle, a little worn ink */
+body[data-v="9"] .x-gq .ev-pm.pm9{display:block!important;border:0!important;border-radius:50%!important;background:rgba(255,253,247,.55)!important;width:132px!important;height:132px!important;padding:0!important;color:#1B63A9!important;opacity:.9!important;transform:rotate(-11deg)!important;-webkit-mask:none!important;mask:none!important;font-family:var(--sans)}
+body[data-v="9"] .x-gq .ev-pm.pm9 svg{display:block;width:100%;height:100%}
+body[data-v="9"] .x-gq .ev-pm.pm9 text{font-family:Manrope,var(--sans),sans-serif}
+body[data-v="9"] .x-gq .ev-pm.pm9{opacity:1!important;color:#1A5C9E!important}

@@ -134,6 +134,16 @@ def days9(w):   # one week's day titles, for the "All 30 days" list under the ca
 
 
 weeks9 = ''.join(week9(w) for w in WEEKS)
+
+
+def sum9(w):   # the month at a glance under the January slides (Sean Dec 5: "make it look better"): four stops on one line, the painting big
+    n, name, dates, art, days, call, win, stamp = w
+    k = sum(len(d.split(',')) for d, _ in days)
+    return (f'<li class="sm w{n}"><span class="sm-n"><img src="../img/vip/paint/{art}.webp" alt="" width="120" height="120" loading="lazy"><i>{n}</i></span>'
+            f'<small>Week {n} · {dates}</small><h3>{name}</h3><p class="sm-win">{win}</p><p class="sm-t">{k} tasks · live review call {n}</p></li>')
+
+
+sum9all = '<ol class="sm-row">' + ''.join(sum9(w) for w in WEEKS) + '</ol>'
 days9all = ''.join(days9(w) for w in WEEKS)
 
 SRC = os.environ.get('SRC', 'program-v9.src.html')   # v9 (Dec 5, Winnow's simpler page); v8 is kept as a page at /program-v8/
@@ -185,7 +195,7 @@ src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-
 for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
-src = src.replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
+src = src.replace('{{SUM9}}', sum9all).replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
 if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
     src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
