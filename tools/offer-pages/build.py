@@ -115,10 +115,22 @@ def week(w):
 
 board = ''.join(week(w) for w in WEEKS)
 
-src = open(os.path.join(P, 'program-v8.src.html')).read()
+
+def week9(w):   # v9 (Winnow Dec 5, part 6): January as four plain week cards, one colour band each, no pinned scroller
+    n, name, dates, art, days, call, win, stamp = w
+    li = ''.join(f'<li><span>{"Days" if "," in d else "Day"} {d}</span>{x}</li>' for d, x in days)
+    return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
+            f'<div><small>Week {n} · {dates}</small><h3>{name}</h3></div></header><ol class="jn-d">{li}</ol>'
+            f'<p class="jn-call"><b>Live review call {n}</b>{call}, 60 minutes</p><p class="jn-win">{win}</p></article>')
+
+
+weeks9 = ''.join(week9(w) for w in WEEKS)
+
+SRC = os.environ.get('SRC', 'program-v9.src.html')   # v9 (Dec 5, Winnow's simpler page); v8 is kept as a page at /program-v8/
+src = open(os.path.join(P, SRC)).read()
 def inc(name):   # a part; its v6 buttons say which section they're in (utm_content at checkout)
     h = open(os.path.join(P, 'parts', name + '.html')).read()
-    if name.startswith('v6-'):
+    if name.startswith(('v6-', 'v9-')):
         h = re.sub(r'data-join(?! data-cta)>', 'data-join data-cta="' + name[3:] + '">', h)
     return h
 
@@ -142,9 +154,11 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
 PROOF = [('lab-jessy', 'Jessy'), ('highticket', 'The High-Ticket Closer'), ('suzanne', 'Suzanne Harrison'), ('asteria', 'Asteria Rose'), ('lab-juliana', 'Juliana S.'), ('kwame', 'Kwame Twumasi-Ankrah'), ('jessica', 'Jessica Donovan'), ('jenna', 'Jenna Garagiola'), ('andrea', 'Andrea Dell'), ('stephanie', 'Stephanie Frank'), ('malinda', 'Malinda Zarate')]   # all 12, once (Winnow 3)
 TAG = {x[0]: x[1] for x in SHOTS}
+PROOF_MORE = {n for n, _ in PROOF[6:]}   # v9: six screenshots, then "See all" (Winnow Dec 5, part 12)
 DIM = {x[0]: (x[3], x[4]) for x in SHOTS}
 def pf(n, w):
-    return f'<button type="button" class="pf"><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
+    more = ' data-more' if SRC.startswith('program-v9') and n in PROOF_MORE else ''
+    return f'<button type="button" class="pf"{more}><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
 cols, hts = [[], [], []], [0, 0, 0]   # balanced columns: each card goes to the shortest one (Winnow 23.1)
 for n, w in PROOF:
     k = hts.index(min(hts)); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
@@ -160,6 +174,7 @@ src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-
 for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
+src = src.replace('{{WEEKS9}}', weeks9)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
