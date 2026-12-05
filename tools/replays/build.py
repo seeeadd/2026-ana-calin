@@ -245,7 +245,7 @@ def page(d, vip):
     who = 'VIP' if vip else 'Free replay'
     return head(title, vip) + f'''<body class="rp rp-{kind} jay" data-day="{d}" data-kind="{kind}">
 <header class="rp-hd"><div class="rp-w">
-  <a class="rp-brand" href="{href(1, vip)}" aria-label="The Exit Plan, Day 1"><img src="../img/mark.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>{who} · with Ana Calin</small></span></a>
+  <a class="rp-brand" href="{href(1, vip)}" aria-label="The Exit Plan, Day 1"><img src="../img/fav/{"vip-favicon-192" if vip else "favicon-192"}.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>{who} · with Ana Calin</small></span></a>
   {'<span class="rp-acc vip">Yours for life</span>' if vip else '<a class="rp-hbtn" href="../vip/" data-cta="replay-%d-hd">Keep every recording</a>' % d}
 </div></header>
 <div class="rp-tick" data-tick hidden aria-hidden="true"><span class="tk-now"><i></i>Here now</span><div class="tk-run"><div class="tk-tr" data-tick-track></div></div></div>
@@ -306,7 +306,7 @@ def kit():
     t = ''.join(f'<a class="kt" href="{u}"{x}{" rel=\"noopener\"" if u.startswith("http") else ""}><img src="{ic}" alt="" width="44" height="44" loading="lazy"><span><b>{a}</b><small>{b}</small></span>{ARR}</a>' for u, ic, a, b, x in tools)
     return head('Your VIP kit · The Exit Plan · Ana Calin', True) + f'''<body class="rp rp-vip rp-kit" data-kind="vip" data-day="0">
 <header class="rp-hd"><div class="rp-w">
-  <a class="rp-brand" href="./"><img src="../img/mark.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>VIP · with Ana Calin</small></span></a>
+  <a class="rp-brand" href="./"><img src="../img/fav/vip-favicon-192.png" alt="" width="36" height="36"><span><b>The Exit Plan</b><small>VIP · with Ana Calin</small></span></a>
   <span class="rp-acc vip">Yours for life</span>
 </div></header>
 <section class="kit-sea">

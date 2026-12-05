@@ -16,8 +16,8 @@ window.REPLAY = {
   vipClose: '2026-12-09T18:30:00Z',           /* VIP sales close Wed Dec 9, 1:30 pm New York */
   doorsClose: '2026-12-25T04:59:00Z',         /* The Exit Lab: Thu Dec 24, 11:59 pm New York */
   offerAt: { 2: 3300 },                       /* seconds into the Day 2 recording where The Exit Lab card comes up (about 55 minutes in) */
-  /* "watching with you": Sean's call (Dec 5), modelled on Jay's pages. A drifting number between lo and hi, and these names. */
-  watching: { start: 168, lo: 120, hi: 235, names: ['Sarah', 'Maria', 'Elena', 'Jess', 'Nadia', 'Claire', 'Priya', 'Hannah'] },
+  /* "watching with you": Sean's call (Dec 5), modelled on Jay's pages. A drifting number between lo and hi, and these names: first names that each appear several times among the real registrants (the mix of the room: mostly women, a third men, US, UK, Europe, India), so no one person is named. */
+  watching: { start: 168, lo: 120, hi: 235, names: ['Michelle', 'Anna', 'David', 'Laura', 'Chiara', 'Stephanie', 'Tony', 'Sarah', 'Andrea', 'Simran', 'Michael', 'Danielle', 'Lynn', 'Mark', 'Natalie', 'Shari', 'Steve', 'Maria'] },
   links: {
     program: '../program/',
     vip: '../vip/',
