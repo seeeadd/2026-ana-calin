@@ -977,3 +977,14 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 /* Sean (Dec 6): "dont make locked days counters also black. too bold" → quiet tiles: a faint tint, ink digits */
 .clk b{background:rgba(26,20,18,.07);color:var(--ink);font-weight:700;box-shadow:inset 0 0 0 1px rgba(26,20,18,.08)}
 .ep [data-watch] .clk b{font-weight:700}
+/* Sean (Dec 6): "make the free countdown smaller on phone" → one compact row: label left, small tiles right */
+@media (max-width:640px){
+  .rp-cd{flex-wrap:nowrap;margin:12px 0 2px;padding:10px 10px 10px 14px;gap:10px;box-shadow:0 0 0 1.5px var(--ink),3px 3px 0 var(--sun)}
+  .rp-cd.soon{box-shadow:0 0 0 1.5px var(--ink),3px 3px 0 var(--pink)}
+  .cd-l b{font-size:17px}
+  .cd-l small{display:none}
+  .cd-n{gap:3px}
+  .cd-n b{min-width:36px;height:34px;padding:0 4px;border-radius:7px;font-size:18px}
+  .cd-n small{font-size:9px;letter-spacing:.06em}
+  .cd-n i{line-height:34px;font-size:15px}
+}
