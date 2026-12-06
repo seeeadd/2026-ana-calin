@@ -117,7 +117,7 @@
     if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
     if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
     if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
-    p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + encodeURIComponent((cta ? cta + '_' : '') + plan));
+    p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + encodeURIComponent((cta ? cta + '_' : '') + (a.getAttribute('data-setplan') || plan)));
     return u + (u.indexOf('?') < 0 ? '?' : '&') + p.join('&');
   }
   /* once doors are open each button carries its real checkout link (hover shows it, a new tab works) */
@@ -136,6 +136,7 @@
       if (ph === 'closed') { shut(a); return }       // the subscribe page, by the link itself
       e.preventDefault();
       if (ph === 'soon') { say('Checkout opens soon.'); return }   // the buttons stay live; before checkout opens they say so
+      if (a.getAttribute('data-setplan')) setPlan(a.getAttribute('data-setplan'));   /* /join: pay in full first, the plan second (Sean, Dec 6) */
       track('offer_checkout_' + plan);
       if (!C.CHECKOUT) { say('Checkout link not set yet.'); return }
       a.classList.add('is-going');

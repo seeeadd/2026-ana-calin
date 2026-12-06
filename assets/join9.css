@@ -138,3 +138,15 @@ body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!importa
   html body[data-v="9"] .lab-pbar .pb-n{font-size:14.5px!important}
   html body[data-v="9"] .lab-pbar .pb-cd{padding:0 8px!important}
 }
+
+/* Sean, Dec 6: the line under the headline, the guarantee under the price, pay in full first, the plan second */
+.co-sub{margin:-4px 0 16px;font-size:16px;line-height:1.5;color:#3A2F2A}
+.co-gl{position:relative;margin:14px 0 0;padding:12px 14px 12px 64px;border-radius:14px;background:#FFF6D6;box-shadow:inset 0 0 0 1.5px rgba(26,20,18,.14);font-size:14.5px;line-height:1.5;color:#3A2F2A}
+.co-gl b{display:block;margin-bottom:2px;font-size:16px;color:#1A1412}
+.co-gl .gl-seal{position:absolute;left:12px;top:12px;width:42px;height:42px;transform:rotate(-8deg)}
+.cta2{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:12px 0 0;padding:0 18px;border-radius:14px;background:#fff;color:#1A1412;font-weight:800;font-size:16.5px;text-decoration:none;box-shadow:inset 0 0 0 2px #1A1412;transition:background .2s}
+.cta2:hover{background:#FFF6D6}
+.cta2-l{margin:8px 0 0;text-align:center;font-size:13.5px;line-height:1.4;color:#5C4F48}
+body.is-closed .cta2,body.is-closed .cta2-l,body.is-closed .co-gl{display:none}
+.co-gl{margin:16px 0 18px;background:#FFF6D6}
+.co-sub{margin:8px 0 16px}
