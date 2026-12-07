@@ -209,6 +209,11 @@ for n, old, alt in (('04-vault', r'<div class="bn9-p"><img src="\.\./img/lab/vau
         src = re.sub(old, '<div class="bn9-p bn9-real"><img src="../img/lab/real/' + n + '.webp" alt="' + alt + '" loading="lazy"></div>', src, count=1, flags=re.S)
 if real('07-guarantee'):
     src = src.replace('<img class="gq8-arch" src="../img/lab/brand/seal-arch.svg" alt="The Exit Lab seal" width="164" height="224" loading="lazy">', '<img class="gq8-arch gq8-real" src="../img/lab/real/07-guarantee.webp" alt="Pictured as an object: the signed guarantee on an easel, with its sealed envelope" loading="lazy">', 1)
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z"/></svg>'
+# Ana AI Coach as its own thing (Sean, Dec 7): a blue card, AI sparkle stars, its own tag
+src = src.replace('<article class="ib" data-r><figure class="ib-pic ib-real"><img src="../img/lab/real/03-coach.webp"', '<article class="ib ib-ai" data-r><span class="ai-sp s1">' + STAR + '</span><span class="ai-sp s2">' + STAR + '</span><span class="ai-sp s3">' + STAR + '</span><span class="ai-sp s4">' + STAR + '</span><figure class="ib-pic ib-real"><img src="../img/lab/real/03-coach.webp"', 1)
+src = src.replace('<span class="ib-n">03</span><h3>Ana AI Coach, every day</h3><p>Trained on how I teach. It checks your work as you write it, at 10 pm or before work, between the calls.</p>', '<span class="ai-tag">' + STAR + 'Ana AI Coach</span><span class="ib-n">03</span><h3>Ana AI Coach, <em>every day.</em></h3><p>It checks your work as you write it, at 10 pm or before work, between the calls.</p><p class="ai-not">' + STAR + '<span>Trained on my own methods and case studies, <b>not a generic chatbot.</b></span></p>', 1)
+src = src.replace('<li><b>Ana AI Coach, every day</b>', '<li class="st-ai"><b>Ana AI Coach, every day <i class="ai-mini">' + STAR + '</i></b>', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
