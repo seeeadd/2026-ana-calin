@@ -203,13 +203,14 @@ body[data-v="9"] .wrs .wo-n>span{padding:0 14% 12%}
 body[data-v="9"] .wrs .wr-obj img.wo-pencil{width:150px;right:-30px;bottom:22px;transform:rotate(-28deg)}
 body[data-v="9"] .wrs .wo-ny{width:118px;aspect-ratio:260/252;top:-34px;right:-62px;transform:rotate(5deg);background-image:url(../img/lab/real/obj/desk/note-y-blank.webp)}
 /* W2: CHECKED stamp on the clipboard page, blue note on the laptop bezel */
-body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:92px;left:75%;top:60%;transform:rotate(-8deg)}
+body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:118px;left:67%;top:56%;transform:rotate(-8deg)}
 body[data-v="9"] .wrs .wo-nb{width:124px;aspect-ratio:260/252;top:-30px;left:-14px;transform:rotate(-4deg);background-image:url(../img/lab/real/obj/desk/note-b-blank.webp)}
 /* W3: pink gift tag hanging off the phone */
-body[data-v="9"] .wrs .wo-tag{width:172px;aspect-ratio:480/340;left:33%;top:7%;transform:rotate(6deg);background-image:url(../img/vip/paint/gift-tag.webp)}
+body[data-v="9"] .wrs .wo-tag{width:172px;aspect-ratio:480/340;left:30%;top:-86px;transform:rotate(-5deg);background-image:url(../img/vip/paint/gift-tag.webp)}
 body[data-v="9"] .wrs .wo-n.wo-tag>span{padding:0 6% 3% 24%;display:flex;align-items:center;gap:3px;white-space:nowrap;text-transform:none;font-size:18px}
 body[data-v="9"] .wrs .wo-star{order:1}
 body[data-v="9"] .wrs .wo-star{width:16px;height:16px;flex:none;fill:#FFC93C;stroke:#3D332E;stroke-width:1.2}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:110px}
 /* W4: bare handwriting in the empty corner under the easel */
 body[data-v="9"] .wrs .wo-hand{position:absolute;z-index:3;font-size:24px;left:90%;bottom:30%;width:120px;transform:rotate(-3deg)}
 @media (max-width:760px){
@@ -217,9 +218,10 @@ body[data-v="9"] .wrs .wr-obj{padding-top:30px}
 body[data-v="9"] .wrs .wo-n>span,body[data-v="9"] .wrs .wo-hand{font-size:18px}
 body[data-v="9"] .wrs .wr-obj img.wo-pencil{width:104px;right:-18px;bottom:16px}
 body[data-v="9"] .wrs .wo-ny{width:92px;top:-26px;right:-40px}
-body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:70px}
+body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:88px}
 body[data-v="9"] .wrs .wo-nb{width:96px;top:-24px;left:-8px}
-body[data-v="9"] .wrs .wo-tag{width:128px}
+body[data-v="9"] .wrs .wo-tag{width:128px;top:-64px}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:84px}
 body[data-v="9"] .wrs .wo-star{width:13px;height:13px}
 body[data-v="9"] .wrs .wo-n.wo-tag>span{font-size:13.5px}
 body[data-v="9"] .wrs .wo-hand{position:static;display:block;width:auto;margin-top:6px;font-size:18px;transform:rotate(-2deg)}
