@@ -196,6 +196,19 @@ for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp
 src = src.replace('{{SUM9}}', sum9all).replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
 if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
     src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
+REAL = os.path.join(R, 'img/lab/real/')   # Sean's Gemini photos, fixed and cut out (Dec 7): each replaces its digital stand-in when it exists
+def real(n): return os.path.exists(REAL + n + '.webp')
+for n, band, alt in (('02-calls', 'band-02', 'Pictured as objects: a live review call on the laptop, and the printed offer page with Ana\u2019s pink-pen notes'),
+                     ('03-coach', 'band-03', 'Pictured as objects: Ana AI Coach on the phone, helping write one sentence, beside the Exit Lab box')):
+    if real(n):
+        src = re.sub(r'<figure class="ib-pic"><picture>(?:(?!</figure>).)*?' + band + r'\.webp.*?</figure>', '<figure class="ib-pic ib-real"><img src="../img/lab/real/' + n + '.webp" alt="' + alt + '" loading="lazy"></figure>', src, count=1, flags=re.S)
+for n, old, alt in (('04-vault', r'<div class="bn9-p"><img src="\.\./img/lab/vault\.webp"[^>]*></div>', 'Pictured as objects: the Bonus Vault as an archive box, the folder Your First $1K After Corporate in front'),
+                    ('05-recordings', r'<div class="bn9-p bn9-v">.*?</div>(?=\s*<div class="bn9-t">)', 'Pictured as objects: The Exit Plan recordings playing on a laptop, beside the Exit Lab box'),
+                    ('06-worksheets', r'<div class="bn9-p"><img src="\.\./img/lab/worksheet\.webp"[^>]*></div>', 'Pictured as objects: the worksheet pack as a spiral workbook')):
+    if real(n):
+        src = re.sub(old, '<div class="bn9-p bn9-real"><img src="../img/lab/real/' + n + '.webp" alt="' + alt + '" loading="lazy"></div>', src, count=1, flags=re.S)
+if real('07-guarantee'):
+    src = src.replace('<img class="gq8-arch" src="../img/lab/brand/seal-arch.svg" alt="The Exit Lab seal" width="164" height="224" loading="lazy">', '<img class="gq8-arch gq8-real" src="../img/lab/real/07-guarantee.webp" alt="Pictured as an object: the signed guarantee on an easel, with its sealed envelope" loading="lazy">', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left
