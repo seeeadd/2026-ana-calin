@@ -183,7 +183,10 @@ body[data-v="9"] .co-kit figcaption{margin-top:6px;font-size:13px;line-height:1.
 @media (max-width:960px){body[data-v="9"] .co-kit{display:block}body[data-v="9"] .v-kit{display:none}}
 /* the four weeks: a physical object anchored at the foot of each week's text column, beside the example screen (Sean, Dec 7: "better placement") */
 body[data-v="9"] .wrs .wr-obj{margin:auto 0 -6px;padding-top:26px;align-self:center;width:100%;max-width:420px}
-body[data-v="9"] .wrs .wr-obj img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(43,31,18,.18))}
+body[data-v="9"] .wrs .wr-obj img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(43,31,18,.2)) drop-shadow(0 2px 3px rgba(43,31,18,.12))}
 body[data-v="9"] .wrs .wr:nth-child(1) .wr-obj{max-width:250px}
 body[data-v="9"] .wrs .wr:nth-child(4) .wr-obj{max-width:330px}
 @media (max-width:760px){body[data-v="9"] .wrs .wr-obj{margin:18px auto 0;padding-top:0;max-width:320px}body[data-v="9"] .wrs .wr:nth-child(1) .wr-obj{max-width:210px}}
+/* white die-cut stickers, a little tilt each way (Sean: "white bruh i want creative white") */
+body[data-v="9"] .wrs .wr:nth-child(odd) .wr-obj img{transform:rotate(-2.5deg)}
+body[data-v="9"] .wrs .wr:nth-child(even) .wr-obj img{transform:rotate(2deg)}
