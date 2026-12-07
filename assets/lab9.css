@@ -837,7 +837,7 @@ body[data-v="9"] .hero-wm{display:none}
 
 /* Dec 7 · Sean's Gemini photos, fixed and cut out (transparent): no frames, no card shadows; their own shadow is in the picture */
 html body[data-v="9"] .v6 .inside .in-shot.kit9{width:min(680px,100%)}
-html body[data-v="9"] .v6 .inside .in-shot.kit9 img{filter:none;width:100%;height:auto;display:block}
+html body[data-v="9"] .v6 .inside .in-shot.kit9 img{filter:drop-shadow(0 14px 18px rgba(43,31,18,.14));width:100%;height:auto;display:block}
 html body[data-v="9"] .kit9 figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
 html body[data-v="9"] .ib-pic.ib-real{box-shadow:none!important;border-radius:0!important;overflow:visible!important;background:none!important}
 html body[data-v="9"] .ib-pic.ib-real img{border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;width:100%;height:auto;display:block}

@@ -11,9 +11,6 @@ body[data-v="9"] .inc-art{border-radius:10px;padding:6px;box-sizing:border-box}
 body[data-v="9"] .inc:nth-of-type(-n+3) .inc-art,body[data-v="9"] .band.b-get~.inc .inc-art{background:#EAF2FA}
 body[data-v="9"] .band.b-bonus~.inc .inc-art{background:#FFF0F6}
 body[data-v="9"] .inc-art.inc-ph{padding:0;object-fit:cover}
-body[data-v="9"] .j9-kit{margin:0 0 18px}
-body[data-v="9"] .j9-kit img{display:block;width:100%;height:auto;border-radius:10px}
-body[data-v="9"] .j9-kit figcaption{font-size:13px;color:var(--ink3,#7A6A60);margin-top:8px}
 /* B3 the four mini week pages, one colour each */
 body[data-v="9"] .pages .pg:nth-child(1){background:var(--wk1)}
 body[data-v="9"] .pages .pg:nth-child(2){background:var(--wk2)}
@@ -178,9 +175,9 @@ body[data-v="9"] .host img.host-hat{object-position:52% 30%}
 body[data-v="9"] .v-kit{margin:20px 0 22px}
 body[data-v="9"] .v-kit img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(43,31,18,.14))}
 body[data-v="9"] .v-kit figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
-@media (min-width:981px) and (max-height:820px){body[data-v="9"] .v-kit img{max-width:530px;margin:0 auto}}
+@media (min-width:961px) and (max-height:820px){body[data-v="9"] .v-kit img{max-width:530px;margin:0 auto}}
 /* one kit per screen: in the order card on one-column layouts, in the value card from the split up */
 body[data-v="9"] .co-kit{display:none;margin:14px auto 18px;max-width:520px}
 body[data-v="9"] .co-kit img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(43,31,18,.14))}
 body[data-v="9"] .co-kit figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
-@media (max-width:980px){body[data-v="9"] .co-kit{display:block}body[data-v="9"] .v-kit{display:none}}
+@media (max-width:960px){body[data-v="9"] .co-kit{display:block}body[data-v="9"] .v-kit{display:none}}
