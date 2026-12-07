@@ -207,9 +207,9 @@ body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:118px;left:67%;top:56%;transfor
 body[data-v="9"] .wrs .wo-nb{width:124px;aspect-ratio:260/252;top:-30px;left:-14px;transform:rotate(-4deg);background-image:url(../img/lab/real/obj/desk/note-b-blank.webp)}
 /* W3: pink gift tag hanging off the phone */
 body[data-v="9"] .wrs .wo-tag{width:184px;aspect-ratio:434/292;left:32%;top:-44px;transform:rotate(-6deg);background-image:url(../img/lab/real/obj/desk/tag-solid.webp)}
-body[data-v="9"] .wrs .wo-n.wo-tag>span{padding:0 8% 2% 23%;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;text-transform:none;font-size:17px}
-body[data-v="9"] .wrs .wo-star{order:1}
-body[data-v="9"] .wrs .wo-star{width:14px;height:14px;flex:none;fill:#FFC93C;stroke:#3D332E;stroke-width:1.2}
+body[data-v="9"] .wrs .wo-n.wo-tag>span{padding:2% 7% 2% 22%;display:block;white-space:nowrap;text-transform:none;font-size:27px;line-height:.98;text-align:center}
+body[data-v="9"] .wrs .wo-star{position:absolute;right:6%;top:9%}
+body[data-v="9"] .wrs .wo-star{width:16px;height:16px;flex:none;fill:#FFC93C;stroke:#3D332E;stroke-width:1.2}
 body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:76px}
 /* W4: bare handwriting in the empty corner under the easel */
 body[data-v="9"] .wrs .wo-hand{position:absolute;z-index:3;font-size:24px;left:90%;bottom:30%;width:120px;transform:rotate(-3deg)}
@@ -223,6 +223,6 @@ body[data-v="9"] .wrs .wo-nb{width:96px;top:-24px;left:-8px}
 body[data-v="9"] .wrs .wo-tag{width:140px;top:-34px}
 body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:58px}
 body[data-v="9"] .wrs .wo-star{width:13px;height:13px}
-body[data-v="9"] .wrs .wo-n.wo-tag>span{font-size:13px}
+body[data-v="9"] .wrs .wo-n.wo-tag>span{font-size:21px}
 body[data-v="9"] .wrs .wo-hand{position:static;display:block;width:auto;margin-top:6px;font-size:18px;transform:rotate(-2deg)}
 }
