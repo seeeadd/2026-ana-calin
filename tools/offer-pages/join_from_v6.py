@@ -508,7 +508,7 @@ s = re.sub(r'<div class="dc on([^"]*)"><span class="dn">(\d+)</span>', lambda m:
 # the photos Sean makes in Gemini (assets/offer/GEMINI-PHYSICAL-dec5.md) go in as soon as they exist in img/lab/real/
 R9 = 'img/lab/real/'
 if os.path.exists(R9 + 'kit.webp'):
-    rep('<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div><figure class="j9-kit"><img src="../' + R9 + 'kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>')
+    rep('<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div>', '<div class="band b-get"><b>The Exit Lab.</b> Here’s what you get</div><figure class="j9-kit"><img src="../' + R9 + 'kit.webp" alt="Pictured as objects: the computer, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>')
 for k, f in (('01', '01-days'), ('02', '02-calls'), ('03', '03-coach'), ('04', '04-vault'), ('05', '05-recordings'), ('06', '06-worksheets')):
     if os.path.exists(R9 + f + '.webp'):
         s = re.sub(r'<img class="inc-art" src="[^"]+"([^>]*)><div><span class="inc-m"><b>' + k + '</b>', '<img class="inc-art inc-ph" src="../' + R9 + f + '.webp"\\1><div><span class="inc-m"><b>' + k + '</b>', s, count=1)

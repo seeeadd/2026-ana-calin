@@ -195,7 +195,7 @@ for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
 src = src.replace('{{SUM9}}', sum9all).replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
 if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
-    src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp" alt="Pictured as objects: the laptop, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
+    src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp?v=95602931" width="1600" height="980" alt="Pictured as objects: the computer, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
 REAL = os.path.join(R, 'img/lab/real/')   # Sean's Gemini photos, fixed and cut out (Dec 7): each replaces its digital stand-in when it exists
 def real(n): return os.path.exists(REAL + n + '.webp')
 for n, band, alt in (('02-calls', 'band-02', 'Pictured as objects: a live review call on the laptop, and the printed offer page with Ana\u2019s pink-pen notes'),
