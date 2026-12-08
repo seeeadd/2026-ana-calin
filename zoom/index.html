@@ -159,6 +159,7 @@ input[type=text],input[type=email]{padding:11px 14px}
    starting"). Before a session it takes the laptop's place and the on-air bar steps aside; live, the laptop comes back. */
 .cd[hidden]{display:none}
 .cd{margin:0 auto 8px;text-align:center}
+.cd:not(.hr) .cdl{display:none}   /* the headline says "Day N is starting soon"; the pill comes back in the last hour */
 .cd .cdl{margin:0 0 6px;font:800 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1A1412}
 .cd .cdn{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:0}
 .cd .u{display:flex;flex-direction:column;align-items:center;gap:4px}
@@ -340,9 +341,9 @@ body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays 
       var sv = document.getElementById('saved'); if (!sv.hidden) location.href = '/live/' } return }
     var s = Math.floor(left / 1e3); H.textContent = Math.floor(s / 3600); M.textContent = p2(Math.floor(s / 60) % 60); Se.textContent = p2(s % 60);
     var hr = left <= 60 * 6e4; cd.classList.toggle('hr', hr); cd.classList.toggle('ten', left <= 10 * 6e4);
-    if (hr !== lastHr) { lastHr = hr; document.getElementById('cdl').textContent = 'Day ' + (i + 1) + ' is starting soon' }
+    if (hr !== lastHr) { lastHr = hr; document.getElementById('cdl').textContent = 'Starting soon' }
     if (shown !== i) { shown = i;
-      lastHr = null; document.getElementById('h1').innerHTML = 'Day ' + (i + 1) + ' starts <em>soon</em>.';
+      lastHr = null; document.getElementById('h1').innerHTML = 'Day ' + (i + 1) + ' is starting <em>soon</em>.';
       document.getElementById('cdw').innerHTML = '<b>Ana goes live at <span></span>.</b> The room is empty until then.';
       document.querySelector('#cdw span').textContent = at(S[i]);
       cd.hidden = false; document.body.classList.add('pre'); document.getElementById('b1').textContent = 'Save my seat' }
@@ -350,7 +351,7 @@ body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays 
   window.AnaSaved = function (name) {
     document.getElementById('join').hidden = true; document.querySelector('.already').hidden = true;
     document.getElementById('s1').textContent = 'Your seat is saved' + (name ? ', ' + name : '') + '.';
-    document.getElementById('s2').textContent = 'Come back at ' + at(S[shown]) + '. This page opens the Zoom room for you when it starts.';
+    document.getElementById('s2').textContent = 'Come back at ' + at(S[shown]) + '. This page opens the Zoom room for you when it is time.';
     document.getElementById('saved').hidden = false };
   tick(); setInterval(tick, 1000);
 } catch (x) {} })();
