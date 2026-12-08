@@ -60,15 +60,26 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
 .err{display:none;color:#B4231F;font-size:13px;font-weight:700;margin-top:4px}
 .bad .err{display:block}
 .bad input{border-color:#B4231F}
-.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:12px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:999px;
-  padding:15px 20px;font:800 17px/1.1 Manrope,sans-serif;box-shadow:3px 3px 0 #1A1412;cursor:pointer}
-.send svg{flex:none;width:22px;height:22px}
-.send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1A1412}
+.send{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:18px;
+  padding:10px 14px 10px 10px;text-align:left;box-shadow:4px 5px 0 #1A1412;cursor:pointer;animation:nudge 2.6s ease-in-out infinite}
+.send::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:3px solid #FFD400;opacity:0;animation:ring 2.6s ease-out infinite;pointer-events:none}
+.send .zi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#0B5CFF;border:2px solid #1A1412}
+.send .zi svg{width:27px;height:27px}
+.send .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.send .b1{font:800 19px/1.1 Manrope,sans-serif}
+.send .b2{font:700 12.5px/1.2 Manrope,sans-serif;opacity:.78}
+.send .ar{flex:none;width:26px;height:26px;transition:transform .2s}
+.send:hover .ar{transform:translateX(4px)}
+.send:active{transform:translate(2px,3px);box-shadow:2px 2px 0 #1A1412;animation:none}
+.send.is-busy{animation:none}.send .ab-l{justify-content:flex-start!important;font:800 18px/1.1 Manrope,sans-serif}.send.is-busy::after{display:none}
+@keyframes nudge{0%,70%,100%{transform:none}78%{transform:translateY(-2px)}86%{transform:none}}
+@keyframes ring{0%,55%{opacity:0;transform:scale(.96)}65%{opacity:.9}100%{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.send,.send::after{animation:none}}
 .meta{font-size:13px;font-weight:700;margin:10px 0 0;text-align:center;text-wrap:balance}
 .note{font-size:12px;color:#5E504A;margin:4px 0 0;text-align:center;text-wrap:balance}
 .already{margin:14px 0 0;font-size:14px}
 .already a{color:#1A1412;font-weight:800}
-@media (max-height:700px){.room{width:56%}h1{font-size:33px;margin-top:4px}.sub{font-size:14px;margin-bottom:10px}.days{margin-bottom:10px}.days li{padding:5px 0 4px}.days li b{font-size:21px}input[type=text],input[type=email]{padding:10px 12px}.send{padding:13px 18px}}
+@media (max-height:700px){.room{width:56%}h1{font-size:33px;margin-top:4px}.sub{font-size:14px;margin-bottom:10px}.days{margin-bottom:10px}.days li{padding:5px 0 4px}.days li b{font-size:21px}input[type=text],input[type=email]{padding:10px 12px}.send{padding:8px 12px 8px 8px}.send .zi{width:42px;height:42px}}
 @media (min-width:700px){h1{font-size:48px}.room{max-width:320px}}
 </style>
 </head>
@@ -97,7 +108,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
-    <button class="send" type="submit"><span class="bt">Take me to Zoom</span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom now</span><small class="b2">Opens the room straight away</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="meta">12:00 pm New York · About 90 minutes</p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
@@ -131,7 +142,7 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { em.parentNode.classList.add('bad'); ok = false }
     if (!ok) { form.querySelector('.bad input').focus(); return }
     em.value = mail;
-    if (window.AnaBusy) AnaBusy.on(btn, 'Saving your seat', 'Opening Zoom'); else btn.disabled = true;
+    if (window.AnaBusy) AnaBusy.on(btn, 'Opening Zoom', 'Almost in the room'); else btn.disabled = true;
     try { var j = JSON.stringify({first_name: fn.value.trim(), email: mail, ref: 'substack'}); sessionStorage.setItem('ana_reg', j); localStorage.setItem('ana_reg', j) } catch (x) {}
     var data = new URLSearchParams(new FormData(form)); data.set('referrer', location.href);
     data.set('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone || ''));
