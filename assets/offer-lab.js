@@ -97,6 +97,7 @@
     document.querySelectorAll('[data-later]').forEach(function(e){ e.hidden = p === 'full' });
     document.querySelectorAll('[data-full]').forEach(function(e){ e.hidden = p !== 'full' });
     document.querySelectorAll('[data-btnp]').forEach(function(e){ e.textContent = p === 'full' ? '$1,500 today' : '$850 today' });
+    if (typeof hrefs === 'function') hrefs();
     document.querySelectorAll('.rl-h > b').forEach(function(e){ e.textContent = p === 'full' ? '$1,500' : '2 × $850' });   /* the title-row price follows the plan (Winnow) */
     document.querySelectorAll('[data-planline]').forEach(function(e){ if (!b.classList.contains('is-closed')) e.textContent = p === 'full' ? '$1,500, or 2 payments of $850' : '2 payments of $850, or $1,500' });
     document.querySelectorAll('[data-ctaline]').forEach(function(e){ e.textContent = p === 'full' ? 'or 2 payments of $850' : 'or $1,500 in full' });
@@ -113,7 +114,13 @@
   var first = (qs.get('first') || reg.first || '').trim();
   /* utm_content: the button (data-cta: header, order, mbar, close), then the plan picked on the page (plan or full) */
   function checkoutUrl(a){
-    var u = C.CHECKOUT, p = [], cta = a.getAttribute('data-cta');
+    var tx = a.textContent, pl = a.getAttribute('data-setplan') || (/\$850/.test(tx) ? 'plan' : /\$1,500/.test(tx) ? 'full' : plan), u = (pl === 'full' ? C.CHECKOUT_FULL : C.CHECKOUT_PLAN) || C.CHECKOUT, p = [], cta = a.getAttribute('data-cta');
+    if (/buy\.stripe\.com/.test(u)) {   /* Stripe Payment Link: its own names for the email and the partner code */
+      if (email) p.push('prefilled_email=' + encodeURIComponent(email));
+      if (ref) p.push('client_reference_id=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
+      p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + encodeURIComponent((cta ? cta + '_' : '') + pl));
+      return u + (u.indexOf('?') < 0 ? '?' : '&') + p.join('&');
+    }
     if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
     if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
     if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
