@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Draw · The Exit Plan</title>
+<style>
+@font-face{font-family:"Manrope";src:url("fonts/manrope.ttf") format("truetype");font-weight:200 800;font-display:block}
+:root{color-scheme:light;--y:#FFD400;--ink:#1A1412;--paper:#FFFBF5;--mute:#6B625C;--line:#E8E1D8}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:"Manrope",system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+.app{height:100vh;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(360px,1fr);gap:3vw;padding:3.5vh 4vw 3vh}
+.stage{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.wrap{position:relative;height:min(84vh,52vw);aspect-ratio:1/1}
+canvas{width:100%;height:100%;display:block}
+.pointer{position:absolute;left:50%;top:-2.2%;width:9%;transform:translateX(-50%);filter:drop-shadow(0 4px 6px rgba(26,20,18,.25));z-index:2}
+.hub{position:absolute;left:50%;top:50%;width:33%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 .5vh var(--y);border:none;color:var(--y);font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;font-size:min(5.4vh,3.3vw);padding:4%;z-index:3;transition:transform .15s}
+.hub.big{font-size:min(8.4vh,5.1vw)}
+.hub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.03)}
+.hub:disabled{cursor:default}
+.hint{margin-top:1.6vh;color:var(--mute);font-size:min(2.1vh,1.3vw);font-weight:600;height:1.4em}
+.side{display:flex;flex-direction:column;min-height:0;padding-top:1vh}
+.prize{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:2px solid var(--ink);background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px;color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--y)}
+h1{font-size:min(5.4vh,3.2vw);margin:0 0 .4vh;letter-spacing:-.02em;font-weight:800}
+.count{color:var(--mute);font-weight:600;font-size:min(2.1vh,1.3vw);margin-bottom:2.4vh}
+.rows{display:flex;flex-direction:column;gap:1.3vh}
+.row{display:flex;align-items:center;gap:1vw}
+.num{flex:none;width:min(5.2vh,3.1vw);aspect-ratio:1/1;border-radius:50%;background:var(--y);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:min(2.3vh,1.4vw)}
+.bar{flex:1;height:min(7.4vh,4.4vw);border-radius:12px;border:2px dashed #D9CFC2;display:flex;align-items:center;padding:0 1.2vw;font-weight:800;font-size:min(3.4vh,2vw);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row.won .bar{background:var(--y);border:2px solid var(--y);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.92);opacity:.2}to{transform:scale(1);opacity:1}}
+.tools{margin-top:auto;display:flex;gap:.6vw;flex-wrap:wrap;padding-top:2vh}
+.tool{background:transparent;border:none;color:var(--mute);font-weight:700;font-size:min(1.7vh,1vw);padding:.6vh .4vw;text-decoration:underline;text-underline-offset:3px}
+.tool:hover{color:var(--ink)}
+.win{margin:0 0 2.2vh;display:flex;align-items:center;gap:1.2vw}
+.win img{height:min(17vh,10vw);width:auto;display:block;filter:drop-shadow(0 6px 12px rgba(26,20,18,.12))}
+.win figcaption{font-weight:700;font-size:min(2.3vh,1.4vw);line-height:1.3;max-width:14em}
+.win[hidden],.cardPic[hidden]{display:none}
+.cardPic{width:min(52vh,34vw);display:block;margin:-1vh auto 1.5vh}
+.tools,.hint{transition:opacity .6s}
+body.idle .tools,body.idle .hint{opacity:0}
+.btn:focus,.hub:focus,.tool:focus,.chip:focus{outline:none}
+.btn:focus-visible,.tool:focus-visible,.chip:focus-visible{outline:3px solid #1A1412;outline-offset:3px}
+/* winner overlay */
+.reveal{position:fixed;inset:0;background:rgba(255,251,245,.86);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:10}
+.reveal.show{display:flex}
+.card{background:#fff;border-radius:24px;box-shadow:0 30px 70px rgba(26,20,18,.18);padding:5vh 5vw 4vh;text-align:center;min-width:46vw;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+.card .lbl{font-weight:700;color:var(--mute);font-size:min(2.6vh,1.6vw)}
+.card .name{font-weight:800;font-size:min(15vh,9vw);letter-spacing:-.03em;line-height:1.05;margin:1.5vh 0 3vh;word-break:break-word}
+.card .name>span{background:linear-gradient(transparent 62%,var(--y) 62%,var(--y) 92%,transparent 92%);padding:0 .1em}
+.card .sub{font-weight:600;font-size:min(2.6vh,1.6vw);margin-bottom:4vh}
+.btns{display:flex;gap:1vw;justify-content:center}
+.btn{border:none;border-radius:999px;padding:1.5vh 2.2vw;font-weight:800;font-size:min(2.3vh,1.4vw)}
+.btn.pri{background:var(--ink);color:var(--y)}
+.btn.sec{background:transparent;color:var(--mute);border:2px solid var(--line)}
+/* fun reveal */
+#confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+.reveal .card{position:relative;z-index:1}
+.reveal.show .card{animation:drop .7s cubic-bezier(.2,1.6,.35,1) both}
+@keyframes drop{0%{transform:translateY(-40vh) rotate(-8deg) scale(.7);opacity:0}60%{opacity:1}100%{transform:none}}
+.card .lbl{animation:lblin .5s .45s both}
+@keyframes lblin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card .name .ch{display:inline-block;opacity:0;animation:hop .55s cubic-bezier(.2,1.8,.4,1) forwards}
+@keyframes hop{0%{opacity:0;transform:translateY(.6em) scale(.4) rotate(-12deg)}100%{opacity:1;transform:none}}
+.card .name>span{background-size:0% 100%;background-repeat:no-repeat;animation:hl .5s ease-out forwards}
+@keyframes hl{to{background-size:100% 100%}}
+.card .sub,.card .btns{animation:lblin .5s both}
+.card .sub{animation-delay:1.1s}.card .btns{animation-delay:1.35s}
+.cardPic{animation:tilt .8s .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes tilt{0%{opacity:0;transform:rotate(-10deg) scale(.6)}100%{opacity:1;transform:rotate(-2deg)}}
+.card .sub b{background:var(--y);padding:.05em .35em;border-radius:.3em}
+@media (prefers-reduced-motion:reduce){.reveal *{animation:none!important;opacity:1!important}.card .name>span{background-size:100% 100%}}
+/* setup */
+.setup{position:fixed;inset:0;background:rgba(26,20,18,.45);display:none;align-items:center;justify-content:center;z-index:20}
+.setup.show{display:flex}
+.panel{background:var(--paper);border-radius:20px;padding:32px 36px;width:min(760px,92vw);max-height:92vh;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.panel h2{margin:0;font-size:28px;font-weight:800}
+.panel p{margin:0;color:var(--mute);font-weight:600;font-size:15px;line-height:1.5}
+textarea{width:100%;min-height:260px;flex:1;border:2px solid var(--line);border-radius:12px;padding:14px;font:600 16px/1.5 "Manrope",system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+#names{color:transparent;text-shadow:0 0 9px rgba(26,20,18,.55)}
+.panel label{font-weight:700;font-size:15px;display:flex;gap:8px;align-items:center}
+.panel .btns{justify-content:flex-end}
+.panel .btn{font-size:16px;padding:12px 22px}
+.live{font-weight:700;font-size:15px;color:var(--ink)}
+.eyebrow{font-weight:800;font-size:min(1.9vh,1.15vw);letter-spacing:.08em;text-transform:uppercase;color:#DF098A;margin-bottom:1vh}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="stage">
+    <div class="wrap" id="wrap">
+      <svg class="pointer" viewBox="0 0 100 110" aria-hidden="true"><path d="M8 6 H92 L50 104 Z" fill="#1A1412" stroke="#fff" stroke-width="7" stroke-linejoin="round"/></svg>
+      <canvas id="wheel" aria-label="Prize wheel"></canvas>
+      <button class="hub" id="hub" aria-label="Spin">Free 1:1</button>
+    </div>
+    <div class="hint" id="hint">Click the middle or press the space bar to spin.</div>
+  </div>
+  <div class="side">
+    <div class="eyebrow" id="eyebrow"></div>
+    <h1 id="title">The five winners.</h1>
+    <div class="count" id="count">No names yet.</div>
+    <div class="rows" id="rows"></div>
+    <div class="tools">
+      <button class="tool" id="openSetup">Set up</button>
+      <button class="tool" id="switch">Switch draw</button>
+      <button class="tool" id="sound">Sound: on</button>
+      <button class="tool" id="full">Full screen</button>
+      <button class="tool" id="reset">Start over</button>
+    </div>
+  </div>
+</div>
+
+<div class="reveal" id="reveal" role="dialog" aria-live="assertive"><canvas id="confetti" aria-hidden="true"></canvas>
+  <div class="card"><img class="cardPic" id="cardPic" src="private_session_call.webp" alt="A free 1:1 video call: Ana on one side, the winner on the other" hidden>
+    <div class="lbl" id="rLbl">Winner 1 of 5</div>
+    <div class="name"><span id="rName">Name</span></div>
+    <div class="sub" id="rSub">Congratulations. The team will message you privately.</div>
+    <div class="btns">
+      <button class="btn pri" id="keep">Next spin</button>
+      <button class="btn sec" id="skip">Not here, spin again</button>
+    </div>
+  </div>
+</div>
+
+<div class="setup" id="setup" role="dialog">
+  <div class="panel">
+    <h2>Who is in the draw?</h2>
+    <div class="prize">
+      <button class="chip" data-draw="wed">Wednesday · $100</button>
+      <button class="chip" data-draw="thu">Thursday · Free 1:1</button>
+    </div>
+    <p class="live" id="prizeLine"></p>
+    <p id="who"></p>
+    <textarea id="names" placeholder="One person per line"></textarea>
+    <div class="live" id="preview">0 people</div>
+    <label><input type="checkbox" id="firstOnly" checked> First names only on screen</label>
+    <div class="btns">
+      <button class="btn sec" id="cancel">Cancel</button>
+      <button class="btn pri" id="load">Put them on the wheel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const WINNERS=5, KEY="the-draw-v2", OLD="the-draw-v1";
+const $=id=>document.getElementById(id);
+const cv=$("wheel"), ctx=cv.getContext("2d"), hub=$("hub");
+// Two separate draws, each with its own list and its own winners (Sean, Dec 8 2026)
+const DRAWS={
+  wed:{eyebrow:"Wednesday · five $100 prizes", hub:"$100",
+    prize:"Wednesday draw. Prize: $100 each, for five winners.",
+    who:"<b>Paste before you share your screen.</b> Only people here live are in this draw. Paste the Zoom participants who are here live, one per line. Anyone Zoom marks (Host), (Co-host), (Panelist) or (me) is left out, and Zoom words like Mute and emoji are removed. Only first names are kept, and only in this browser tab. Check that Ana and the team are not on the list.",
+    sub:"You win <b>$100</b>.<br>The team will message you privately.", pic:false, skip:"Not here, spin again"},
+  thu:{eyebrow:"Thursday · five free 1:1 sessions with Ana", hub:"Free 1:1",
+    prize:"Thursday draw. Prize: a free 1:1 session with Ana for each of the five winners.",
+    who:"<b>Paste before you share your screen.</b> Only people here live are in this draw. Paste the Zoom participants who are here live, one per line. Anyone Zoom marks (Host), (Co-host), (Panelist) or (me) is left out, and Zoom words like Mute and emoji are removed. Only first names are kept, and only in this browser tab. Check that Ana and the team are not on the list.",
+    sub:"You win a <b>free 1:1 session with Ana</b>.<br>Just you and her, on a private call. The team will message you to book it.", pic:true, skip:"Not here, spin again"}
+};
+const blank=()=>({pool:[],all:[],winners:[],raw:""});
+const now=new Date();
+let S={cur:(now.getMonth()===11&&now.getDate()>=10)?"thu":"wed",sound:true,firstOnly:true,d:{wed:blank(),thu:blank()}};
+let rot=0, spinning=false, pending=null, hl=null;
+const D=()=>S.d[S.cur], P=()=>DRAWS[S.cur];
+
+// ---------- state ----------
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{
+  const s=JSON.parse(sessionStorage.getItem(KEY)||"null");
+  if(s&&s.d){S=Object.assign(S,s);S.d=Object.assign({wed:blank(),thu:blank()},s.d);return}
+  const o=JSON.parse(sessionStorage.getItem(OLD)||"null"); // the earlier one-draw app was the 1:1 draw
+  if(o&&o.pool){S.d.thu={pool:o.pool||[],all:o.all||[],winners:o.winners||[],raw:o.raw||""};S.sound=o.sound!==false;S.firstOnly=o.firstOnly!==false}
+}catch(e){}}
+
+// Zoom panel words and headings that come along when a participants list is copied
+const SKIP=/^(host|co-?host|me|you|guest|panelists?|attendees?|participants?|in the meeting|in the webinar|waiting room|not joined|mute|unmute|mute all|unmute all|more|rename|chat|raise hand|lower hand|invite|admit|remove|promote to panelist|allow to talk|search|view all|ask the host to unmute)$/i;
+// header rows of a registration export
+const HEAD=/\b(first[ _-]?name|last[ _-]?name|full[ _-]?name|e-?mail(?: address)?|registered|registration)\b/i;
+function parse(text,firstOnly){
+  const seen=new Set(), out=[];
+  for(let line of text.split(/\r?\n/)){
+    if(/\((?:[^)]*\b)?(host|co-?host|panelist|me)\b[^)]*\)/i.test(line)) continue; // the team, not attendees
+    if(!/@/.test(line) && HEAD.test(line)) continue;
+    line=line.replace(/,/g," ").replace(/\S+@\S+/g,"").replace(/\(.*?\)/g,"").replace(/^[\s|;]+/,"").replace(/[\t|;]+.*/,"")
+      .replace(/[^\p{L}\p{M}\s'’.-]/gu," ").replace(/\s+/g," ").trim();
+    line=line.split(" ").filter(w=>/\p{L}/u.test(w)).join(" "); // drop dates and stray marks
+    if(!line || line.length<2) continue;
+    if(SKIP.test(line)) continue;
+    const k=line.toLowerCase(); if(seen.has(k)) continue; seen.add(k);
+    const cap=w=>w.charAt(0).toUpperCase()+w.slice(1);
+    const parts=line.split(" ").map(cap);
+    out.push({first:parts[0], last:parts.length>1?parts[parts.length-1]:"", full:parts.join(" ")});
+  }
+  if(!firstOnly) return out.map(o=>o.full);
+  // a first name shared by two or more people gets a last initial, or a number when there is no surname
+  const cnt={}; out.forEach(o=>{const f=o.first.toLowerCase();cnt[f]=(cnt[f]||0)+1});
+  const used={}, res=[];
+  for(const o of out){
+    let t=o.first;
+    if(cnt[o.first.toLowerCase()]>1 && o.last) t=o.first+" "+o.last.charAt(0)+".";
+    const key=t.toLowerCase(); used[key]=(used[key]||0)+1;
+    res.push(t);
+  }
+  const seen2={};
+  return res.map(t=>{const key=t.toLowerCase(); if(used[key]>1){seen2[key]=(seen2[key]||0)+1; return t+" ("+seen2[key]+")"} return t;});
+}
+
+// ---------- random ----------
+function randInt(n){const a=new Uint32Array(1),lim=Math.floor(0x100000000/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n}
+function rand01(){const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/0x100000000}
+
+// ---------- drawing ----------
+// up to 48 people get a named slice each; a long registration list spins a plain 12-slice wheel and the name is picked the same fair way
+const MAXSEG=48;
+const segCount=()=>{const n=D().pool.length;return (n&&n<=MAXSEG)?n:12};
+function size(){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);draw()}
+function draw(){
+  const W=cv.width,c=W/2,R=c*0.94,pool=D().pool,n=pool.length,named=n>0&&n<=MAXSEG;
+  ctx.clearRect(0,0,W,W);
+  ctx.save();ctx.shadowColor="rgba(26,20,18,.18)";ctx.shadowBlur=W*.03;ctx.shadowOffsetY=W*.015;
+  ctx.beginPath();ctx.arc(c,c,c*0.985,0,Math.PI*2);ctx.fillStyle="#1A1412";ctx.fill();ctx.restore();
+  const segs=segCount(), seg=Math.PI*2/segs;
+  ctx.save();ctx.translate(c,c);ctx.rotate(rot);
+  for(let i=0;i<segs;i++){
+    const a0=i*seg-Math.PI/2, a1=a0+seg;
+    ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,R,a0,a1);ctx.closePath();
+    ctx.fillStyle=i%2?"#FFFFFF":"#FFD400";
+    if(hl===i) ctx.fillStyle="#1A1412";
+    ctx.fill();
+    if(hl!==null && i!==hl){ctx.fillStyle="rgba(255,251,245,.62)";ctx.fill()}
+    if(segs<=40){ctx.lineWidth=Math.max(1,W*.0025);ctx.strokeStyle="#1A1412";ctx.stroke();}
+  }
+  if(named){
+    const fs=Math.min(W*.045, Math.max(W*.012, (R*seg)*0.55));
+    ctx.textAlign="right";ctx.textBaseline="middle";
+    ctx.font=`800 ${fs}px Manrope, system-ui, sans-serif`;
+    for(let i=0;i<n;i++){
+      ctx.save();ctx.rotate(i*seg-Math.PI/2+seg/2);
+      let t=pool[i];const maxW=R*0.44;
+      while(ctx.measureText(t).width>maxW && t.length>2) t=t.slice(0,-2)+"…";
+      ctx.fillStyle=(hl===i)?"#FFD400":(hl!==null?"rgba(26,20,18,.3)":"#1A1412");
+      ctx.fillText(t,R*0.8,0);ctx.restore();
+    }
+  }
+  ctx.fillStyle="#1A1412";
+  const pegN=Math.min(segs,48);
+  for(let i=0;i<pegN;i++){const a=i*(Math.PI*2/pegN)-Math.PI/2;ctx.beginPath();ctx.arc(Math.cos(a)*R,Math.sin(a)*R,W*.009,0,Math.PI*2);ctx.fill()}
+  ctx.restore();
+}
+
+// ---------- UI ----------
+function render(){
+  const d=D(), p=P();
+  hub.textContent=p.hub; hub.classList.toggle("big",p.hub.length<6);
+  $("eyebrow").textContent=p.eyebrow;
+  document.querySelectorAll(".chip").forEach(b=>b.classList.toggle("on",b.dataset.draw===S.cur));
+  $("switch").textContent="Switch to "+(S.cur==="wed"?"Thursday":"Wednesday");
+  const rows=$("rows");rows.innerHTML="";
+  for(let i=0;i<WINNERS;i++){
+    const w=d.winners[i];
+    rows.insertAdjacentHTML("beforeend",`<div class="row${w?" won":""}"><div class="num">${i+1}</div><div class="bar"></div></div>`);
+    if(w) rows.lastChild.querySelector(".bar").textContent=w;
+  }
+  const n=d.pool.length, done=d.winners.length>=WINNERS;
+  $("count").textContent = n? `${n} ${n===1?"person":"people"} in the draw.` : "No names yet. Click Set up below.";
+  $("hint").textContent = done ? "All five winners are drawn." : !n ? "Add names to start." : "Click the middle or press the space bar to spin.";
+  hub.disabled = spinning || done || !n;
+  $("sound").textContent="Sound: "+(S.sound?"on":"off");
+  $("cardPic").hidden=!p.pic;
+  $("skip").textContent=p.skip;
+  draw();
+}
+
+// ---------- sound ----------
+let ac=null;
+function tick(){
+  if(!S.sound) return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=1400;
+    g.gain.setValueAtTime(.05,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+.04);
+    o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+.05);}catch(e){}
+}
+
+// ---------- spin ----------
+function spin(){
+  const d=D();
+  if(spinning||!d.pool.length||d.winners.length>=WINNERS) return;
+  spinning=true; render();
+  const n=d.pool.length, segs=segCount(), seg=Math.PI*2/segs;
+  const idx=randInt(n);                      // the winner is chosen here, fairly
+  const vis=n<=MAXSEG?idx:randInt(segs);     // the slice the wheel stops on
+  const jitter=(rand01()-.5)*seg*0.7;
+  let target=-(vis*seg+seg/2)+jitter;
+  const base=rot - (rot%(Math.PI*2));
+  target+= base + Math.PI*2*(7+randInt(3));
+  while(target<rot+Math.PI*2*6) target+=Math.PI*2;
+  const start=rot, dist=target-start, dur=6500+randInt(1500), t0=performance.now();
+  let last=Math.floor(start/seg);
+  const ease=t=>1-Math.pow(1-t,4);
+  function f(now){
+    const t=Math.min(1,(now-t0)/dur); rot=start+dist*ease(t); draw();
+    const k=Math.floor(rot/seg); if(k!==last){last=k;tick()}
+    if(t<1) requestAnimationFrame(f); else {pending=idx; hl=vis; draw(); setTimeout(()=>{spinning=false; show(idx)},1500)}
+  }
+  requestAnimationFrame(f);
+}
+function show(idx){
+  const d=D(), k=d.winners.length+1, name=d.pool[idx];
+  $("rLbl").textContent=`Winner ${k} of ${WINNERS}`;
+  const nm=$("rName"); nm.textContent="";
+  [...name].forEach((c,i)=>{const e=document.createElement("span");e.className="ch";e.textContent=c===" "?" ":c;e.style.animationDelay=(.55+i*.06)+"s";nm.appendChild(e)});
+  nm.style.animation="none"; void nm.offsetWidth; nm.style.animation=""; nm.style.animationDelay=(.6+name.length*.06)+"s";
+  $("rSub").innerHTML=P().sub;
+  const card=document.querySelector(".card"); card.style.animation="none"; void card.offsetWidth; card.style.animation="";
+  setTimeout(()=>{confetti();fanfare()},380);
+  $("keep").textContent = k>=WINNERS ? "Done" : "Next spin";
+  $("reveal").classList.add("show"); $("keep").focus();
+}
+const cf=$("confetti"),cx=cf.getContext("2d");let bits=[],cfOn=false;
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const d=window.devicePixelRatio||1;cf.width=innerWidth*d;cf.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);
+  const cols=["#FFD400","#DF098A","#1B63A9","#1A1412","#FFD400"];
+  for(let s=0;s<2;s++){const ox=s?innerWidth*.88:innerWidth*.12;
+    for(let i=0;i<90;i++){const a=-Math.PI/2+(s?-1:1)*(.25+rand01()*.55),v=9+rand01()*11;
+      bits.push({x:ox,y:innerHeight*.95,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:rand01()*6.3,vr:(rand01()-.5)*.35,w:7+rand01()*7,h:4+rand01()*6,c:cols[i%5],t:0,round:rand01()<.25})}}
+  if(!cfOn){cfOn=true;requestAnimationFrame(cfStep)}
+}
+function cfStep(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  bits=bits.filter(b=>b.y<innerHeight+40&&b.t<420);
+  for(const b of bits){b.t++;b.vy+=.28;b.vx*=.985;b.vy*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;
+    cx.save();cx.translate(b.x,b.y);cx.rotate(b.r);cx.scale(1,Math.cos(b.t*.18+b.r));cx.fillStyle=b.c;
+    if(b.round){cx.beginPath();cx.arc(0,0,b.h*.7,0,7);cx.fill()}else cx.fillRect(-b.w/2,-b.h/2,b.w,b.h);cx.restore()}
+  if(bits.length) requestAnimationFrame(cfStep); else {cfOn=false;cx.clearRect(0,0,innerWidth,innerHeight)}
+}
+function fanfare(){
+  if(!S.sound) return;
+  try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime;
+    [[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.30]].forEach(([f,dl],i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type="triangle";o.frequency.value=f;
+      const st=t+dl,len=i==3?.55:.16;g.gain.setValueAtTime(.0001,st);g.gain.exponentialRampToValueAtTime(.09,st+.015);g.gain.exponentialRampToValueAtTime(.0001,st+len);
+      o.connect(g).connect(ac.destination);o.start(st);o.stop(st+len+.02)})}catch(e){}
+}
+function keep(){
+  if(pending===null) return;
+  const d=D(); d.winners.push(d.pool[pending]); d.pool.splice(pending,1); pending=null; hl=null;
+  $("reveal").classList.remove("show"); save(); render();
+}
+function skip(){
+  if(pending===null) return;
+  D().pool.splice(pending,1); pending=null; hl=null;
+  $("reveal").classList.remove("show"); save(); render();
+  setTimeout(spin,400);
+}
+function setDraw(k){
+  if(spinning||pending!==null||!DRAWS[k]) return;
+  S.cur=k; hl=null; save(); render();
+}
+
+// ---------- events ----------
+hub.onclick=spin;
+$("keep").onclick=keep; $("skip").onclick=skip;
+document.addEventListener("keydown",e=>{
+  if($("setup").classList.contains("show")) { if(e.key==="Escape") closeSetup(); return; }
+  if(e.code==="Space"||e.key==="Enter"){ e.preventDefault(); if($("reveal").classList.contains("show")) keep(); else spin(); }
+});
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{setDraw(b.dataset.draw);fillSetup()});
+$("switch").onclick=()=>setDraw(S.cur==="wed"?"thu":"wed");
+let idleT=null; function wake(){document.body.classList.remove("idle");clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add("idle"),3000)}
+document.addEventListener("mousemove",wake); wake();
+$("sound").onclick=()=>{S.sound=!S.sound;save();render()};
+$("full").onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})};
+let armed=null;
+$("reset").onclick=()=>{
+  const b=$("reset");
+  if(!armed){ b.textContent="Click again to clear this draw's winners"; armed=setTimeout(()=>{armed=null;b.textContent="Start over"},4000); return; }
+  clearTimeout(armed); armed=null; b.textContent="Start over";
+  const d=D(); d.pool=(d.all&&d.all.length?d.all:d.pool).slice(); d.winners=[]; save(); render();
+};
+function fillSetup(){
+  const d=D(), p=P();
+  $("prizeLine").textContent=p.prize; $("who").innerHTML=p.who;
+  $("names").value=d.raw;
+  $("load").textContent=d.winners.length?"Replace the names and clear the winners":"Put them on the wheel";
+  upd();
+}
+function openSetup(){ $("firstOnly").checked=S.firstOnly; fillSetup(); $("setup").classList.add("show"); $("names").focus(); }
+function closeSetup(){ $("setup").classList.remove("show"); }
+function upd(){ const n=parse($("names").value,$("firstOnly").checked).length; $("preview").textContent=`${n} ${n===1?"person":"people"}`; }
+$("openSetup").onclick=openSetup; $("cancel").onclick=closeSetup;
+$("names").oninput=upd; $("firstOnly").onchange=upd;
+$("load").onclick=()=>{
+  S.firstOnly=$("firstOnly").checked;
+  // keep only what is shown on screen; nothing else is stored
+  const d=D(); d.pool=parse($("names").value,S.firstOnly); d.all=d.pool.slice(); d.raw=d.pool.join("\n"); d.winners=[];
+  save(); closeSetup(); render();
+};
+
+load();
+new ResizeObserver(size).observe(cv);
+document.fonts && document.fonts.ready.then(draw);
+render();
+if(!D().pool.length) openSetup();
+})();
+</script>
+</body>
+</html>
