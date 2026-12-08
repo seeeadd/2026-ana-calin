@@ -61,12 +61,13 @@ h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the
 .d3 .sm{font-size:32px;max-width:640px}
 .d3 .band{width:330px}.d3 .tx{right:300px}
 .d3 .room{right:30px}
-.d1 .scr img{left:50%;top:0;width:auto;height:112%;transform:translateX(-50%)}   /* Day 1: a frame from Ana's own live call, fills the screen */
-/* her real title slide as the shared screen, small in the corner, so her face stays the big thing (Sean, Dec 8) */
-.scr img.sl{left:auto;right:12px;top:12px;width:42%;height:auto;transform:none;z-index:3;border-radius:5px;box-shadow:0 0 0 3px #FFF8EE,0 8px 16px rgba(0,0,0,.4)}
-.d1 .scr img#ana{left:38%;height:132%;top:-2%}
-.d1 .scr{background:#E4E2DE}   /* her wall colour, so no dark slab beside her */
-.d2 .scr img#ana{left:40%}
+/* her real title slide fills the screen, the shared screen (Sean, Dec 8: "slides should be main thing");
+   Ana a big webcam tile in the corner so her face still reads */
+.scr img.sl{left:0;top:0;width:100%;height:100%;transform:none;object-fit:cover;z-index:1}
+.pip{position:absolute;z-index:3;right:12px;bottom:12px;width:34%;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#2A211E;box-shadow:0 0 0 3px #FFF8EE,0 8px 18px rgba(0,0,0,.4)}
+.pip img#ana{left:0;top:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:50% var(--py,15%)}
+.open{z-index:4}
+.pip .tag{left:8px;bottom:8px;font-size:19px;padding:5px 9px}
 </style></head><body>
 <div class="c" id="c"><div class="band"></div><img class="prop" id="prop" alt="">
   <div class="tx">
@@ -75,7 +76,7 @@ h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the
     <p class="sm" id="sm"></p>
     <p class="zm"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="12" width="30" height="24" rx="6" fill="#0B5CFF"/><path d="M34 21l11-6.5v19L34 27z" fill="#0B5CFF"/></svg>Live on Zoom · free</p>
   </div>
-  <div class="room"><div class="scr"><img id="ana" alt=""><img class="sl" id="sl" alt=""><span class="open"><i></i>Room open</span><span class="tag">Ana Calin</span></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
+  <div class="room"><div class="scr"><img class="sl" id="sl" alt=""><span class="open"><i></i>Room open</span><div class="pip"><img id="ana" alt=""><span class="tag">Ana Calin</span></div></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
 </div>
 <script>
 const q=new URLSearchParams(location.search), d=q.get('d')||'1', t=q.get('t')||'60';
@@ -84,9 +85,9 @@ const S={1:'Your people',2:'What to sell',3:'From your first sale to steady inco
 document.getElementById('pill').textContent = t==='15' ? 'Starts in 15 minutes' : 'Starts in 1 hour';
 document.getElementById('h').innerHTML=H[d]; document.getElementById('sm').textContent=S[d];
 document.getElementById('c').className='c d'+d+' t'+t;
-const P={1:['ana-live-call-edit','chairs-row','0'],2:['ana-real-b','dk-soldtag','-80%'],3:['ana-studio','dk-postmark','-46%']}[d];
+const P={1:['ana-live-call-edit','chairs-row','10%'],2:['ana-real-b','dk-soldtag','40%'],3:['ana-studio','dk-postmark','22%']}[d];
 const C=2*Math.PI*80, fr=t==='15'?0.25:0.999, arc=document.getElementById('arc'); arc.setAttribute('stroke', t==='15'?'#F72585':'#FFD400'); arc.setAttribute('stroke-dasharray', (C*fr)+' '+C); document.getElementById('swt').textContent = t==='15'?'15:00':'60:00';
 document.getElementById('ana').src='../../img/real/'+P[0]+'.webp'; document.getElementById('prop').src='../../img/vip/paint/'+P[1]+'.webp';
 document.getElementById('sl').src='../../img/slides/title-day'+d+'.webp';
-document.getElementById('ana').style.setProperty('--top',P[2]);
+document.getElementById('ana').style.setProperty('--py',P[2]);
 </script></body></html>
