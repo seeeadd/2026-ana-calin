@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:IS;src:url(file:///home/user/2026-ana-calin/assets/fonts/g/instrument-serif-normal-c008db.woff2)}
+@font-face{font-family:MR;src:url(file:///home/user/2026-ana-calin/assets/fonts/g/manrope-normal-b222d8.woff2);font-weight:200 800}
+@font-face{font-family:HW;src:url(file:///home/user/2026-ana-calin/assets/fonts/g/nothing-you-could-do-normal-ee8741.woff2)}
+html,body{margin:0}
+.c{position:relative;width:600px;height:400px;overflow:hidden;font-family:MR;color:#1A1412}
+.win{position:absolute;left:24px;top:30px;width:296px;height:296px;background:#1A1412;border-radius:16px;box-shadow:0 14px 26px rgba(26,20,18,.22);padding:8px;box-sizing:border-box}
+.ana{position:relative;width:280px;height:200px;border-radius:10px;overflow:hidden;background:#333}
+.ana img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.lv{position:absolute;left:8px;top:8px;background:#F22777;color:#fff;font:800 10.5px/1 MR;letter-spacing:.1em;padding:5px 8px 4px 7px;border-radius:99px;display:flex;align-items:center;gap:5px}
+.lv i,.sp i{width:7px;height:7px;border-radius:50%;background:#fff;display:block}
+.nm{position:absolute;left:8px;bottom:8px;background:rgba(26,20,18,.72);color:#fff;font:700 10.5px/1 MR;padding:5px 7px;border-radius:6px}
+.row{display:flex;gap:6px;margin-top:6px}
+.tl{width:89.3px;height:70px;border-radius:8px;position:relative;overflow:hidden}
+.tl:before{content:"";position:absolute;left:50%;top:17px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#E8B48F}
+.tl:after{content:"";position:absolute;left:50%;top:44px;width:46px;height:30px;margin-left:-23px;border-radius:24px 24px 0 0;background:#3E5C82}
+.r{position:absolute;left:330px;top:0;width:270px;height:358px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pill{background:#F22777;color:#fff;font:800 12.5px/1 MR;letter-spacing:.12em;padding:7px 13px 6px;border-radius:99px}
+.h{font:400 96px/.88 IS;margin:8px 0 4px}
+.t{font:800 19px/1.2 MR}
+.s{font:600 14px/1.38 MR;color:rgba(26,20,18,.78);margin-top:10px;padding:0 16px}
+.st{position:absolute;left:0;top:358px;width:600px;height:42px;background:#1A1412;display:flex;align-items:center;justify-content:space-between;padding:0 12px;box-sizing:border-box}
+.sp{background:#F22777;color:#fff;font:800 12.5px/1 MR;letter-spacing:.12em;padding:7px 12px;border-radius:99px;display:flex;align-items:center;gap:6px}
+.st b{color:#F9F2E1;font:700 13.5px/1 MR;margin-left:12px;margin-right:auto}
+.bt{background:#FED30F;color:#1A1412;font:800 14px/1 MR;padding:8px 14px;border-radius:99px}
+.fx{position:absolute;pointer-events:none}
+.rx{font-size:22px;line-height:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.25))}
+.note{position:absolute;left:186px;top:214px;width:148px;height:112px;background:url(file:///home/user/2026-ana-calin/img/lab/real/obj/desk/note-y-blank.webp) center/100% 100%;filter:drop-shadow(0 6px 8px rgba(26,20,18,.25));font:21px/1.05 HW;color:#2E4F7A;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12px 12px;box-sizing:border-box}
+.note svg{width:30px;height:24px;margin-top:2px}
+.ping{position:absolute;left:100px;top:14px;width:236px;background:rgba(255,255,255,.97);border-radius:14px;box-shadow:0 10px 22px rgba(26,20,18,.28);padding:9px 11px;display:flex;gap:9px;align-items:center;box-sizing:border-box}
+.ping img{width:34px;height:34px;border-radius:8px}
+.ping b{display:block;font:800 13.5px/1.2 MR}
+.ping span{display:block;font:600 11.5px/1.3 MR;color:#5c5048}
+.ping em{position:absolute;right:10px;top:8px;font:600 10px/1 MR;color:#8a7d72;font-style:normal}
+</style></head><body><div class="c" id="c">
+<div class="win"><div class="ana"><img src="file:///home/user/2026-ana-calin/img/real/ana-studio.webp"><span class="lv"><i id="d1"></i>LIVE</span><span class="nm">Ana Calin</span></div>
+<div class="row"><div class="tl" style="background:#FFE27A"></div><div class="tl" style="background:#BFD7EC"></div><div class="tl" style="background:#FFC6DE"></div></div></div>
+<div id="fx"></div>
+<div class="r"><span class="pill">LIVE TODAY</span><div class="h" id="h"></div><div class="t">12 pm New York</div><div class="s" id="s"></div></div>
+<div class="st"><span class="sp"><i id="d2"></i>LIVE NOW</span><b>on Zoom · free</b><span class="bt">Take my seat →</span></div>
+</div>
+<script>
+const DAY={1:{bg:'#FED30F',h:'Day 1',s:'Find your first readers and give them a reason to choose you.'},
+2:{bg:'#BFD7EC',h:'Day 2',s:'Choose a product worth building a business around.'},
+3:{bg:'#FFC6DE',h:'Day 3',s:'From your first sale to steady income.'}};
+let N;
+function setup(n){N=n;const d=DAY[n];c.style.background=d.bg;h.textContent=d.h;s.textContent=d.s;
+ if(n==1){fx.innerHTML=['❤️','👏','🌻','🔥','❤️','👏'].map((e,i)=>'<span class="fx rx" id="r'+i+'">'+e+'</span>').join('')}
+ if(n==2){fx.innerHTML='<div class="note fx" id="nt"><span>the one<br>to build</span><svg viewBox="0 0 30 24"><path id="ck" d="M3 13 L11 21 L27 3" fill="none" stroke="#2E4F7A" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg></div>'}
+ if(n==3){fx.innerHTML='<div class="ping fx" id="pg"><img src="file:///home/user/2026-ana-calin/share-kit/brand/ana-page-icon.png"><div><b>You made a sale 🎉</b><span>Someone just bought your offer.</span></div><em>now</em></div>'}
+}
+function ease(x){x=Math.max(0,Math.min(1,x));return 1-Math.pow(1-x,3)}
+function render(t){ // t in 0..1 loop
+ const pu=0.55+0.45*Math.cos(t*Math.PI*4);[d1,d2].forEach(e=>{e.style.opacity=pu});
+ const tiles=[...document.querySelectorAll('.tl')];
+ if(N==1){
+  tiles.forEach((e,i)=>{const k=ease((t-0.08-i*0.1)/0.12);e.style.transform='scale('+(0.6+0.4*k)+')';e.style.opacity=k});
+  for(let i=0;i<6;i++){const e=document.getElementById('r'+i);const p=((t+i/6)%1);e.style.left=(278+Math.sin((p+i)*6)*10+(i%2)*14)+'px';e.style.top=(300-p*250)+'px';e.style.opacity=p<.12?p/.12:p>.8?(1-p)/.2:1;e.style.transform='scale('+(0.8+0.3*Math.sin(p*3))+')'}
+ }
+ if(N==2){tiles.forEach(e=>{e.style.opacity=1});const k=ease(t/0.25);nt.style.transform='translateY('+(30*(1-k))+'px) rotate('+(-6+2*k)+'deg)';nt.style.opacity=k;
+  const c2=Math.max(0,Math.min(1,(t-0.3)/0.2));ck.style.strokeDasharray='1';ck.style.strokeDashoffset=1-c2;}
+ if(N==3){tiles.forEach(e=>{e.style.opacity=1});const k=ease(t/0.18), out=t>0.86?ease((t-0.86)/0.14):0;pg.style.transform='translateY('+(-70*(1-k)-70*out)+'px) scale('+(1+0.04*Math.max(0,Math.sin((t-0.2)*Math.PI*10))*(t>0.2&&t<0.3?1:0))+')';pg.style.opacity=k*(1-out);}
+}
+</script></body></html>

@@ -1,16 +1,15 @@
-const { chromium } = require('playwright');
-const D = [
- {n:1, pill:'LIVE TODAY', h:'Day 1', t:'starts at<br>12 pm New York', s:'Find your first readers and give them a reason to choose you.'},
- {n:2, pill:'LIVE TODAY', h:'Day 2', t:'starts at<br>12 pm New York', s:'Choose a product worth building a business around.'},
- {n:3, pill:'LIVE TODAY', h:'Day 3', t:'starts at<br>12 pm New York', s:'From your first sale to steady income.'},
-];
+const { chromium } = require('playwright'); const fs=require('fs');
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + __dirname + '/ov.html'); await p.evaluate(() => document.fonts.ready);
-  for (const d of D) {
-    await p.evaluate(d => { pill.textContent = d.pill; h.innerHTML = d.h; t.innerHTML = d.t; s.textContent = d.s; sl.textContent = 'on Zoom · free'; }, d);
-    await p.waitForTimeout(200);
-    await p.screenshot({ path: __dirname + '/ov' + d.n + '.png', omitBackground: true });
+  const b = await chromium.launch(); const D=__dirname;
+  for (const n of [1,2,3]) {
+    for (const sc of [1,2]) {
+      const p = await b.newPage({ viewport: { width: 600, height: 400 }, deviceScaleFactor: sc });
+      await p.goto('file://' + D + '/d.html'); await p.evaluate(n => setup(n), n); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+      if (sc==2) { await p.evaluate(()=>render(0.6)); await p.screenshot({ path: D+'/still'+n+'.png' }); await p.close(); continue; }
+      fs.mkdirSync(D+'/f'+n,{recursive:true});
+      const F=36; for (let i=0;i<F;i++){ await p.evaluate(t=>render(t), i/F); await p.screenshot({ path: D+'/f'+n+'/'+String(i).padStart(3,'0')+'.png' }); }
+      await p.close();
+    }
   }
   await b.close();
 })();
