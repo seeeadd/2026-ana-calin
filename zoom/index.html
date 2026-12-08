@@ -115,6 +115,20 @@ label{font-size:15px}
 @keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:380px){.onair{font-size:12.5px;gap:8px;padding-right:12px}}
 @media (prefers-reduced-motion:reduce){.onair,.onair .pd::before,.onair .pd::after{animation:none}.onair .pd::before,.onair .pd::after{display:none}}
+.when[hidden]{display:none}
+.when{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:-6px 0 14px;font:600 14px/1.3 Manrope,sans-serif;color:#3D332E}
+.when .me{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,20,18,.14);border-radius:999px;padding:5px 12px 5px 9px;color:#1A1412;font-weight:800}
+.when .me svg{width:15px;height:15px;fill:#1B63A9;flex:none}.when .me svg circle{fill:#fff}
+.when .ny{font-size:12.5px;color:#7A6A60}
+.ey{margin:2px 0 0;text-align:center;font:800 11px/1.3 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1B63A9}
+.days li small{display:block;margin-top:3px;font:700 10px/1.1 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#7A6A60}
+.days li.now small{color:#1A1412}
+.dayline[hidden]{display:none}
+.dayline{margin:-6px auto 12px;max-width:340px;text-align:center;font:500 14px/1.35 Manrope,sans-serif;color:#3D332E;text-wrap:balance}
+.room{width:52%}.onair{margin-bottom:6px}.when{margin:-4px 0 10px}.days{margin-bottom:10px}
+@media (min-width:700px){.room{width:66%}}
+@media (max-height:700px){.room{width:46%}.dayline{font-size:13.5px;margin-bottom:10px}.sub{margin-bottom:8px}h1{margin-bottom:4px}}
+.dayline b{font-weight:800;color:#1A1412}
 </style>
 </head>
 <body>
@@ -127,14 +141,17 @@ label{font-size:15px}
     <img class="st" src="/img/o/vip/paint/star-a.webp" alt="" loading="lazy">
   </div>
 
+  <p class="ey">The Exit Plan · free 3-day live workshop</p>
   <h1>Join me <em>live</em> on Zoom.</h1>
   <p class="sub">Free. Add your name and email and you go straight into the room.</p>
 
   <ul class="days" id="days">
-    <li data-d="2026-12-08">TUE<b>Dec 8</b></li>
-    <li data-d="2026-12-09">WED<b>Dec 9</b></li>
-    <li data-d="2026-12-10">THU<b>Dec 10</b></li>
+    <li data-d="2026-12-08">TUE<b>Dec 8</b><small>Your people</small></li>
+    <li data-d="2026-12-09">WED<b>Dec 9</b><small>What to sell</small></li>
+    <li data-d="2026-12-10">THU<b>Dec 10</b><small>The path</small></li>
   </ul>
+  <p class="when" id="when" hidden></p>
+  <p class="dayline" id="dayline" hidden></p>
 
   <form id="join" novalidate>
     <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
@@ -144,7 +161,7 @@ label{font-size:15px}
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
     <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-    <p class="meta"><span>The Exit Plan</span> · <span>12:00 pm New York</span> · <span>About 90 minutes</span></p>
+    <p class="meta"><span>The Exit Plan</span><span id="mNY"> · 12:00 pm New York</span> · <span>About 90 minutes</span></p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
 
@@ -157,15 +174,39 @@ label{font-size:15px}
   /* light up today's chip by the New York date; earlier days fade */
   try { var ny = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
     [].forEach.call(document.querySelectorAll('#days li'), function(li){ var d = li.getAttribute('data-d'); if (d < ny) li.className = 'past' });
-    var up = [].filter.call(document.querySelectorAll('#days li'), function(li){ return li.getAttribute('data-d') >= ny })[0];
+    var hm0 = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()).replace(':', '');
+    var up = [].filter.call(document.querySelectorAll('#days li'), function(li){ var d = li.getAttribute('data-d'); return d > ny || (d === ny && hm0 <= '1335') })[0];
+    [].forEach.call(document.querySelectorAll('#days li'), function(li){ if (li.getAttribute('data-d') === ny && hm0 > '1335') li.className = 'past' });
     if (up) { up.className = 'now'; up.firstChild.nodeValue = up.getAttribute('data-d') === ny ? 'TODAY' : 'NEXT' }
     /* LIVE only while she is actually on, 11:55 am to 1:35 pm New York on the three days */
     var hm = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()).replace(':', '');
+    /* the visitor's own time and city with a map pin, as on the registration page; New York small beside it */
+    var tzn = '', place = '';
+    try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; place = tzn.indexOf('/') > 0 ? tzn.split('/').pop().replace(/_/g, ' ') : '' } catch (e) {}
+    var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7.1-7-12.2A7 7 0 0 1 19 9.8C19 14.9 12 22 12 22Z"/><circle cx="12" cy="9.6" r="2.6"/></svg>', W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], Mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var at = function (i) { return new Date(Date.UTC(2026, 11, 8 + i, 17, 0)) };
+    var dayWord = function (i) { var d = at(i), n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), s = new Date(d.getFullYear(), d.getMonth(), d.getDate()), k = Math.round((s - t) / 864e5); return k === 0 ? 'today' : k === 1 ? 'tomorrow' : W[d.getDay()] };
+    var tm = function (d) { return d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase() };
+    var local = place && tzn !== 'America/New_York';
+    var when = function (i) { return local ? tm(at(i)) + ' ' + place + ' time' : '12:00 pm New York' };
+    if (place) {
+      var w = document.getElementById('when'), d0 = at(0), moved = d0.getDate() !== 8;
+      w.innerHTML = '<span class="me">' + PIN + '<span></span></span>';
+      w.querySelector('.me span').textContent = (local ? tm(d0) : '12:00 pm') + ' in ' + place;
+      if (local) { var nyS = document.createElement('span'); nyS.className = 'ny'; nyS.textContent = '12:00 pm New York'; w.appendChild(nyS) }
+      w.hidden = false; document.getElementById('mNY').hidden = true;
+      var nowLi = document.querySelector('#days li.now'); if (nowLi) nowLi.firstChild.nodeValue = dayWord([].indexOf.call(nowLi.parentNode.children, nowLi)) === 'today' ? 'TODAY' : 'NEXT';
+      if (moved) [].forEach.call(document.querySelectorAll('#days li'), function (li, i) { var d = at(i), b = li.querySelector('b'); b.textContent = Mo[d.getMonth()] + ' ' + d.getDate(); if (li.className !== 'now') li.firstChild.nodeValue = W[d.getDay()].toUpperCase() })
+    }
+    /* what today's (or the next) session is, in the registration page's words */
+    if (up) { var LINE = ['Find your first readers and give them a reason to choose you.', 'Choose a product worth building a business around.', 'From your first sale to steady income.'],
+      ui = [].indexOf.call(up.parentNode.children, up), dl = document.getElementById('dayline');
+      dl.innerHTML = '<b>Day ' + (ui + 1) + ' of 3.</b> '; dl.appendChild(document.createTextNode(LINE[ui])); dl.hidden = false }
     var oa = document.getElementById('onair'), DAYS = ['2026-12-08', '2026-12-09', '2026-12-10'];
     var di = DAYS.indexOf(ny), nx = DAYS.filter(function (d) { return d > ny })[0], T = document.getElementById('onairT'), C = document.getElementById('onairC');
     if (di > -1 && hm >= '1155' && hm <= '1335') { document.getElementById('live').hidden = false; T.innerHTML = '<b>Day ' + (di + 1) + ' is on.</b> Come in before it ends.'; oa.hidden = false }
-    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = di ? 'ON NOW' : 'TODAY'; T.innerHTML = '<b>Day ' + (di + 1) + '</b> today, 12:00 pm New York'; oa.hidden = false }
-    else if (nx && ny >= DAYS[0]) { var n = DAYS.indexOf(nx); oa.className = 'onair on'; C.textContent = 'ON NOW'; T.innerHTML = '<b>Day ' + (n + 1) + '</b> tomorrow, 12:00 pm New York'; oa.hidden = false } } catch (x) {}
+    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = di ? 'ON NOW' : dayWord(0) === 'today' ? 'TODAY' : 'NEXT'; T.innerHTML = '<b>Day ' + (di + 1) + '</b> ' + dayWord(di) + ', ' + when(di); oa.hidden = false }
+    else if (nx && ny >= DAYS[0]) { var n = DAYS.indexOf(nx); oa.className = 'onair on'; C.textContent = 'ON NOW'; T.innerHTML = '<b>Day ' + (n + 1) + '</b> ' + dayWord(n) + ', ' + when(n); oa.hidden = false } } catch (x) {}
   var REG_URL = '/api/ana-register', ROOM = '/live/';
   var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
   try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
