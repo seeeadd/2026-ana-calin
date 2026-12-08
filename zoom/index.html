@@ -18,42 +18,77 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="image" href="/img/o/real/ana-studio.webp">
 <style>
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#FFF8EE;color:#1A1412;
-  font:500 17px/1.5 Manrope,Helvetica,Arial,sans-serif;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
-main{width:100%;max-width:440px;text-align:center}
-.mk{display:block;width:68px;height:68px;margin:0 auto 14px}
-.ey{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
-.ey i{width:9px;height:9px;border-radius:50%;background:#E5322D;box-shadow:0 0 0 4px rgba(229,50,45,.18)}
-h1{font:400 46px/1.02 "Instrument Serif",Georgia,serif;margin:0 0 10px;text-wrap:balance}
-h1 em{font-style:italic;background:linear-gradient(transparent 62%,#FFD400 62%)}
-.sub{margin:0 auto 22px;max-width:360px;text-wrap:balance}
-form{text-align:left}
-.field{margin:0 0 12px}
-label{display:block;font-weight:800;font-size:14px;margin:0 0 6px}
-input[type=text],input[type=email]{width:100%;font:600 17px/1.2 Manrope,sans-serif;color:#1A1412;background:#fff;border:2px solid #1A1412;
-  border-radius:14px;padding:15px 16px;outline:none}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:#1A1412;font:500 16px/1.45 Manrope,Helvetica,Arial,sans-serif;
+  padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  background:radial-gradient(60% 34% at 50% 16%,rgba(255,212,0,.22),rgba(255,212,0,0) 70%),url(/img/vip/paint/tx-stucco.webp) #FFF8EE;background-size:auto,460px}
+main{width:100%;max-width:400px;text-align:center}
+
+/* the room: Ana's real photo inside the painted laptop, a LIVE tag and a Zoom-style name label */
+.room{position:relative;width:66%;max-width:260px;margin:4px auto 2px;aspect-ratio:1200/840}
+.room .scr{position:absolute;z-index:2;left:11.9%;top:7.2%;width:76.1%;height:66%;overflow:hidden;background:#2A211E;border-radius:2px}
+.room .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
+.room .lap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live[hidden]{display:none}.live{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:5px;background:#E5322D;color:#fff;border-radius:6px;padding:4px 7px 4px 6px;font:800 10px/1 Manrope,sans-serif;letter-spacing:.12em}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.tag{position:absolute;left:6px;bottom:6px;background:rgba(26,20,18,.72);color:#fff;border-radius:5px;padding:3px 7px;font:700 10px/1.2 Manrope,sans-serif}
+.room .sf{position:absolute;z-index:3;right:-4%;bottom:6%;width:23%;transform:rotate(12deg)}
+.room .st{position:absolute;z-index:3;left:-3%;top:-4%;width:13%;transform:rotate(-14deg)}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+
+h1{font:400 38px/1.02 "Instrument Serif",Georgia,serif;margin:8px 0 6px;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(transparent 70%,#FFD400 70%);padding:0 2px}
+.sub{margin:0 auto 12px;max-width:330px;font-size:15px;text-wrap:balance}
+
+/* the three days, today lit up */
+.days{display:flex;justify-content:center;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.days li{position:relative;width:78px;padding:7px 0 6px;border:2px solid #1A1412;border-radius:12px;background:#fff;font:800 11px/1.1 Manrope,sans-serif;letter-spacing:.08em}
+.days li b{display:block;font:400 24px/1 "Instrument Serif",Georgia,serif;letter-spacing:0;margin-top:2px}
+.days li.now{background:#FFD400;box-shadow:3px 3px 0 #1A1412;transform:rotate(-2deg)}
+.days li.now::after{content:attr(data-l);position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:#1A1412;color:#FFD400;border-radius:999px;padding:3px 7px;font:800 9px/1 Manrope,sans-serif;letter-spacing:.12em}
+.days li.past{opacity:.45}
+
+form{text-align:left;background:#fff;border:2px solid #1A1412;border-radius:20px;padding:14px 14px 12px;box-shadow:4px 4px 0 #1A1412}
+.field{margin:0 0 9px}
+label{display:block;font-weight:800;font-size:13px;margin:0 0 4px}
+input[type=text],input[type=email]{width:100%;font:600 16px/1.2 Manrope,sans-serif;color:#1A1412;background:#FFF8EE;border:2px solid #1A1412;border-radius:12px;padding:12px 13px;outline:none}
 input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
-.err{display:none;color:#B4231F;font-size:14px;font-weight:700;margin-top:6px}
+.err{display:none;color:#B4231F;font-size:13px;font-weight:700;margin-top:4px}
 .bad .err{display:block}
 .bad input{border-color:#B4231F}
-.send{display:block;width:100%;margin:18px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:999px;
-  padding:17px 22px;font:800 18px/1.1 Manrope,sans-serif;box-shadow:4px 4px 0 #1A1412;cursor:pointer}
-.send:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1A1412}
-.meta{font-size:14px;margin:14px 0 0;text-align:center;text-wrap:balance}
-.note{font-size:13px;color:#5E504A;margin:8px 0 0;text-align:center}
-.already{margin:26px 0 0;padding-top:18px;border-top:1px solid #EADFCF;font-size:15px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:12px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:999px;
+  padding:15px 20px;font:800 17px/1.1 Manrope,sans-serif;box-shadow:3px 3px 0 #1A1412;cursor:pointer}
+.send svg{flex:none;width:22px;height:22px}
+.send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #1A1412}
+.meta{font-size:13px;font-weight:700;margin:10px 0 0;text-align:center;text-wrap:balance}
+.note{font-size:12px;color:#5E504A;margin:4px 0 0;text-align:center;text-wrap:balance}
+.already{margin:14px 0 0;font-size:14px}
 .already a{color:#1A1412;font-weight:800}
+@media (max-height:700px){.room{width:56%}h1{font-size:33px;margin-top:4px}.sub{font-size:14px;margin-bottom:10px}.days{margin-bottom:10px}.days li{padding:5px 0 4px}.days li b{font-size:21px}input[type=text],input[type=email]{padding:10px 12px}.send{padding:13px 18px}}
+@media (min-width:700px){h1{font-size:48px}.room{max-width:320px}}
 </style>
 </head>
 <body>
 <main>
-  <img class="mk" src="/img/o/mark.webp" alt="" width="68" height="68">
-  <p class="ey"><i></i>Free · live on Zoom</p>
+  <div class="room" aria-hidden="true">
+    <div class="scr"><img src="/img/o/real/ana-studio.webp" alt="" width="576" height="1024" fetchpriority="high"><span class="live" id="live" hidden><i></i>LIVE</span><span class="tag">Ana Calin</span></div>
+    <img class="lap" src="/img/vip/paint/laptop.webp" alt="" width="1200" height="840">
+    <img class="sf" src="/img/vip/paint/dk-sunflower.webp" alt="" loading="lazy">
+    <img class="st" src="/img/o/vip/paint/star-a.webp" alt="" loading="lazy">
+  </div>
+
   <h1>Join me <em>live</em> on Zoom.</h1>
-  <p class="sub">Add your name and email and you go straight into the room.</p>
+  <p class="sub">Free. Add your name and email and you go straight into the room.</p>
+
+  <ul class="days" id="days">
+    <li data-d="2026-12-08">TUE<b>Dec 8</b></li>
+    <li data-d="2026-12-09">WED<b>Dec 9</b></li>
+    <li data-d="2026-12-10">THU<b>Dec 10</b></li>
+  </ul>
 
   <form id="join" novalidate>
     <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" required><span class="err">Add your first name</span></div>
@@ -62,8 +97,8 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
-    <button class="send" type="submit"><span class="bt">Take me to Zoom</span></button>
-    <p class="meta">Dec 8, 9 and 10 · 12:00 pm New York · About 90 minutes</p>
+    <button class="send" type="submit"><span class="bt">Take me to Zoom</span><svg viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <p class="meta">12:00 pm New York · About 90 minutes</p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
 
@@ -73,6 +108,14 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
 <script src="/assets/busy.js"></script>
 <script>
 (function(){
+  /* light up today's chip by the New York date; earlier days fade */
+  try { var ny = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
+    [].forEach.call(document.querySelectorAll('#days li'), function(li){ var d = li.getAttribute('data-d'); if (d < ny) li.className = 'past' });
+    var up = [].filter.call(document.querySelectorAll('#days li'), function(li){ return li.getAttribute('data-d') >= ny })[0];
+    if (up) { up.className = 'now'; up.setAttribute('data-l', up.getAttribute('data-d') === ny ? 'TODAY' : 'NEXT') }
+    /* LIVE only while she is actually on, 11:55 am to 1:35 pm New York on the three days */
+    var hm = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()).replace(':', '');
+    if (up && up.getAttribute('data-d') === ny && hm >= '1155' && hm <= '1335') document.getElementById('live').hidden = false } catch (x) {}
   var REG_URL = '/api/ana-register', ROOM = '/live/';
   var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
   var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
