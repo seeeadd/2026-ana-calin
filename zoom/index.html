@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- exitplan.howwegrowtoday.com/zoom (Thea, Dec 8): the link said on the Substack livestream. One short form, then straight
+     into the Zoom room. Same sign-up as the main page (api/ana-register.js: Kit form + the Registrants Sheet), with
+     ref=substack so the Sheet and Kit show where they came from. Then /live/ (api/ana-live.js) forwards to the meeting. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF8EE">
+<title>Join The Exit Plan live on Zoom</title>
+<meta name="description" content="Free and live on Zoom with Ana Calin, Dec 8 to 10 at 12:00 pm New York.">
+<meta property="og:title" content="Join The Exit Plan live on Zoom">
+<meta property="og:description" content="Free and live on Zoom with Ana Calin, Dec 8 to 10 at 12:00 pm New York.">
+<meta property="og:image" content="https://exitplan.howwegrowtoday.com/img/share-exit-plan-first-h-20261114.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/fav/favicon.ico?v=dc986e96" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:#FFF8EE;color:#1A1412;
+  font:500 17px/1.5 Manrope,Helvetica,Arial,sans-serif;padding:28px 20px calc(28px + env(safe-area-inset-bottom))}
+main{width:100%;max-width:440px;text-align:center}
+.mk{display:block;width:68px;height:68px;margin:0 auto 14px}
+.ey{display:inline-flex;align-items:center;gap:8px;font:800 12px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+.ey i{width:9px;height:9px;border-radius:50%;background:#E5322D;box-shadow:0 0 0 4px rgba(229,50,45,.18)}
+h1{font:400 46px/1.02 "Instrument Serif",Georgia,serif;margin:0 0 10px;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(transparent 62%,#FFD400 62%)}
+.sub{margin:0 auto 22px;max-width:360px;text-wrap:balance}
+form{text-align:left}
+.field{margin:0 0 12px}
+label{display:block;font-weight:800;font-size:14px;margin:0 0 6px}
+input[type=text],input[type=email]{width:100%;font:600 17px/1.2 Manrope,sans-serif;color:#1A1412;background:#fff;border:2px solid #1A1412;
+  border-radius:14px;padding:15px 16px;outline:none}
+input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
+.err{display:none;color:#B4231F;font-size:14px;font-weight:700;margin-top:6px}
+.bad .err{display:block}
+.bad input{border-color:#B4231F}
+.send{display:block;width:100%;margin:18px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:999px;
+  padding:17px 22px;font:800 18px/1.1 Manrope,sans-serif;box-shadow:4px 4px 0 #1A1412;cursor:pointer}
+.send:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #1A1412}
+.meta{font-size:14px;margin:14px 0 0;text-align:center;text-wrap:balance}
+.note{font-size:13px;color:#5E504A;margin:8px 0 0;text-align:center}
+.already{margin:26px 0 0;padding-top:18px;border-top:1px solid #EADFCF;font-size:15px}
+.already a{color:#1A1412;font-weight:800}
+</style>
+</head>
+<body>
+<main>
+  <img class="mk" src="/img/o/mark.webp" alt="" width="68" height="68">
+  <p class="ey"><i></i>Free · live on Zoom</p>
+  <h1>Join me <em>live</em> on Zoom.</h1>
+  <p class="sub">Add your name and email and you go straight into the room.</p>
+
+  <form id="join" novalidate>
+    <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" required><span class="err">Add your first name</span></div>
+    <div class="field"><label for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="The email you actually check" autocomplete="email" inputmode="email" required><span class="err">Check that email once more.</span></div>
+    <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <input type="hidden" name="fields[ref]" value="substack">
+    <input type="hidden" name="fields[utm_source]" value="substack">
+    <input type="hidden" name="fields[utm_medium]" value="live">
+    <button class="send" type="submit"><span class="bt">Take me to Zoom</span></button>
+    <p class="meta">Dec 8, 9 and 10 · 12:00 pm New York · About 90 minutes</p>
+    <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
+  </form>
+
+  <p class="already">Already registered? <a href="/live/">Go straight in</a></p>
+</main>
+
+<script src="/assets/busy.js"></script>
+<script>
+(function(){
+  var REG_URL = '/api/ana-register', ROOM = '/live/';
+  var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
+  var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
+  [fn, em].forEach(function(i){ i.addEventListener('input', function(){ i.parentNode.classList.remove('bad'); if (i === em) emErr.textContent = emErr0 }) });
+  function go(){ location.href = ROOM }
+  function idle(){ if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn.disabled) return;
+    var ok = true;
+    if (!fn.value.trim()) { fn.parentNode.classList.add('bad'); ok = false }
+    var mail = em.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { em.parentNode.classList.add('bad'); ok = false }
+    if (!ok) { form.querySelector('.bad input').focus(); return }
+    em.value = mail;
+    if (window.AnaBusy) AnaBusy.on(btn, 'Saving your seat', 'Opening Zoom'); else btn.disabled = true;
+    try { var j = JSON.stringify({first_name: fn.value.trim(), email: mail, ref: 'substack'}); sessionStorage.setItem('ana_reg', j); localStorage.setItem('ana_reg', j) } catch (x) {}
+    var data = new URLSearchParams(new FormData(form)); data.set('referrer', location.href);
+    data.set('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone || ''));
+    fetch(REG_URL, {method: 'POST', body: data, headers: {'Accept': 'application/json'}})
+      .then(function(r){
+        if (r.status === 400) return r.json().then(function(j){
+          if (j && (j.error === 'email' || j.error === 'email_domain')) {
+            emErr.textContent = j.error === 'email' ? 'That doesn’t look like a full email yet.' : 'That email can’t receive mail. Check the part after the @.';
+            em.parentNode.classList.add('bad'); idle(); em.focus(); return;
+          }
+          go();
+        }, go);
+        go(); /* signed up, or Kit had a problem: either way they still get into the room */
+      }, go);
+  });
+})();
+</script>
+</body>
+</html>
