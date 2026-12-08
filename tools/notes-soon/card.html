@@ -26,15 +26,50 @@ h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the
 .sf{position:absolute;z-index:3;right:-5%;bottom:8%;width:20%;transform:rotate(12deg)}
 
 .d3 h1{font-size:112px}
+
+/* ---- each day its own (Sean, Dec 8: "make everything distinct, just like the Substack posts"): the live-day posts'
+   colours, props and photos; text always on flat cream, the day colour behind the laptop */
+.band{position:absolute;z-index:0}
+.prop{position:absolute;z-index:4;filter:drop-shadow(0 10px 14px rgba(26,20,18,.22))}
+.room .sf{display:none}
+/* Day 1, sunflower: text top, yellow ground below, the laptop on it, the empty chairs */
+.d1 .band{left:0;right:0;bottom:0;height:430px;background:#FFD400}
+.d1 .room{bottom:40px;width:720px;margin-left:-360px}
+.d1 .prop{left:40px;bottom:22px;width:300px}
+.d1 .pill{box-shadow:0 0 0 4px #1A1412}
+/* Day 2, pink: pink ground on top with the laptop, text below, the SOLD tag */
+.d2 .band{left:0;right:0;top:0;height:470px;background:#DF098A}
+.d2 .room{top:38px;bottom:auto;width:640px;margin-left:-320px;transform:rotate(-2deg)}
+.d2 .tx{top:520px}
+.d2 .prop{right:70px;top:330px;width:200px;transform:rotate(-12deg)}
+/* Day 3, Greek blue: blue ground on the right, laptop crossing onto cream, text left, the postmark */
+.d3 .band{top:0;bottom:0;right:0;width:400px;background:#1B63A9}
+.d3 .tx{right:400px;top:96px}
+.d3 h1{font-size:108px}
+.d3 .room{left:auto;right:36px;bottom:70px;width:640px;margin:0;transform:rotate(1.5deg)}
+.d3 .prop{right:34px;top:52px;width:250px;transform:rotate(12deg);filter:contrast(1.6) saturate(1.4) drop-shadow(0 10px 14px rgba(26,20,18,.22))}
+
+/* ---- the timer (Sean, Dec 8): yellow for 1 hour, pink for 15 minutes; a stopwatch on the laptop's corner,
+   its ring showing what is left of the hour */
+.t15 .pill{background:#F72585;color:#fff}
+.sw{position:absolute;z-index:5;width:210px;height:236px;right:-70px;top:-86px;transform:rotate(8deg);filter:drop-shadow(0 12px 16px rgba(26,20,18,.28))}
+.sw svg{width:100%;height:100%;overflow:visible}
+.sw b{position:absolute;left:0;right:0;top:100px;text-align:center;font:800 50px/1 MR;color:#1A1412;letter-spacing:-.02em}
+.sw small{position:absolute;left:0;right:0;top:154px;text-align:center;font:700 19px/1 MR;color:#6B5E56;letter-spacing:.06em}
+.d2 .sw{right:auto;left:-110px;top:auto;bottom:16px;transform:rotate(-8deg)}
+.d3 .sw{right:auto;left:-120px;top:auto;bottom:-30px;transform:rotate(-8deg)}
+.d3 .sm{font-size:32px;max-width:640px}
+.d3 .band{width:330px}.d3 .tx{right:300px}
+.d3 .room{right:30px}
 </style></head><body>
-<div class="c" id="c">
+<div class="c" id="c"><div class="band"></div><img class="prop" id="prop" alt="">
   <div class="tx">
     <span class="pill" id="pill"></span>
     <h1 id="h"></h1>
     <p class="sm" id="sm"></p>
     <p class="zm"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="12" width="30" height="24" rx="6" fill="#0B5CFF"/><path d="M34 21l11-6.5v19L34 27z" fill="#0B5CFF"/></svg>Live on Zoom · free</p>
   </div>
-  <div class="room"><div class="scr"><img src="../../img/real/ana-studio.webp" alt=""><span class="open"><i></i>Room open</span><span class="tag">Ana Calin</span></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
+  <div class="room"><div class="scr"><img id="ana" alt=""><span class="open"><i></i>Room open</span><span class="tag">Ana Calin</span></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
 </div>
 <script>
 const q=new URLSearchParams(location.search), d=q.get('d')||'1', t=q.get('t')||'60';
@@ -43,4 +78,8 @@ const S={1:'Your people',2:'What to sell',3:'From your first sale to steady inco
 document.getElementById('pill').textContent = t==='15' ? 'Starts in 15 minutes' : 'Starts in 1 hour';
 document.getElementById('h').innerHTML=H[d]; document.getElementById('sm').textContent=S[d];
 document.getElementById('c').className='c d'+d+' t'+t;
+const P={1:['ana-real-a','chairs-row','-62%'],2:['ana-real-b','dk-soldtag','-80%'],3:['ana-studio','dk-postmark','-46%']}[d];
+const C=2*Math.PI*80, fr=t==='15'?0.25:0.999, arc=document.getElementById('arc'); arc.setAttribute('stroke', t==='15'?'#F72585':'#FFD400'); arc.setAttribute('stroke-dasharray', (C*fr)+' '+C); document.getElementById('swt').textContent = t==='15'?'15:00':'60:00';
+document.getElementById('ana').src='../../img/real/'+P[0]+'.webp'; document.getElementById('prop').src='../../img/vip/paint/'+P[1]+'.webp';
+document.querySelector('.scr img').style.setProperty('--top',P[2]);
 </script></body></html>
