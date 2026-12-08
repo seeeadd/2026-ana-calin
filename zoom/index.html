@@ -132,6 +132,27 @@ label{font-size:15px}
 @media (min-width:700px){.room{width:66%}}
 @media (max-height:700px){.room{width:46%}.dayline{font-size:13.5px;margin-bottom:10px}.sub{margin-bottom:8px}h1{margin-bottom:4px}}
 .dayline b{font-weight:800;color:#1A1412}
+/* one screen, no scroll (Dec 8): sizes follow the screen height */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding:10px 16px calc(6px + env(safe-area-inset-bottom))}
+.room{width:auto;max-width:none;height:clamp(56px,17svh,170px);margin:2px auto 4px}
+.ey{font-size:10.5px}
+h1{font-size:clamp(30px,5.6svh,40px);margin:2px 0 8px}
+.days{margin-bottom:8px}.days li{padding:5px 0 5px}.days li b{font-size:22px}
+.when{margin:0 0 6px}
+.dayline{margin:0 auto 10px;font-size:13.5px}
+.field{margin:0 0 7px}
+input[type=text],input[type=email]{padding:11px 14px}
+.send{margin-top:9px;padding:8px 12px 8px 8px}.send .zi{width:42px;height:42px}
+.meta{font-size:12.5px;margin-top:9px}
+.note{font-size:11.5px;margin-top:2px}
+.already{margin:8px 0 0;font-size:14px}
+@media (max-height:620px){.onair{padding:5px 12px 5px 6px;font-size:12.5px;margin-bottom:4px}.onair .ch{padding:4px 8px 4px 7px;font-size:10px}
+  .days li{padding:3px 0}.days li b{font-size:19px}.days li small{font-size:9.5px;margin-top:1px}
+  .when{font-size:13px;margin-bottom:4px}.when .me{padding:3px 10px 3px 8px}.dayline{display:none}
+  input[type=text],input[type=email]{padding:9px 13px}.send{padding:6px 12px 6px 6px}.send .zi{width:38px;height:38px}.send .b1{font-size:17px}
+  .meta{margin-top:7px}.already{margin-top:5px;font-size:13px}}
+@media (min-width:700px){.room{height:200px}h1{font-size:48px}}
 </style>
 </head>
 <body>
@@ -146,7 +167,6 @@ label{font-size:15px}
 
   <p class="ey">The Exit Plan · free 3-day live workshop</p>
   <h1>Join me <em>live</em> on Zoom.</h1>
-  <p class="sub">Free. Add your name and email and you go straight into the room.</p>
 
   <ul class="days" id="days">
     <li data-d="2026-12-08">TUE<b>Dec 8</b><small>Your people</small></li>
@@ -157,14 +177,14 @@ label{font-size:15px}
   <p class="dayline" id="dayline" hidden></p>
 
   <form id="join" novalidate>
-    <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
-    <div class="field"><label for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="The email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
+    <div class="field"><label class="sr" for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
+    <div class="field"><label class="sr" for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="Email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
     <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
     <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-    <p class="meta"><span>The Exit Plan</span><span id="mNY"> · 12:00 pm New York</span> · <span>About 90 minutes</span></p>
+    <p class="meta"><span>Free</span><span id="mNY"> · 12:00 pm New York</span> · <span>About 90 minutes</span> · <span>Straight into the room</span></p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
 
