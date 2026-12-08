@@ -15,9 +15,11 @@
 <meta property="og:image" content="https://exitplan.howwegrowtoday.com/img/share-exit-plan-first-h-20261114.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/fav/favicon.ico?v=dc986e96" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/manrope-normal-b222d8.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-normal-c008db.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-italic-26082c.woff2" crossorigin>
+<link rel="preconnect" href="https://us05web.zoom.us">
+<style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}</style>
 <link rel="preload" as="image" href="/img/o/real/ana-studio.webp">
 <style>
 *{box-sizing:border-box}
@@ -81,6 +83,26 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
 .already a{color:#1A1412;font-weight:800}
 @media (max-height:700px){.room{width:56%}h1{font-size:33px;margin-top:4px}.sub{font-size:14px;margin-bottom:10px}.days{margin-bottom:10px}.days li{padding:5px 0 4px}.days li b{font-size:21px}input[type=text],input[type=email]{padding:10px 12px}.send{padding:8px 12px 8px 8px}.send .zi{width:42px;height:42px}}
 @media (min-width:700px){h1{font-size:48px}.room{max-width:320px}}
+
+/* F4 one bold thing: the button */
+form{background:none;border:0;box-shadow:none;padding:0}
+input[type=text],input[type=email]{background:#fff;border:1.5px solid #d9cab6;border-radius:14px}
+input:focus{border-color:#1A1412}
+.days li{border:1.5px solid rgba(26,20,18,.2);background:rgba(255,255,255,.75);font-weight:700}
+.days li.now{background:#FFD400;border-color:#1A1412;box-shadow:none;transform:none}
+.days li.now::after{display:none}
+/* F5 type for a 40-year-old's eye */
+label{font-size:15px}
+.sub{font-size:16px}
+.meta{font-size:14px}
+.meta span{white-space:nowrap}
+.note{font-size:13px}
+.already{font-size:15px}
+@media (max-height:700px){h1{font-size:36px}.sub{font-size:15.5px}}
+</style>
+<style>
+/* F4b one moving cue (the LIVE dot): no nudge, no ring; the second line is said by the subhead already */
+.send{animation:none}.send::after{display:none}
 </style>
 </head>
 <body>
@@ -102,14 +124,14 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
   </ul>
 
   <form id="join" novalidate>
-    <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" required><span class="err">Add your first name</span></div>
-    <div class="field"><label for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="The email you actually check" autocomplete="email" inputmode="email" required><span class="err">Check that email once more.</span></div>
+    <div class="field"><label for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="Your first name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
+    <div class="field"><label for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="The email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
     <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
-    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom now</span><small class="b2">Opens the room straight away</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
-    <p class="meta">12:00 pm New York · About 90 minutes</p>
+    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <p class="meta"><span>The Exit Plan</span> · <span>12:00 pm New York</span> · <span>About 90 minutes</span></p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
 
@@ -123,16 +145,17 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
   try { var ny = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York'}).format(new Date());
     [].forEach.call(document.querySelectorAll('#days li'), function(li){ var d = li.getAttribute('data-d'); if (d < ny) li.className = 'past' });
     var up = [].filter.call(document.querySelectorAll('#days li'), function(li){ return li.getAttribute('data-d') >= ny })[0];
-    if (up) { up.className = 'now'; up.setAttribute('data-l', up.getAttribute('data-d') === ny ? 'TODAY' : 'NEXT') }
+    if (up) { up.className = 'now'; up.firstChild.nodeValue = up.getAttribute('data-d') === ny ? 'TODAY' : 'NEXT' }
     /* LIVE only while she is actually on, 11:55 am to 1:35 pm New York on the three days */
     var hm = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()).replace(':', '');
     if (up && up.getAttribute('data-d') === ny && hm >= '1155' && hm <= '1335') document.getElementById('live').hidden = false } catch (x) {}
   var REG_URL = '/api/ana-register', ROOM = '/live/';
   var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
+  try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
   var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
   [fn, em].forEach(function(i){ i.addEventListener('input', function(){ i.parentNode.classList.remove('bad'); if (i === em) emErr.textContent = emErr0 }) });
-  function go(){ location.href = ROOM }
-  function idle(){ if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
+  var gone = false, cap; function go(){ if (gone) return; gone = true; clearTimeout(cap); location.href = ROOM }
+  function idle(){ clearTimeout(cap); if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (btn.disabled) return;
@@ -146,10 +169,11 @@ input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
     try { var j = JSON.stringify({first_name: fn.value.trim(), email: mail, ref: 'substack'}); sessionStorage.setItem('ana_reg', j); localStorage.setItem('ana_reg', j) } catch (x) {}
     var data = new URLSearchParams(new FormData(form)); data.set('referrer', location.href);
     data.set('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone || ''));
-    fetch(REG_URL, {method: 'POST', body: data, headers: {'Accept': 'application/json'}})
+    cap = setTimeout(go, 2500); /* never more than 2.5 s on this page: the sign-up finishes on its own (keepalive) */
+    fetch(REG_URL, {method: 'POST', body: data, headers: {'Accept': 'application/json'}, keepalive: true})
       .then(function(r){
         if (r.status === 400) return r.json().then(function(j){
-          if (j && (j.error === 'email' || j.error === 'email_domain')) {
+          if (!gone && j && (j.error === 'email' || j.error === 'email_domain')) {
             emErr.textContent = j.error === 'email' ? 'That doesn’t look like a full email yet.' : 'That email can’t receive mail. Check the part after the @.';
             em.parentNode.classList.add('bad'); idle(); em.focus(); return;
           }
