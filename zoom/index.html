@@ -154,6 +154,30 @@ input[type=text],input[type=email]{padding:11px 14px}
   .meta{margin-top:7px}.already{margin-top:5px;font-size:13px}}
 @media (min-width:700px){.room{height:200px}h1{font-size:48px}}
 </style>
+<style>
+/* the big countdown (Sean, Dec 8: people joined hours early, found an empty room and left; "mark big when the meeting is
+   starting"). Before a session it takes the laptop's place and the on-air bar steps aside; live, the laptop comes back. */
+.cd[hidden]{display:none}
+.cd{margin:0 auto 8px;text-align:center}
+.cd .cdl{margin:0 0 6px;font:800 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1A1412}
+.cd .cdn{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:0}
+.cd .u{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd .u b{display:block;min-width:1.5em;background:#FFD400;border:2.5px solid #1A1412;border-radius:16px;box-shadow:3px 4px 0 #1A1412;padding:6px 8px 5px;
+  font:800 clamp(40px,8svh,64px)/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#1A1412}
+.cd .u i{font:800 11px/1 Manrope,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#5E504A}
+.cd .sep{font:800 clamp(34px,6.5svh,52px)/1 Manrope,sans-serif;color:#1A1412;padding-top:.18em}
+.cd .cdw{margin:10px auto 0;max-width:340px;font:600 14.5px/1.35 Manrope,sans-serif;color:#3D332E;text-wrap:balance}
+.cd .cdw b{font-weight:800;color:#1A1412}
+.cd .soon{background:#F72585;color:#fff}
+body.pre .room,body.pre .onair{display:none}
+.saved[hidden]{display:none}
+.saved{background:#fff;border:2.5px solid #1A1412;border-radius:20px;box-shadow:4px 5px 0 #1A1412;padding:16px 16px 14px;text-align:center}
+.saved .s1{margin:0;font:400 30px/1.05 "Instrument Serif",Georgia,serif}
+.saved .s2{margin:8px 0 0;font:800 17px/1.3 Manrope,sans-serif;text-wrap:balance}
+.saved .s3{margin:8px 0 0;font:600 13px/1.4 Manrope,sans-serif;color:#5E504A;text-wrap:balance}
+.saved .s3 a{color:#5E504A;font-weight:700}
+@media (max-height:620px){.cd .u b{border-radius:12px;padding:4px 6px 3px}.cd .cdw{margin-top:6px;font-size:13px}}
+</style>
 </head>
 <body>
 <main>
@@ -163,6 +187,12 @@ input[type=text],input[type=email]{padding:11px 14px}
     <img class="lap" src="/img/vip/paint/laptop.webp" alt="" width="1200" height="840">
     <img class="sf" src="/img/vip/paint/dk-sunflower.webp" alt="" loading="lazy">
     <img class="st" src="/img/o/vip/paint/star-a.webp" alt="" loading="lazy">
+  </div>
+
+  <div class="cd" id="cd" hidden aria-live="off">
+    <p class="cdl" id="cdl">Starts in</p>
+    <p class="cdn"><span class="u"><b id="cH">0</b><i>hours</i></span><span class="sep">:</span><span class="u"><b id="cM">00</b><i>min</i></span><span class="sep">:</span><span class="u"><b id="cS">00</b><i>sec</i></span></p>
+    <p class="cdw" id="cdw"></p>
   </div>
 
   <p class="ey">The Exit Plan · free 3-day live workshop</p>
@@ -183,11 +213,12 @@ input[type=text],input[type=email]{padding:11px 14px}
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="live">
-    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1">Join on Zoom</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><rect x="2.5" y="6.5" width="13" height="11" rx="2.6"/><path d="M16.5 10.6l4.2-2.7c.5-.3 1.1 0 1.1.6v7c0 .6-.6.9-1.1.6l-4.2-2.7z"/></svg></span><span class="bt"><span class="b1" id="b1">Join on Zoom</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="meta"><span>Free</span><span id="mNY"> · 12:00 pm New York</span> · <span>About 90 minutes</span> · <span>Straight into the room</span></p>
     <p class="note">You’ll get emails from me, including event details and reminders. Unsubscribe anytime.</p>
   </form>
 
+  <div class="saved" id="saved" hidden><p class="s1" id="s1"></p><p class="s2" id="s2"></p><p class="s3">Keep this page open, or come back to the link you used. <a href="/live/">Go to the Zoom room anyway</a></p></div>
   <p class="already">Already registered? <a href="/live/">Go straight in</a></p>
 </main>
 
@@ -241,7 +272,10 @@ input[type=text],input[type=email]{padding:11px 14px}
   try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
   var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
   [fn, em].forEach(function(i){ i.addEventListener('input', function(){ i.parentNode.classList.remove('bad'); if (i === em) emErr.textContent = emErr0 }) });
-  var gone = false, cap; function go(){ if (gone) return; gone = true; clearTimeout(cap); location.href = ROOM }
+  var gone = false, cap; function go(){ if (gone) return; gone = true; clearTimeout(cap);
+    /* before the start (the countdown is up) they would sit in an empty room and leave: save the seat, say when to come back */
+    if (document.body.classList.contains('pre') && window.AnaSaved) { if (window.AnaBusy) AnaBusy.off(btn); AnaSaved(fn.value.trim()); return }
+    location.href = ROOM }
   function idle(){ clearTimeout(cap); if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
   form.addEventListener('submit', function(e){
     e.preventDefault();
@@ -270,6 +304,38 @@ input[type=text],input[type=email]{padding:11px 14px}
       }, go);
   });
 })();
+</script>
+<script>
+/* the big countdown: to the next start (12:00 pm New York, Dec 8 to 10). Hidden from 5 minutes before the start until
+   the session ends (11:55 am to 1:35 pm New York); after Dec 10 it stays hidden. */
+(function(){ try {
+  var S = [0, 1, 2].map(function (i) { return Date.UTC(2026, 11, 8 + i, 17, 0) }), cd = document.getElementById('cd');
+  var tz = '', place = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; place = tz.indexOf('/') > 0 ? tz.split('/').pop().replace(/_/g, ' ') : '' } catch (e) {}
+  var local = place && tz !== 'America/New_York';
+  var tm = function (t) { return new Date(t).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase() };
+  var at = function (t) { return local ? tm(t) + ' ' + place + ' time' : '12:00 pm New York' };
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n }, H = document.getElementById('cH'), M = document.getElementById('cM'), Se = document.getElementById('cS'), shown = -1;
+  function tick() {
+    var now = Date.now(), i = -1;
+    for (var k = 0; k < 3; k++) if (now < S[k] + 95 * 6e4) { i = k; break }
+    var left = i < 0 ? 0 : S[i] - now;
+    if (i < 0 || left <= 5 * 6e4) { if (!cd.hidden) { cd.hidden = true; document.body.classList.remove('pre'); document.getElementById('b1').textContent = 'Join on Zoom';
+      var sv = document.getElementById('saved'); if (!sv.hidden) location.href = '/live/' } return }
+    var s = Math.floor(left / 1e3); H.textContent = Math.floor(s / 3600); M.textContent = p2(Math.floor(s / 60) % 60); Se.textContent = p2(s % 60);
+    [H, M, Se].forEach(function (b) { b.classList.toggle('soon', left <= 30 * 6e4) });
+    if (shown !== i) { shown = i;
+      document.getElementById('cdl').textContent = 'Day ' + (i + 1) + ' starts in';
+      document.getElementById('cdw').innerHTML = '<b>Ana goes live at <span></span>.</b> The Zoom room is empty until then, so come back a few minutes before.';
+      document.querySelector('#cdw span').textContent = at(S[i]);
+      cd.hidden = false; document.body.classList.add('pre'); document.getElementById('b1').textContent = 'Save my seat' }
+  }
+  window.AnaSaved = function (name) {
+    document.getElementById('join').hidden = true; document.querySelector('.already').hidden = true;
+    document.getElementById('s1').textContent = 'Your seat is saved' + (name ? ', ' + name : '') + '.';
+    document.getElementById('s2').textContent = 'Come back at ' + at(S[shown]) + '. This page opens the Zoom room for you when it starts.';
+    document.getElementById('saved').hidden = false };
+  tick(); setInterval(tick, 1000);
+} catch (x) {} })();
 </script>
 </body>
 </html>
