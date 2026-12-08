@@ -110,7 +110,11 @@ label{font-size:15px}
 .onair .pd::before,.onair .pd::after{content:'';position:absolute;inset:0;border-radius:50%;background:#fff;animation:ripple 2s ease-out infinite}
 .onair .pd::after{animation-delay:1s}
 .onair .tx{text-align:left}.onair .tx b{font-weight:800}
-.onair.on .ch{background:#FFD400;color:#1A1412}.onair.on .pd,.onair.on .pd::before,.onair.on .pd::after{background:#1A1412}
+/* the chip stays LIVE red before sessions too (Sean, Dec 8), and the whole chip pulses */
+.onair .ch{position:relative}
+.onair .ch::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid #E5322D;animation:chippulse 1.6s ease-out infinite;pointer-events:none}
+@keyframes chippulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
+@media (prefers-reduced-motion:reduce){.onair .ch::after{animation:none;display:none}}
 @keyframes ripple{0%{transform:scale(1);opacity:.65}100%{transform:scale(3.4);opacity:0}}
 @keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
 @media (max-width:380px){.onair{font-size:12.5px;gap:8px;padding-right:12px}}
@@ -281,8 +285,8 @@ body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays 
     var oa = document.getElementById('onair'), DAYS = ['2026-12-08', '2026-12-09', '2026-12-10'];
     var di = DAYS.indexOf(ny), nx = DAYS.filter(function (d) { return d > ny })[0], T = document.getElementById('onairT'), C = document.getElementById('onairC');
     if (di > -1 && hm >= '1155' && hm <= '1335') { document.getElementById('live').hidden = false; T.innerHTML = '<b>Day ' + (di + 1) + ' is on.</b> Come in before it ends.'; oa.hidden = false }
-    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = di ? 'ON NOW' : chipWord(0); T.innerHTML = '<b>Day ' + (di + 1) + '</b> ' + bar(di); oa.hidden = false }
-    else if (nx && ny >= DAYS[0]) { var n = DAYS.indexOf(nx); oa.className = 'onair on'; C.textContent = 'ON NOW'; T.innerHTML = '<b>Day ' + (n + 1) + '</b> ' + bar(n); oa.hidden = false } } catch (x) {}
+    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = 'LIVE ' + chipWord(di); T.innerHTML = '<b>Day ' + (di + 1) + '</b> ' + bar(di); oa.hidden = false }
+    else if (nx && ny >= DAYS[0]) { var n = DAYS.indexOf(nx); oa.className = 'onair on'; C.textContent = 'LIVE ' + (dayWord(n) === 'tomorrow' ? 'TOMORROW' : chipWord(n)); T.innerHTML = '<b>Day ' + (n + 1) + '</b> ' + bar(n); oa.hidden = false } } catch (x) {}
   var REG_URL = '/api/ana-register', ROOM = '/live/';
   var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
   try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
