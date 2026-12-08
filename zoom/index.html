@@ -136,7 +136,7 @@ label{font-size:15px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 body{padding:10px 16px calc(6px + env(safe-area-inset-bottom))}
 .room{width:auto;max-width:none;height:clamp(56px,17svh,170px);margin:2px auto 4px}
-.ey{font-size:10.5px}
+.ey{font-size:10.5px}.ey.late{color:#F72585}
 h1{font-size:clamp(30px,5.6svh,40px);margin:2px 0 8px}
 .days{margin-bottom:8px}.days li{padding:5px 0 5px}.days li b{font-size:22px}
 .when{margin:0 0 6px}
@@ -205,10 +205,14 @@ input[type=text],input[type=email]{padding:11px 14px}
     var hm = new Intl.DateTimeFormat('en-GB', {timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', hour12: false}).format(new Date()).replace(':', '');
     /* the visitor's own time and city with a map pin, as on the registration page; New York small beside it */
     var tzn = '', place = '';
-    try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; place = tzn.indexOf('/') > 0 ? tzn.split('/').pop().replace(/_/g, ' ') : '' } catch (e) {}
+    try { tzn = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; place = tzn.indexOf('/') > 0 ? tzn.split('/').pop().replace(/_/g, ' ') : ''; place = ({Calcutta: 'Kolkata', Saigon: 'Ho Chi Minh City', Kiev: 'Kyiv', Rangoon: 'Yangon', Katmandu: 'Kathmandu'})[place] || place } catch (e) {}
     var PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-7-7.1-7-12.2A7 7 0 0 1 19 9.8C19 14.9 12 22 12 22Z"/><circle cx="12" cy="9.6" r="2.6"/></svg>', W = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], Mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
     var at = function (i) { return new Date(Date.UTC(2026, 11, 8 + i, 17, 0)) };
-    var dayWord = function (i) { var d = at(i), n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), s = new Date(d.getFullYear(), d.getMonth(), d.getDate()), k = Math.round((s - t) / 864e5); return k === 0 ? 'today' : k === 1 ? 'tomorrow' : W[d.getDay()] };
+    /* a session between 12:00 and 4:30 am local time (Manila, Singapore, Tokyo...) is "late tonight", not "tomorrow" */
+    var early = function (i) { var d = at(i); return d.getHours() * 60 + d.getMinutes() < 270 };
+    var dayWord = function (i) { var d = at(i), n = new Date(), t = new Date(n.getFullYear(), n.getMonth(), n.getDate()), s = new Date(d.getFullYear(), d.getMonth(), d.getDate()), k = Math.round((s - t) / 864e5);
+      if (early(i) && k === 1) return 'late tonight'; if (early(i) && k === 0 && n < d) return 'tonight'; return k === 0 ? 'today' : k === 1 ? 'tomorrow' : W[d.getDay()] };
+    var chipWord = function (i) { var w = dayWord(i); return w === 'today' ? 'TODAY' : /tonight/.test(w) ? 'TONIGHT' : 'NEXT' };
     var tm = function (d) { return d.toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase() };
     var local = place && tzn !== 'America/New_York';
     var when = function (i) { return local ? tm(at(i)) + ' ' + place + ' time' : '12:00 pm New York' };
@@ -218,7 +222,8 @@ input[type=text],input[type=email]{padding:11px 14px}
       w.querySelector('.me span').textContent = (local ? tm(d0) : '12:00 pm') + ' in ' + place;
       if (local) { var nyS = document.createElement('span'); nyS.className = 'ny'; nyS.textContent = '12:00 pm New York'; w.appendChild(nyS) }
       w.hidden = false; document.getElementById('mNY').hidden = true;
-      var nowLi = document.querySelector('#days li.now'); if (nowLi) nowLi.firstChild.nodeValue = dayWord([].indexOf.call(nowLi.parentNode.children, nowLi)) === 'today' ? 'TODAY' : 'NEXT';
+      var nowLi = document.querySelector('#days li.now'); if (nowLi) { var ni = [].indexOf.call(nowLi.parentNode.children, nowLi); nowLi.firstChild.nodeValue = chipWord(ni);
+        if (/tonight/.test(dayWord(ni))) { var ey = document.querySelector('.ey'); ey.textContent = 'The Exit Plan · ' + dayWord(ni) + ', ' + tm(at(ni)) + ' your time'; ey.classList.add('late') } }
       if (moved) [].forEach.call(document.querySelectorAll('#days li'), function (li, i) { var d = at(i), b = li.querySelector('b'); b.textContent = Mo[d.getMonth()] + ' ' + d.getDate(); if (li.className !== 'now') li.firstChild.nodeValue = W[d.getDay()].toUpperCase() })
     }
     /* what today's (or the next) session is, in the registration page's words */
@@ -228,7 +233,7 @@ input[type=text],input[type=email]{padding:11px 14px}
     var oa = document.getElementById('onair'), DAYS = ['2026-12-08', '2026-12-09', '2026-12-10'];
     var di = DAYS.indexOf(ny), nx = DAYS.filter(function (d) { return d > ny })[0], T = document.getElementById('onairT'), C = document.getElementById('onairC');
     if (di > -1 && hm >= '1155' && hm <= '1335') { document.getElementById('live').hidden = false; T.innerHTML = '<b>Day ' + (di + 1) + ' is on.</b> Come in before it ends.'; oa.hidden = false }
-    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = di ? 'ON NOW' : dayWord(0) === 'today' ? 'TODAY' : 'NEXT'; T.innerHTML = '<b>Day ' + (di + 1) + '</b> ' + dayWord(di) + ', ' + when(di); oa.hidden = false }
+    else if (di > -1 && hm < '1155') { oa.className = 'onair on'; C.textContent = di ? 'ON NOW' : chipWord(0); T.innerHTML = '<b>Day ' + (di + 1) + '</b> ' + dayWord(di) + ', ' + when(di); oa.hidden = false }
     else if (nx && ny >= DAYS[0]) { var n = DAYS.indexOf(nx); oa.className = 'onair on'; C.textContent = 'ON NOW'; T.innerHTML = '<b>Day ' + (n + 1) + '</b> ' + dayWord(n) + ', ' + when(n); oa.hidden = false } } catch (x) {}
   var REG_URL = '/api/ana-register', ROOM = '/live/';
   var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
