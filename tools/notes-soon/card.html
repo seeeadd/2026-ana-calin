@@ -62,6 +62,11 @@ h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the
 .d3 .band{width:330px}.d3 .tx{right:300px}
 .d3 .room{right:30px}
 .d1 .scr img{left:50%;top:0;width:auto;height:112%;transform:translateX(-50%)}   /* Day 1: a frame from Ana's own live call, fills the screen */
+/* her real title slide as the shared screen, small in the corner, so her face stays the big thing (Sean, Dec 8) */
+.scr img.sl{left:auto;right:12px;top:12px;width:42%;height:auto;transform:none;z-index:3;border-radius:5px;box-shadow:0 0 0 3px #FFF8EE,0 8px 16px rgba(0,0,0,.4)}
+.d1 .scr img#ana{left:38%;height:132%;top:-2%}
+.d1 .scr{background:#E4E2DE}   /* her wall colour, so no dark slab beside her */
+.d2 .scr img#ana{left:40%}
 </style></head><body>
 <div class="c" id="c"><div class="band"></div><img class="prop" id="prop" alt="">
   <div class="tx">
@@ -70,7 +75,7 @@ h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the
     <p class="sm" id="sm"></p>
     <p class="zm"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="12" width="30" height="24" rx="6" fill="#0B5CFF"/><path d="M34 21l11-6.5v19L34 27z" fill="#0B5CFF"/></svg>Live on Zoom · free</p>
   </div>
-  <div class="room"><div class="scr"><img id="ana" alt=""><span class="open"><i></i>Room open</span><span class="tag">Ana Calin</span></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
+  <div class="room"><div class="scr"><img id="ana" alt=""><img class="sl" id="sl" alt=""><span class="open"><i></i>Room open</span><span class="tag">Ana Calin</span></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
 </div>
 <script>
 const q=new URLSearchParams(location.search), d=q.get('d')||'1', t=q.get('t')||'60';
@@ -82,5 +87,6 @@ document.getElementById('c').className='c d'+d+' t'+t;
 const P={1:['ana-live-call-edit','chairs-row','0'],2:['ana-real-b','dk-soldtag','-80%'],3:['ana-studio','dk-postmark','-46%']}[d];
 const C=2*Math.PI*80, fr=t==='15'?0.25:0.999, arc=document.getElementById('arc'); arc.setAttribute('stroke', t==='15'?'#F72585':'#FFD400'); arc.setAttribute('stroke-dasharray', (C*fr)+' '+C); document.getElementById('swt').textContent = t==='15'?'15:00':'60:00';
 document.getElementById('ana').src='../../img/real/'+P[0]+'.webp'; document.getElementById('prop').src='../../img/vip/paint/'+P[1]+'.webp';
-document.querySelector('.scr img').style.setProperty('--top',P[2]);
+document.getElementById('sl').src='../../img/slides/title-day'+d+'.webp';
+document.getElementById('ana').style.setProperty('--top',P[2]);
 </script></body></html>
