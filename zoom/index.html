@@ -168,10 +168,20 @@ input[type=text],input[type=email]{padding:11px 14px}
 .cd .sep{font:800 clamp(34px,6.5svh,52px)/1 Manrope,sans-serif;color:#1A1412;padding-top:.18em}
 .cd .cdw{margin:10px auto 0;max-width:340px;font:600 14.5px/1.35 Manrope,sans-serif;color:#3D332E;text-wrap:balance}
 .cd .cdw b{font-weight:800;color:#1A1412}
-.cd .soon{background:#F72585;color:#fff}
-body.pre .onair,body.pre .dayline,body.pre .meta{display:none}
+/* the last hour (Sean, Dec 8: "a bit more intense if it's like an hour"): hours drop away, minutes and seconds grow and
+   turn pink, the seconds tile beats, the label becomes a red pill with a blinking dot; the last 10 minutes beat faster */
+.cd.hr .uh,.cd.hr .sh{display:none}
+.cd.hr .u b{background:#F72585;color:#fff;min-width:1.6em}
+body.pre .cd.hr .u b{font-size:clamp(38px,6.6svh,62px)}
+.cd.hr .cdl{display:inline-flex;align-items:center;gap:8px;background:#E5322D;color:#fff;border-radius:999px;padding:5px 13px 5px 10px;margin-bottom:6px}
+.cd.hr .cdl::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1s ease-in-out infinite}
+.cd.hr #cS{animation:beat 1s ease-out infinite}
+.cd.hr.ten #cS,.cd.hr.ten #cM{animation:beat .5s ease-out infinite}
+@keyframes beat{0%{transform:scale(1.09) rotate(-2deg)}35%{transform:scale(1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cd.hr #cS,.cd.hr #cM,.cd.hr .cdl::before{animation:none}}
+body.pre .onair,body.pre .dayline,body.pre .meta,body.pre .ey{display:none}
 body.pre .note{margin-top:8px}
-@media (max-height:700px){body.pre .room{height:11svh;margin-bottom:4px}body.pre .cd{margin-bottom:4px}body.pre .cd .u b{font-size:6svh}}
+@media (max-height:700px){body.pre .room{height:11svh;margin-bottom:4px}body.pre .cd{margin-bottom:4px}body.pre .cd .u b{font-size:6svh}body.pre .cd.hr .u b{font-size:6.4svh}body.pre .cd .cdw{font-size:13px;margin-top:5px}body.pre h1{margin:0 0 5px}body.pre .room{height:10svh!important}}
 body.pre .cd .u b{font-size:clamp(34px,6.4svh,56px)}body.pre .cd .sep{font-size:clamp(28px,5.2svh,44px)}body.pre .cd .cdw{margin-top:7px}
 body.pre h1{margin-bottom:6px}
 body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays on the page (Sean: "we need ana's graphic back"), a little smaller above the countdown */
@@ -197,12 +207,12 @@ body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays 
 
     <div class="cd" id="cd" hidden aria-live="off">
     <p class="cdl" id="cdl">Starts in</p>
-    <p class="cdn"><span class="u"><b id="cH">0</b><i>hours</i></span><span class="sep">:</span><span class="u"><b id="cM">00</b><i>min</i></span><span class="sep">:</span><span class="u"><b id="cS">00</b><i>sec</i></span></p>
+    <p class="cdn"><span class="u uh"><b id="cH">0</b><i>hours</i></span><span class="sep sh">:</span><span class="u"><b id="cM">00</b><i>min</i></span><span class="sep">:</span><span class="u"><b id="cS">00</b><i>sec</i></span></p>
     <p class="cdw" id="cdw"></p>
   </div>
 
   <p class="ey">The Exit Plan · free 3-day live workshop</p>
-  <h1>Join me <em>live</em> on Zoom.</h1>
+  <h1 id="h1">Join me <em>live</em> on Zoom.</h1>
 
   <ul class="days" id="days">
     <li data-d="2026-12-08">TUE<b>Dec 8</b><small>Your people</small></li>
@@ -320,17 +330,19 @@ body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays 
   var local = place && tz !== 'America/New_York';
   var tm = function (t) { return new Date(t).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit'}).toLowerCase() };
   var at = function (t) { return local ? tm(t) + ' ' + place + ' time' : '12:00 pm New York' };
+  var h1 = document.getElementById('h1'), h1Live = h1.innerHTML, lastHr = null;
   var p2 = function (n) { return (n < 10 ? '0' : '') + n }, H = document.getElementById('cH'), M = document.getElementById('cM'), Se = document.getElementById('cS'), shown = -1;
   function tick() {
     var now = Date.now(), i = -1;
     for (var k = 0; k < 3; k++) if (now < S[k] + 95 * 6e4) { i = k; break }
     var left = i < 0 ? 0 : S[i] - now;
-    if (i < 0 || left <= 5 * 6e4) { if (!cd.hidden) { cd.hidden = true; document.body.classList.remove('pre'); document.getElementById('b1').textContent = 'Join on Zoom';
+    if (i < 0 || left <= 5 * 6e4) { if (!cd.hidden) { cd.hidden = true; document.body.classList.remove('pre'); h1.innerHTML = h1Live; document.getElementById('b1').textContent = 'Join on Zoom';
       var sv = document.getElementById('saved'); if (!sv.hidden) location.href = '/live/' } return }
     var s = Math.floor(left / 1e3); H.textContent = Math.floor(s / 3600); M.textContent = p2(Math.floor(s / 60) % 60); Se.textContent = p2(s % 60);
-    [H, M, Se].forEach(function (b) { b.classList.toggle('soon', left <= 30 * 6e4) });
+    var hr = left <= 60 * 6e4; cd.classList.toggle('hr', hr); cd.classList.toggle('ten', left <= 10 * 6e4);
+    if (hr !== lastHr) { lastHr = hr; document.getElementById('cdl').textContent = 'Day ' + (i + 1) + ' is starting soon' }
     if (shown !== i) { shown = i;
-      document.getElementById('cdl').textContent = 'Day ' + (i + 1) + ' starts in';
+      lastHr = null; document.getElementById('h1').innerHTML = 'Day ' + (i + 1) + ' starts <em>soon</em>.';
       document.getElementById('cdw').innerHTML = '<b>Ana goes live at <span></span>.</b> The room is empty until then.';
       document.querySelector('#cdw span').textContent = at(S[i]);
       cd.hidden = false; document.body.classList.add('pre'); document.getElementById('b1').textContent = 'Save my seat' }
