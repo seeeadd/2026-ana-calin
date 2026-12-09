@@ -5,6 +5,7 @@
    Sean, Dec 9: "put the night sea on the band and order sections too". Those are open water
    (data-nsea="open"): no sky and no second moon, the section's own colour shows through, the moonlight
    path comes down from above at data-mx (0 to 1 across).
+   Winnow r4 (Dec 9): the order section's sea fades out over 200px at the top and 160px at the bottom.
    Pauses off screen; one still frame for reduced motion. */
 (function () {
   [].forEach.call(document.querySelectorAll('canvas[data-nsea]'), sea);
@@ -12,6 +13,8 @@
   if (!cv.getContext) return;
   var host = cv.parentElement, ctx = cv.getContext('2d');
   var open = cv.getAttribute('data-nsea') === 'open', fx = parseFloat(cv.getAttribute('data-mx')) || 0.8;
+  // Winnow r4: open water can fade out at its top and bottom (data-fade, data-fade-b in px), so no hard seams
+  var fT = parseFloat(cv.getAttribute('data-fade')) || 0, fB = parseFloat(cv.getAttribute('data-fade-b')) || fT;
   var moonEl = open ? null : host.querySelector('.hero-moon');
   var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var W = 0, H = 0, hz = 0, mx = 0, crests = [], glit = [], stars = [], raf = 0, on = true, t0 = performance.now();
@@ -65,7 +68,7 @@
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, hz + 1);
     // water: lighter haze at the horizon, deep navy toward the viewer
     var wt = ctx.createLinearGradient(0, hz, 0, H);
-    wt.addColorStop(0, '#14335F'); wt.addColorStop(0.18, '#102D57'); wt.addColorStop(1, '#0A1D3B');
+    wt.addColorStop(0, '#14335F'); wt.addColorStop(0.18, '#102D57'); wt.addColorStop(1, '#0B2140');
     ctx.fillStyle = wt; ctx.fillRect(0, hz, W, sea);
     // the moon's glow on the water
     var mg = ctx.createRadialGradient(mx, hz, 0, mx, hz, Math.max(W * 0.38, 260));
@@ -117,6 +120,16 @@
       ctx.lineWidth = 0.8 + 1.6 * g.d;
       ctx.beginPath(); ctx.moveTo(gx - g.L / 2, gy); ctx.lineTo(gx + g.L / 2, gy); ctx.stroke();
     }
+    fade();
+  }
+
+  // erase toward the section's top and bottom edges: the section's own navy shows through, with no line
+  function fade() {
+    if (!open || !(fT || fB)) return;
+    ctx.save(); ctx.globalCompositeOperation = 'destination-out';
+    if (fT) { var gt = ctx.createLinearGradient(0, 0, 0, fT); gt.addColorStop(0, 'rgba(0,0,0,1)'); gt.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gt; ctx.fillRect(0, 0, W, fT) }
+    if (fB) { var gb = ctx.createLinearGradient(0, H - fB, 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,1)'); ctx.fillStyle = gb; ctx.fillRect(0, H - fB, W, fB) }
+    ctx.restore();
   }
 
   function loop(now) { frame(now); raf = on ? requestAnimationFrame(loop) : 0 }
