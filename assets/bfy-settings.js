@@ -18,7 +18,7 @@
 window.BFY = {
   MODE:            'thrivecart',       // one-click once THRIVECART_EMBED is pasted; until then the buttons scroll to the order card
   CHECKOUT:        '',                 // $3,000 checkout link for 'link' mode
-  THRIVECART_EMBED:'',                 // the accept/decline embed code from ThriveCart, pasted as one string
+  THRIVECART_EMBED:'<script async src="//tinder.thrivecart.com/embed/v1/thrivecart.upsells.js"></script><div class="thrivecart-custom-upsell-target" data-thrivecart-account="creatingowners"  data-thrivecart-product="7" data-thrivecart-v="v2"></div>',   // ThriveCart's accept/decline embed for this upsell (Exit Lab funnel, Dec 9), one string
   DECLINE_URL:     '/welcome/',        // "No thanks" goes here (the Lab welcome page); ?plan= is passed along
   PLACES_TOTAL:    10,
   PLACES_LEFT:     10,                 // set by hand after EVERY sale (whoever sees the sale notification), or the page oversells. 0 = full: the page sends everyone to DECLINE_URL
