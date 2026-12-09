@@ -88,7 +88,9 @@ em{font-style:italic}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--sun);margin-bottom:22px}
 .eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(255,212,0,.25)}
 .hero h1{font-family:var(--d);font-weight:400;font-size:clamp(50px,6.4vw,88px);line-height:.98;letter-spacing:-.015em;color:#FFF8EE;text-wrap:balance}
-.hero h1 em{display:block;color:var(--sun)}
+.hero h1{font-size:clamp(44px,5.2vw,74px);line-height:1.0}
+.dfy{margin-top:18px;font-family:var(--d);font-style:italic;font-size:clamp(26px,2.7vw,38px);line-height:1.12;color:var(--sun);text-wrap:balance}
+.dfy span{white-space:nowrap}
 .lead{margin-top:26px;font-size:19.5px;line-height:1.6;color:rgba(255,248,238,.88);max-width:34em}
 .lead b{color:#fff}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
@@ -438,7 +440,9 @@ main,.ft,.hd{position:relative;z-index:1}
   .bfy-seal{width:32px;height:32px}
   .bfy-seal svg{width:24px;height:24px}
   .hero{padding-top:40px}
-  .hero h1{font-size:clamp(44px,12.4vw,58px)}
+  .hero h1{font-size:clamp(38px,10.6vw,48px)}
+  .dfy{font-size:25px;margin-top:14px}
+  .dfy span{display:block}
   .lead{font-size:17.5px;margin-top:18px}
   .facts{gap:8px;margin-top:20px}
   .facts li{font-size:13.5px;padding:7px 12px}
