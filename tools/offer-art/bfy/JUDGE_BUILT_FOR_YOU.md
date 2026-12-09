@@ -244,3 +244,173 @@ This is one real object doing its real job (check 5: a made object acts), so the
 1. **A one-click upsell seen a minute after purchase should run about 4 screens** (Jay's Premium: headline, button, 4 adds, fit, button). Each offer item at most 3 times. Evidence: Sean, Dec 9, "looks like theres a lot to improve still", on an 8-screen page that tells the offer four times.
 2. **When a backdrop changes story** (day to night became night everywhere), **sweep every section for leftovers of the old story.** Evidence: the band's dusk tint survived the switch.
 3. **Count visual languages on a page: more than 4 reads as assembled, not designed.** Evidence: 8 here.
+
+---
+
+## Round 5 (2026-12-09): v2 on the branch, against Sean's conversion brief
+
+Sean, verbatim intent: "i think theres still more we can do for this upsell page to have more conversions. aprt from making more specific better mockups."
+- let them visualize what to really expect ("3k dollars aint nothing"), a roadmap, specific;
+- the benefits as a column comparison;
+- things a skimmer stops on ("hmmm why the fuck not?");
+- make them feel built to succeed, because an expert team runs it;
+- they don't do the work: they direct, tell us what they want, and it will most likely work.
+
+How I judged: stills only (v2-d 1440 full page, 5,235 px; v2-m 390 full page, 6,573 px), plus a source count and the page's real assets. Checked against Winnow round 4, Quill, and the playbook (part B below). The canvas sea and the print-in were not watched moving.
+
+### 1. Verdict
+**v2 as a page: 7.5/10. Against Sean's new brief: 6/10.**
+
+v2 did what round 4 asked: about 800 words, one sky, every fact once, price on every button. Ana's reason ("My team can. So for 10 people, they will.") is the best new beat on any Ana upsell.
+
+But it is now a clean summary of the offer. It does not let a buyer **see** the five weeks or the six months they are paying $3,000 for. The three things Sean named are missing:
+- **No roadmap.** "What my team builds, and when" is four text columns of 25 words each. The pictures above them are the Lab's pages (proof the team can build), not the buyer's January.
+- **No comparison.** Nothing shows the Lab alone next to the Lab plus Built For You, so the buyer has to work out the difference.
+- **No director.** The buyer's part is described once in the FAQ ("the part only you can do"), and never shown as a small, easy role.
+
+### 2. The page as a whole
+- **The best proof is unused.** The buyer has just walked through my team's work: the registration page, the Day 1 to 3 reminders, /program, /join, the checkout and this page. v2 shows three of those pages as "the Exit Lab's pages", in third person. "Every page that got you here, my team built" is true only one minute after purchase (the Dec 9 rule for upsell lines) and is the strongest "built to succeed" line available without inventing a result.
+- **The Lab's own week names are missing.** /join names the weeks "Week 1 · Your People", "Week 2 · What to Sell", "Week 3 · Sell It in Writing", "Week 4 · Deliver, Read, Repeat". v2's row says "Weeks 1 and 2", "Once your offer is set", "Week 3", "Week 4". A buyer who read /join two minutes ago should see the same labels (Fladlien 2.9: same labels every time).
+- **Repetition.** "my team" appears 18 times and "10/ten" 8 times (round 4's limit: 3 per item). The 10 is fine as a fact; it is the pill, the eyebrow, the lead, the receipt, Ana's line, the band subhead, the band paragraph and the note.
+- **Section openings.** Build and band both open left with an eyebrow and H2 over navy. The order opens centred: good. The letter is the only paper sheet.
+- **Phone.** In the full-page capture, the phone bar sits over the hero receipt's button and "No thanks" (v2-m, y about 860 to 940). Full-page captures can misplace fixed bars, so check it in a plain 390x844 viewport before anything else. If it is real, it hides the main button on the first screen.
+- **Only 3 buy points in the body** (hero, order, letter). The VIP page has one per section, each worded for that section.
+
+### 3. Proposed v3: seven beats, about 6,000 px desktop, 1,000 words
+Each beat answers one of Sean's points. Wherever a fact only Sean has is needed, it is marked **[SEAN]**, with wording that stays true without it.
+
+| # | Beat | What it does | Sean's point |
+|---|---|---|---|
+| 1 | **Hero** (keep) | H1, eyebrow, receipt. The lead gets the director line in concrete words (below). | director |
+| 2 | **"Every page that got you here, my team built."** (new; replaces the third-person scene) | A filmstrip of the buyer's own path, real captures in order: the registration page (`img/bfy/kit-reg.webp`), the VIP page (`kit-vip.webp`), the confirmation (`kit-conf.webp`), /program (`hero-sales.webp`), the /join checkout (`hero-checkout.webp`), and the last frame, this page, as a small live thumbnail with a yellow "you are here" pin. Under it, Ana's reason, unchanged. | built to succeed, scroll-stopper |
+| 3 | **Your January: the roadmap** (new; replaces the four text columns and the inbox strip) | One paper **call sheet** across the Lab's four real weeks, two lanes: **You** (one short line a week) and **My team** (what they make), and a third thin row, **In your inbox**, with the thing that arrives. Details below. | roadmap, director, mockups |
+| 4 | **Side by side** (new) | A two-column table, built row by row like the VIP page's free vs VIP table: "The Lab" / "The Lab + Built For You". Rows below. | comparison |
+| 5 | **The Lab ends February 1. I don't.** (keep) | The band and the Zoom call stay. Add a strip of six month tiles, Feb to Jul, each filling with a call dot as it scrolls in (ideas bank 7, "a calendar that fills"). It reads as the roadmap's second half, Feb to Jul. | roadmap |
+| 6 | **Order** (keep; the receipt prints in) | Add a "What you send my team" box and a "The practical details" row, **both empty until [SEAN]**. Hide a block whose facts are missing (copy.md §3). | $3k reassurance |
+| 7 | **Ana's note, fit lists, FAQ** (keep) | FAQ grows from 3 to up to 8 once Sean answers (section 6). | $3k reassurance |
+
+**Beat 1, the director line (lead, replaces the current second sentence):**
+"In January you make your offer with me. **You tell my team what you want. They build your sales page, checkout and thank-you page, draft your sales emails, and send each one back for your yes.**" ("send each one back for your yes" needs **[SEAN]**: confirm the buyer approves each page. Without it: "...and draft your sales emails, from your offer.")
+Do not write "it will most likely work", "guaranteed" or any outcome. copy.md §3 bans promised sales; the safe version of Sean's point is certainty about the process (what is built, by whom, when you see it), not about the result.
+
+**Beat 2, the filmstrip, specifics:**
+- Six frames on one line (desktop) or a swipe row with the next frame cut off (phone: Fladlien 2.10, a slide inside a slide).
+- Each frame has a tiny caption with what it is and when they saw it: "Your registration page", "The VIP page", "Your confirmation", "The Lab's sales page", "The checkout you just used", "This page".
+- The last frame is lit, and the line above reads: "**Every page that got you here, my team built.** Yours are built the same way, from your offer."
+- No numbers about the launch (registrations, sales) unless **[SEAN]** gives real ones with a source. If he does, one countable line under the strip ("This launch: N people registered") is the strongest proof on the page.
+
+**Beat 3, the call sheet, row by row (the Lab's real week names and dates; the team rows carry [SEAN] where timing is not decided):**
+
+| Week | You | My team | In your inbox |
+|---|---|---|---|
+| Week 1 · Your People, Jan 5 to 11 | Pick your reader, on the Lab tasks with me. | **[SEAN]** Set up with you: what we need from you (logins, photos, brand colours). Without the answer: "Gets your brief ready." | "Your brief" (the form you fill once) |
+| Week 2 · What to Sell, Jan 12 to 18 | Make your offer and set your price, with me. Send it to my team. | Build your sales page from it. | "Your sales page, ready for your notes" |
+| Week 3 · Sell It in Writing, Jan 19 to 25 | Read, mark what to change, say yes. | Build your checkout and thank-you page. Draft your sales emails. | "Your checkout is ready to test" · "Your launch emails, drafted" |
+| Week 4 · Deliver, Read, Repeat, Jan 26 to Feb 1 | Launch. Read your numbers with me on the last call. | **[SEAN]** What the team does in launch week (fixes, checks, nothing). Without the answer: leave this cell empty. | n/a |
+| Feb to Jul | One small group call a month, messages, the group if you want it. | (Ana's lane: the band, beat 5) | n/a |
+
+- **Every team date is [SEAN].** Until he settles delivery, the team column shows order only ("once your offer is set", "then", "then"), never a weekday or a "within N days".
+- **Mockups, one per inbox cell, in the page's paper language (all original stand-ins, no Loom, Notion or Google logos: graphics.md trademark rule):**
+  1. **Your brief:** one sheet with five labelled lines in Ana's handwriting font ("Who it's for", "What they get", "Your price", "Words you want kept", "Photos and colours") and the buyer's answers as blank ruled lines. No invented example answers.
+  2. **Your sales page, ready for your notes:** the real /program capture with three yellow comment pins in the buyer's voice ("warmer here", "use my photo", "yes to this"), and a big pill button **Approve** that ticks itself as it scrolls in. This one picture is the director role.
+  3. **Your checkout is ready to test:** the real /join phone capture with a "Test it" sticker.
+  4. **Your launch emails, drafted:** the inbox strip v2 already has (real subjects from the Lab's own launch), relabelled "drafted for you, in your words before they go".
+  5. **Optional, [SEAN]:** a short screen-recorded walkthrough from the team (an original player frame, no Loom mark). Only if the team really sends one.
+- **Motion:** the call sheet fills lane by lane as it scrolls (the You line, then the team line, then the inbox card drops in), one week at a time. No pops (motion.md).
+- **Phone:** one week per row, the three lanes stacked, the mockup under each week at 60% width.
+
+**Beat 4, the comparison rows (the Lab column honest, "you build it" in plain words, never a red cross: VIP §7, Fladlien 2.21):**
+
+| | The Lab | The Lab + Built For You |
+|---|---|---|
+| Your offer and price, with me | Yes | Yes |
+| 30 lessons, 4 live calls, feedback | Yes | Yes |
+| Your sales page | You build it, with the Week 3 lessons | My team builds it from your offer |
+| Your checkout | You set it up | My team builds it |
+| Your thank-you page | You build it | My team builds it |
+| Your sales emails | You write them in Week 3 | Drafted for you, you put them in your words |
+| Pages you build yourself | 3 | **0** |
+| Ana AI Coach | 30 days | 3 months |
+| Exit Plan launch kit | | Yours |
+| After February 1 | The Lab ends | Me until July: a call a month, messages, the group if you want it |
+| Price | Paid | + $3,000, one payment |
+
+- "Pages you build yourself: 3 / 0" is the scroll-stopper row: big numerals, a real unit, true per the offer (Fladlien 2.12). Check with **[SEAN]** that the Lab really asks them to build all three.
+- Row "30 lessons, 4 live calls, feedback" is copied from /join's list; keep it word for word there.
+- CTA under it: "Give me the right column ($3,000)", and "No thanks, I'll build my own pages".
+
+**Scroll-stoppers (what a skimmer stops on), in order down the page:**
+1. The filmstrip's lit last frame, "This page" (beat 2): "wait, they built this too?"
+2. The "Approve" button ticking on the buyer's own page draft (beat 3): the director, in one picture.
+3. "Pages you build yourself: 3 / **0**" (beat 4).
+4. Six month tiles filling Feb to Jul next to the Zoom call (beat 5).
+5. The receipt printing the offer line by line into the order card (already built in v2's `bfy-v2.js`).
+
+**A price anchor, only if Sean allows it [SEAN]:** the real 1:1 bump on the Exit Lab checkout is $997 for one session. One line in the order card ("One 1:1 with me is $997 on its own") is a true anchor. Risk: the 48-hour buyers got that session free, so it may read oddly. No other per-item values (copy.md §3 bans invented ones).
+
+### 4. Fixes ranked (top 8)
+1. **Build the call sheet roadmap** (beat 3) with the Lab's own week names and dates and the three lanes. This is Sean's first point and the biggest gap.
+2. **Turn the Lab scene into "Every page that got you here, my team built."** (beat 2): the buyer's own path, six real frames, the last one this page. Built to succeed without inventing a credential.
+3. **Add the side-by-side table** (beat 4), built row by row, with the "3 / 0" pages row.
+4. **Put the director line in the hero lead** and in the roadmap's You lane. Process certainty, never outcome certainty.
+5. **Add the Approve mockup** (beat 3, mockup 2) and the brief sheet: the two most specific pictures, both from real captures plus the buyer's role.
+6. **One CTA per section**, worded for it, price on each, a warm "No thanks" under each (VIP §12): roadmap "Build my January ($3,000)", table "Give me the right column ($3,000)", band "Keep you until July, Ana ($3,000)". Copy for Sean's approval.
+7. **Cut the repeats:** "my team" from 18 to about 8 (use "they" and "the team" inside a paragraph that already said it), and "10" from 8 to 3 (eyebrow, receipt pill, the band note).
+8. **Check the phone bar over the hero receipt** at 390x844 (not full page) and fix if real.
+
+### 5. Things the v3 plan needs only Sean can answer [SEAN]
+1. When the pages are delivered (gates every date in the team lane).
+2. Does the buyer approve each page before it goes live, and how many rounds of changes?
+3. What the buyer sends the team (logins, domain, photos, brand), and on which tools the pages are built (theirs, ours, who pays).
+4. Who owns the pages after; can the buyer keep and edit them?
+5. What the team does in launch week (Week 4).
+6. How many sales emails are drafted, and does the team load them into the buyer's email tool?
+7. Does the team record a walkthrough video of each page?
+8. Real numbers from Ana's Exit Plan launch the page may use (registrations, Lab buyers), with the source.
+9. 10 places or 11? The page says 10; the ThriveCart quantity limit is set to 11.
+10. Refund or guarantee for Built For You (the Lab has its First Sale Guarantee; Built For You has none stated).
+11. Payment plan, or one payment only?
+12. What is in the Exit Plan launch kit, and when it arrives?
+13. May the $997 1:1 bump price be used as an anchor?
+14. Will Ana record a 30 to 60 second video for the top of this page (Fladlien 5.2 lists the host's video as an upsell lever)?
+
+### 6. Learnings candidates
+1. **On an upsell after a funnel we built, the funnel is the proof.** Show the buyer their own path through our pages, last frame this page. Evidence: v2 called the same captures "the Exit Lab's pages" in third person, and Sean asked to make buyers feel an expert team runs it.
+2. **A done-for-you offer needs the buyer's role drawn as small and clear as the team's.** "Director" becomes a lane: one line a week, plus one Approve button. Evidence: Sean, Dec 9, "theyll be like a director just telling us what they want".
+3. **When Sean asks for outcome certainty ("it will most likely work"), answer with process certainty** (what is built, by whom, when you see it) and flag that outcomes can't be promised (copy.md §3).
+
+---
+
+## Round 5, part B: the playbook check
+
+Read: the playbook repo's `README.md`, `SOP.md`, `pages/page-sop.md` (J1, J2, J11), `pages/vip-page.md` (the upsell bar), `pages/fladlien-on-pages.md` (2.9 to 2.24, 5.2, ideas bank), `pages/copy.md` (§3, §7), `clients/ana-calin.md`, and the last 40 lines of `feedback-log.md`; plus `playbook/` here.
+
+### Rules v2 breaks now
+| Rule | Where | How v2 breaks it |
+|---|---|---|
+| Fladlien 2.9: show the plan with the same labels every time | build section | The Lab's week names from /join are not used. |
+| Fladlien 2.20: show every deliverable working | build, order | Ana AI Coach and the launch kit appear only as list lines and a thumbnail. Real assets exist: `img/lab/real/03-coach.webp`, `img/lab/real/kit.webp`. |
+| Fladlien 5.2 upsell levers | whole page | No price anchor, no risk reversal, no host video. The reason for the price is there ("by hand", 10 places). |
+| Fladlien 2.11: comparisons as a table built row by row | missing | The Lab vs Built For You is never compared. |
+| VIP §12: a CTA after each major section, worded for it, a "No thanks" under each | build, band | No CTA after the build section or the band. All body buttons say the same words. |
+| copy.md §7: price in brackets on every paid button | every button | v2 writes "· $3,000". Same information, different form from the VIP set ("($67)"). Sean's call which to keep; be consistent with /vip. |
+| Round 4 repetition limit (each item at most 3 times) | whole page | "my team" ×18, "10/ten" ×8. |
+| J1: no row of four interchangeable blocks | build weeks row | The four week columns read as a template row on desktop. |
+| J11: Claude's own wordings flagged for approval | eyebrow, weeks, band subhead, order list | Not yet flagged to Sean: "An add-on for 10 people in the Lab", the four week lines, "The 10 people in Built For You keep me for six months", the three list group labels. |
+| J11 / feedback Dec 9: real numbers only | band note | "Ten places" vs the ThriveCart limit of 11: confirm with Sean. |
+
+### Rules v3 must follow
+1. **No invented numbers, names, testimonials, delivery times, revision counts, guarantees or team credentials** (SOP E, copy.md §3). Every [SEAN] cell stays empty or hidden until answered.
+2. **No promised outcome.** "Will most likely work" becomes process certainty (copy.md §3). No income, no sales.
+3. **The roadmap is shown open, never in tabs or accordions** (Sean, Dec 2, Fladlien 2.9). Toggles only for the FAQ.
+4. **The Lab column is honest and complete** (VIP §7, Fladlien 2.21): "You build it", never a cross; the Lab is not "the lesser version".
+5. **Real where proof is needed:** the filmstrip and page drafts use real captures; the brief sheet and the Approve pin are labelled recreations in the page's paper style, with no "Example" stamp (VIP §8). Original stand-ins for any app (graphics.md trademark rule).
+6. **Same labels three times** (Fladlien 2.9): the Lab's week names in the roadmap, the table and the receipt lines, where they appear.
+7. **Each section its own layout and opening** (README rule 3, J1): filmstrip (row of frames), call sheet (paper with lanes), table (ledger), band (sea and Zoom), order (receipt), letter (paper). No two neighbours open the same way.
+8. **Visual languages stay at 4 or fewer** (round 4): night sea, real pages, paper objects (receipt, call sheet, table, letter), the Zoom call. The filmstrip uses the real-pages language; the table is paper.
+9. **Motion:** fills and prints that point the eye; no pops or pulses (motion.md, Fladlien 2.7). The Approve tick and the month tiles are the only new moves.
+10. **Keep everything Sean put there:** the H1, eyebrows, the receipt, the night sea on hero, band and order, Ana's photo and signature, the Zoom call. Shrink, never remove (feedback Dec 8).
+11. **Keep the ThriveCart hooks** (`#tc-slot`, `#tc-embed`, `[data-yes]`, `[data-no]`, `.order-top > [data-yes]`, `#order`) so the one-click and the decline keep working.
+12. **No em dashes; sans for reading and numbers, serif for big heads; one highlight per paragraph** (README rule 6, VIP §15).
+13. **Checks before showing Sean:** 1440, 1024, 390, 320; no sideways scroll; no console errors; the phone bar never over the hero button (J12, SOP B5).
+14. **Publish only on Sean's "publish"** (SOP C).
