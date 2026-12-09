@@ -114,3 +114,133 @@ There is no pages entry in BAR yet, so I judged against Sean's approved Ana page
 1. **On an upsell, a headline that restates the main offer's promise sells nothing new.** Lead with what only the upsell adds. Evidence: Sean, Dec 9, "Dogshit headline", on "Launch Your Offer in January…", which is the Lab's own promise.
 2. **When a page has a headline and a sub-line, check the headline isn't the sub-line turned negative.** Evidence: "Without Building the Pages Yourself" against "My team builds your launch."
 3. **Check the H1 case against the page just before it in the funnel, not only against the brand's first page.** Evidence: /program, /join and /vip are sentence case; the Title Case rule came from the registration page alone.
+
+---
+
+## Round 4 (2026-12-09): the whole page, live
+
+What Sean has decided since round 3:
+- H1 back to "You make the offer. My team builds your launch."
+- Eyebrows stay.
+- Night sea on the hero, the band and the order section.
+- Published.
+- Then, verbatim: "you sure thats the best possible version for the upsell page? looks like theres a lot to improve still."
+
+He wants a step up, not polish.
+
+How I judged: stills only (r4-1440 full page, 7452 px; r4-390 full page, 11012 px). Checks run:
+- six-mark count;
+- one correction on every instance (the night sea);
+- seam sweep between sections;
+- template count;
+- a phrase count in the source.
+
+The canvas motion was not watched.
+
+### 1. Verdict
+**Not yet: 7/10 as the last look before thousands of buyers.**
+
+Every part is decent, and two are strong: the receipt card and the Zoom call. The page as a whole is too long, and it says everything three times.
+
+There is no pages entry in BAR yet. I judged against Sean's approved Ana pages (/vip, /program, /join) and Jay Clouse's Premium upsell.
+
+### 2. The page as a whole
+**Length.** 7,452 px on desktop is about 8 screens; 11,012 px on the phone is about 13. That is 1,300 words, 9 sections and 5 "Yes" buttons.
+
+Jay's Premium one-time offer (Sean's own edit, 2026-06-24, `incoming/chatgpt/A/.../2026-06-23_webinar-jam-performance_6a3abd99.md` L4380 to L4560) runs:
+1. headline and 3 lines;
+2. button and price;
+3. "What Premium adds": 4 items, the last one "the practical details";
+4. a fit gut-check;
+5. button.
+
+That is about 4 screens. This page is double that, for a buyer who paid a minute ago and is one tap from leaving.
+
+**Repetition** (counted in the source):
+
+| Phrase | Times |
+|---|---|
+| "my team" | 19 |
+| "six months" / "6 months" | 10 |
+| "checkout" | 7 |
+| "sales page" | 6 |
+| "thank-you page" | 5 |
+| "February to July" | 4 |
+
+The same three page captures appear twice: the hero mockup, and cards 1 to 3. The offer is told in full four times:
+- the hero lead and its chips;
+- the "How it fits" timeline;
+- the includes grid;
+- the order card list.
+
+**Rhythm.** After the hero, it reads list, list, story, list, list, offer, list, letter, list. The one story beat (the band) sits in the middle. Nothing builds toward the order card.
+
+**Colour story.** The night is now everywhere, so the band's pink and lilac "dusk" tint is a leftover from the old day-to-night story (full page y about 2320 to 2420). Five different navies stack top to bottom: hero, plan, band, includes, order, fit and note each step a shade.
+
+**Seams:**
+- Order section: the moonlight path starts with a hard flat top edge (full page x about 570 to 860, y about 4584).
+- The order sea ends on a hard line (y about 5525).
+- The fit section is a lighter navy sandwiched between two darker ones (y about 5525 to 6195).
+
+**Visual languages: 8.**
+1. painted night sea
+2. real pages in devices, with marker tags and a sticky note
+3. a grid of rounded cream cards
+4. a cream timeline table with pill tags
+5. a rebuilt Zoom call
+6. the receipt
+7. a paper letter with a signature
+8. pill chips
+
+Of the six Claude marks, four are present:
+- tracked-caps eyebrows (kept at Sean's call);
+- the serif-italic second half (×3: H1, "I don't.", "added to your seat.");
+- rounded cards on cream (the 6-card grid, the timeline, the fit cards);
+- pill tags.
+
+### 3. Proposed v2: five sections, about 4,300 px on desktop and 6,500 px on the phone, about 750 words
+| # | Section | Stays / changes |
+|---|---|---|
+| 1 | **Hero** | Keep the banner, header, eyebrow, H1, lead and receipt. Cut the two chips (they repeat the lead's bold words just above). The mockups move to section 2, so the first screen is the H1 and the receipt only. |
+| 2 | **What my team builds, and when.** (new; it merges the hero mockups, the "How it fits" timeline and cards 1 to 4) | One scene of the real Exit Lab pages: /program on the laptop, /join on the phone, the /welcome card, plus the real email subjects as a small inbox strip. The handwritten tags carry the timeline: "sales page", "checkout", "thank-you page", "emails drafted · week 3", "you launch · week 4, Jan 26 to Feb 1". **No delivery date on the page tags until Sean settles delivery timing.** Keep the caption. Cut the sticky note (a stamp from the ✗ list). |
+| 3 | **The Lab ends February 1. I don't.** | Keep the band and the Zoom call: the best section. Fold the "10 places" note into one line under the call. Cut paragraph 2 down to "It's small on purpose. One launch is a start. I'd like to be there for the next one too." |
+| 4 | **Order** | Keep the order card. Cut "Already yours in the Lab" (they just bought it) and the 6-card grid. The coach and the launch kit already sit in the order list; give the kit one small thumbnail there. Leave a Jay-style "The practical details" row empty until Sean answers: delivery, rounds of changes, refund, seat intact. Invent nothing. |
+| 5 | **Ana's note, then the FAQ** | Keep the letter. Fold the fit lists into the bottom of the same sheet of paper as two short columns ("Add it if" / "Stay with the Lab if"). Cut the separate fit section. Keep the FAQ and footer. |
+
+The result is four visual languages: one continuous night sky, one scene of real pages, paper objects (receipt, order card, letter), and the Zoom call.
+
+**The idea that makes Sean ask "who designed this?": the receipt prints the offer as you scroll.**
+- **Desktop:** the hero receipt stays sticky in the right column through sections 2 and 3. As each beat passes, a line prints onto it with the existing `print` keyframes: Your sales page ✓, Your checkout ✓, Your thank-you page ✓, Sales emails, drafted ✓, Six months with me, Feb to Jul ✓, Ana AI Coach, 3 months ✓, Exit Plan launch kit ✓. The paper grows. At section 4 it lands as the order card itself, total and button included, so the order card's separate list goes.
+- **Phone:** no sticky. Each section ends with the line it adds, printed as a torn receipt strip, and the order card shows the full printed receipt.
+
+This is one real object doing its real job (check 5: a made object acts), so the offer is never told as a list again. Every line is already on the page, so nothing is invented. Fallback if sticky is too costly: the order card prints its lines in on view.
+
+### 4. Fixes, ranked
+1. **Build v2** (section 3 above). Cut:
+   - the "How it fits" section;
+   - "Already yours in the Lab";
+   - the 6-card grid;
+   - the separate fit section;
+   - the hero chips;
+   - the sticky note.
+
+   Then merge as in the table.
+2. **Show each page capture once.** The hero mockup and cards 1 to 3 are the same three captures. Keep them in the section 2 scene only.
+3. **One sky.** Delete the pink and peach radial in `.band` (`bfy.css` about L362: `rgba(255,170,120,.26)` / `rgba(247,37,133,.10)`). The band top reads lilac at full page y about 2320.
+4. **Order section seams.**
+   - Fade the top of the sea and the moonlight path over 200 px; today the path has a hard flat top at full page y about 4584, x about 570 to 860.
+   - Fade the crests out over the last 160 px; the sea ends on a hard line at y about 5525.
+5. **One navy for every section without sea.** Today the plan, includes, fit and note sections each use a different navy (the fit section's `--night-2` steps lighter between two darker ones). Use one value, and alternate only sea / no sea.
+6. **Repetition limit:** each offer item at most 3 times (hero lead, section 2, receipt/order). Today "checkout" appears 7 times, "sales page" 6, "six months" 10 and "my team" 19.
+7. **Cut "Your one option"** above the order H2. It is a strange phrase, and the receipt already makes it the only option. Roman "added to your seat." if Sean allows a second italic to go.
+8. If any cards survive: the coach photo still shows the example brand's note ("Your first paid role after a career break"). Crop it out.
+
+### Only Sean can decide
+- **Delivery timing.** It gates the dates on the section 2 tags and the "week 4 you launch" promise.
+- **The practical details:** rounds of changes, refund, payment plan.
+- **Whether he wants v2** (a structural change) **or fixes 3 to 7 on the current structure.**
+
+### Learnings candidates
+1. **A one-click upsell seen a minute after purchase should run about 4 screens** (Jay's Premium: headline, button, 4 adds, fit, button). Each offer item at most 3 times. Evidence: Sean, Dec 9, "looks like theres a lot to improve still", on an 8-screen page that tells the offer four times.
+2. **When a backdrop changes story** (day to night became night everywhere), **sweep every section for leftovers of the old story.** Evidence: the band's dusk tint survived the switch.
+3. **Count visual languages on a page: more than 4 reads as assembled, not designed.** Evidence: 8 here.
