@@ -1034,3 +1034,7 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 
 /* the Exit Lab wordmark on the dark offer card: a white file, not a filter (some phones showed it black, Dec 9) */
 .rp-offer .of-wm.of-wm-w,.rp-offer .of-logo .of-wm.of-wm-w{filter:drop-shadow(0 0 10px rgba(255,255,255,.35));-webkit-filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+/* the full Exit Lab mockup in place of the phone (Dec 9) */
+.of-stage.of-bundle{height:auto;display:flex;align-items:center;justify-content:center;padding:4px 18px 22px}
+.of-stage.of-bundle:before{display:none}
+.of-bundle img{display:block;width:100%;max-width:560px;height:auto;border-radius:16px;background:#FBF8F3;box-shadow:0 14px 34px rgba(0,0,0,.35)}
