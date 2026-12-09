@@ -48,8 +48,10 @@
     if (t < lv + LIVE) return 'live';
     if (t < un) return 'wait';
     if (!VIP && t >= un + FREE) return 'expired';
-    return D.wistia ? 'ready' : 'proc';
+    return vid(D) ? 'ready' : 'proc';
   }
+  /* VIP pages play their own copy when one is set (`vipWistia`, downloads on in Wistia); free pages the free copy */
+  function vid(D) { return (VIP && D.vipWistia) || D.wistia }
   function key(n) { return 'ep-day' + n + '-' }
   function prog(n) {
     var p = +store(key(n) + 'pos') || 0, du = +store(key(n) + 'dur') || 0;
@@ -138,7 +140,7 @@
       cd.innerHTML = '';
     } else if (st === 'ready') {
       cd.innerHTML = '';
-      if (mounted !== D.wistia) mount(D.wistia);
+      if (mounted !== vid(D)) mount(vid(D));
     } else if (st === 'expired') {
       if (VIDEO) try { VIDEO.pause() } catch (e) {}
       var eb = $('[data-exp-btn]'), et = $('[data-exp-t]');
@@ -164,6 +166,8 @@
     load('https://fast.wistia.com/embed/medias/' + id + '.jsonp');
     load('https://fast.wistia.com/assets/external/E-v1.js');
     window._wq = window._wq || [];
+    var still = R.days[DAY] && R.days[DAY].still;   /* our own thumbnail (Sean, Dec 9), not Wistia's */
+    if (still) window._wq.push({ id: id, options: { stillUrl: new URL(still, location.href).href } });
     window._wq.push({ id: id, onReady: function (v) {
       VIDEO = v;
       var k = key(DAY), pos = +store(k + 'pos') || 0, du = v.duration();

@@ -3,10 +3,13 @@
    After each session: upload the recording to Wistia, paste its media id into `wistia` below, publish. Until an id is
    here, the page shows "processing, check back" in the video frame and checks this file again every minute, so an open
    page picks the video up without a reload.
+   `vipWistia` (optional): a second Wistia copy for the VIP pages only (turn downloads on for that copy in Wistia, off for
+   the free one). Free pages never load it.
+   `still` (optional): the picture shown before play, instead of Wistia's own thumbnail.
    Test any moment with ?now=2026-12-09T20:00:00Z on any replay page. */
 window.REPLAY = {
   days: {
-    1: { live: '2026-12-08T17:00:00Z', unlock: '2026-12-08T19:30:00Z', wistia: '' },   /* Tue Dec 8, unlocks 2:30 pm New York */
+    1: { live: '2026-12-08T17:00:00Z', unlock: '2026-12-09T09:45:00Z', wistia: 'l35o0fg73c', still: '/img/replay/day1-thumb.jpg' },   /* Tue Dec 8. Uploaded Dec 9 (Sean): the free 48 hours run from the upload, to Fri Dec 11 4:45 am New York; VIP keeps it */
     2: { live: '2026-12-09T17:00:00Z', unlock: '2026-12-09T19:30:00Z', wistia: '' },   /* Wed Dec 9 */
     3: { live: '2026-12-10T17:00:00Z', unlock: '2026-12-10T19:30:00Z', wistia: '' },   /* Thu Dec 10 */
     4: { live: '2026-12-11T17:00:00Z', unlock: '2026-12-11T19:30:00Z', wistia: '' }    /* VIP Q&A, Fri Dec 11 */
