@@ -375,13 +375,13 @@ main,.ft,.hd{position:relative;z-index:1}
 /* ---- Winnow round 1 (Dec 9): the day turns to night as you scroll. The hero is the sea at full sun, the "I don't"
    band is the same sea at dusk, the order card sits on it at night under a sunflower moon. ---- */
 .band{background:
-  radial-gradient(ellipse 80% 42% at 72% 0%,rgba(255,170,120,.42),rgba(247,37,133,.12) 50%,transparent 75%),
+  radial-gradient(ellipse 80% 38% at 72% 0%,rgba(255,170,120,.26),rgba(247,37,133,.10) 50%,transparent 75%),
   radial-gradient(ellipse 50% 40% at 10% 100%,rgba(11,33,64,.55),transparent 70%),
-  linear-gradient(176deg,#2B5F9C 0%,#1E4A82 48%,#15365F 100%)}
+  linear-gradient(176deg,#1A4378 0%,#133563 48%,#0E2A50 100%)}
+.band:before{opacity:.35;mix-blend-mode:screen;filter:brightness(.55) saturate(.7)}
+.band .sea{mix-blend-mode:screen;opacity:.6}
 .band .sea:after{-webkit-mask-image:radial-gradient(ellipse 60% 40% at 72% 4%,#000,rgba(0,0,0,.3) 55%,transparent 80%);mask-image:radial-gradient(ellipse 60% 40% at 72% 4%,#000,rgba(0,0,0,.3) 55%,transparent 80%)}
-.order-s:after{content:"";position:absolute;right:9%;top:70px;width:96px;height:96px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 42% 40%,#FFF7D6,#FFE27A 55%,#F5C518);box-shadow:0 0 40px 10px rgba(255,226,122,.28),0 0 120px 40px rgba(255,212,0,.12)}
-.sea-n:after{-webkit-mask-image:radial-gradient(ellipse 22% 60% at 91% 30%,#000,transparent 75%);mask-image:radial-gradient(ellipse 22% 60% at 91% 30%,#000,transparent 75%);opacity:1}
+.sea-n:after{-webkit-mask-image:radial-gradient(ellipse 40% 40% at 50% 55%,#000,transparent 75%);mask-image:radial-gradient(ellipse 40% 40% at 50% 55%,#000,transparent 75%)}
 /* the receipt prints in, once */
 @media (prefers-reduced-motion:no-preference){
   .rc{animation:print 1.15s .25s cubic-bezier(.2,.8,.2,1) both}
@@ -389,6 +389,23 @@ main,.ft,.hd{position:relative;z-index:1}
 }
 @keyframes print{from{clip-path:inset(0 0 100% 0);translate:0 -18px}to{clip-path:inset(-90px -90px -90px -90px);translate:0 0}}
 @keyframes tick{from{transform:scale(0)}to{transform:scale(1)}}
+
+/* Sean, Dec 9: "make the hero section darker, like the night thing ... instead of the current blue, like the VIP.
+   And just keep the sea animation there." The hero is the same /vip/ sea at night: deep navy, the wave crests still
+   drifting, moonlight glinting on the water under a low moon behind the receipt card. */
+.hero{background:
+  radial-gradient(ellipse 38% 30% at 84% 6%,rgba(255,236,170,.20),rgba(255,226,122,.06) 50%,transparent 72%),
+  radial-gradient(ellipse 60% 40% at 12% 100%,rgba(27,99,169,.28),transparent 70%),
+  linear-gradient(178deg,#0B2140 0%,#0E2A50 45%,#123565 100%)}
+.hero:before{opacity:.35;mix-blend-mode:screen;filter:brightness(.55) saturate(.7)}
+.hero .sea{mix-blend-mode:screen;opacity:.55}
+.hero .sea:before{filter:brightness(.75) saturate(.6)}
+.hero .sea:after{opacity:.9;-webkit-mask-image:radial-gradient(ellipse 34% 52% at 84% 30%,#000,rgba(0,0,0,.35) 50%,transparent 78%);mask-image:radial-gradient(ellipse 34% 52% at 84% 30%,#000,rgba(0,0,0,.35) 50%,transparent 78%)}
+.hero-moon{position:absolute;right:4%;top:34px;width:120px;height:120px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle at 40% 38%,#FFF9E3,#FFE79A 58%,#F2C94C);box-shadow:0 0 50px 14px rgba(255,226,122,.22),0 0 160px 60px rgba(255,212,0,.10)}
+.hero .wrap,.hero .desk{position:relative;z-index:1}
+@media (max-width:1024px){.hero-moon{width:84px;height:84px;top:22px;right:5%}}
+@media (max-width:640px){.hero-moon{width:64px;height:64px;top:6px;right:-14px}}
 
 /* ---------- iPad and small laptops ---------- */
 @media (max-width:1024px){
@@ -398,7 +415,6 @@ main,.ft,.hd{position:relative;z-index:1}
   .band-g{grid-template-columns:1fr;gap:56px}
   .tl li{grid-template-columns:160px 1fr auto;gap:20px}
   .order{box-shadow:0 0 0 2px var(--sun),8px 8px 0 var(--pink)}
-  .order-s:after{width:64px;height:64px;top:40px;right:6%}
 }
 @media (max-width:860px){
   .steps{display:none}
@@ -464,7 +480,6 @@ main,.ft,.hd{position:relative;z-index:1}
   .order-top h3{font-size:40px}
   .order-p b{font-size:64px}
   .order{box-shadow:0 0 0 2px var(--sun),6px 6px 0 var(--pink)}
-  .order-s:after{width:48px;height:48px;top:28px;right:5%}
   .fit-c{padding:24px 20px}
   .fit h3{font-size:28px}
   .letter{padding:30px 22px 28px;margin-bottom:56px}
