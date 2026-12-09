@@ -15,7 +15,10 @@
   $$('[data-no]').forEach(function(a){ a.href = decline });
 
   var yes = $$('[data-yes]');
-  var oneClick = S.MODE === 'thrivecart' && S.THRIVECART_EMBED;
+  /* ThriveCart sends a buyer here with its order in the link (tco / tc_flow / order). Without one, its panel only says
+     "This link does not contain an order", so anyone else (a preview, a shared link) sees our own button instead. */
+  var tcOrder = /[?&](tco|tc_flow|order)=[^&]+/.test(q);
+  var oneClick = S.MODE === 'thrivecart' && S.THRIVECART_EMBED && tcOrder;
 
   if (oneClick) {
     /* ThriveCart's accept/decline block goes in the order card, once. Every other Yes button scrolls to it. */
