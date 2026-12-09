@@ -31,7 +31,7 @@ Pictures for every email are in `tools/flodesk/images/` (upload them in Flodesk'
 - **Subject:** Your Day 1 replay is here
 - **Alt subject:** Who would you write for first?
 - **Preview:** Watch it with one reader in mind.
-- **Picture:** `replay-day1.jpg` (links to the replay)
+- **Picture:** `replay-day1.jpg` (the picture Kit uses; links to the replay)
 - **Button:** Watch Day 1: find your first readers → https://exitplan.howwegrowtoday.com/replay-1-vip-4c7e19a2b5d3/
 
 > Hi {first name},
@@ -91,7 +91,7 @@ Pictures for every email are in `tools/flodesk/images/` (upload them in Flodesk'
 - **Subject:** Your VIP Q&A recording is ready
 - **Alt subject:** The bit I'd change (it might be yours too)
 - **Preview:** Keep this one for the next time you're stuck on your idea or price.
-- **Picture:** `replay-vip-qa.jpg`
+- **Picture:** `replay-qa.jpg`
 - **Button:** Watch the VIP Q&A and group review → https://exitplan.howwegrowtoday.com/replay-4-vip-3d8a0f62c7b9/
 
 > Hi {first name},
@@ -109,7 +109,7 @@ Pictures for every email are in `tools/flodesk/images/` (upload them in Flodesk'
 - **Subject:** Everything from your VIP week, in one place
 - **Alt subject:** Bookmark this one
 - **Preview:** All four recordings and your VIP kit, on one page.
-- **Picture:** `vip-kit-recordings.jpg`
+- **Picture:** `vip-kit.jpg`
 - **Button:** Open my VIP kit → https://exitplan.howwegrowtoday.com/vip-kit-7b30e9d4a1c8/
 
 > Hi {first name},
@@ -193,40 +193,11 @@ The free replays stay open for 48 hours from when each one unlocks, so send this
 
 ---
 
-## Substack: what Ana can post
+## Substack (Ana posts these)
 
-Substack can't send to a list of just the VIPs (it sends to all subscribers, or only paid ones), so **the VIP links never go on Substack**. They're unlisted pages and would be public. Substack is for the free replays, the Q&A and The Exit Lab, and it sends from Substack's own servers, so it reaches the inboxes Kit missed.
-
-### Substack post (after Day 3): "What I taught in three days"
-
-- **Title:** What I taught in three days (the replays are free for 48 hours)
-- **Subtitle:** Find your first readers, choose what to sell, and plan for the sale after your first.
-- **Send as email to subscribers:** yes
-- **Header picture:** `replay-day1.jpg`
-
-> This week I ran The Exit Plan, three free live sessions on building a newsletter business from what you already know. Here's what each day covered, and where to watch it while it's still free.
->
-> **Day 1: find your first readers.** My newsletter started with 12 subscribers. If I were starting again, I'd be picky about the next 12. I show where I'd look for them and what would give them a reason to read a second article.
-> Watch Day 1: https://exitplan.howwegrowtoday.com/replay-1-free/
->
-> **Day 2: choose what to sell.** A reader saying "I'd love that" feels good. Before I spend weeks building the thing, I want to know what they'd pay for. We look at how to choose a first offer, price it, and test it with the people it's for.
-> Watch Day 2: https://exitplan.howwegrowtoday.com/replay-2-free/
->
-> **Day 3: plan for the sale after your first.** One sale tells you someone wanted what you made. Day 3 walks through how I connect an article, an email and an offer so I can sell something again.
-> Watch Day 3: https://exitplan.howwegrowtoday.com/replay-3-free/
->
-> Each free replay closes 48 hours after it goes up.
->
-> If you've got an idea from the workshop and you're wondering whether anyone will pay for it, that's what we'll do together in January in The Exit Lab. Enrollment closes Thursday, December 24, at 11:59 pm New York time.
-> See the January program: https://exitplan.howwegrowtoday.com/program/
->
-> Ana
-
-### Substack Notes (short, one per moment)
-
-- **When each free replay goes up:** "The Day 1 replay of The Exit Plan is up and free for 48 hours. If you're starting from zero readers, start here. https://exitplan.howwegrowtoday.com/replay-1-free/" (swap the day and link)
-- **Before Dec 15 (once Ana has the time and link):** "Left the workshop with two ideas and can't pick? Or a price that still feels like a guess? Bring it to my live Q&A on Tuesday, December 15. One sentence is plenty."
-- **Dec 24:** "The Exit Lab closes tonight at 11:59 pm New York time. We start January 5. https://exitplan.howwegrowtoday.com/program/"
+Ana's page is the Notion draft "Ana: your Exit Plan posts for Substack" (https://app.notion.com/p/431c25c1ec5981f4a6a4f80d09c35ea1). It has five posts: the Day 1, 2 and 3 replays, the Dec 15 Q&A and the Exit Lab close. They're the Kit emails with Kit's own pictures, and every button goes to the **free** replay (Sean chose this on Dec 9).
+- Substack can't target the VIPs. Readers choose their own sections, and the subscriber dashboard filters (paid or free, activity, sign-up date, email domain) have no tag or list for buyers. So the VIP replays, the VIP Q&A and the VIP kit go out through Flodesk only.
+- Each free replay closes 48 hours after it unlocks, so Ana posts each one as soon as that day's replay is up.
 
 ---
 
