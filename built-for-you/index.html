@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Meddon&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="../assets/bfy.css?v=20">
+<link rel="stylesheet" href="../assets/bfy.css?v=21">
 </head>
 <body>
 <!-- v5 (Dec 9): Sean, "im still not convinced with the current content/ copy ... its missing som." The page sold the
@@ -61,20 +61,20 @@
          Winnow's concept #1 (tools/offer-art/bfy/PLAN_ANA_CALL_VIDEO.md §3). Generic, in her system: no app's look, no ring
          sound, no vibration, and "recorded for you" is always shown. assets/bfy-call.js shows it only when a video is set
          (BFY.CALL_WISTIA once Sean uploads, or BFY.CALL_MP4); with neither, the card stays hidden and the hero still reads. -->
+    <!-- Sean, Dec 9: "ill have the video autoplay silent here", then "dont have to make the call ui that solid just make it
+         very light just for the feel not literal", and "not rather read it. they just have to scroll". So: she plays
+         silently in her phone as soon as she is on screen, a small caller chip (her photo, Ana, a green dot, the call time)
+         and one "Tap for sound" pill that starts her from the top with sound. No app look, no end button, no jump. -->
     <div class="ring" data-call hidden>
-      <div class="ring-id">
-        <span class="bfy-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span>
-        <p><b>Ana Calin</b><span class="ring-st" data-call-st aria-live="polite">is calling about your launch</span></p>
-      </div>
-      <p class="ring-rec">recorded for you · <span data-call-len>1:47</span></p>
+      <p class="ring-rec">Ana <b>recorded this call for you</b></p>
       <div class="ring-ph">
         <div class="ring-scr" data-call-scr>
           <img class="ring-still" src="../img/bfy/call-still.webp" alt="Ana Calin, smiling, about to talk to you" width="576" height="1024" fetchpriority="high">
-          <button class="ring-hit" type="button" data-call-answer aria-label="Answer Ana’s call, with sound"></button>
+          <span class="ring-chip" aria-hidden="true"><img src="../img/bfy/call-avatar.webp" alt="" width="48" height="48"><b>Ana</b><i></i><span data-call-t>00:00</span></span>
+          <button class="ring-hit" type="button" data-call-answer aria-label="Play Ana’s call from the start, with sound"></button>
+          <button class="ring-snd" type="button" data-call-answer data-call-pre><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ring-spk" d="M11 5 6 9H3v6h3l5 4V5z"/><path class="ring-w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Tap for sound</button>
+          <div class="ring-done" data-call-end hidden><img src="../img/bfy/call-avatar.webp" alt="" width="72" height="72"><p>Call ended</p><small data-call-len>1:47</small></div>
         </div>
-      </div>
-      <div class="ring-act" data-call-pre>
-        <button class="ring-b ring-yes" type="button" data-call-answer><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.4a11 11 0 0 0 5.4 5.4l1.4-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A15.9 15.9 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></i><span>Answer, with sound</span></button>
       </div>
       <div class="ring-act" data-call-on hidden>
         <button class="ring-b ring-full" type="button" data-call-full><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></i><span>Full screen</span></button>
@@ -360,7 +360,7 @@
 <script src="../assets/nightsea.js?v=7" defer></script>
 <script src="../assets/bfy.js?v=7"></script>
 <script src="../assets/bfy-v2.js?v=4"></script>
-<script src="../assets/bfy-call.js?v=3"></script>
+<script src="../assets/bfy-call.js?v=4"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
 </body>
 </html>

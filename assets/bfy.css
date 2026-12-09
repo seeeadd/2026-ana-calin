@@ -714,3 +714,32 @@ em{font-style:italic}
 .ring-cue svg{width:18px;height:18px;fill:none;stroke:var(--sun);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 @media (prefers-reduced-motion:reduce){.ring-cue svg{animation:none}}
+
+/* ===== v5.1 Ana's call, light (Sean, Dec 9: "very light just for the feel not literal"; autoplay silent; scroll, no jump) ===== */
+.ring-rec{margin-top:0;padding:0;background:none;font-size:15px;letter-spacing:0;color:var(--wash-80)}
+.ring-rec b{color:var(--sun)}
+.ring-ph{margin-top:14px}
+.ring-v{opacity:0}
+.ring.playing .ring-v{opacity:1}
+.ring-chip{position:absolute;top:18px;left:50%;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:20px;background:rgba(10,12,18,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;pointer-events:none;
+  font:800 13.5px/1 var(--t);color:#fff;font-variant-numeric:tabular-nums}
+.ring-chip img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.ring-chip i{width:7px;height:7px;margin-left:2px;border-radius:50%;background:#34C759;box-shadow:0 0 0 3px rgba(52,199,89,.25)}
+.ring-chip span{font-weight:700;color:rgba(255,255,255,.88)}
+.ring-snd{position:absolute;left:50%;bottom:7%;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 13px;border:0;border-radius:26px;white-space:nowrap;cursor:pointer;
+  background:rgba(14,16,22,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);color:#fff;font:800 15.5px/1 var(--t);-webkit-tap-highlight-color:transparent}
+.ring-snd svg{width:26px;height:26px;flex:none}
+.ring-spk{fill:#fff}
+.ring-w{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;animation:ringw 1.8s ease-in-out infinite}
+@keyframes ringw{50%{opacity:.4}}
+.ring-snd:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ring-snd[hidden],.ring-done[hidden]{display:none}
+.ring-done{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(6,20,40,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.ring-done img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.ring-done p{margin:4px 0 0;font:400 32px/1 var(--d);color:var(--wash)}
+.ring-done small{font-weight:700;color:var(--wash-60)}
+.ring-act{margin-top:16px}
+.ring-full i{width:48px;height:48px}
+.ring-full svg{width:22px;height:22px}
+.ring-b{font-size:13px}
+@media (prefers-reduced-motion:reduce){.ring-w{animation:none}}
