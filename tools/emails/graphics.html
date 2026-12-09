@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Email and Substack graphics · The Exit Plan</title>
+<!-- Email and Substack header graphics (Sean, Dec 5). 1200 x 630, rendered to img/email/ by tools/emails/render.js.
+     Real slides and real frames of Ana only; nothing generated. The replay look: her slide in a player, her
+     face in the speaker window, the progress bar, one plain line of what to do. -->
+<style>
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(../../assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;src:url(../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
+:root{--ink:#1A1412;--ink2:#3D332E;--mut:#6B5E56;--cream:#FFFCF7;--bone:#F6EFE4;--sun:#FFD400;--blue:#1B63A9;--pink:#DF098A;--red:#D9262F;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.g{position:relative;width:1200px;height:630px;overflow:hidden;margin:0 0 40px;background:var(--cream)}
+.g:before{content:"";position:absolute;inset:0;background:url(../../img/vip/paint/paper.webp) 0 0/512px;opacity:.35;mix-blend-mode:multiply}
+
+
+/* ---- Round 2 (Winnow, Dec 5; Sean: "something that clicks to their brain right away: this is a replay email ...
+   You can even put the UI of the site of the replay"): the replay page itself, in a browser window, with the replay
+   link in the address bar. Bigger type: numeral 300, label 96, promise 30, button 26, nothing under 20. */
+.wm{position:absolute;left:56px;top:28px;z-index:3;display:flex;align-items:center;gap:10px;font:800 20px/1 var(--sans);color:inherit}
+.wm img{width:36px;height:36px;border-radius:50%}
+.dy{display:flex;align-items:center;padding:40px 56px 0}
+.dy .hd{position:relative;z-index:2;width:470px;flex:none}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;font:800 24px/1 var(--sans)}
+.chip:before{content:"";width:13px;height:13px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px rgba(217,38,47,.22)}
+.dy .nl{display:flex;align-items:center;gap:18px;margin-top:14px}
+.dy .num{font:400 300px/.74 var(--serif);letter-spacing:-.04em;margin:-6px 0 0 -8px}
+.dy .lb{font:400 96px/.86 var(--serif)}
+.dy .pr{margin:22px 0 0;font:600 30px/1.3 var(--sans);max-width:20ch}
+.dy .btn{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:20px 30px;border-radius:16px;font:800 26px/1 var(--sans)}
+.dy .btn svg{width:26px;height:26px}
+
+/* the browser window */
+.bw{position:absolute;z-index:1;width:620px;border-radius:18px;background:var(--cream);color:var(--ink);overflow:visible}
+.bw .ch{display:flex;align-items:center;gap:8px;height:50px;padding:0 16px;border-radius:18px 18px 0 0;background:#EDE5D8}
+.bw .ch>i{width:13px;height:13px;border-radius:50%;background:#D9CFC1}
+.bw .ch>i:nth-child(1){background:#F0625B}.bw .ch>i:nth-child(2){background:#F5BE3B}.bw .ch>i:nth-child(3){background:#5CC25C}
+.bw .url{flex:1;display:flex;align-items:center;gap:8px;margin-left:12px;height:34px;padding:0 14px;border-radius:10px;background:#fff;font:600 20px/1 var(--sans);color:var(--mut);white-space:nowrap;overflow:hidden}
+.bw .url b{color:var(--ink);font-weight:800}
+.bw .url .lk{width:15px;height:15px;color:#9A8C82;flex:none}
+.bw .pg{padding:0 20px 20px;border-radius:0 0 18px 18px;background:var(--cream)}
+.bw .hdr{display:flex;align-items:center;gap:10px;height:62px}
+.bw .hdr img{width:32px;height:32px;border-radius:50%}
+.bw .hdr b{font:800 20px/1.05 var(--sans)}
+.bw .hdr b small{display:block;font:600 14px/1.2 var(--sans);color:var(--mut)}
+.trk{margin-left:auto;display:flex;align-items:center;gap:8px}
+.trk span{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #9A8C82;color:var(--mut);font:800 15px/1 var(--sans)}
+.trk span.d{background:var(--ink);box-shadow:none}
+.trk span.d svg{width:17px;height:17px}
+.trk span.c{width:auto;height:auto;gap:8px;box-shadow:none;color:var(--ink);font:800 18px/1 var(--sans)}
+.trk span.c:before{content:attr(data-n);display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--pink);color:#fff;font:800 16px/1 var(--sans)}
+.bw .pl{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#120E0C;box-shadow:0 0 0 1px rgba(26,20,18,.15)}
+.bw .pl>img{width:100%;height:100%;object-fit:cover}
+.bw .pl .bar{position:absolute;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;padding:0 20px;background:linear-gradient(transparent,rgba(18,14,12,.85))}
+.bw .pl .bar i{flex:1;height:9px;border-radius:9px;background:rgba(255,255,255,.38);position:relative}
+.bw .pl .bar i:before{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--p,22%);border-radius:inherit;background:var(--sun)}
+.bw .pl .bar i:after{content:"";position:absolute;left:var(--p,22%);top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.bw .pl .play{position:absolute;left:50%;top:46%;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:rgba(255,252,247,.96);display:flex;align-items:center;justify-content:center;box-shadow:0 18px 34px -12px rgba(0,0,0,.6)}
+.bw .pl .play svg{width:36px;height:36px;margin-left:6px}
+.bw .pip{position:absolute;right:14px;top:14px;width:112px;height:140px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 4px #fff,0 12px 22px -8px rgba(0,0,0,.55)}
+.bw .pip img{width:100%;height:100%;object-fit:cover}
+.prop{position:absolute;z-index:4;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+
+/* Day 1, sunflower: text left, window right */
+.d1{background:var(--sun);color:var(--ink)}
+.d1 .chip{background:var(--ink);color:#fff}
+.d1 .btn{background:var(--ink);color:#fff}
+.d1 .bw{right:48px;top:62px;transform:rotate(1.5deg);box-shadow:0 0 0 3px var(--ink),16px 16px 0 var(--ink)}
+.d1 .pip img{object-position:50% 30%}
+.d1 .prop{left:-40px;bottom:-118px;width:300px;transform:rotate(-2deg);z-index:0}
+/* Day 2, pink: window left, text right */
+.d2{background:var(--pink);color:#FFF8EE;justify-content:flex-end}
+.d2 .wm{left:auto;right:56px}
+.d2 .hd{width:460px}
+.d2 .num{color:var(--sun)}
+.d2 .chip{background:#FFF8EE;color:var(--ink)}
+.d2 .btn{background:#FFF8EE;color:var(--ink)}
+.d2 .bw{left:48px;top:66px;transform:rotate(-2deg);box-shadow:0 0 0 3px #FFF8EE,-16px 16px 0 #FFF8EE}
+.d2 .pip img{object-position:50% 25%}
+.d2 .prop{left:-22px;bottom:-40px;width:170px;transform:rotate(-12deg)}
+/* Day 3, blue: text left, window straight with a sun offset */
+.d3{background:var(--blue);color:#FFF8EE}
+.d3 .chip{background:#FFF8EE;color:var(--ink)}
+.d3 .btn{background:var(--sun);color:var(--ink)}
+.d3 .bw{right:52px;top:66px;box-shadow:0 0 0 3px #FFF8EE,16px 16px 0 var(--sun),0 40px 60px -30px rgba(0,0,0,.5)}
+.d3 .pip img{object-position:50% 70%}
+.d3 .prop{right:-44px;bottom:-56px;width:170px;transform:rotate(12deg)}
+/* Q&A, VIP: cream with the blue accent */
+.qa{background:var(--cream);color:var(--ink)}
+.qa .chip{background:var(--blue);color:#fff}
+.qa .chip:before{box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.qa .lb2{margin:18px 0 0;font:400 96px/.9 var(--serif)}
+.qa .lb2 em{color:var(--blue)}
+.qa .btn{background:var(--blue);color:#fff}
+.qa .bw{right:48px;top:66px;transform:rotate(1.2deg);box-shadow:0 0 0 3px var(--ink),16px 16px 0 var(--blue)}
+.qa .pl>img{object-position:50% 36%}
+.qa .trk span.c:before{background:var(--blue)}
+.qa .prop{right:-20px;bottom:-34px;width:150px;transform:rotate(8deg)}
+
+/* ---- the VIP kit: the VIP page's sea, four small replay windows */
+.vk{background:linear-gradient(176deg,#1f69b0 0%,#195b9b 48%,#134a7d 100%);color:#fff;padding:40px 56px}
+.vk:before{background:url(../../img/vip/sea/streaks.webp) 0 0/900px 450px;opacity:.5;mix-blend-mode:soft-light}
+.vk .wv{position:absolute;inset:0;background:url(../../img/vip/sea/waves-a.webp) 0 0/1600px 1100px,url(../../img/vip/sea/waves-b.webp) 410px 260px/1130px 760px}
+.vk .in{position:relative;z-index:1;margin-top:46px}
+.vk .chip{background:var(--sun);color:var(--ink)}
+.vk .chip:before{content:"★";width:auto;height:auto;background:none;box-shadow:none;font-size:22px}
+.vk h2{margin:14px 0 0;font:400 72px/1 var(--serif)}
+.vk h2 em{display:block}
+.vk h2 em{color:var(--sun)}
+.vk .badge{position:absolute;right:60px;top:34px;width:190px;transform:rotate(7deg);filter:drop-shadow(0 16px 22px rgba(0,0,0,.35))}
+.vk .row{position:absolute;left:56px;right:56px;bottom:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;z-index:1}
+.mw{border-radius:12px;overflow:hidden;background:var(--cream);box-shadow:0 0 0 5px var(--c),0 22px 30px -14px rgba(0,0,0,.6)}
+.mw .ch{display:flex;gap:6px;align-items:center;height:26px;padding:0 10px;background:var(--c)}
+.mw .ch i{width:9px;height:9px;border-radius:50%;background:rgba(26,20,18,.35)}
+.mw .sc{position:relative;aspect-ratio:16/10;background:center/cover}
+.mw .sc b{position:absolute;left:10px;bottom:10px;display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--c);color:var(--ink);font:400 52px/1 var(--serif);box-shadow:0 6px 14px -4px rgba(0,0,0,.45)}
+.mw .sc:after{content:"";position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,252,247,.96) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231A1412'/%3E%3C/svg%3E") center/20px no-repeat}
+.mw p{margin:0;padding:10px 12px;font:800 20px/1.1 var(--sans);color:var(--ink)}
+
+/* ---- the receipt: the parcel, opened */
+.rc{background:var(--cream);color:var(--ink)}
+.rc .tx{position:absolute;left:64px;top:0;bottom:0;width:560px;display:flex;flex-direction:column;justify-content:center;z-index:2}
+.rc .lab{width:240px;margin-bottom:26px}
+.rc .chip{align-self:flex-start;background:#E2F3E8;color:#155C33}
+.rc .chip:before{content:"✓";width:auto;height:auto;background:none;box-shadow:none}
+.rc h2{margin:18px 0 0;font:400 74px/.98 var(--serif);letter-spacing:-.01em;white-space:nowrap}
+.rc h2 em{display:block;color:var(--blue)}
+.rc p{margin:22px 0 0;font:600 28px/1.35 var(--sans);color:var(--ink2);max-width:24ch}
+.rc p b{color:var(--ink)}
+.rc .it{position:absolute;z-index:1;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,20,18,.12),0 26px 40px -18px rgba(40,25,15,.55)}
+.rc .it img{display:block;width:100%}
+.rc .v{right:300px;top:40px;width:230px;transform:rotate(-8deg)}
+.rc .w{right:64px;top:30px;width:230px;transform:rotate(7deg)}
+.rc .gt{right:120px;top:168px;width:300px;height:211px;transform:rotate(-2deg);z-index:2}
+.rc .gt img{position:absolute;left:-65px;top:-19px;width:430px}
+.rc .parcel{position:absolute;right:120px;bottom:-34px;width:400px;z-index:3;filter:drop-shadow(0 20px 26px rgba(40,25,15,.35))}
+.rc .stamp{position:absolute;right:196px;bottom:118px;z-index:4;padding:9px 16px;border:4px solid var(--red);border-radius:10px;color:var(--red);font:800 30px/1 var(--sans);letter-spacing:.06em;transform:rotate(-12deg);background:rgba(255,252,247,.6)}
+.rc .lb3{position:absolute;z-index:5;padding:8px 14px;border-radius:999px;background:var(--ink);color:#fff;font:800 20px/1 var(--sans);white-space:nowrap}
+
+/* the replay button (Sean: "a replay graphic"): the circular-arrow icon every video player shows when a video ends */
+.bw .pl .play.rpl{width:124px;height:124px;margin:-62px 0 0 -62px;background:var(--sun);box-shadow:0 0 0 6px rgba(255,252,247,.95),0 20px 36px -12px rgba(0,0,0,.6)}
+.bw .pl .play.rpl svg{width:72px;height:72px;margin:0}
+.qa .bw .pl .play.rpl{background:#fff;left:22%}
+
+/* kit, Sean "fix too": numerals in the label row (not over the slide), the replay icon on each window, bigger headline */
+.vk h2{font-size:86px;margin-top:16px}
+.vk .badge{width:230px;right:64px;top:44px}
+.vk .in{margin-top:40px}
+.vk .row{bottom:36px;gap:26px}
+.mw .sc:after{display:none}
+.mw .sc .rb{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' fill='%231A1412'/%3E%3Cpath d='M10.6 10.3v5.4l4.3-2.7z' fill='%231A1412'/%3E%3C/svg%3E") center/38px no-repeat;box-shadow:0 0 0 4px rgba(255,252,247,.95),0 12px 20px -8px rgba(0,0,0,.55)}
+.mw p{display:flex;align-items:center;gap:10px;padding:12px 14px;font:800 22px/1.1 var(--sans)}
+.mw p b{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:var(--ink);font:400 30px/1 var(--serif)}
+.mw:last-child p b{background:var(--blue);color:#fff}
+.mw:last-child .sc .rb{left:19%}
+
+/* ---- VIP kit v3 */
+.vk2{display:flex;align-items:center;padding:40px 56px 0;background:linear-gradient(176deg,#1f69b0 0%,#195b9b 48%,#134a7d 100%);color:#fff}
+.vk2:before{background:url(../../img/vip/sea/streaks.webp) 0 0/900px 450px;opacity:.5;mix-blend-mode:soft-light}
+.vk2 .wv{position:absolute;inset:0;background:url(../../img/vip/sea/waves-a.webp) 0 0/1600px 1100px,url(../../img/vip/sea/waves-b.webp) 410px 260px/1130px 760px}
+.vk2 .hd{position:relative;z-index:2;width:470px;flex:none}
+.vk2 .chip{background:var(--sun);color:var(--ink)}
+.vk2 .chip:before{content:"★";width:auto;height:auto;background:none;box-shadow:none;font-size:22px}
+.vk2 h2{margin:18px 0 0;font:400 84px/.94 var(--serif);letter-spacing:-.01em}
+.vk2 h2 em{display:block;color:var(--sun)}
+.vk2 .pr{margin:22px 0 0;font:600 28px/1.3 var(--sans);max-width:20ch;color:#E6EEF7}
+.vk2 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:20px 30px;border-radius:16px;background:var(--sun);color:var(--ink);font:800 26px/1 var(--sans)}
+.vk2 .btn svg{width:26px;height:26px}
+.kw{right:56px;top:58px;width:600px;transform:rotate(1.2deg);box-shadow:0 0 0 3px #FFF8EE,16px 16px 0 var(--sun),0 40px 60px -30px rgba(0,0,0,.6)}
+.kp{border-radius:0 0 18px 18px;overflow:hidden;background:var(--cream)}
+.ksea{position:relative;padding:20px 24px 22px;background:linear-gradient(176deg,#1f69b0,#134a7d);color:#fff;font:400 34px/1 var(--serif)}
+.ksea:after{content:"";position:absolute;inset:0;background:url(../../img/vip/sea/waves-b.webp) 0 0/700px 470px;opacity:.9;pointer-events:none}
+.ksea small{display:block;margin-bottom:8px;font:800 18px/1 var(--sans);color:var(--sun)}
+.ksea em{color:var(--sun)}
+.kl{padding:8px 16px 14px}
+.kr{display:flex;align-items:center;gap:16px;padding:10px 4px;border-bottom:1.5px solid rgba(26,20,18,.1)}
+.kr:last-child{border:0}
+.kt{flex:none;width:112px;height:63px;border-radius:8px;background-size:cover;box-shadow:0 0 0 4px var(--c)}
+.kb{flex:1;font:800 24px/1.1 var(--sans);color:var(--ink)}
+.kb small{display:flex;align-items:center;gap:8px;margin-bottom:5px;font:700 20px/1 var(--sans);color:var(--mut)}
+.kb small b{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--c);color:var(--ink);font:400 20px/1 var(--serif)}
+.kr:last-child .kb small b{color:#fff}
+.kr .rb{flex:none;width:52px;height:52px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' fill='%231A1412'/%3E%3Cpath d='M10.6 10.3v5.4l4.3-2.7z' fill='%231A1412'/%3E%3C/svg%3E") center/32px no-repeat}
+.kw .seal{position:absolute;right:-46px;top:-40px;width:170px;transform:rotate(10deg);filter:drop-shadow(0 14px 20px rgba(0,0,0,.4));z-index:3}
+
+/* ---- Live today (Sean, Dec 8, "use ana's real pages": each player shows that day's real title slide from her Canva deck, img/slides/title-dayN.webp; the day posts in the replay headers' system, each day its own photo): the same three
+   layouts, the player live (red LIVE badge, people reacting), the chip and the button say today and Zoom */
+.lvd .chip{gap:12px}
+.lvd .bw .pl .lvb{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:9px;padding:9px 14px 8px;border-radius:999px;background:var(--red);color:#fff;font:800 20px/1 var(--sans);letter-spacing:.08em;box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
+.lvd .bw .pl .lvb:before{content:"";width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.lvd .bw .pl .ppl{position:absolute;left:16px;bottom:14px;display:flex;align-items:center;gap:8px;padding:7px 12px 7px 8px;border-radius:999px;background:rgba(18,14,12,.72);color:#fff;font:700 17px/1 var(--sans)}
+.lvd .bw .pl .ppl i{width:26px;height:26px;border-radius:50%;margin-right:-14px;box-shadow:0 0 0 2px rgba(18,14,12,.9)}
+.lvd .bw .pl .ppl i:nth-child(1){background:#FFE27A}.lvd .bw .pl .ppl i:nth-child(2){background:#BFD7EC}.lvd .bw .pl .ppl i:nth-child(3){background:#FFC6DE;margin-right:4px}
+.lvd .rx{position:absolute;z-index:5;right:-26px;bottom:96px;display:flex;flex-direction:column;gap:10px}
+.lvd .rx span{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:#fff;font-size:28px;box-shadow:0 10px 18px -8px rgba(0,0,0,.45)}
+.lvd .rx span:nth-child(2){transform:translateX(-18px)}.lvd .rx span:nth-child(3){transform:translateX(-6px)}
+.lvd.d2 .rx{right:auto;left:-26px}
+.lvd.d2 .rx span:nth-child(2){transform:translateX(18px)}.lvd.d2 .rx span:nth-child(3){transform:translateX(6px)}
+.lvd .pr{max-width:21ch}
+.lvd .bw .pl .ppl{display:none}
+.lvd .bw .pl .lvb{left:auto;right:16px;top:14px}
+.lvd .bw .pip{top:64px}
+</style>
+</head>
+<body>
+
+<!-- Live today, Days 1 to 3 (Dec 8): the day posts on Substack -->
+<section class="g dy d1 lvd" id="live-day1">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Live today · 12 pm New York</span>
+    <div class="nl"><span class="num">1</span><span class="lb">Your<br>people</span></div>
+    <p class="pr">Find your first readers and give them a reason to choose you.</p>
+    <span class="btn">Take my seat on Zoom<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>zoom</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Live on Zoom · Tue Dec 8</small></b><div class="trk"><span class="c" data-n="1">Your people</span><span>2</span><span>3</span></div></div>
+    <div class="pl"><img src="../../img/slides/title-day1.webp" alt=""><span class="pip"><img src="../../img/real/ana-real-a.webp" alt=""></span><span class="lvb">LIVE</span><span class="ppl"><i></i><i></i><i></i>watching now</span></div></div>
+    <div class="rx"><span>❤️</span><span>👏</span><span>🌻</span></div>
+    <img class="prop" src="../../img/vip/paint/chairs-row.webp" alt=""></div>
+</section>
+<section class="g dy d2 lvd" id="live-day2">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Live today · 12 pm New York</span>
+    <div class="nl"><span class="num">2</span><span class="lb">What<br>to sell</span></div>
+    <p class="pr">Choose a product worth building a business around.</p>
+    <span class="btn">Take my seat on Zoom<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>zoom</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Live on Zoom · Wed Dec 9</small></b><div class="trk"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="c" data-n="2">What to sell</span><span>3</span></div></div>
+    <div class="pl"><img src="../../img/slides/title-day2.webp" alt=""><span class="pip"><img src="../../img/real/ana-real-b.webp" alt=""></span><span class="lvb">LIVE</span><span class="ppl"><i></i><i></i><i></i>watching now</span></div></div>
+    <div class="rx"><span>🔥</span><span>❤️</span><span>👏</span></div>
+    <img class="prop" src="../../img/vip/paint/dk-soldtag.webp" alt=""></div>
+</section>
+<section class="g dy d3 lvd" id="live-day3">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Live today · 12 pm New York</span>
+    <div class="nl"><span class="num">3</span><span class="lb">The<br>path</span></div>
+    <p class="pr">From your first sale to steady income.</p>
+    <span class="btn">Take my seat on Zoom<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>zoom</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Live on Zoom · Thu Dec 10</small></b><div class="trk"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="c" data-n="3">The path</span></div></div>
+    <div class="pl"><img src="../../img/slides/title-day3.webp" alt=""><span class="lvb">LIVE</span><span class="ppl"><i></i><i></i><i></i>watching now</span></div></div>
+    <div class="rx"><span>🌻</span><span>🎉</span><span>❤️</span></div>
+    <img class="prop" src="../../img/vip/paint/dk-postmark.webp" alt=""></div>
+</section>
+
+<!-- Days 1 to 3: the replay page in a browser window -->
+<section class="g dy d1" id="replay-day1">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Recorded live · Tue Dec 8</span>
+    <div class="nl"><span class="num">1</span><span class="lb">Your<br>people</span></div>
+    <p class="pr">Find your first readers and give them a reason to choose you.</p>
+    <span class="btn">Watch the replay<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>replay-1-free</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Free replay · with Ana Calin</small></b><div class="trk"><span class="c" data-n="1">Your people</span><span>2</span><span>3</span></div></div>
+    <div class="pl" style="--p:24%"><img src="../../img/slides/day1b.webp" alt=""><span class="pip"><img src="../../img/real/ana-real-a.webp" alt=""></span><span class="play rpl"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="#1A1412"/><path d="M10.6 10.3v5.4l4.3-2.7z" fill="#1A1412"/></svg></span><div class="bar"><i></i></div></div></div>
+    <img class="prop" src="../../img/vip/paint/chairs-row.webp" alt=""></div>
+</section>
+<section class="g dy d2" id="replay-day2">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Recorded live · Wed Dec 9</span>
+    <div class="nl"><span class="num">2</span><span class="lb">What<br>to sell</span></div>
+    <p class="pr">Choose a product worth building a business around.</p>
+    <span class="btn">Watch the replay<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>replay-2-free</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Free replay · with Ana Calin</small></b><div class="trk"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="c" data-n="2">What to sell</span><span>3</span></div></div>
+    <div class="pl" style="--p:40%"><img src="../../img/slides/day2a.webp" alt=""><span class="pip"><img src="../../img/real/ana-real-b.webp" alt=""></span><span class="play rpl"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="#1A1412"/><path d="M10.6 10.3v5.4l4.3-2.7z" fill="#1A1412"/></svg></span><div class="bar"><i></i></div></div></div>
+    <img class="prop" src="../../img/vip/paint/dk-soldtag.webp" alt=""></div>
+</section>
+<section class="g dy d3" id="replay-day3">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan</div>
+  <div class="hd">
+    <span class="chip">Recorded live · Thu Dec 10</span>
+    <div class="nl"><span class="num">3</span><span class="lb">The<br>path</span></div>
+    <p class="pr">From your first sale to steady income.</p>
+    <span class="btn">Watch the replay<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com/<b>replay-3-free</b></span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>Free replay · with Ana Calin</small></b><div class="trk"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="c" data-n="3">The path</span></div></div>
+    <div class="pl" style="--p:56%"><img src="../../img/slides/day3b.webp" alt=""><span class="pip"><img src="../../img/real/ana-sunshine.webp" alt=""></span><span class="play rpl"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="#1A1412"/><path d="M10.6 10.3v5.4l4.3-2.7z" fill="#1A1412"/></svg></span><div class="bar"><i></i></div></div></div>
+    <img class="prop" src="../../img/vip/paint/dk-postmark.webp" alt=""></div>
+</section>
+
+<!-- the VIP Q&A: domain only in the address bar (the VIP paths carry private tokens) -->
+<section class="g dy qa" id="replay-qa">
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan · VIP</div>
+  <div class="hd">
+    <span class="chip">Recorded live · Fri Dec 11</span>
+    <h2 class="lb2">VIP Q&amp;A and <em>group review</em></h2>
+    <p class="pr">Selected work reviewed live, and your questions answered. Yours for life.</p>
+    <span class="btn">Watch the replay<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com</span></span></div>
+    <div class="pg"><div class="hdr"><img src="../../img/mark.png" alt=""><b>The Exit Plan<small>VIP replay · with Ana Calin</small></b><div class="trk"><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="d"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="c" data-n="Q">VIP Q&amp;A</span></div></div>
+    <div class="pl" style="--p:30%"><img src="../../img/real/ana-studio.webp" alt=""><span class="play rpl"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="#1A1412"/><path d="M10.6 10.3v5.4l4.3-2.7z" fill="#1A1412"/></svg></span><div class="bar"><i></i></div></div></div>
+    <img class="prop" src="../../img/vip/paint/pencil.webp" alt=""></div>
+</section>
+
+<!-- the VIP kit (Sean: "fix that entire layout"): the same system as the replay headers, text on the VIP sea at
+     left, the kit page itself in a browser window at right (domain only: the kit link is private), the lifetime seal on it -->
+<section class="g vk2" id="vip-kit">
+  <span class="wv"></span>
+  <div class="wm"><img src="../../img/mark.png" alt="">The Exit Plan · VIP</div>
+  <div class="hd">
+    <span class="chip">Your VIP kit</span>
+    <h2>Every replay, <em>yours for life.</em></h2>
+    <p class="pr">Days 1 to 3 and the VIP Q&amp;A, in one place.</p>
+    <span class="btn">Open my VIP kit<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  </div>
+  <div class="bw kw"><div class="ch"><i></i><i></i><i></i><span class="url"><svg class="lk" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span>exitplan.howwegrowtoday.com</span></span></div>
+    <div class="kp"><div class="ksea"><small>★ Your VIP kit</small>Everything you bought, <em>in one place.</em></div>
+      <div class="kl"><div class="kr" style="--c:#FFD400"><span class="kt" style="background-image:url(../../img/slides/day1b.webp);background-position:0 0"></span><span class="kb"><small><b>1</b>Day 1 · Tue Dec 8</small>Your people</span><span class="rb"></span></div><div class="kr" style="--c:#DF098A"><span class="kt" style="background-image:url(../../img/slides/day2a.webp);background-position:0 0"></span><span class="kb"><small><b>2</b>Day 2 · Wed Dec 9</small>What to sell</span><span class="rb"></span></div><div class="kr" style="--c:#7FB4E6"><span class="kt" style="background-image:url(../../img/slides/day3b.webp);background-position:0 0"></span><span class="kb"><small><b>3</b>Day 3 · Thu Dec 10</small>The path</span><span class="rb"></span></div><div class="kr" style="--c:#1B63A9"><span class="kt" style="background-image:url(../../img/real/ana-studio.webp);background-position:50% 38%"></span><span class="kb"><small><b>Q</b>VIP · Fri Dec 11</small>Q&amp;A and group review</span><span class="rb"></span></div></div></div>
+    <img class="seal" src="../../img/badges/lifetime.webp" alt=""></div>
+</section>
+
+<!-- the Exit Lab receipt: the parcel opened, what's in it (no price: one picture for both ways to pay) -->
+<section class="g rc" id="lab-receipt">
+  <div class="tx"><img class="lab" src="../../img/lab/brand/wordmark.svg" alt=""><span class="chip">Payment received</span><h2>You’re in. <em>Here’s what’s yours.</em></h2><p>Your bonuses are yours today. <b>Day 1 opens Tue Jan 5.</b></p></div>
+  <div class="it v"><img src="../../img/lab/vault.webp" alt=""></div>
+  <div class="it w"><img src="../../img/lab/worksheet.webp" alt=""></div>
+  <div class="it gt"><img src="../../img/lab/flat-07.webp" alt=""></div>
+  <img class="parcel" src="../../img/lab/lab-parcel.webp" alt="">
+  <span class="stamp">PAID</span>
+</section>
+
+</body>
+</html>

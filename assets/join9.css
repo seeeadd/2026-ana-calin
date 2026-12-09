@@ -1,0 +1,228 @@
+/* /join, Dec 5 (Sean: "a little bit more design distinction ... more colors, but still focused"). Winnow's plan part B:
+   the layout is Sean's and stays. Colour gets a job: blue = what you get, pink = the bonuses and the coach,
+   the week colours (yellow, blue, pink, linen) mark the four weeks wherever they appear. */
+body[data-v="9"]{--wk1:#FFE27A;--wk1s:#FFF6D1;--wk2:#BFD7EC;--wk2s:#EAF2FA;--wk3:#FFC6DE;--wk3s:#FFF0F6;--wk4:#E9DFCF;--wk4s:#F7F1E7}
+/* B2 the two bars */
+body[data-v="9"] .band.b-get{background:#1B63A9!important;border-color:#1B63A9!important;color:#fff}
+body[data-v="9"] .band.b-get b{color:#FFD400}
+body[data-v="9"] .band.b-bonus{background:#FFC6DE!important;border-color:#FFC6DE!important;color:#B0125F}
+body[data-v="9"] .inc-m i{background:#FFC6DE!important;color:#B0125F!important;box-shadow:none!important}
+body[data-v="9"] .inc-art{border-radius:10px;padding:6px;box-sizing:border-box}
+body[data-v="9"] .inc:nth-of-type(-n+3) .inc-art,body[data-v="9"] .band.b-get~.inc .inc-art{background:#EAF2FA}
+body[data-v="9"] .band.b-bonus~.inc .inc-art{background:#FFF0F6}
+body[data-v="9"] .inc-art.inc-ph{padding:0;object-fit:cover}
+/* B3 the four mini week pages, one colour each */
+body[data-v="9"] .pages .pg:nth-child(1){background:var(--wk1)}
+body[data-v="9"] .pages .pg:nth-child(2){background:var(--wk2)}
+body[data-v="9"] .pages .pg:nth-child(3){background:var(--wk3)}
+body[data-v="9"] .pages .pg:nth-child(4){background:#fff}
+/* B4 the week splits: the week's tint on the words side, its colour on the chip; the 28 little bars go */
+body[data-v="9"] .wrs .wr .mbar{display:none!important}
+body[data-v="9"] .wrs .wr:nth-child(1) .wr-t{background:var(--wk1s)}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-t{background:var(--wk2s)}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-t{background:var(--wk3s)}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-t{background:var(--wk4s)}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-k{background:var(--wk2)!important}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-k{background:var(--wk3)!important}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-k{background:var(--wk4)!important}
+body[data-v="9"] .wrs .wr:nth-child(2) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk2) 58%)!important}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk3) 58%)!important}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-t h3 mark{background:linear-gradient(transparent 58%,var(--wk4) 58%)!important}
+body[data-v="9"] .wrs .wr-keep{margin-top:18px}
+/* B5 the coach and the promises on a soft pink ground */
+body[data-v="9"] .a-sec.perks{background:#FFF0F6!important}
+/* B6 January, start to finish: each week's days in its colour */
+body[data-v="9"] .dcal .dc.on.k1{background:var(--wk1s)}
+body[data-v="9"] .dcal .dc.on.k2{background:var(--wk2s)}
+body[data-v="9"] .dcal .dc.on.k3{background:var(--wk3s)}
+body[data-v="9"] .dcal .dc.on.k4{background:var(--wk4s)}
+/* D4 the coach phone: the whole phone and the whole thread, inside the card (it was cut off by the card's edge) */
+body[data-v="9"] .perks .coach{align-items:center}
+@media (min-width:761px){body[data-v="9"] .perks .coach-s{margin:0!important}body[data-v="9"] .perks .coach{padding-bottom:28px}}
+@media (max-width:760px){body[data-v="9"] .perks .coach-s{width:min(300px,88%)!important;height:auto!important;margin:18px auto 24px!important;-webkit-mask:none!important;mask:none!important;overflow:visible!important}}
+@media (max-width:760px){body[data-v="9"] .perks .u-coach .u-b.ai[style*="2.3s"]{display:none}}   /* phones: the thread fits the screen (the short "Nearly" reply goes) */
+/* D5 the order card: the button in view on a laptop or an iPad without scrolling (Sean, Dec 5). The card is sticky, so
+   anything taller than the screen hid the button. The "Doors are open" stamp moves up beside "Your order", the two
+   payment lines go (the dark "Due today" bar already says it), and the rows sit closer. */
+@media (min-width:961px){
+  body[data-v="9"] .co-card{position:relative;padding-top:24px!important;padding-bottom:24px!important}
+  body[data-v="9"] .co-card .co-k{margin-bottom:6px}
+  body[data-v="9"] .co-card .co-h2{font-size:33px!important;margin-bottom:14px!important}
+  body[data-v="9"] .co-card .ev-stamp{position:absolute;top:18px;right:30px;margin:0!important;font-size:11.5px}
+  body[data-v="9"] .co-card .ev-stamp .st-t{display:none}
+  body[data-v="9"] .co-card .rl-items{gap:4px;margin:12px 0 12px;padding-bottom:12px}
+  body[data-v="9"] .co-card .rl-sum{display:none}
+  body[data-v="9"] .co-card .total{margin-top:14px;margin-bottom:-24px!important;padding-top:14px;padding-bottom:14px}
+  body[data-v="9"] .checkout .cta-buy{margin-top:16px!important}
+}
+@media (min-width:961px) and (max-height:880px){   /* a laptop's browser window (about 800 px tall): a slimmer button and total */
+  body[data-v="9"] .checkout .cta-buy{padding-top:12px!important;padding-bottom:12px!important;min-height:0!important}
+  body[data-v="9"] .checkout .cta-buy .sf{width:38px!important;height:38px!important}
+  body[data-v="9"] .co-card .rl-items{gap:2px}
+  body[data-v="9"] .co-card .rl-h{margin-top:-4px}
+  body[data-v="9"] .co-card .total{padding-top:10px;padding-bottom:10px}
+}
+@media (min-width:961px) and (max-height:880px){
+  body[data-v="9"] .wrap:has(>.split){padding-top:22px!important}
+  body[data-v="9"] .co-card .co-h2{font-size:30px!important;margin-bottom:10px!important}
+  body[data-v="9"] .checkout .cta-buy{margin-top:14px!important}
+}
+/* the doors-close timer, easier to see (Sean, Dec 5: "too dark ... I don't even see it right away. I'm not too pressured"):
+   a red plate, white flip cards with dark digits a size bigger, the label in white; the phone bar's timer goes red too */
+body[data-v="9"] .lcd{background:#C21F28!important;box-shadow:0 6px 16px -6px rgba(194,31,40,.55),inset 0 0 0 1px rgba(255,255,255,.18)!important}
+body[data-v="9"] .lcd-k{color:#fff!important;font-size:10.5px!important}
+body[data-v="9"] .lcd-k i{background:#fff!important}
+body[data-v="9"] .lcd-u b{background:linear-gradient(180deg,#fff 0 49%,#F4EFE8 51% 100%)!important;color:#1A1412!important;font-size:22px!important;min-width:38px!important;box-shadow:0 2px 0 rgba(90,8,12,.45)!important}
+body[data-v="9"] .lcd-u b:after{background:rgba(26,20,18,.18)!important}
+body[data-v="9"] .lcd-u.s b{color:#C21F28!important}
+body[data-v="9"] .lcd-u small{color:rgba(255,255,255,.85)!important}
+body[data-v="9"] .lcd-c{color:rgba(255,255,255,.7)!important}
+body[data-v="9"] .lcd.last{background:#B3121B!important}
+body[data-v="9"] .lab-fb.min .lcd-u b{font-size:17px!important;min-width:30px!important}
+@media (max-width:860px){body[data-v="9"] .lcd-u b{font-size:17px!important;min-width:30px!important}}
+body[data-v="9"] .lab-pbar .pb-cd{background:#C21F28!important;box-shadow:none!important}
+body[data-v="9"] .lab-pbar .pb-cd small{color:#fff!important;opacity:.9}
+body[data-v="9"] .lab-pbar .pb-cd b{color:#fff!important;font-size:16px!important}
+/* B7 the four week splits: bigger words (Sean, Dec 5: "make text bigger") */
+body[data-v="9"] .wrs .wr-k{font-size:15px!important}
+body[data-v="9"] .wrs .wr-t h3{font-size:clamp(34px,3.6vw,46px)!important}
+body[data-v="9"] .wrs .wr-do li{font-size:20px!important;line-height:1.4!important}
+body[data-v="9"] .wrs .wr-keep{font-size:18px!important}
+@media (max-width:760px){body[data-v="9"] .wrs .wr-do li{font-size:18px!important}body[data-v="9"] .wrs .wr-keep{font-size:17px!important}}
+
+/* =====================================================================================================================
+   Everything readable (Sean, Dec 5: "fix text colors etc. make sure everythings readable"). Every line of text checked
+   against the ground behind it (WCAG AA: 4.5 to 1 for small text, 3 to 1 for large): the soft text on the blues goes
+   full cream, the blue grounds start from Ana's deeper blue, pink labels on pink cards and the timer red go a shade
+   deeper, and the greys inside the phone, calendar, email and checkout mockups go darker.
+   ===================================================================================================================== */
+body[data-v="9"] .v6 .dec-end{background:linear-gradient(160deg,#1B63A9 0%,#175A9A 45%,#134A7D 100%)!important}
+body[data-v="9"] .x-wall{background:linear-gradient(160deg,#1B63A9 0%,#175A9A 45%,#134A7D 100%)!important}
+body[data-v="9"] .v6 .dec-end :is(.alt,.alt span,.trust){color:#FFF8EE!important;opacity:1!important}
+body[data-v="9"] .v6 .dec-end .de-after{font-size:19px!important;font-weight:800!important}
+body[data-v="9"] .x-wall :is(.wl-h .tip,.wl-src,.cta2 small,.eyebrow){color:#FFF8EE!important}
+body[data-v="9"] .v9-or .or9-g :is(dt,.nw),body[data-v="9"] [data-ev-tl] .nx b{color:#B0076B!important}
+body[data-v="9"] .dm-me p{background:#1B63A9!important}
+body[data-v="9"] .fr-call small{color:inherit!important;opacity:1!important}
+body[data-v="9"] :is(.im-day,.im-day small,.dm-me small,.jco-day,.jco-day b,.u-day,.u-col small,.cv-d span){color:#5E5852!important}
+body[data-v="9"] :is(.im-in em,.jco-in,.jplc,.u-comp span){color:#6E6A66!important}
+body[data-v="9"] .cv-e small{color:#2E2925!important;opacity:1!important}
+body[data-v="9"] .v6 .eve .cv-now em{background:#C21F28!important;color:#fff!important}
+body[data-v="9"] .fr-when{color:#4A3F38!important}
+body[data-v="9"] .t3 :is(.lg,.sh,.t3-e small){color:#4A3F38!important}
+body[data-v="9"] .t3-lane:not(.l3) .t3-end b{color:#7A6A60!important}
+body[data-v="9"] :is(.sl-tb span,.u-wt,.u-url){color:#5A544E!important}
+body[data-v="9"] .pg-m{color:#5C4500!important}
+body[data-v="9"] .wr-cap{color:rgba(26,20,18,.78)!important}
+body[data-v="9"] .ph :is(small,.ph-e,.loc){color:#3D332E!important}
+body[data-v="9"] .ph b{color:rgba(26,20,18,.92)!important}
+body[data-v="9"] .dn small{color:#6E625A!important}
+body[data-v="9"] .band.b-get b{color:#FFE45C!important;font-size:15px}
+body[data-v="9"] :is(.u-hd small,.u-head small,.u-thread small,.u-tb small) {color:#5E5852!important}
+body[data-v="9"] :is(.aw-hd small,.u-app small){color:#5E5852!important}
+html body[data-v="9"] .hx .btn.sm{flex-direction:row!important;align-items:center!important;gap:10px}
+body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!important}
+/* the phone bar's time, both pages: d h m s ticking, the seconds a touch lighter */
+@media (max-width:760px){
+  html body[data-v="9"] .lab-pbar .pb-cd{min-width:0!important;height:42px!important;padding:0 10px!important;border-radius:11px!important;box-shadow:0 6px 14px -8px rgba(194,31,40,.8)!important}
+  html body[data-v="9"] .lab-pbar .pb-cd small{font-size:10.5px!important;letter-spacing:.08em}
+  html body[data-v="9"] .lab-pbar .pb-n{display:flex;align-items:baseline;gap:3px;font-size:16px!important;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  html body[data-v="9"] .lab-pbar .pb-n i{font-style:normal;font-size:.72em;font-weight:700;opacity:.85;margin-left:-1px}
+  html body[data-v="9"] .lab-pbar .pb-n span[data-cd="s"]{display:inline-block;min-width:1.2em}
+}
+@media (max-width:379px){
+  html body[data-v="9"] .lab-pbar .pb-t small{display:none}
+  html body[data-v="9"] .lab-pbar .pb-n{font-size:14.5px!important}
+  html body[data-v="9"] .lab-pbar .pb-cd{padding:0 8px!important}
+}
+
+/* Sean, Dec 6: the line under the headline, the guarantee under the price, pay in full first, the plan second */
+.co-sub{margin:-4px 0 16px;font-size:16px;line-height:1.5;color:#3A2F2A}
+.co-gl{position:relative;margin:14px 0 0;padding:12px 14px 12px 64px;border-radius:14px;background:#FFF6D6;box-shadow:inset 0 0 0 1.5px rgba(26,20,18,.14);font-size:14.5px;line-height:1.5;color:#3A2F2A}
+.co-gl b{display:block;margin-bottom:2px;font-size:16px;color:#1A1412}
+.co-gl .gl-seal{position:absolute;left:12px;top:12px;width:42px;height:42px;transform:rotate(-8deg)}
+.cta2{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin:12px 0 0;padding:0 18px;border-radius:14px;background:#fff;color:#1A1412;font-weight:800;font-size:16.5px;text-decoration:none;box-shadow:inset 0 0 0 2px #1A1412;transition:background .2s}
+.cta2:hover{background:#FFF6D6}
+.cta2-l{margin:8px 0 0;text-align:center;font-size:13.5px;line-height:1.4;color:#5C4F48}
+body.is-closed .cta2,body.is-closed .cta2-l,body.is-closed .co-gl{display:none}
+.co-gl{margin:16px 0 18px;background:#FFF6D6}
+.co-sub{margin:8px 0 16px}
+
+/* Dec 7 · Sean's Gemini photos, fixed and cut out (transparent) */
+.gq-real{width:min(340px,100%);margin:0 0 18px}
+.gq-real img{display:block;width:100%;height:auto}
+@media (max-width:640px){.gq-real{width:min(280px,92%)}}
+
+/* Dec 7 · Ana AI Coach as its own thing: blue card, AI star (Sean) */
+body[data-v="9"] .inc.inc-ai{position:relative;margin:6px -14px;padding:16px 14px;border-radius:16px;background:linear-gradient(150deg,#1F6DBA,#123F73);color:#FFF8EE;box-shadow:0 18px 36px -22px rgba(18,63,115,.7)}
+body[data-v="9"] .inc-ai .inc-title{color:#FFF8EE}
+body[data-v="9"] .inc-ai .inc-title em{color:#FFD400;font-style:italic}
+body[data-v="9"] .inc-ai .inc-body{color:rgba(255,248,238,.88)}
+body[data-v="9"] .inc-ai .inc-body b{color:#FFD400}
+body[data-v="9"] .inc-ai .inc-m b{color:#FFD400}
+body[data-v="9"] .inc-ai .ai-badge{display:grid!important;place-items:center;width:72px;height:72px;border-radius:18px!important;background:#FFD400!important;padding:0!important;transform:rotate(-3deg);box-shadow:0 10px 20px -10px rgba(255,212,0,.8)}
+body[data-v="9"] .inc-ai .ai-badge svg{width:40px;height:40px;fill:#1B63A9;animation:aiTw2 3.2s ease-in-out infinite}
+body[data-v="9"] .inc-ai .ai-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 6px;border-radius:999px;background:#FFD400!important;color:#1A1412!important;font:800 11px/1 var(--font-text,inherit);letter-spacing:.08em;font-style:normal}
+body[data-v="9"] .inc-ai .ai-chip svg{width:11px;height:11px;fill:#1B63A9}
+@keyframes aiTw2{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.8) rotate(18deg)}}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .inc-ai .ai-badge svg{animation:none}}
+body[data-v="9"] .inc-ai .ai-badge{width:min(72px,100%);height:auto;aspect-ratio:1}
+@media (max-width:640px){body[data-v="9"] .inc-ai .ai-badge svg{width:30px;height:30px}}
+/* Ana's photo: the seaside still from her opt-in video (Dec 7) */
+body[data-v="9"] .by .by-ph.by-hat img{transform:none!important;object-position:50% 50%}
+body[data-v="9"] .host img.host-hat{object-position:52% 30%}
+/* the kit leads the value card (Winnow Dec 7, layout B): h1, kit, caption, sub */
+body[data-v="9"] .v-kit{margin:20px 0 22px}
+body[data-v="9"] .v-kit img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(43,31,18,.14))}
+body[data-v="9"] .v-kit figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
+@media (min-width:961px) and (max-height:820px){body[data-v="9"] .v-kit img{max-width:530px;margin:0 auto}}
+/* one kit per screen: in the order card on one-column layouts, in the value card from the split up */
+body[data-v="9"] .co-kit{display:none;margin:14px auto 18px;max-width:520px}
+body[data-v="9"] .co-kit img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(43,31,18,.14))}
+body[data-v="9"] .co-kit figcaption{margin-top:6px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
+@media (max-width:960px){body[data-v="9"] .co-kit{display:block}body[data-v="9"] .v-kit{display:none}}
+/* the four weeks: a physical object anchored at the foot of each week's text column, beside the example screen (Sean, Dec 7: "better placement") */
+body[data-v="9"] .wrs .wr-obj{margin:auto 0 -6px;padding-top:26px;align-self:center;width:100%;max-width:420px}
+body[data-v="9"] .wrs .wr-obj img{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px rgba(43,31,18,.2)) drop-shadow(0 2px 3px rgba(43,31,18,.12))}
+body[data-v="9"] .wrs .wr:nth-child(1) .wr-obj{max-width:250px}
+body[data-v="9"] .wrs .wr:nth-child(4) .wr-obj{max-width:330px}
+@media (max-width:760px){body[data-v="9"] .wrs .wr-obj{margin:18px auto 0;padding-top:0;max-width:320px}body[data-v="9"] .wrs .wr:nth-child(1) .wr-obj{max-width:210px}}
+/* white die-cut stickers, a little tilt each way (Sean: "white bruh i want creative white") */
+body[data-v="9"] .wrs .wr:nth-child(odd) .wr-obj img{transform:rotate(-2.5deg)}
+body[data-v="9"] .wrs .wr:nth-child(even) .wr-obj img{transform:rotate(2deg)}
+/* the four weeks, on Ana's desk (Winnow dec7, direction C): painted pieces and handwritten labels around each sticker */
+@font-face{font-family:'Nothing You Could Do';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/g/nothing-you-could-do-normal-ee8741.woff2) format('woff2')}
+body[data-v="9"] .wrs .wr-obj{padding-top:46px}
+body[data-v="9"] .wrs .wo{position:relative;display:block}
+body[data-v="9"] .wrs .wo>img:first-child{position:relative;z-index:1}
+body[data-v="9"] .wrs .wr-obj img.wo-p{position:absolute;z-index:2;height:auto;filter:drop-shadow(0 4px 6px rgba(43,31,18,.18));pointer-events:none}
+body[data-v="9"] .wrs .wo-n{position:absolute;z-index:3;display:flex;align-items:center;justify-content:center;background:center/100% 100% no-repeat;filter:drop-shadow(0 4px 6px rgba(43,31,18,.18));pointer-events:none}
+body[data-v="9"] .wrs .wo-n>span,body[data-v="9"] .wrs .wo-hand{font-family:'Nothing You Could Do',cursive;color:#3D332E;font-size:22px;line-height:1.05;text-transform:lowercase;text-align:center}
+body[data-v="9"] .wrs .wo-n>span{padding:0 14% 12%}
+/* W1: pencil across the lower right corner, yellow note on the top right */
+body[data-v="9"] .wrs .wr-obj img.wo-pencil{width:150px;right:-30px;bottom:22px;transform:rotate(-28deg)}
+body[data-v="9"] .wrs .wo-ny{width:118px;aspect-ratio:260/252;top:-34px;right:-62px;transform:rotate(5deg);background-image:url(../img/lab/real/obj/desk/note-y-blank.webp)}
+/* W2: CHECKED stamp on the clipboard page, blue note on the laptop bezel */
+body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:118px;left:67%;top:56%;transform:rotate(-8deg)}
+body[data-v="9"] .wrs .wo-nb{width:124px;aspect-ratio:260/252;top:-30px;left:-14px;transform:rotate(-4deg);background-image:url(../img/lab/real/obj/desk/note-b-blank.webp)}
+/* W3: pink gift tag hanging off the phone */
+body[data-v="9"] .wrs .wo-tag{width:184px;aspect-ratio:434/292;left:32%;top:-44px;transform:rotate(-6deg);background-image:url(../img/lab/real/obj/desk/tag-solid.webp)}
+body[data-v="9"] .wrs .wo-n.wo-tag>span{padding:2% 7% 2% 22%;display:block;white-space:nowrap;text-transform:none;font-size:27px;line-height:.98;text-align:center}
+body[data-v="9"] .wrs .wo-star{position:absolute;right:6%;top:9%}
+body[data-v="9"] .wrs .wo-star{width:16px;height:16px;flex:none;fill:#FFC93C;stroke:#3D332E;stroke-width:1.2}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:76px}
+/* W4: bare handwriting in the empty corner under the easel */
+body[data-v="9"] .wrs .wo-hand{position:absolute;z-index:3;font-size:24px;left:90%;bottom:30%;width:120px;transform:rotate(-3deg)}
+@media (max-width:760px){
+body[data-v="9"] .wrs .wr-obj{padding-top:30px}
+body[data-v="9"] .wrs .wo-n>span,body[data-v="9"] .wrs .wo-hand{font-size:18px}
+body[data-v="9"] .wrs .wr-obj img.wo-pencil{width:104px;right:-18px;bottom:16px}
+body[data-v="9"] .wrs .wo-ny{width:92px;top:-26px;right:-40px}
+body[data-v="9"] .wrs .wr-obj img.wo-stamp{width:88px}
+body[data-v="9"] .wrs .wo-nb{width:96px;top:-24px;left:-8px}
+body[data-v="9"] .wrs .wo-tag{width:140px;top:-34px}
+body[data-v="9"] .wrs .wr:nth-child(3) .wr-obj{padding-top:58px}
+body[data-v="9"] .wrs .wo-star{width:13px;height:13px}
+body[data-v="9"] .wrs .wo-n.wo-tag>span{font-size:21px}
+body[data-v="9"] .wrs .wo-hand{position:static;display:block;width:auto;margin-top:6px;font-size:18px;transform:rotate(-2deg)}
+}

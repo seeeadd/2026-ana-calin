@@ -1,0 +1,93 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Substack Note squares, 1080 x 1080 (Sean, Dec 8): "Ana is live on Zoom soon, this is Day X". Six variants from the
+     query string: ?d=1|2|3&t=60|15. Rendered by tools/notes-soon/render.js to share-kit/notes/. -->
+<style>
+@font-face{font-family:IS;src:url(../../assets/fonts/g/instrument-serif-normal-c008db.woff2)}
+@font-face{font-family:IS;font-style:italic;src:url(../../assets/fonts/g/instrument-serif-italic-26082c.woff2)}
+@font-face{font-family:MR;src:url(../../assets/fonts/g/manrope-normal-b222d8.woff2);font-weight:200 800}
+html,body{margin:0}
+.c{position:relative;width:1080px;height:1080px;overflow:hidden;background:#FFF8EE;color:#1A1412;font-family:MR}
+.tx{position:absolute;left:84px;top:78px;right:84px}
+.pill{display:inline-block;background:#FFD400;color:#1A1412;font:800 60px/1 MR;letter-spacing:-.01em;padding:22px 38px;border-radius:999px;box-shadow:0 0 0 4px #1A1412}
+h1{margin:26px 0 0;font:400 128px/.92 IS;letter-spacing:-.015em}
+h1 em{font-style:italic;color:#1B63A9}
+h1 .n{font:700 .74em/1 MR;letter-spacing:-.02em;margin:0 .04em 0 .02em}   /* the day digit in Manrope, as on her slides: the serif 1 reads as an l */
+.sm{margin:12px 0 0;font:700 38px/1.2 MR;color:#1A1412}
+.zm{display:flex;align-items:center;gap:14px;margin:14px 0 0;font:700 32px/1 MR;color:#3D332E}
+.zm svg{width:46px;height:46px;flex:none}
+.room{position:absolute;left:50%;bottom:0;width:740px;margin-left:-370px;aspect-ratio:1200/840}
+.scr{position:absolute;z-index:2;left:11.9%;top:7.2%;width:76.1%;height:66%;overflow:hidden;background:#2A211E;border-radius:3px}
+.scr img{position:absolute;left:50%;top:var(--top,-46%);height:250%;width:auto;transform:translateX(-50%);display:block}   /* 40% of her portrait: the whole head with air, thin dark side bars like a phone on Zoom */
+.lap{position:absolute;inset:0;width:100%;height:100%}
+.tag{position:absolute;left:12px;bottom:12px;background:rgba(26,20,18,.7);color:#fff;border-radius:8px;padding:7px 12px;font:700 24px/1.2 MR}
+.open{position:absolute;left:14px;top:14px;display:none;align-items:center;gap:10px;background:#E5322D;color:#fff;border-radius:10px;padding:10px 16px 10px 14px;font:800 26px/1 MR;letter-spacing:.06em}
+.open i{width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.t15 .open{display:inline-flex}
+.sf{position:absolute;z-index:3;right:-5%;bottom:8%;width:20%;transform:rotate(12deg)}
+
+.d3 h1{font-size:112px}
+
+/* ---- each day its own (Sean, Dec 8: "make everything distinct, just like the Substack posts"): the live-day posts'
+   colours, props and photos; text always on flat cream, the day colour behind the laptop */
+.band{position:absolute;z-index:0}
+.prop{position:absolute;z-index:4;filter:drop-shadow(0 10px 14px rgba(26,20,18,.22))}
+.room .sf{display:none}
+/* Day 1, sunflower: text top, yellow ground below, the laptop on it, the empty chairs */
+.d1 .band{left:0;right:0;bottom:0;height:430px;background:#FFD400}
+.d1 .room{bottom:40px;width:720px;margin-left:-360px}
+.d1 .prop{left:40px;bottom:22px;width:300px}
+.d1 .pill{box-shadow:0 0 0 4px #1A1412}
+/* Day 2, pink: pink ground on top with the laptop, text below, the SOLD tag */
+.d2 .band{left:0;right:0;top:0;height:470px;background:#DF098A}
+.d2 .room{top:38px;bottom:auto;width:640px;margin-left:-320px;transform:rotate(-2deg)}
+.d2 .tx{top:520px}
+.d2 .prop{right:70px;top:330px;width:200px;transform:rotate(-12deg)}
+/* Day 3, Greek blue: blue ground on the right, laptop crossing onto cream, text left, the postmark */
+.d3 .band{top:0;bottom:0;right:0;width:400px;background:#1B63A9}
+.d3 .tx{right:400px;top:96px}
+.d3 h1{font-size:108px}
+.d3 .room{left:auto;right:36px;bottom:70px;width:640px;margin:0;transform:rotate(1.5deg)}
+.d3 .prop{right:34px;top:52px;width:250px;transform:rotate(12deg);filter:contrast(1.6) saturate(1.4) drop-shadow(0 10px 14px rgba(26,20,18,.22))}
+
+/* ---- the timer (Sean, Dec 8): yellow for 1 hour, pink for 15 minutes; a stopwatch on the laptop's corner,
+   its ring showing what is left of the hour */
+.t15 .pill{background:#F72585;color:#fff}
+.sw{position:absolute;z-index:5;width:210px;height:236px;right:-70px;top:-86px;transform:rotate(8deg);filter:drop-shadow(0 12px 16px rgba(26,20,18,.28))}
+.sw svg{width:100%;height:100%;overflow:visible}
+.sw b{position:absolute;left:0;right:0;top:100px;text-align:center;font:800 50px/1 MR;color:#1A1412;letter-spacing:-.02em}
+.sw small{position:absolute;left:0;right:0;top:154px;text-align:center;font:700 19px/1 MR;color:#6B5E56;letter-spacing:.06em}
+.d2 .sw{right:auto;left:-110px;top:auto;bottom:16px;transform:rotate(-8deg)}
+.d3 .sw{right:auto;left:-120px;top:auto;bottom:-30px;transform:rotate(-8deg)}
+.d3 .sm{font-size:32px;max-width:640px}
+.d3 .band{width:330px}.d3 .tx{right:300px}
+.d3 .room{right:30px}
+/* her real title slide fills the screen, the shared screen (Sean, Dec 8: "slides should be main thing");
+   Ana a big webcam tile in the corner so her face still reads */
+.scr img.sl{left:0;top:0;width:100%;height:100%;transform:none;object-fit:cover;z-index:1}
+.pip{position:absolute;z-index:3;right:12px;bottom:12px;width:34%;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:#2A211E;box-shadow:0 0 0 3px #FFF8EE,0 8px 18px rgba(0,0,0,.4)}
+.pip img#ana{left:0;top:0;width:100%;height:100%;transform:none;object-fit:cover;object-position:50% var(--py,15%)}
+.open{z-index:4}
+.pip .tag{left:8px;bottom:8px;font-size:19px;padding:5px 9px}
+</style></head><body>
+<div class="c" id="c"><div class="band"></div><img class="prop" id="prop" alt="">
+  <div class="tx">
+    <span class="pill" id="pill"></span>
+    <h1 id="h"></h1>
+    <p class="sm" id="sm"></p>
+    <p class="zm"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="12" width="30" height="24" rx="6" fill="#0B5CFF"/><path d="M34 21l11-6.5v19L34 27z" fill="#0B5CFF"/></svg>Live on Zoom · free</p>
+  </div>
+  <div class="room"><div class="scr"><img class="sl" id="sl" alt=""><span class="open"><i></i>Room open</span><div class="pip"><img id="ana" alt=""><span class="tag">Ana Calin</span></div></div><div class="sw"><svg viewBox="0 0 210 236"><rect x="91" y="2" width="28" height="22" rx="6" fill="#1A1412"/><rect x="80" y="14" width="50" height="16" rx="8" fill="#1A1412"/><rect x="160" y="38" width="22" height="16" rx="5" fill="#1A1412" transform="rotate(40 171 46)"/><circle cx="105" cy="131" r="98" fill="#FFF8EE" stroke="#1A1412" stroke-width="7"/><circle cx="105" cy="131" r="80" fill="none" stroke="#EDE5D8" stroke-width="18"/><circle id="arc" cx="105" cy="131" r="80" fill="none" stroke-width="18" stroke-linecap="round" transform="rotate(-90 105 131)"/></svg><b id="swt"></b><small>MINUTES</small></div><img class="lap" src="../../img/vip/paint/laptop.webp" alt=""><img class="sf" src="../../img/vip/paint/dk-sunflower.webp" alt=""></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search), d=q.get('d')||'1', t=q.get('t')||'60';
+const H={1:'Day <b class="n">1</b> is <em>today.</em>',2:'Day <b class="n">2</b> is <em>today.</em>',3:'The last day<br>is <em>today.</em>'};
+const S={1:'Your people',2:'What to sell',3:'From your first sale to steady income'};
+document.getElementById('pill').textContent = t==='15' ? 'Starts in 15 minutes' : 'Starts in 1 hour';
+document.getElementById('h').innerHTML=H[d]; document.getElementById('sm').textContent=S[d];
+document.getElementById('c').className='c d'+d+' t'+t;
+const P={1:['ana-live-call-edit','chairs-row','10%'],2:['ana-real-b','dk-soldtag','40%'],3:['ana-studio','dk-postmark','22%']}[d];
+const C=2*Math.PI*80, fr=t==='15'?0.25:0.999, arc=document.getElementById('arc'); arc.setAttribute('stroke', t==='15'?'#F72585':'#FFD400'); arc.setAttribute('stroke-dasharray', (C*fr)+' '+C); document.getElementById('swt').textContent = t==='15'?'15:00':'60:00';
+document.getElementById('ana').src='../../img/real/'+P[0]+'.webp'; document.getElementById('prop').src='../../img/vip/paint/'+P[1]+'.webp';
+document.getElementById('sl').src='../../img/slides/title-day'+d+'.webp';
+document.getElementById('ana').style.setProperty('--py',P[2]);
+</script></body></html>

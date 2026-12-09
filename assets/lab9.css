@@ -1,0 +1,882 @@
+/* /program v9 (Dec 5, 2026): Winnow's simpler page (assets/offer/WINNOW-dec5-plan.md).
+   Loaded last, only on the v9 page (body[data-v="9"]), so /program-v8 keeps its look.
+   One system: cream ground, linen for the bonuses and the cost, one blue moment (the end of January).
+   One card: #FFFEFA, radius 10, a hairline and a soft shadow. Seven type sizes. No eyebrows. */
+body[data-v="9"]{--c9:#FFFEFA;--l9:rgba(26,20,18,.10);--sh9:0 1px 2px rgba(26,20,18,.06),0 14px 32px -14px rgba(26,20,18,.18);--linen:#F6EFE3}
+body[data-v="9"] .eyebrow,body[data-v="9"] .in-kick,body[data-v="9"] .wl-stars{display:none!important}
+body[data-v="9"] .x-gq .eyebrow{display:inline-block!important}
+
+/* ---- type: one H2 for every section ---- */
+body[data-v="9"] :is(.v9-or,.v9-bn,.v9-jan,.v9-mt,.x-dm,.x-fit,.x-wall,.x-proof,.x-why) h2,
+body[data-v="9"] .v6 :is(.in-h h2,.pc-h h2,.ev-t h2,.fn-t h2,.lt-paper h2){font:400 clamp(36px,3.9vw,56px)/1.02 var(--serif)!important;letter-spacing:-.012em!important;color:var(--ink);margin:0 0 14px;text-wrap:balance}
+body[data-v="9"] .v6 .in-h h2{font-size:clamp(44px,5.3vw,76px)!important;line-height:.98!important}
+body[data-v="9"] :is(.v9-or,.v9-bn,.v9-jan,.v9-mt) h2 em,body[data-v="9"] .v6 .fn-t h2 em{font:italic 400 1em/1 var(--serif);color:var(--blue)}
+/* italic second halves only on the hero, January and Doors close (Winnow): the rest go roman */
+body[data-v="9"] :is(.v9-or,.v9-bn,.v9-mt,.x-dm,.x-fit,.x-wall,.x-proof,.x-why) h2 em{font-style:normal!important;color:inherit!important}
+body[data-v="9"] .x-gq h2 em{font-style:italic}
+body[data-v="9"] .tip,body[data-v="9"] .v6 .pc-h p,body[data-v="9"] .jn-h p,body[data-v="9"] .ways3-s{font-size:18px;line-height:1.5;color:var(--ink2)}
+
+/* ---- 1 hero: no sky band, no mast; the event strip calmer; four facts; the promise in two columns ---- */
+body[data-v="9"] .v6 .hero-tl:before{border-top-style:solid!important;opacity:.5}
+body[data-v="9"] .v6 .hero-tl .ev-you{font-size:0!important;width:10px;height:10px;padding:0!important;background:var(--pink)!important;box-shadow:0 0 0 3px #fff,0 0 0 4px rgba(247,37,133,.35)!important;top:-5px!important}
+body[data-v="9"] .v6 .ed-facts.ed-f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-v="9"] .v6 .ed-f4 small{display:block;font-size:13px;color:var(--ink3);margin-top:2px}
+body[data-v="9"] .v6 .ed-f4 .lt-utc,body[data-v="9"] .v6 .ed-f4 [data-utc]{display:none}
+body[data-v="9"] .v9-prom{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:22px 0 0;padding:20px 0 0;font-size:15px;line-height:1.55;color:var(--ink2);align-items:start}
+body[data-v="9"] .v9-prom p{margin:0}
+body[data-v="9"] .v9-prom b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+body[data-v="9"] .v9-prom .v9-sig{grid-column:2;justify-self:end;margin:-6px 0 0;width:150px}
+body[data-v="9"] .v9-prom .v9-sig svg{width:100%;height:auto}
+body[data-v="9"] .v6 .hero .ed-fine{margin-top:12px}
+
+/* ---- 2 join in two minutes: the one receipt left, what happens next right ---- */
+body[data-v="9"] .v9-or{padding:88px 0 72px;background:none}
+body[data-v="9"] .or9{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);gap:56px;align-items:start}
+body[data-v="9"] .or9-rc .price{padding:0!important;background:none!important;min-height:0!important}
+body[data-v="9"] .or9-rc .rcpt{margin:0!important;max-width:none!important;width:100%!important;transform:none!important;opacity:1!important}
+body[data-v="9"] .or9-t{padding-top:8px}
+body[data-v="9"] .or9-t .or-ticks{margin:6px 0 30px}
+body[data-v="9"] .or9-b{border-top:1px solid var(--l9);padding-top:18px;margin-top:22px}
+body[data-v="9"] .or9-b h3{font:700 17px/1.3 var(--sans);margin:0 0 10px;color:var(--ink)}
+body[data-v="9"] .or9-rows{margin:0}
+body[data-v="9"] .or9-rows>div{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:8px 0;font-size:15px;line-height:1.5}
+body[data-v="9"] .or9-rows dt{font-weight:800;color:var(--ink)}
+body[data-v="9"] .or9-rows dd{margin:0;color:var(--ink2)}
+body[data-v="9"] .or9-rows a{color:var(--ink);font-weight:700}
+body[data-v="9"] .or9-g dt:first-child{color:var(--pink-ink)}
+body[data-v="9"] .or9-t .or-me{margin-top:26px}
+
+/* ---- 3 everything inside: whole devices in the still, the stack calmer ---- */
+body[data-v="9"] .v6 .inside{padding-top:72px}
+body[data-v="9"] .v6 .ib-list{margin-top:56px}
+
+/* ---- 4 bonuses: one row of three, a pink Bonus chip ---- */
+body[data-v="9"] .v9-bn{background:var(--linen);padding:88px 0}
+body[data-v="9"] .bn9-h{text-align:center;margin-bottom:40px}
+body[data-v="9"] .bn9-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+body[data-v="9"] .bn9{background:var(--c9);border:1px solid var(--l9);border-radius:10px;box-shadow:var(--sh9);overflow:hidden;display:flex;flex-direction:column}
+body[data-v="9"] .bn9-p{aspect-ratio:4/3;background:#EFE6D6;display:grid;place-items:center;overflow:hidden;padding:18px 18px 0}
+body[data-v="9"] .bn9-p>img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;border-radius:6px 6px 0 0}
+body[data-v="9"] .bn9-v{padding:18px;place-items:center}
+body[data-v="9"] .bn9-pl{position:relative;width:100%;border-radius:8px;overflow:hidden;background:#1A1412;box-shadow:0 10px 24px -12px rgba(26,20,18,.4)}
+body[data-v="9"] .bn9-pl>img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+body[data-v="9"] .bn9-pl .pb{position:absolute;left:50%;top:44%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:var(--sun);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+body[data-v="9"] .bn9-pl .pb:after{content:"";border-left:16px solid #1A1412;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+body[data-v="9"] .bn9-pl .bar{position:absolute;left:0;right:0;bottom:0;padding:16px 12px 8px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font:600 12px var(--sans);display:flex;justify-content:space-between}
+body[data-v="9"] .bn9-pl .bar:before{content:"";position:absolute;left:12px;right:12px;bottom:28px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--sun) 22%,rgba(255,255,255,.35) 22%)}
+body[data-v="9"] .bn9-days{display:flex;gap:6px;margin-top:10px;width:100%}
+body[data-v="9"] .bn9-days span{flex:1;background:var(--c9);border:1px solid var(--l9);border-radius:6px;padding:6px 8px;font:600 12px/1.3 var(--sans);color:var(--ink2)}
+body[data-v="9"] .bn9-days span b{display:block;color:var(--ink)}
+body[data-v="9"] .bn9-days span.on{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
+body[data-v="9"] .bn9-t{padding:20px 22px 24px}
+body[data-v="9"] .bn9-k{display:inline-block;background:#FFC6DE;color:#B0125F;font:800 12px/1 var(--sans);letter-spacing:.04em;padding:6px 10px;border-radius:999px}
+body[data-v="9"] .bn9 h3{font:400 30px/1.05 var(--serif);margin:12px 0 8px;color:var(--ink)}
+body[data-v="9"] .bn9 p{margin:0;font-size:15px;line-height:1.55;color:var(--ink2)}
+body[data-v="9"] .bn9-g{display:flex;align-items:center;justify-content:center;gap:12px;margin:32px 0 0;font-size:16px;color:var(--ink2)}
+body[data-v="9"] .bn9-g img{width:40px;height:40px;object-fit:contain}
+body[data-v="9"] .bn9-g b{color:var(--ink)}
+body[data-v="9"] .bn9-g a{color:var(--ink);font-weight:700}
+
+/* ---- 5 the method: no step labels, no number circles ---- */
+body[data-v="9"] .v6 .in-b.v9-m{padding-top:88px}
+body[data-v="9"] .rd2-card>small,body[data-v="9"] .rd2-pt i{display:none!important}
+body[data-v="9"] .v6 .in-b .in-cta{margin-top:40px;text-align:center;display:flex;flex-direction:column;align-items:center}
+
+/* ---- 6 January: four week cards, a colour band each (yellow, blue, pink, ink) ---- */
+body[data-v="9"] .v9-jan{padding:96px 0 72px}
+body[data-v="9"] .jn-h{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:40px}
+body[data-v="9"] .jn-h h2{margin:0}
+body[data-v="9"] .jn-h p{margin:0 0 6px}
+body[data-v="9"] .jn-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+body[data-v="9"] .jn{background:var(--c9);border:1px solid var(--l9);border-radius:10px;box-shadow:var(--sh9);overflow:hidden;display:flex;flex-direction:column}
+body[data-v="9"] .jn-hd{display:flex;gap:12px;align-items:center;padding:18px 18px 16px;background:#FFE27A}
+body[data-v="9"] .jn.w2 .jn-hd{background:#BFD7EC}
+body[data-v="9"] .jn.w3 .jn-hd{background:#FFC6DE}
+body[data-v="9"] .jn.w4 .jn-hd{background:#1A1412;color:#FFF8EE}
+body[data-v="9"] .jn-hd img{width:56px;height:56px;object-fit:contain;flex:none;filter:drop-shadow(0 4px 6px rgba(26,20,18,.18))}
+body[data-v="9"] .jn-hd small{display:block;font:700 13px/1.3 var(--sans);opacity:.75}
+body[data-v="9"] .jn-hd h3{font:400 28px/1.02 var(--serif);margin:3px 0 0}
+body[data-v="9"] .jn-d{list-style:none;margin:0;padding:10px 18px 6px;flex:1}
+body[data-v="9"] .jn-d li{font-size:14px;line-height:1.4;padding:7px 0;border-bottom:1px solid rgba(26,20,18,.07);color:var(--ink)}
+body[data-v="9"] .jn-d li:last-child{border-bottom:0}
+body[data-v="9"] .jn-d li span{display:block;font-size:12px;font-weight:700;color:var(--ink3)}
+body[data-v="9"] .jn-call{margin:0 18px;padding:12px 0;border-top:1px solid var(--l9);font-size:14px;line-height:1.4;color:var(--ink2)}
+body[data-v="9"] .jn-call b{display:block;color:var(--ink)}
+body[data-v="9"] .jn-win{margin:0;padding:14px 18px 18px;font:400 20px/1.15 var(--serif);color:var(--ink)}
+/* the blue finish: the sea only at the bottom, no quote */
+body[data-v="9"] .v6 .v9-de .de-g{grid-template-columns:1fr!important;max-width:760px}
+
+/* ---- 9 what it costs: ruler, the three numbers and the calculator, the three ways as rows ---- */
+body[data-v="9"] .v6 .v9-pc{padding:88px 0 8px!important}
+body[data-v="9"] .v9-mt{background:var(--linen)!important;padding:24px 0 88px!important}
+body[data-v="9"] .v6 .v9-pc{background:var(--linen)!important}
+body[data-v="9"] .v9-mt .mt-side{align-self:center}
+body[data-v="9"] .v9-mt .mt-c{background:var(--c9);border:1px solid var(--l9);border-radius:10px;box-shadow:var(--sh9)}
+body[data-v="9"] .ways3{margin-top:64px}
+body[data-v="9"] .ways3 h3{font:400 clamp(30px,2.8vw,40px)/1.05 var(--serif);margin:0 0 6px}
+body[data-v="9"] .ways3-s{margin:0 0 22px}
+body[data-v="9"] .ways3-l{list-style:none;margin:0 0 32px;padding:0;display:grid;gap:10px}
+body[data-v="9"] .ways3-l li{display:grid;grid-template-columns:240px minmax(0,1fr) 220px;gap:24px;align-items:center;background:var(--c9);border:1px solid var(--l9);border-radius:10px;padding:18px 22px;color:var(--ink3)}
+body[data-v="9"] .ways3-l li.on{box-shadow:var(--sh9);border-color:rgba(26,20,18,.16);color:var(--ink2);border-left:5px solid var(--sun);padding-left:18px}
+body[data-v="9"] .ways3-n b{display:block;font-size:17px;color:var(--ink)}
+body[data-v="9"] .ways3-n small{font-size:13px}
+body[data-v="9"] .ways3-l li.on .ways3-n small{color:var(--ink);font-weight:700}
+body[data-v="9"] .ways3-l p{margin:0;font-size:15px;line-height:1.5}
+body[data-v="9"] .ways3-e b{display:block;font:800 22px/1.1 var(--sans);color:var(--ink)}
+body[data-v="9"] .ways3-e small{font-size:13px}
+body[data-v="9"] .ways3 .cta2{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+body[data-v="9"] .ways3 .cta2 small{font-size:13px;color:var(--ink3)}
+
+/* ---- 11 why, then the letter ---- */
+body[data-v="9"] .why-q{margin:18px 0 0;padding:0 0 0 16px;border-left:3px solid var(--sun);font:400 21px/1.35 var(--serif);color:var(--ink)}
+body[data-v="9"] .why-q b{font-weight:400;background:linear-gradient(transparent 60%,rgba(255,212,0,.55) 60%)}
+body[data-v="9"] .why-cards .ic-pin{display:none!important}
+body[data-v="9"] .why-cards .ic{transform:none!important}
+body[data-v="9"] .v6 .ana .lt-paper{max-width:620px;margin:0 auto}
+body[data-v="9"] .v6 .ana .lt-photo{display:none!important}
+body[data-v="9"] .v6 .ana .lt-ps{font-family:var(--sans)!important;font-style:normal!important;font-size:15px!important;line-height:1.6!important}
+
+/* ---- 12 proof: six screenshots, then "See all" ---- */
+body[data-v="9"] .x-proof .pf[data-more]{display:none}
+body[data-v="9"] .x-proof.all .pf[data-more]{display:block}
+body[data-v="9"] .pf-all{text-align:center;margin:28px 0 0}
+body[data-v="9"] .pf-more{font:700 15px var(--sans);min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(26,20,18,.2);background:var(--c9);color:var(--ink);cursor:pointer}
+body[data-v="9"] .pf-more:hover{border-color:var(--ink)}
+body[data-v="9"] .pf>span:last-child,body[data-v="9"] .wc figcaption b,body[data-v="9"] .wl-3 figcaption{font-family:var(--sans)!important;font-weight:600!important;font-size:13px!important}
+
+/* ---- 14 FAQ: tighter rows ---- */
+body[data-v="9"] .v6 .faq details,body[data-v="9"] .v6 .faq .qa{padding-top:12px!important;padding-bottom:12px!important}
+
+/* ---- tablets and phones ---- */
+@media (max-width:1100px){
+  body[data-v="9"] .jn-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body[data-v="9"] .ways3-l li{grid-template-columns:200px minmax(0,1fr);}
+  body[data-v="9"] .ways3-e{grid-column:2}
+}
+@media (max-width:900px){
+  body[data-v="9"] .or9{grid-template-columns:1fr;gap:36px}
+  body[data-v="9"] .or9-t{order:-1}
+  body[data-v="9"] .jn-h{grid-template-columns:1fr;gap:12px}
+}
+@media (max-width:760px){
+  body[data-v="9"] .v6 .ed-facts.ed-f4{grid-template-columns:1fr 1fr}
+  body[data-v="9"] .v6 .ed-f4>div:nth-child(3){padding-left:0;border-left:0}
+  body[data-v="9"] .v6 .ed-f4>div:nth-child(n+3){border-top:1px solid #EEEBE6}
+  body[data-v="9"] .v9-prom{grid-template-columns:1fr}
+  body[data-v="9"] .v9-prom .v9-sig{grid-column:1}
+  body[data-v="9"] .v9-or,body[data-v="9"] .v9-bn,body[data-v="9"] .v9-jan{padding:56px 0}
+  body[data-v="9"] .ways3-l li{grid-template-columns:1fr;gap:8px}
+  body[data-v="9"] .ways3-e{grid-column:auto}
+  body[data-v="9"] .or9-rows>div{grid-template-columns:88px 1fr;gap:10px}
+}
+/* phones: the heading and ticks, then the receipt, then what happens next */
+@media (max-width:900px){
+  body[data-v="9"] .or9-t{display:contents}
+  body[data-v="9"] .or9-t h2{order:1;margin-bottom:0}
+  body[data-v="9"] .or9-t .or-ticks{order:2;margin:0}
+  body[data-v="9"] .or9-rc{order:3}
+  body[data-v="9"] .or9-t .or9-b,body[data-v="9"] .or9-t .or-me{order:4;margin-top:0}
+  body[data-v="9"] .or9{gap:22px}
+}
+
+/* ===== Winnow round 2 (Dec 5) ===== */
+/* 3 the hero: the "now" marker on a stop (lab9.js marks the next stop), the card closer to the header */
+body[data-v="9"] .v6 .hero-tl .ev-you{display:none!important}
+body[data-v="9"] .v6 .hero-tl li.nx b,body[data-v="9"] .v6 .hero-tl li.now b{color:var(--pink-ink)}
+body[data-v="9"] .v6 .hero-tl li.nx b:before,body[data-v="9"] .v6 .hero-tl li.now b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin:0 6px 1px 0;vertical-align:middle}
+body[data-v="9"] .v6 .hero-tl li.nx b:after{content:" · next";font-weight:600;color:var(--ink3)}
+/* 4 phones: three stops, nothing cut at the edge */
+@media (max-width:600px){
+  body[data-v="9"] .v6 .hero-tl{overflow:visible!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:auto!important}
+  body[data-v="9"] .v6 .hero-tl li[data-k="1"],body[data-v="9"] .v6 .hero-tl li[data-k="3"]{display:none!important}
+  body[data-v="9"] .v6 .hero-tl li{flex:initial!important;min-width:0!important}
+  body[data-v="9"] .v6 .hero-tl li.nx b:after{content:""}
+}
+/* 1 phones: the wall is six whole cards, standing still, so every quote sits above its own name */
+@media (max-width:640px){
+  body[data-v="9"] .wl-cols{height:auto!important;-webkit-mask-image:none!important;mask-image:none!important;overflow:visible!important;grid-template-columns:1fr!important}
+  body[data-v="9"] .wl-cols .wl-col:not(.wl-one){display:none!important}
+  body[data-v="9"] .wl-cols .wl-one{display:block!important;height:auto!important;overflow:visible!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-colt{animation:none!important;transform:none!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-set[aria-hidden]{display:none!important}
+  body[data-v="9"] .wl-cols .wl-one .wl-set>.wc:nth-child(n+7){display:none!important}
+}
+/* 5 January: each week's real screen at the top of its card */
+body[data-v="9"] .jn-s{margin:0;height:208px;overflow:hidden;background:#F1EBE1;border-bottom:1px solid var(--l9)}
+body[data-v="9"] .jn-s img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+/* 6 why: the four numbers as data, one row, no props */
+body[data-v="9"] .why-cards{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;margin-top:26px!important;border-top:1px solid rgba(26,20,18,.14);border-bottom:1px solid rgba(26,20,18,.14)}
+body[data-v="9"] .why-cards .ic{all:unset;display:block;padding:20px 16px 18px;border-left:1px solid rgba(26,20,18,.14)}
+body[data-v="9"] .why-cards .ic:first-child{border-left:0;padding-left:0}
+body[data-v="9"] .why-cards :is(.ic-o,.ic-call,.ic-clip,.ic-pin){display:none!important}
+body[data-v="9"] .why-cards .ic b{display:block;font:800 40px/1.02 var(--sans)!important;color:var(--ink);letter-spacing:-.02em}
+body[data-v="9"] .why-cards .ic figcaption{display:block;font:500 14px/1.4 var(--sans)!important;color:var(--ink2);margin-top:6px}
+@media (max-width:760px){body[data-v="9"] .why-cards{grid-template-columns:1fr 1fr!important}body[data-v="9"] .why-cards .ic:nth-child(3){border-left:0;padding-left:0}body[data-v="9"] .why-cards .ic:nth-child(n+3){border-top:1px solid rgba(26,20,18,.14)}}
+/* 7 the method: one plain sentence, no swatches */
+body[data-v="9"] .rd-note .rd-key{display:none!important}
+/* 8 sentence case, no tilt */
+body[data-v="9"] .v6 .dec-end .de-after{text-transform:none!important;letter-spacing:0!important;font-size:17px!important;font-weight:800!important}
+body[data-v="9"] .nb8-c h3{text-transform:none!important;letter-spacing:0!important;font:800 17px/1.3 var(--sans)!important}
+body[data-v="9"] .nb8{transform:none!important;rotate:0deg!important}
+/* 9 the certificate stamp inside the frame on phones */
+@media (max-width:760px){body[data-v="9"] .x-gq .ev-pm{width:72px!important;height:72px!important;left:auto!important;right:12px!important;top:12px!important}body[data-v="9"] .x-gq .ev-pm b{font-size:7px!important}body[data-v="9"] .x-gq .ev-pm i{font-size:7px!important}}
+body[data-v="9"] .jn-hd{min-height:112px;box-sizing:border-box}
+@media (max-width:600px){body[data-v="9"] .x-gq .ev-pm{display:none!important}}
+@media (max-width:600px){body[data-v="9"] .v6 .hero-tl:before,body[data-v="9"] .v6 .hero-tl li:before,body[data-v="9"] .v6 .hero-tl li:after{display:none!important}}
+
+/* ===== Sean, Dec 5 after publish: "keep the wallpaper on the top part" (the painted sky is back: the hide rule is gone)
+   and "the sections need to be more distinct ... they look like they're combining ... they need separation".
+   Every section gets its own ground, a hairline edge and the same generous padding; no two neighbours share a ground. */
+body[data-v="9"]{--g-cream:#FFFCF7;--g-linen:#F3EADC;--g-pink:#FFF0F6;--g-blue:#EDF4FB}
+body[data-v="9"] :is(.v9-or,.v6 .inside,.v9-bn,.v9-jan,.x-dm,.v6 .eve,.v6 .v9-pc,.x-fit,.x-why,.v6 .ana,.x-wall,.x-proof,.x-gq,.v6 .faq,.v6 .fin){border-top:1px solid rgba(26,20,18,.09)!important;padding-top:104px!important;padding-bottom:104px!important}
+body[data-v="9"] .v9-or{background:var(--g-linen)!important}
+body[data-v="9"] .v6 .inside{background:var(--g-cream)!important}
+body[data-v="9"] .v9-bn{background:var(--g-pink)!important}
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v9-jan{background:var(--g-linen)!important}
+body[data-v="9"] .x-dm{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .eve{background:var(--g-blue)!important;border-bottom:0!important}
+body[data-v="9"] .v6 .v9-pc{background:var(--g-linen)!important;padding-bottom:16px!important}
+body[data-v="9"] .v9-mt{background:var(--g-linen)!important;padding-top:24px!important;padding-bottom:104px!important;border-top:0!important}
+body[data-v="9"] .x-fit{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-cream)!important}
+body[data-v="9"] .x-wall{background:var(--g-linen)!important}
+body[data-v="9"] .x-proof{background:var(--g-cream)!important}
+body[data-v="9"] .x-gq{background:var(--g-blue)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .fin{background:var(--g-linen)!important}
+/* the method sits on the bonuses' edge: its card needs room, not a second frame */
+body[data-v="9"] .v6 .inside.in-b{padding-top:96px!important}
+/* "Join in two minutes": the receipt reads as a card on the linen, the right column has air between its blocks */
+body[data-v="9"] .or9-rc .rc-paper{box-shadow:0 1px 2px rgba(26,20,18,.06),0 18px 40px -18px rgba(26,20,18,.28)!important}
+body[data-v="9"] .or9-b{margin-top:30px;padding-top:24px;border-top-color:rgba(26,20,18,.14)}
+@media (max-width:760px){
+  body[data-v="9"] :is(.v9-or,.v6 .inside,.v9-bn,.v9-jan,.x-dm,.v6 .eve,.v6 .v9-pc,.x-fit,.x-why,.v6 .ana,.x-wall,.x-proof,.x-gq,.v6 .faq,.v6 .fin){padding-top:64px!important;padding-bottom:64px!important}
+  body[data-v="9"] .v6 .v9-pc{padding-bottom:8px!important}
+  body[data-v="9"] .v9-mt{padding-top:16px!important}
+}
+/* the doors-close timer, easier to see (Sean, Dec 5: "too dark ... I don't even see it right away. I'm not too pressured"):
+   a red plate, white flip cards with dark digits a size bigger, the label in white; the phone bar's timer goes red too */
+body[data-v="9"] .lcd{background:#C21F28!important;box-shadow:0 6px 16px -6px rgba(194,31,40,.55),inset 0 0 0 1px rgba(255,255,255,.18)!important}
+body[data-v="9"] .lcd-k{color:#fff!important;font-size:10.5px!important}
+body[data-v="9"] .lcd-k i{background:#fff!important}
+body[data-v="9"] .lcd-u b{background:linear-gradient(180deg,#fff 0 49%,#F4EFE8 51% 100%)!important;color:#1A1412!important;font-size:22px!important;min-width:38px!important;box-shadow:0 2px 0 rgba(90,8,12,.45)!important}
+body[data-v="9"] .lcd-u b:after{background:rgba(26,20,18,.18)!important}
+body[data-v="9"] .lcd-u.s b{color:#C21F28!important}
+body[data-v="9"] .lcd-u small{color:rgba(255,255,255,.85)!important}
+body[data-v="9"] .lcd-c{color:rgba(255,255,255,.7)!important}
+body[data-v="9"] .lcd.last{background:#B3121B!important}
+body[data-v="9"] .lab-fb.min .lcd-u b{font-size:17px!important;min-width:30px!important}
+@media (max-width:860px){body[data-v="9"] .lcd-u b{font-size:17px!important;min-width:30px!important}}
+body[data-v="9"] .lab-pbar .pb-cd{background:#C21F28!important;box-shadow:none!important}
+body[data-v="9"] .lab-pbar .pb-cd small{color:#fff!important;opacity:.9}
+body[data-v="9"] .lab-pbar .pb-cd b{color:#fff!important;font-size:16px!important}
+
+/* ---- January without sideways scroll (Sean Dec 5; Winnow): four summary cards, then every day title in one list ---- */
+body[data-v="9"] .jn-call b{font-weight:800}
+body[data-v="9"] .jn-all{margin-top:28px;background:var(--c9);border:1px solid var(--l9);border-radius:10px;padding:26px 28px 18px}
+body[data-v="9"] .jn-allh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}
+body[data-v="9"] .jn-allh h3{font:400 28px/1.05 var(--serif);margin:0}
+body[data-v="9"] .jn-tg{display:none}
+body[data-v="9"] .jn-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+body[data-v="9"] .jd{border-left:4px solid #FFD400;padding-left:14px}
+body[data-v="9"] .jd.w2{border-color:#6FA3D6}body[data-v="9"] .jd.w3{border-color:#F28DBC}body[data-v="9"] .jd.w4{border-color:#1A1412}
+body[data-v="9"] .jd h4{font:800 13px/1.3 var(--sans);margin:0 0 4px;color:var(--ink2)}
+body[data-v="9"] .jd .jn-d{padding:0}
+@media (max-width:1100px){body[data-v="9"] .jn-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px}}
+@media (max-width:900px){body[data-v="9"] .bn9-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){
+  body[data-v="9"] .jn-row{grid-template-columns:1fr;gap:16px}
+  body[data-v="9"] .jn-s{height:200px}
+  body[data-v="9"] .jn-all{padding:18px 18px 14px}
+  body[data-v="9"] .jn-allh{margin:0}
+  body[data-v="9"] .jn-allh h3{display:none}
+  body[data-v="9"] .jn-tg{display:block;width:100%;min-height:48px;border:1.5px solid #1A1412;border-radius:8px;background:#fff;font:800 15px var(--sans);color:#1A1412;cursor:pointer}
+  body[data-v="9"] .jn-cols{display:none;grid-template-columns:1fr;margin-top:18px}
+  body[data-v="9"] .jn-all.open .jn-cols{display:grid}
+}
+@media (max-width:600px){body[data-v="9"] .bn9-row{grid-template-columns:1fr}}
+/* the header timer on /program sits in .hx .hx-cd, which lab8 styles harder: the same red plate there */
+body[data-v="9"] .hx .hx-cd{background:#C21F28!important;box-shadow:0 6px 16px -6px rgba(194,31,40,.55),inset 0 0 0 1px rgba(255,255,255,.18)!important}
+body[data-v="9"] .hx .hx-cd .lcd-k{color:#fff!important;font-size:10.5px!important}
+body[data-v="9"] .hx .hx-cd .lcd-k i{background:#fff!important}
+body[data-v="9"] .hx .hx-cd .lcd-u b,body[data-v="9"] .hx .hx-cd.last .lcd-u b{background:linear-gradient(180deg,#fff 0 49%,#F4EFE8 51% 100%)!important;color:#1A1412!important;font-size:22px!important;min-width:38px!important;box-shadow:0 2px 0 rgba(90,8,12,.45)!important}
+body[data-v="9"] .hx .hx-cd .lcd-u.s b{color:#C21F28!important}
+body[data-v="9"] .hx .hx-cd .lcd-u small{color:rgba(255,255,255,.85)!important}
+body[data-v="9"] .hx .hx-cd .lcd-c{color:rgba(255,255,255,.7)!important}
+body[data-v="9"] .hx .hx-cd.last{background:#B3121B!important}
+body[data-v="9"] .hx.min .hx-cd .lcd-u b{font-size:17px!important;min-width:30px!important}
+
+/* ---- January, round 4 (Sean Dec 5: "isn't the horizontal slides before better" + "just make it vertical for phones") ----
+   The v6 slides are back: pinned and moving sideways on a laptop (lab8.js, 1101 px wide and up). Wherever they aren't
+   pinned (phones, tablets, short windows) the weeks stack one under another: no sideways swipe anywhere. */
+body[data-v="9"] .v6 .dec-h{background:var(--g-linen)!important;border-top:1px solid rgba(26,20,18,.09);padding-top:104px!important;padding-bottom:8px!important}
+body[data-v="9"] .v6 .dec{background:var(--g-linen)!important}
+body[data-v="9"] .v6 .dec-h .m-only{display:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-vp,body[data-v="9"] .v6 .dec:not(.is-pin) .dec-pin{overflow:visible!important;height:auto!important;position:static!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-track{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;scroll-snap-type:none!important;gap:20px!important;padding:8px 0 64px!important;margin:0 auto!important;max-width:1140px;transform:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .fr{flex:none!important;width:auto!important;max-width:none!important;margin:0 max(4vw,16px)!important;opacity:1!important;transform:none!important}
+body[data-v="9"] .v6 .dec:not(.is-pin) .dec-dots{display:none!important}
+/* the four summaries under the slides: no screens (the slides show them), on the same ground, only beside the pinned slides */
+body[data-v="9"] .v9-sum{background:var(--g-linen)!important;border-top:0!important;padding-top:24px!important}
+body[data-v="9"] .v9-sum .jn-s{display:none}
+body[data-v="9"]:has(.v6 .dec:not(.is-pin)) .v9-sum{display:none}
+/* the four week summaries, bigger and calmer, under their own headline (Sean, Dec 5: "make this bigger ... put a headline" + "make it look nicer"):
+   the week's colour on top with its painting, the win as the big line, the tasks and the live call as two chips at the foot */
+body[data-v="9"] .v9-sum{padding-top:72px!important}
+body[data-v="9"] .v9-sum .sum-h{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
+body[data-v="9"] .v9-sum .sum-h h2{margin:0}
+body[data-v="9"] .v9-sum .sum-h h2 em{font:italic 400 1em/1 var(--serif);color:var(--blue)}
+body[data-v="9"] .v9-sum .sum-h p{margin:0 0 6px;font-size:19px;line-height:1.5;color:var(--ink2)}
+body[data-v="9"] .v9-sum .jn-row{gap:24px}
+body[data-v="9"] .v9-sum .jn{border-radius:16px;border:0;box-shadow:0 1px 2px rgba(26,20,18,.06),0 22px 40px -24px rgba(26,20,18,.35);transition:transform .3s cubic-bezier(.3,1.3,.5,1),box-shadow .3s}
+body[data-v="9"] .v9-sum .jn:hover{transform:translateY(-4px);box-shadow:0 1px 2px rgba(26,20,18,.06),0 30px 50px -24px rgba(26,20,18,.4)}
+body[data-v="9"] .v9-sum .jn-hd{position:relative;display:block;min-height:0;padding:26px 26px 24px}
+body[data-v="9"] .v9-sum .jn-hd img{position:absolute;right:16px;top:14px;width:86px;height:86px;transform:rotate(6deg)}
+body[data-v="9"] .v9-sum .jn-hd small{font-size:15px;font-weight:700;opacity:.8;padding-right:90px}
+body[data-v="9"] .v9-sum .jn-hd h3{font-size:clamp(34px,2.8vw,42px);line-height:1;margin:46px 0 0}
+body[data-v="9"] .v9-sum .jn-win{flex:1;padding:26px 26px 18px;font-size:clamp(25px,2vw,29px);line-height:1.18}
+body[data-v="9"] .v9-sum .jn-ft{margin:0 26px;padding:16px 0 24px;border-top:1px solid var(--l9)}
+body[data-v="9"] .v9-sum .jn-ch{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+body[data-v="9"] .v9-sum .jn-ch span{padding:5px 12px;border-radius:999px;font:800 14px/1.3 var(--sans);background:#F3EDE3;color:var(--ink)}
+body[data-v="9"] .v9-sum .jn-ch span:first-child{background:#FFE27A}
+body[data-v="9"] .v9-sum .w2 .jn-ch span:first-child{background:#BFD7EC}
+body[data-v="9"] .v9-sum .w3 .jn-ch span:first-child{background:#FFC6DE}
+body[data-v="9"] .v9-sum .w4 .jn-ch span:first-child{background:#1A1412;color:#FFF8EE}
+body[data-v="9"] .v9-sum .jn-call{margin:0;padding:0;border:0;font-size:16px;line-height:1.45;color:var(--ink2)}
+@media (max-width:1300px){body[data-v="9"] .v9-sum .jn-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .v9-sum .jn{transition:none}body[data-v="9"] .v9-sum .jn:hover{transform:none}}
+body[data-v="9"] .v9-sum .jn-hd{min-height:196px;display:flex;flex-direction:column;justify-content:space-between}
+body[data-v="9"] .v9-sum .jn-hd small{padding-right:0;font-size:15px;line-height:1.35}
+body[data-v="9"] .v9-sum .jn-hd small .jn-dt{display:block;font-weight:600;opacity:.85}
+body[data-v="9"] .v9-sum .jn-hd h3{margin:28px 0 0}
+body[data-v="9"] .v9-sum .jn-hd>div{display:flex;flex-direction:column;justify-content:space-between;flex:1}
+body[data-v="9"] .v9-sum .jn-call b{display:inline;color:var(--ink);font-weight:800}
+body[data-v="9"] .v9-sum .jn-hd{align-items:stretch;min-height:214px}
+body[data-v="9"] .v9-sum .jn-hd>div{align-items:flex-start}
+@media (max-width:1300px){body[data-v="9"] .v9-sum .jn-hd{min-height:150px}body[data-v="9"] .v9-sum .jn-win{padding-bottom:14px}}
+
+/* ---- the month at a glance, round 3 (Sean Dec 5: "nah that one, make it look better"): not four boxes but one journey.
+   Four stops on a line, each a big painting on a circle of the week's colour, then the week, its title, the win and a chip. */
+body[data-v="9"] .v9-sum{padding-bottom:112px!important}
+body[data-v="9"] .v9-sum .sum-h{display:block;text-align:center;max-width:760px;margin:0 auto 64px}
+body[data-v="9"] .v9-sum .sum-h p{margin:16px auto 0;max-width:52ch}
+body[data-v="9"] .sm-row{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;counter-reset:none}
+body[data-v="9"] .sm-row:before{content:"";position:absolute;left:12.5%;right:12.5%;top:78px;height:0;border-top:3px dashed rgba(26,20,18,.22)}
+body[data-v="9"] .sm{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center}
+body[data-v="9"] .sm-n{--c:#FFE27A;position:relative;display:grid;place-items:center;width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8 0 18%,transparent 60%),var(--c);box-shadow:0 0 0 10px var(--g-linen),0 18px 30px -16px rgba(26,20,18,.45);margin-bottom:26px;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+body[data-v="9"] .sm.w2 .sm-n{--c:#BFD7EC}body[data-v="9"] .sm.w3 .sm-n{--c:#FFC6DE}body[data-v="9"] .sm.w4 .sm-n{--c:#2B2220}
+body[data-v="9"] .sm-n img{width:112px;height:112px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(26,20,18,.25));transform:rotate(-4deg)}
+body[data-v="9"] .sm:nth-child(even) .sm-n img{transform:rotate(5deg)}
+body[data-v="9"] .sm:hover .sm-n{transform:translateY(-6px) rotate(-3deg)}
+body[data-v="9"] .sm-n i{position:absolute;right:2px;top:6px;width:40px;height:40px;border-radius:50%;background:#1A1412;color:#FFF8EE;font:400 24px/40px var(--serif);font-style:normal;text-align:center;box-shadow:0 0 0 4px var(--g-linen)}
+body[data-v="9"] .sm.w4 .sm-n i{background:#FFD400;color:#1A1412}
+body[data-v="9"] .sm small{font:700 15px/1.3 var(--sans);color:var(--ink2)}
+body[data-v="9"] .sm h3{font:400 clamp(32px,2.6vw,40px)/1.02 var(--serif);margin:8px 0 14px;text-wrap:balance}
+body[data-v="9"] .sm-win{margin:0 0 18px;max-width:24ch;font-size:19px;line-height:1.45;color:var(--ink);text-wrap:balance;flex:1}
+body[data-v="9"] .sm-t{margin:0;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid rgba(26,20,18,.12);font:800 14px/1.3 var(--sans);color:var(--ink)}
+@media (max-width:1100px){
+  body[data-v="9"] .sm-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 32px}
+  body[data-v="9"] .sm-row:before{display:none}
+}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .sm-n{transition:none}body[data-v="9"] .sm:hover .sm-n{transform:none}}
+body[data-v="9"] .sm.w4 .sm-n{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.12) 0 20%,transparent 62%),#1A1412}
+body[data-v="9"] .v9-sum .sum-h p{max-width:62ch;text-wrap:balance}
+/* the Exit Plan postmark on the guarantee, redrawn as a rubber stamp (Sean, Dec 5: "fix this, looks like ass"):
+   two rings, the words curved round the band, FREE / LIVE in the middle, a little worn ink */
+body[data-v="9"] .x-gq .ev-pm.pm9{display:block!important;border:0!important;border-radius:50%!important;background:rgba(255,253,247,.55)!important;width:132px!important;height:132px!important;padding:0!important;color:#1B63A9!important;opacity:.9!important;transform:rotate(-11deg)!important;-webkit-mask:none!important;mask:none!important;font-family:var(--sans)}
+body[data-v="9"] .x-gq .ev-pm.pm9 svg{display:block;width:100%;height:100%}
+body[data-v="9"] .x-gq .ev-pm.pm9 text{font-family:Manrope,var(--sans),sans-serif}
+body[data-v="9"] .x-gq .ev-pm.pm9{opacity:1!important;color:#1A5C9E!important}
+
+/* ---- the bonuses, a bigger deal (Sean, Dec 5: "treat this more of a big deal at least"): a deep pink gift section with
+   sparkles, an "Included" kicker, the promise in a sunflower highlight, numbered gift tags, cards that lift ---- */
+body[data-v="9"] .v9-bn{position:relative;overflow:hidden;background:radial-gradient(rgba(255,255,255,.13) 1.5px,transparent 1.6px) 0 0/26px 26px,radial-gradient(120% 90% at 50% 0%,#E8209A 0%,#C40C78 55%,#A20A64 100%)!important;color:#FFF8EE}
+body[data-v="9"] .bn9-h{position:relative;max-width:980px;margin:0 auto 56px}
+body[data-v="9"] .bn9-kick{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 16px;border-radius:999px;background:#FFF8EE;color:#B0125F;font:800 14px/1.2 var(--sans);letter-spacing:.02em;box-shadow:0 8px 18px -10px rgba(60,0,30,.6)}
+body[data-v="9"] .bn9-kick:before{content:"";width:18px;height:18px;background:url(../img/vip/paint/dk-box.webp) center/contain no-repeat}
+body[data-v="9"] .v9-bn .bn9-h h2{color:#FFF8EE!important;font-size:clamp(44px,5.4vw,78px)!important;line-height:1!important}
+body[data-v="9"] .v9-bn .bn9-h h2 em{font-style:normal!important;color:#1A1412!important;background:linear-gradient(transparent 12%,#FFD400 12%,#FFD400 92%,transparent 92%);padding:0 .12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body[data-v="9"] .bn9-sp{position:absolute;color:#FFD400;width:34px;height:34px;animation:bnTw 2.6s ease-in-out infinite}
+body[data-v="9"] .bn9-sp svg{width:100%;height:100%;fill:currentColor;display:block}
+body[data-v="9"] .bn9-sp.s1{left:2%;top:46%}
+body[data-v="9"] .bn9-sp.s2{right:3%;top:8%;width:24px;height:24px;color:#FFF8EE;animation-delay:.8s}
+body[data-v="9"] .bn9-sp.s3{right:8%;bottom:-6%;width:44px;height:44px;animation-delay:1.5s}
+@keyframes bnTw{0%,100%{transform:scale(.8) rotate(0);opacity:.7}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+body[data-v="9"] .bn9-row{gap:28px}
+body[data-v="9"] .bn9{position:relative;overflow:visible;border:0;border-radius:16px;background:#FFFDF8;box-shadow:0 2px 0 rgba(60,0,30,.15),0 30px 50px -26px rgba(60,0,30,.75);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+body[data-v="9"] .bn9:nth-child(1){transform:rotate(-1deg)}body[data-v="9"] .bn9:nth-child(3){transform:rotate(1deg)}
+body[data-v="9"] .bn9:hover{transform:translateY(-8px) rotate(0)}
+body[data-v="9"] .bn9-p{border-radius:16px 16px 0 0;background:#F6E9EF}
+body[data-v="9"] .bn9-k.bk{position:absolute;left:18px;top:-16px;z-index:2;padding:9px 16px 9px 26px;border-radius:6px 999px 999px 6px;background:#FFD400;color:#1A1412;font:800 15px/1 var(--sans);letter-spacing:0;box-shadow:0 6px 14px -6px rgba(60,0,30,.55)}
+body[data-v="9"] .bn9-k.bk:before{content:"";position:absolute;left:9px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#C40C78;box-shadow:inset 0 0 0 2px #FFD400}
+body[data-v="9"] .bn9 h3{font-size:34px;margin:4px 0 10px}
+body[data-v="9"] .bn9 p{font-size:16.5px}
+body[data-v="9"] .bn9-t{padding:24px 26px 28px}
+body[data-v="9"] .bn9-g{width:max-content;max-width:100%;margin:48px auto 0;padding:12px 22px 12px 14px;border-radius:999px;background:#FFF8EE;color:var(--ink2);box-shadow:0 12px 24px -14px rgba(60,0,30,.7)}
+body[data-v="9"] .bn9-g a{color:#B0125F}
+@media (max-width:760px){
+  body[data-v="9"] .bn9-sp{display:none}
+  body[data-v="9"] .bn9:nth-child(n){transform:none}
+  body[data-v="9"] .bn9-row{gap:36px}
+  body[data-v="9"] .bn9-g{width:auto;border-radius:16px;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){body[data-v="9"] .bn9-sp{animation:none}body[data-v="9"] .bn9{transition:none}}
+body[data-v="9"] .bn9:nth-child(n){transform:none}
+body[data-v="9"] .bn9:hover{transform:translateY(-8px)}
+body[data-v="9"] .bn9-sp.s1{left:-3%;top:58%}
+
+/* =====================================================================================================================
+   Brighter grounds (Sean, Dec 5: "fix design and how it looks (bg, design, etc)" + "not a fan of that color it looks sad").
+   The beige/linen goes everywhere. Ana's own palette instead: crisp cream, a soft sunflower, sky blue, soft pink, and the
+   deep pink of the bonuses. Neighbours never share a ground.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-cream:#FFFDF8;--g-sun:#FFF3C2;--g-sky:#E2EEFB;--g-rose:#FFE9F3;--g-linen:var(--g-sky);--linen:var(--g-sun)}
+body[data-v="9"] .v9-or{background:linear-gradient(180deg,#FFF6D3,#FFEFB3)!important}
+body[data-v="9"] .v6 .inside,body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec,body[data-v="9"] .v9-sum{background:var(--g-sky)!important}
+body[data-v="9"] .x-dm{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .eve{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .v9-pc,body[data-v="9"] .v9-mt{background:var(--g-sun)!important}
+body[data-v="9"] .x-fit{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-rose)!important}
+body[data-v="9"] .x-proof{background:var(--g-cream)!important}
+body[data-v="9"] .x-gq{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .fin{background:var(--g-sun)!important}
+/* January: no stray hairline inside the heading, less empty room above the slides */
+body[data-v="9"] .v6 .dec-h{border-top:1px solid rgba(26,20,18,.08)!important;padding-top:96px!important}
+body[data-v="9"] .v6 .dec-h .wrap,body[data-v="9"] .v6 .dec-h .dh-g{border-top:0!important}
+body[data-v="9"] .v6 .dec-h:before,body[data-v="9"] .v6 .dec-h:after{display:none!important}
+
+/* ---- Why listen to me: on sunflower yellow, Ana's photo with a white frame and a blue offset, the numbers in white tiles ---- */
+body[data-v="9"] .x-why{background:radial-gradient(70% 90% at 85% 10%,#FFF1A8 0%,transparent 60%),#FFE065!important;color:var(--ink)!important}
+body[data-v="9"] .x-why:before,body[data-v="9"] .x-why:after{display:none!important}
+body[data-v="9"] .x-why .why-ph{border:10px solid #fff!important;border-radius:14px!important;box-shadow:14px 14px 0 #1B63A9,0 30px 50px -20px rgba(80,50,0,.45)!important}
+body[data-v="9"] .x-why h2{font-size:clamp(44px,4.6vw,66px)!important}
+body[data-v="9"] .x-why h2 em{font-style:italic!important;color:#1B63A9!important}
+body[data-v="9"] .x-why .tip{color:#3A2E1F!important}
+body[data-v="9"] .x-why .why-q{border-left-color:#1A1412!important;color:var(--ink)!important}
+body[data-v="9"] .x-why .why-q b{background:#fff!important;box-shadow:none!important}
+body[data-v="9"] .x-why .why-cards{gap:12px!important;border:0!important}
+body[data-v="9"] .x-why .why-cards .ic{background:#fff!important;border:0!important;border-radius:14px!important;padding:20px 18px!important;box-shadow:0 2px 0 rgba(80,50,0,.12),0 16px 28px -18px rgba(80,50,0,.5)!important}
+body[data-v="9"] .x-why .why-cards .ic b{color:#1A1412!important}
+body[data-v="9"] .x-why .why-cards .ic.c1 b{color:#1B63A9!important}
+body[data-v="9"] .x-why .why-cards .ic.c4 b{color:#DF098A!important}
+body[data-v="9"] .x-why .why-cards .ic figcaption{color:#4A3E33!important}
+
+/* ---- People like you, getting paid: on sky blue, the tiled halftone gone (its tile edges showed as bands), the three
+   results as bright white tiles with a coloured number ---- */
+body[data-v="9"] .x-wall{background:linear-gradient(180deg,#D8E8FA,#EAF3FC)!important}
+body[data-v="9"] .x-wall:before,body[data-v="9"] .x-wall:after{display:none!important}
+body[data-v="9"] .x-wall .wl-3 figure{border-radius:18px!important;box-shadow:0 2px 0 rgba(20,60,110,.08),0 24px 40px -22px rgba(20,60,110,.45)!important;border:0!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(1) b{color:#1B63A9!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(2) b{color:#DF098A!important}
+body[data-v="9"] .x-wall .wl-3 figure:nth-child(3) b{color:#1A1412!important;background:linear-gradient(transparent 60%,#FFD400 60%)}
+body[data-v="9"] .x-wall .wl-cols:before,body[data-v="9"] .x-wall .wl-cols:after{background:none!important}
+
+/* ---- Join in two minutes: on a soft sunflower, the receipt lifted, the right side as two white cards with a timeline ---- */
+body[data-v="9"] .v9-or .rc-paper{box-shadow:0 2px 0 rgba(80,50,0,.1),0 40px 60px -30px rgba(80,50,0,.5)!important}
+body[data-v="9"] .v9-or .or9-t h2 em{font-style:normal!important;background:linear-gradient(transparent 58%,#fff 58%,#fff 92%,transparent 92%);padding:0 .06em;color:inherit!important}
+body[data-v="9"] .v9-or .or9-b{background:#fff!important;border:0!important;border-radius:16px!important;padding:26px 28px!important;box-shadow:0 2px 0 rgba(80,50,0,.08),0 18px 34px -22px rgba(80,50,0,.4)!important}
+body[data-v="9"] .v9-or .or9-b h3{margin-top:0!important}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows{position:relative}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div{position:relative;padding-left:22px!important}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div:before{content:"";position:absolute;left:0;top:.45em;width:10px;height:10px;border-radius:50%;background:#FFD400;box-shadow:0 0 0 2px #1A1412}
+body[data-v="9"] .v9-or .or9-b:not(.or9-g) .or9-rows>div:not(:last-child):after{content:"";position:absolute;left:5px;top:calc(.45em + 12px);bottom:-14px;border-left:2px dotted rgba(26,20,18,.3)}
+body[data-v="9"] .v9-or .or9-g{background:#FFE9F3!important}
+body[data-v="9"] .x-why .why-cards .ic b{font-size:clamp(28px,2.5vw,36px)!important;line-height:1.05!important;overflow-wrap:anywhere}
+body[data-v="9"] .v9-or .or9-t h2 em{background:linear-gradient(transparent 58%,#FFD400 58%,#FFD400 92%,transparent 92%)}
+
+/* =====================================================================================================================
+   Breathing room (Sean, Dec 5: "not all should be colored use cream or bone too for contrast and breathing", then
+   "i meant cream + peach not bone"). Colour, then cream or peach, then colour: the neutrals carry the long reading
+   sections, colour marks the big moments. Peach never touches the rose sections.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-peach:#FFEADB}
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-peach)!important}
+body[data-v="9"] .v9-sum{background:var(--g-peach)!important}
+body[data-v="9"] .v9-mt{background:var(--g-peach)!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-sky)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-peach)!important}
+body[data-v="9"] .x-gq{background:var(--g-peach)!important}
+body[data-v="9"] .v6 .faq{background:var(--g-cream)!important}
+/* the old Three ways lanes, back on v9 */
+body[data-v="9"] .v6 .cross.v9-cr{padding:104px 0!important;border-top:0}
+body[data-v="9"] .v6 .cross.v9-cr .cta2{margin-top:44px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+body[data-v="9"] .v6 .cross.v9-cr .cta2 small{font-size:15px;color:#5b4e46}
+@media (max-width:760px){body[data-v="9"] .v6 .cross.v9-cr{padding:72px 0!important}}
+
+/* =====================================================================================================================
+   No pastel blue grounds (Sean, Dec 5: "ew dont use paste blue as bg"). Blue stays in the shapes and the type only.
+   Pastel blue becomes rose (January, Three ways, the results wall); sun, cream and peach share out the rest so no
+   colour runs and peach never touches rose.
+   ===================================================================================================================== */
+body[data-v="9"]{--g-sky:var(--g-rose);--g-linen:var(--g-cream)}
+/* the yellow is shared out too: rose for January, Three ways and the wall; sun for the order, the picker, the price and the close */
+body[data-v="9"] .v6 .inside.in-b{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec{background:var(--g-rose)!important}
+body[data-v="9"] .v9-sum{background:var(--g-cream)!important}
+body[data-v="9"] .x-dm{background:var(--g-sun)!important}
+body[data-v="9"] .v9-mt{background:var(--g-cream)!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:var(--g-rose)!important}
+body[data-v="9"] .x-fit{background:var(--g-peach)!important}
+body[data-v="9"] .x-wall{background:var(--g-rose)!important}
+body[data-v="9"] .v6 .ana{background:var(--g-cream)!important}
+
+/* Put back (Sean, Dec 5: "wait only this put back, also all the yellow pastel bgs"): "That's the month" keeps its own
+   deep blue (lab8), and the soft yellow grounds go back to what they were before: the order, the picker, the price, the close. */
+body[data-v="9"] .v9-or{background:#F3EADC!important}
+body[data-v="9"] .x-dm{background:#FFFCF7!important}
+body[data-v="9"] .v6 .v9-pc{background:#F3EADC!important}
+body[data-v="9"] .v6 .fin{background:#F3EADC!important}
+
+/* A bit more compact (Sean, Dec 5: "can you make the page a bit more compact"): about 30% less room above and below
+   each section, on laptop and phone; the content and its order stay as they are. */
+@media (min-width:761px){
+html body[data-v="9"] section.x-order.x-order{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.inside.inside{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-bonus.x-bonus{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.dec-end.dec-end{padding-top:68px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-dm.x-dm{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.eve.eve{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.cross.cross{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-fit.x-fit{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-why.x-why{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.ana.ana{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-wall.x-wall{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-proof.x-proof{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.x-gq.x-gq{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.faq.faq{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.fin.fin{padding-top:72px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.inside.in-b.inside{padding-top:68px!important}
+html body[data-v="9"] section.dec-h.dec-h{padding-top:68px!important}
+html body[data-v="9"] section.v9-sum.v9-sum{padding-top:48px!important;padding-bottom:72px!important}
+html body[data-v="9"] section.price.v9-pc.price{padding-top:72px!important}
+html body[data-v="9"] section.x-math.v9-mt.x-math{padding-bottom:72px!important}
+}
+@media (max-width:760px){
+html body[data-v="9"] section.x-order.x-order{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.inside.inside{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-bonus.x-bonus{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.dec-end.dec-end{padding-top:72px!important;padding-bottom:80px!important}
+html body[data-v="9"] section.x-dm.x-dm{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.eve.eve{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.cross.cross{padding-top:56px!important;padding-bottom:56px!important}
+html body[data-v="9"] section.x-fit.x-fit{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-why.x-why{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.ana.ana{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-wall.x-wall{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-proof.x-proof{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.x-gq.x-gq{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.faq.faq{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.fin.fin{padding-top:48px!important;padding-bottom:48px!important}
+html body[data-v="9"] section.inside.in-b.inside,html body[data-v="9"] section.dec-h.dec-h{padding-top:64px!important}
+html body[data-v="9"] section.price.v9-pc.price{padding-top:48px!important}
+html body[data-v="9"] section.x-math.v9-mt.x-math{padding-bottom:72px!important}
+}
+
+/* the restored Three ways and the inner gaps, a little tighter too */
+html body[data-v="9"] .v6 section.cross.v9-cr.cross{padding:72px 0!important}
+html body[data-v="9"] .v6 .inside .ib+.ib{margin-top:64px!important}
+html body[data-v="9"] .v6 .price .pc-h{margin-bottom:56px!important}
+@media (max-width:760px){html body[data-v="9"] .v6 section.cross.v9-cr.cross{padding:48px 0!important}html body[data-v="9"] .v6 .inside .ib+.ib{margin-top:48px!important}}
+
+/* =====================================================================================================================
+   No pastels, Ana's own colours only (Sean, Dec 5: "also not a fan of pastel pink and blue and yellow. use other
+   colors..." then "NOOOO use ana's branding still"). The three sections that were pastel pink take her strong brand
+   colours: January on sunflower, Three ways on warm ink, the results wall on Greek blue. Everything else stays.
+   ===================================================================================================================== */
+body[data-v="9"] .v6 .dec-h,body[data-v="9"] .v6 .dec{background:#FFD400!important}
+body[data-v="9"] .v6 .cross.v9-cr{background:#1A1412!important;color:#FFF8EE}
+body[data-v="9"] .v6 .cross.v9-cr .cr-h h2{color:#FFF8EE!important}
+body[data-v="9"] .v6 .cross.v9-cr .cr-h p,body[data-v="9"] .v6 .cross.v9-cr .t3-ticks span,body[data-v="9"] .v6 .cross.v9-cr .cta2 small{color:rgba(255,248,238,.78)!important}
+body[data-v="9"] .x-wall{background:linear-gradient(160deg,#2373BE 0%,#1B63A9 45%,#134A7D 100%)!important}
+body[data-v="9"] .x-wall .wl-h h2,body[data-v="9"] .x-wall .wl-h h2 *{color:#FFF8EE!important}
+body[data-v="9"] .x-wall .wl-h h2 em{color:#FFD400!important}
+body[data-v="9"] .x-wall .wl-h .tip,body[data-v="9"] .x-wall .wl-src,body[data-v="9"] .x-wall .cta2 small,body[data-v="9"] .x-wall .eyebrow{color:rgba(255,248,238,.82)!important}
+
+/* =====================================================================================================================
+   More compact looking, not just spacing (Sean, Dec 5: "can you make the page a bit more compact", then "more compact
+   looking not just spacing"): one tighter heading scale, the FAQ folds, Ana's letter in two columns on laptops,
+   the feature pictures and the tall phone mockups smaller, body copy a size down.
+   ===================================================================================================================== */
+html body[data-v="9"] section h2{font-size:clamp(34px,3.3vw,48px)!important;line-height:1.02!important}
+html body[data-v="9"] :is(.v6 .inside .in-h,.v6 .dec-h,.v6 .cross,.x-why,.x-gq,.v6 .faq) h2{font-size:clamp(36px,3.9vw,56px)!important}
+html body[data-v="9"] .v9-bn h2{font-size:clamp(38px,4.4vw,64px)!important}
+html body[data-v="9"] section :is(.tip,.in-h p,.cr-h p,.pc-h p,.sum-h p){font-size:17px!important;line-height:1.5!important}
+/* the FAQ, folded */
+html body[data-v="9"] .faq .qa8.fold>div{border-bottom:1px solid rgba(26,20,18,.12)}
+html body[data-v="9"] .faq .qa8.fold dt{margin:0!important;padding:0!important}
+html body[data-v="9"] .faq .qa8.fold .qa-b{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;padding:16px 0;cursor:pointer;font:700 17px/1.35 var(--sans,Manrope,sans-serif);color:#1A1412}
+html body[data-v="9"] .faq .qa8.fold .qa-b:focus-visible{outline:3px solid #1B63A9;outline-offset:2px;border-radius:4px}
+html body[data-v="9"] .faq .qa8.fold .qa-b i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;background:#FFD400}
+html body[data-v="9"] .faq .qa8.fold .qa-b i:before,html body[data-v="9"] .faq .qa8.fold .qa-b i:after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2px;background:#1A1412;transition:transform .2s}
+html body[data-v="9"] .faq .qa8.fold .qa-b i:after{transform:rotate(90deg)}
+html body[data-v="9"] .faq .qa8.fold .qa-b[aria-expanded="true"] i:after{transform:rotate(0)}
+html body[data-v="9"] .faq .qa8.fold dd{margin:0 0 18px!important;padding:0 44px 0 0!important}
+/* Ana's letter: wider paper, two columns on laptops */
+@media (min-width:961px){
+  html body[data-v="9"] .v6 .ana .lt{max-width:1040px!important}
+  html body[data-v="9"] .v6 .ana .lt-paper{max-width:none!important;width:100%!important}
+  html body[data-v="9"] .v6 .ana .lt-body{columns:2;column-gap:56px}
+  html body[data-v="9"] .v6 .ana .lt-body>*{break-inside:avoid}
+}
+/* the feature rows: the picture a little smaller */
+@media (min-width:961px){
+  html body[data-v="9"] .v6 .inside .ib{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;gap:48px!important}
+  html body[data-v="9"] .v6 .inside .ib-pic img{max-height:440px;width:auto;margin:0 auto;display:block}
+}
+html body[data-v="9"] .v6 .faq .qa8.fold>div{padding:0!important;margin:0!important;border-top:0!important}
+html body[data-v="9"] .v6 .faq .qa8.fold>div:first-child{border-top:1px solid rgba(26,20,18,.12)!important}
+html body[data-v="9"] .v6 .faq .qa8.fold .qa-b{padding:15px 0!important}
+html body[data-v="9"] .v6 .faq .fq-g{align-items:start!important}
+
+/* =====================================================================================================================
+   Everything readable (Sean, Dec 5: "fix text colors etc. make sure everythings readable"). Every line of text checked
+   against the ground behind it (WCAG AA: 4.5 to 1 for small text, 3 to 1 for large): the soft text on the blues goes
+   full cream, the blue grounds start from Ana's deeper blue, pink labels on pink cards and the timer red go a shade
+   deeper, and the greys inside the phone, calendar, email and checkout mockups go darker.
+   ===================================================================================================================== */
+body[data-v="9"] .v6 .dec-end{background:linear-gradient(160deg,#1B63A9 0%,#175A9A 45%,#134A7D 100%)!important}
+body[data-v="9"] .x-wall{background:linear-gradient(160deg,#1B63A9 0%,#175A9A 45%,#134A7D 100%)!important}
+body[data-v="9"] .v6 .dec-end :is(.alt,.alt span,.trust){color:#FFF8EE!important;opacity:1!important}
+body[data-v="9"] .v6 .dec-end .de-after{font-size:19px!important;font-weight:800!important}
+body[data-v="9"] .x-wall :is(.wl-h .tip,.wl-src,.cta2 small,.eyebrow){color:#FFF8EE!important}
+body[data-v="9"] .v9-or .or9-g :is(dt,.nw),body[data-v="9"] [data-ev-tl] .nx b{color:#B0076B!important}
+body[data-v="9"] .dm-me p{background:#1B63A9!important}
+body[data-v="9"] .fr-call small{color:inherit!important;opacity:1!important}
+body[data-v="9"] :is(.im-day,.im-day small,.dm-me small,.jco-day,.jco-day b,.u-day,.u-col small,.cv-d span){color:#5E5852!important}
+body[data-v="9"] :is(.im-in em,.jco-in,.jplc,.u-comp span){color:#6E6A66!important}
+body[data-v="9"] .cv-e small{color:#2E2925!important;opacity:1!important}
+body[data-v="9"] .v6 .eve .cv-now em{background:#C21F28!important;color:#fff!important}
+body[data-v="9"] .fr-when{color:#4A3F38!important}
+body[data-v="9"] .t3 :is(.lg,.sh,.t3-e small){color:#4A3F38!important}
+body[data-v="9"] .t3-lane:not(.l3) .t3-end b{color:#7A6A60!important}
+body[data-v="9"] :is(.sl-tb span,.u-wt,.u-url){color:#5A544E!important}
+body[data-v="9"] .pg-m{color:#5C4500!important}
+body[data-v="9"] .wr-cap{color:rgba(26,20,18,.78)!important}
+body[data-v="9"] .ph :is(small,.ph-e,.loc){color:#3D332E!important}
+body[data-v="9"] .ph b{color:rgba(26,20,18,.92)!important}
+body[data-v="9"] .dn small{color:#6E625A!important}
+body[data-v="9"] .band.b-get b{color:#FFE45C!important;font-size:15px}
+body[data-v="9"] :is(.u-hd small,.u-head small,.u-thread small,.u-tb small) {color:#5E5852!important}
+body[data-v="9"] :is(.aw-hd small,.u-app small){color:#5E5852!important}
+body[data-v="9"] :is(.jlk-dt,.why-ph figcaption){text-shadow:0 1px 10px rgba(0,0,0,.35)}
+
+/* ---- Sean, Dec 5 (round with the screenshots) ---- */
+/* the header Join button keeps Join, the price and the arrow on one line */
+body[data-v="9"] .btn.sm,body[data-v="9"] .btn.sm .bt{white-space:nowrap!important;flex-wrap:nowrap!important}
+body[data-v="9"] .btn.sm .ar{flex:none}
+/* January on a laptop: every slide solid (the side ones dimmed, not see-through), the ground changes with the slide */
+body[data-v="9"] .v6 .dec.is-pin .fr{opacity:1!important}
+body[data-v="9"] .v6 .dec.is-pin .fr:not(.on):after{content:"";position:absolute;inset:0;z-index:5;background:rgba(255,253,248,.62);border-radius:inherit;pointer-events:none}
+body[data-v="9"] .v6 .dec.is-pin{transition:background-color .6s ease}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="0"]{background:#FFD400!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="1"]{background:#1B63A9!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="2"]{background:#DF098A!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="3"]{background:#1A1412!important}
+html body[data-v="9"] .v6 .dec.is-pin[data-wk="4"]{background:#FFD400!important}
+body[data-v="9"] .v6 .dec .fr:nth-child(5){--wk:#1A1412}
+/* "Here's your January, at a glance": four compact cards, each with the real screen from that week */
+html body[data-v="9"] .v9-sum .sm-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;margin:0!important;padding:0!important;list-style:none}
+html body[data-v="9"] .v9-sum .sm-row:before{display:none!important}
+html body[data-v="9"] .v9-sum .sm{--c:#FFD400;display:flex!important;flex-direction:column;text-align:left!important;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(26,20,18,.08),0 22px 40px -26px rgba(40,25,15,.45);padding:0!important}
+html body[data-v="9"] .v9-sum .sm.w2{--c:#1B63A9}html body[data-v="9"] .v9-sum .sm.w3{--c:#DF098A}html body[data-v="9"] .v9-sum .sm.w4{--c:#1A1412}
+html body[data-v="9"] .v9-sum .sm-s{margin:0;height:210px;padding:16px 16px 0;background:var(--c);overflow:hidden}
+html body[data-v="9"] .v9-sum .sm-s img{display:block;width:100%;height:auto;border-radius:10px 10px 0 0;box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
+html body[data-v="9"] .v9-sum .sm-b{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+html body[data-v="9"] .v9-sum .sm-b small{font:600 13px/1.3 var(--sans);color:#5E5852}
+html body[data-v="9"] .v9-sum .sm-b small b{color:#1A1412}
+html body[data-v="9"] .v9-sum .sm-b h3{font:400 26px/1.05 var(--serif);margin:0;color:#1A1412}
+html body[data-v="9"] .v9-sum .sm-win{font-size:15px!important;line-height:1.45!important;margin:0!important;color:#3D332E!important;flex:1}
+html body[data-v="9"] .v9-sum .sm-t{align-self:flex-start;margin:4px 0 0!important;padding:5px 10px!important;border-radius:999px;background:#F6F1E8!important;font:700 12.5px/1.2 var(--sans)!important;color:#1A1412!important;box-shadow:none!important}
+@media (max-width:1100px){html body[data-v="9"] .v9-sum .sm-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:560px){html body[data-v="9"] .v9-sum .sm-row{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}html body[data-v="9"] .v9-sum .sm-s{height:180px}}
+/* "What it costs" and "How to think about $1,500" are one block again, on one ground */
+body[data-v="9"] .v9-mt{background:#F3EADC!important}
+/* "Who The Exit Lab is for" on black (Sean: "use black bg") */
+body[data-v="9"] .x-fit{background:#0E0B0A!important;border-top:0!important}
+html body[data-v="9"] .hx .btn.sm{flex-direction:row!important;align-items:center!important;gap:10px}
+/* The bonuses, still a big moment but not pink (Sean, Dec 5: "too pink"): Ana's sunflower with warm ink accents,
+   pink only in the small dots */
+html body[data-v="9"] .v9-bn{background:radial-gradient(rgba(26,20,18,.07) 1.5px,transparent 1.6px) 0 0/26px 26px,radial-gradient(120% 90% at 50% 0%,#FFE14D 0%,#FFD400 55%,#F5C800 100%)!important;color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-h h2{color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-h h2 em{color:#FFD400!important;background:linear-gradient(transparent 10%,#1A1412 10%,#1A1412 94%,transparent 94%)!important}
+html body[data-v="9"] .v9-bn .bn9-kick{background:#1A1412!important;color:#FFF8EE!important}
+html body[data-v="9"] .v9-bn .bn9-sp{color:#1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-sp.s2{color:#fff!important}
+html body[data-v="9"] .v9-bn .bn9-k.bk{background:#1A1412!important;color:#FFD400!important}
+html body[data-v="9"] .v9-bn .bn9-k.bk:before{background:#DF098A!important;box-shadow:inset 0 0 0 2px #1A1412!important}
+html body[data-v="9"] .v9-bn .bn9-p{background:#FFF6D6!important}
+html body[data-v="9"] .v9-bn .bn9-g{background:#1A1412!important;color:#FFF8EE!important;box-shadow:0 12px 24px -14px rgba(60,40,0,.6)!important}
+html body[data-v="9"] .v9-bn .bn9-g a{color:#FFD400!important}
+html body[data-v="9"] .v9-bn .bn9-g :is(b,strong){color:#FFF8EE!important}
+
+/* ---- Sean, Dec 5: "make the frame nicer for this section, it's a bit generic, per block" ----
+   January on a laptop: each week's screen sits on its own stage in the week's colour, with its own pattern and a big
+   numeral; the day list takes a tint of that colour. The thin strip on top goes. */
+html body[data-v="9"] .v6 .dec.is-pin .fr{--pat:none;--psz:auto;--frn:rgba(26,20,18,.1);--num:"";--tag:"";--tagbg:#1A1412;--tagc:#FFF8EE;
+  padding:14px 40px 14px 14px!important;gap:40px!important;align-items:stretch!important;border-radius:30px!important;
+  box-shadow:0 0 0 1px rgba(26,20,18,.08),0 2px 0 rgba(255,255,255,.6) inset,0 60px 90px -50px rgba(20,12,8,.6)!important}
+html body[data-v="9"] .v6 .dec.is-pin .fr:before{display:none!important}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s{position:relative;isolation:isolate;width:auto!important;justify-self:stretch!important;align-self:stretch;
+  display:flex;align-items:center;justify-content:center;padding:44px 34px 34px;border-radius:20px;overflow:hidden;
+  background-color:var(--wk,#FFD400);background-image:var(--pat);background-size:var(--psz);
+  box-shadow:inset 0 0 0 1px rgba(26,20,18,.08),inset 0 -40px 80px -40px rgba(0,0,0,.18)}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s .jw{width:min(100%,calc((100vh - 290px) * 64 / 44))!important;margin:0 auto;z-index:1}
+/* the numeral, low in the corner, and the tag, top left */
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s:before{content:var(--num);position:absolute;right:-6px;bottom:-34px;z-index:-1;
+  font:italic 400 230px/1 var(--serif);letter-spacing:-.04em;color:var(--frn);pointer-events:none}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s:after{content:var(--tag);position:absolute;left:16px;top:14px;z-index:2;padding:5px 11px 5px 10px;border-radius:999px;
+  background:var(--tagbg);color:var(--tagc);font:800 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-t{align-self:center;padding:22px 0}
+/* Day 1: sunflower rays on yellow */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(1){--wk:#FFD400;--num:"1";--tag:"Day 1";
+  --pat:repeating-conic-gradient(from 0deg at 82% 112%,rgba(255,255,255,.28) 0deg 5deg,transparent 5deg 15deg);--psz:100% 100%}
+/* Week 1: a fine grid on blue (the list, the inbox) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(2){--wk:#1B63A9;--num:"01";--tag:"Week 1";--frn:rgba(255,255,255,.12);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);--psz:28px 28px}
+/* Week 2: receipt stripes on yellow (the offer, the checkout) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(3){--wk:#FFD400;--num:"02";--tag:"Week 2";--tagbg:#DF098A;--tagc:#fff;
+  --pat:repeating-linear-gradient(-45deg,rgba(26,20,18,.055) 0 2px,transparent 2px 16px);--psz:auto}
+/* Week 3: halftone dots on pink (the launch) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(4){--wk:#DF098A;--num:"03";--tag:"Week 3";--frn:rgba(255,255,255,.16);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:radial-gradient(rgba(255,255,255,.22) 1.6px,transparent 2px);--psz:18px 18px}
+/* Week 4: rings on deep blue, a light from the corner (the replies coming in) */
+html body[data-v="9"] .v6 .dec.is-pin .fr:nth-child(5){--wk:#1A1412;--num:"04";--tag:"Week 4";--frn:rgba(255,255,255,.1);--tagbg:#FFD400;--tagc:#1A1412;
+  --pat:radial-gradient(circle at 100% 100%,rgba(255,255,255,.14),transparent 55%),repeating-radial-gradient(circle at 100% 100%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px);--psz:100% 100%}
+/* the text side carries the week too: the day list and the first chip in a tint of it */
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-days li{background:#F7F2EA;background:color-mix(in srgb,var(--wk) 9%,#FFFDF8)!important;box-shadow:inset 3px 0 0 var(--wk)}
+html body[data-v="9"] .v6 .dec.is-pin .fr .fr-call{box-shadow:0 14px 26px -16px var(--wk)}
+@media (min-width:1101px) and (min-height:620px) and (max-height:880px){
+  html body[data-v="9"] .v6 .dec.is-pin .fr{padding:12px 36px 12px 12px!important}
+  html body[data-v="9"] .v6 .dec.is-pin .fr .fr-s{padding:40px 26px 26px}
+  html body[data-v="9"] .v6 .dec.is-pin .fr .fr-t{padding:12px 0}
+}
+
+/* ---- Sean, Dec 5: "change the background color of this" (the First Sale Guarantee): Ana's ink, a warm light behind
+   the signed certificate, so it sits like a framed document. Peach goes. */
+html body[data-v="9"] section.x-gq.x-gq{background:radial-gradient(55% 65% at 50% 45%,rgba(255,212,0,.24),transparent 72%),radial-gradient(rgba(255,248,238,.05) 1.2px,transparent 1.6px) 0 0/22px 22px,#1A1412!important;border-top:0!important}
+html body[data-v="9"] section.x-gq .gq8{box-shadow:0 0 0 1px rgba(255,212,0,.25),0 40px 90px -30px rgba(0,0,0,.75),0 0 120px -20px rgba(255,212,0,.22)!important}
+/* the stamp on phones sat over the wordmark and the eyebrow: smaller, tucked in the corner of the certificate */
+@media (max-width:600px){html body[data-v="9"] section.x-gq .ev-pm.pm9{width:64px!important;height:64px!important;left:auto!important;right:10px!important;top:10px!important;padding:0!important}
+  html body[data-v="9"] section.x-gq .gq8-wm{margin-top:30px!important}}
+
+/* ---- Sean, Dec 5: "fix number, use forbes logo maybe also these" (Why listen to me) ----
+   "About" moves to a small line above the number, so 80,000 never breaks; Forbes is the real masthead; Ana's
+   Featured in strip (Forbes, CMO Times, CEO Weekly, the same artwork as the home page) sits under the cards. */
+html body[data-v="9"] .x-why .why-cards .ic.ic{position:relative;padding:38px 18px 18px!important}
+html body[data-v="9"] .x-why .why-cards .ic b{white-space:nowrap!important;overflow-wrap:normal!important;font-size:clamp(26px,2.4vw,36px)!important}
+html body[data-v="9"] .x-why .why-cards .ic-k{position:absolute;left:18px;top:16px;font:800 12px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#6B5A3E}
+body[data-v="9"] .press-logo{position:relative;display:block;overflow:hidden;mix-blend-mode:multiply}
+body[data-v="9"] .press-logo img{position:absolute;height:auto;max-width:none}
+body[data-v="9"] .press-forbes{width:135px;aspect-ratio:250/75}body[data-v="9"] .press-forbes img{width:560%;left:-18%;top:-106.6667%}
+body[data-v="9"] .press-cmo{width:114px;aspect-ratio:250/100}body[data-v="9"] .press-cmo img{width:560%;left:-424%;top:-210%}
+body[data-v="9"] .press-ceo{width:144px;aspect-ratio:250/80}body[data-v="9"] .press-ceo img{width:560%;left:-271%;top:-270%}
+html body[data-v="9"] .x-why .why-cards .ic b.ic-logo{display:flex!important;align-items:center;height:1.05em;font-size:clamp(26px,2.4vw,36px)!important}
+html body[data-v="9"] .x-why .why-cards .ic-logo .press-forbes{width:min(100%,128px)}
+html body[data-v="9"] .x-why .why-press{display:flex;align-items:center;flex-wrap:wrap;gap:14px 30px;margin-top:22px;padding-top:18px;border-top:1px solid rgba(26,20,18,.18)}
+html body[data-v="9"] .x-why .why-press p{margin:0!important;font:800 12px/1.2 var(--sans)!important;letter-spacing:.16em;text-transform:uppercase;color:#4A3E33!important}
+html body[data-v="9"] .x-why .why-press ul{display:flex;align-items:center;flex-wrap:wrap;gap:16px 32px;margin:0;padding:0;list-style:none}
+@media (max-width:760px){
+  html body[data-v="9"] .x-why .why-press{justify-content:center;text-align:center}
+  html body[data-v="9"] .x-why .why-press p{flex-basis:100%}
+  html body[data-v="9"] .x-why .why-press ul{justify-content:center;gap:14px 24px}
+  html body[data-v="9"] .x-why .why-press .press-forbes{width:104px}html body[data-v="9"] .x-why .why-press .press-cmo{width:90px}html body[data-v="9"] .x-why .why-press .press-ceo{width:114px}
+}
+html body[data-v="9"] .x-why .why-cards .ic b{padding:0!important;margin:0!important}
+html body[data-v="9"] .x-why .why-cards .ic.ic{padding-top:36px!important}
+html body[data-v="9"] .x-why .why-cards .ic-k{top:14px}
+@media (max-width:960px){html body[data-v="9"] .x-why .why-g{grid-template-columns:minmax(0,1fr)!important}html body[data-v="9"] .x-why .why-t,html body[data-v="9"] .x-why .why-cards .ic{min-width:0}}
+/* Safari never splits a number or a word in these cards */
+html body[data-v="9"] .x-why .why-cards .ic b{word-break:normal!important;-webkit-hyphens:none!important;hyphens:none!important}
+@media (max-width:760px){html body[data-v="9"] .x-why .why-cards .ic b{font-size:clamp(26px,7.6vw,34px)!important}}
+
+/* ---- Sean, Dec 5: "for the offer page, can you put the timer already present before scrolling on phones?" ----
+   The phone bar is there from the first screen (it used to wait for the hero to pass) and the time ticks in
+   days, hours, minutes and seconds on the red plate. The page starts below it. */
+@media (max-width:760px){
+  html body[data-v="9"] #pbar.lab-pbar{transform:none!important;opacity:1!important;visibility:visible!important}
+  html body[data-v="9"]{padding-top:calc(56px + env(safe-area-inset-top))!important}
+  html:has(body[data-v="9"]){scroll-padding-top:72px}
+}
+/* the phone bar's time, both pages: d h m s ticking, the seconds a touch lighter */
+@media (max-width:760px){
+  html body[data-v="9"] .lab-pbar .pb-cd{min-width:0!important;height:42px!important;padding:0 10px!important;border-radius:11px!important;box-shadow:0 6px 14px -8px rgba(194,31,40,.8)!important}
+  html body[data-v="9"] .lab-pbar .pb-cd small{font-size:10.5px!important;letter-spacing:.08em}
+  html body[data-v="9"] .lab-pbar .pb-n{display:flex;align-items:baseline;gap:3px;font-size:16px!important;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+  html body[data-v="9"] .lab-pbar .pb-n i{font-style:normal;font-size:.72em;font-weight:700;opacity:.85;margin-left:-1px}
+  html body[data-v="9"] .lab-pbar .pb-n span[data-cd="s"]{display:inline-block;min-width:1.2em}
+}
+@media (max-width:379px){
+  html body[data-v="9"] .lab-pbar .pb-t small{display:none}
+  html body[data-v="9"] .lab-pbar .pb-n{font-size:14.5px!important}
+  html body[data-v="9"] .lab-pbar .pb-cd{padding:0 8px!important}
+}
+@media (max-width:379px){html body[data-v="9"] .lab-pbar .pb-cd{display:flex!important}html body[data-v="9"] .lab-pbar .pb-t b{font-size:14px!important}}
+
+/* ---- Sean, Dec 5: "put the Exit Lab word mark on the wallpaper on the top" (phones: the painted harbour above the
+   hero carries the wordmark, centred, with a soft cream halo so it reads on the sky) ---- */
+body[data-v="9"] .hero-wm{display:none}
+@media (max-width:760px){
+  html body[data-v="9"] .v6 .hero .hero-wm{display:block;position:absolute;left:50%;top:34px;z-index:2;width:min(52vw,210px);height:auto;transform:translateX(-50%);
+    filter:drop-shadow(0 0 10px rgba(255,248,232,.95)) drop-shadow(0 0 3px rgba(255,248,232,.9));pointer-events:none}
+}
+
+/* hero copy, Sean Dec 6: an eyebrow, three proof lines, the guarantee above the button */
+.v6 .hero-eb{margin:0 0 12px;font:800 13px/1.4 var(--sans,Manrope,sans-serif);letter-spacing:.06em;text-transform:uppercase;color:#B0066D}
+.v6 .hero-pf{list-style:none;margin:18px 0 6px;padding:0;display:grid;gap:10px}
+.v6 .hero-pf li{position:relative;padding-left:30px;font-size:17px;line-height:1.5;color:var(--ink2,#3A2F2A)}
+.v6 .hero-pf li:before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#FFD400 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4L18 8' fill='none' stroke='%231A1412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;box-shadow:0 0 0 1.5px #1A1412}
+.v6 .hero-pf b{color:#1A1412}
+.v6 .hero-gl{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;line-height:1.35}
+.v6 .hero-gl b{color:#1A1412;font-weight:800}
+.v6 .hero-gl .gl-seal{width:40px;height:40px;flex:none;transform:rotate(-8deg)}
+@media (max-width:640px){.v6 .hero-pf li{font-size:15.5px}.v6 .hero-eb{font-size:12px}}
+
+/* Dec 7 · Sean's Gemini photos, fixed and cut out (transparent): no frames, no card shadows; their own shadow is in the picture */
+html body[data-v="9"] .v6 .inside .in-shot.kit9{width:min(680px,100%)}
+html body[data-v="9"] .v6 .inside .in-shot.kit9 img{filter:drop-shadow(0 14px 18px rgba(43,31,18,.14));width:100%;height:auto;display:block}
+html body[data-v="9"] .kit9 figcaption{margin-top:10px;font-size:13px;line-height:1.45;color:var(--ink2,#5c5048);text-align:center}
+html body[data-v="9"] .ib-pic.ib-real{box-shadow:none!important;border-radius:0!important;overflow:visible!important;background:none!important}
+html body[data-v="9"] .ib-pic.ib-real img{border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;width:100%;height:auto;display:block}
+html body[data-v="9"] .v9-bn .bn9-p.bn9-real{padding:14px 12px 6px;place-items:center}
+html body[data-v="9"] .bn9-p.bn9-real>img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:0}
+html body[data-v="9"] .gq8-s img.gq8-real{width:300px;max-width:100%;height:auto}
+@media (max-width:760px){html body[data-v="9"] .gq8-s img.gq8-real{width:240px}}
+html body[data-v="9"] .v9-bn .bn9-p.bn9-real{position:relative;display:block;padding:0}
+html body[data-v="9"] .v9-bn .bn9-p.bn9-real>img{position:absolute;left:14px;top:16px;width:calc(100% - 28px);height:calc(100% - 24px);object-fit:contain;object-position:center}
+
+/* Dec 7 · Ana AI Coach as its own thing: Greek blue card, AI sparkle stars, its own tag (Sean) */
+html body[data-v="9"] .v6 .inside .ib.ib-ai{position:relative;padding:56px 56px 56px 40px;border-radius:28px;color:#FFF8EE;
+  background:radial-gradient(120% 90% at 85% 10%,rgba(120,180,255,.35),transparent 55%),radial-gradient(90% 80% at 10% 100%,rgba(255,212,0,.16),transparent 60%),linear-gradient(160deg,#1F6DBA 0%,#1B63A9 45%,#123F73 100%);
+  box-shadow:0 1px 2px rgba(18,63,115,.2),0 40px 80px -40px rgba(18,63,115,.65);isolation:isolate;margin-top:88px!important}
+html body[data-v="9"] .ib-ai .ib-pic{position:relative;z-index:1}
+html body[data-v="9"] .ib-ai .ib-pic img{filter:drop-shadow(0 18px 30px rgba(5,20,45,.35))}
+html body[data-v="9"] .ib-ai .ib-t{position:relative;z-index:1}
+html body[data-v="9"] .ib-ai .ib-n{color:#FFD400}
+html body[data-v="9"] .ib-ai h3{color:#FFF8EE}
+html body[data-v="9"] .ib-ai h3 em{font-style:italic;color:#FFD400}
+html body[data-v="9"] .ib-ai .ib-t>p{color:rgba(255,248,238,.88)}
+html body[data-v="9"] .ib-ai .ai-tag{display:inline-flex;align-items:center;gap:8px;margin:0 12px 14px 0;padding:7px 14px 7px 10px;border-radius:999px;background:#FFD400;color:#1A1412;font:800 13px/1 var(--sans);letter-spacing:.04em;box-shadow:0 8px 18px -8px rgba(255,212,0,.7)}
+html body[data-v="9"] .ib-ai .ai-tag svg{width:16px;height:16px;fill:#1B63A9}
+html body[data-v="9"] .ib-ai .ai-not{display:flex;gap:10px;align-items:flex-start;margin:0 0 18px;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:16px;line-height:1.45;color:#FFF8EE}
+html body[data-v="9"] .ib-ai .ai-not svg{flex:none;width:18px;height:18px;margin-top:2px;fill:#FFD400}
+html body[data-v="9"] .ib-ai .ai-not b{color:#FFD400}
+html body[data-v="9"] .ib-ai .ib-c li{background:rgba(255,255,255,.12);color:#FFF8EE;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+html body[data-v="9"] .ib-ai .ai-sp{position:absolute;z-index:0;fill:#FFD400;pointer-events:none;animation:aiTw 3.2s ease-in-out infinite}
+html body[data-v="9"] .ib-ai .ai-sp svg{display:block;width:100%;height:100%}
+html body[data-v="9"] .ib-ai .ai-sp.s1{width:34px;height:34px;top:-17px;right:64px}
+html body[data-v="9"] .ib-ai .ai-sp.s2{width:18px;height:18px;top:34px;right:30px;fill:#FFF8EE;animation-delay:.8s}
+html body[data-v="9"] .ib-ai .ai-sp.s3{width:22px;height:22px;bottom:30px;left:47%;animation-delay:1.6s}
+html body[data-v="9"] .ib-ai .ai-sp.s4{width:14px;height:14px;top:46px;left:28px;fill:#FFF8EE;animation-delay:2.3s}
+@keyframes aiTw{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.62) rotate(20deg);opacity:.7}}
+@media (prefers-reduced-motion:reduce){html body[data-v="9"] .ib-ai .ai-sp{animation:none}}
+html body[data-v="9"] .in-stack .ai-mini{display:inline-block;width:15px;height:15px;margin-left:4px;vertical-align:1px;fill:#1B63A9}
+html body[data-v="9"] .in-stack .ai-mini svg{display:block;width:100%;height:100%}
+@media (max-width:900px){html body[data-v="9"] .v6 .inside .ib.ib-ai{padding:36px 22px 30px;border-radius:22px}}
+@media (max-width:760px){html body[data-v="9"] .v6 .inside .ib.ib-ai{margin-top:64px!important}html body[data-v="9"] .ib-ai .ai-sp.s3{display:none}}
+/* Ana's photo: the seaside still from her opt-in video (Dec 7) */
+html body[data-v="9"] .zw-ana.zw-hat{object-position:52% 35%}
+html body[data-v="9"] .or-me img.or-ph{object-position:50% 50%}

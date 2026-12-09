@@ -12,3 +12,6 @@ ana-cabin-real: Ana in the First Class cabin, the photo Sean sent on Nov 4 (repl
 - img/real/ana-optin-gemini.webp: Sean's Gemini-extended still of Ana (from the 189s frame of ana_opt_in_video_desktop.mp4), Nov 5, used in the waitlist window with a 'Watch soon' badge until the video is ready
 - img/real/waitlist-bay-art.webp: the bay illustration Sean sent (Nov 5, transparent sky), the waitlist page background at half opacity
 - img/real/gift-bow.webp: the gingham bow cut from tools/film/cut/bow-gingham.png, the waitlist question gift
+Dec 7: Sean picked the seaside opt-in still (ana-optin-gemini) as Ana's photo on /program and /join, replacing ana-studio; ana-sea-face is its face crop for the round avatars.
+ana-live-call: https://www.youtube.com/watch?v=89NX9EBX6lE (Ana's live video with Kristina God, published thumbnail maxres3.jpg), Ana's half, cropped left of the Substack mark. Used on the Day 1 Note squares.
+ana-live-call-edit: Sean's Gemini edit of ana-live-call (Dec 8, 2026), approved by Sean for the Day 1 Note squares.

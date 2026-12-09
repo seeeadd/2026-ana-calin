@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Exit Plan page views</title>
+</head>
+<body>
+<script src="/assets/meta-events.js"></script>
+<script>
+(function () {
+  if (window === parent || parent !== top) return;
+  var consentKey = 'ep_ads_consent';
+  var script;
+
+  function hasConsent() {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return false;
+    try { return localStorage.getItem(consentKey) === 'allow'; } catch (e) { return false; }
+  }
+
+  var xFrame;
+  function syncXPixel() {
+    if (!hasConsent()) {
+      if (xFrame) xFrame.remove();
+      xFrame = null;
+      return;
+    }
+    if (xFrame) return;
+    xFrame = document.createElement('iframe');
+    xFrame.hidden = true;
+    xFrame.referrerPolicy = 'no-referrer';
+    xFrame.src = '/assets/x-pixel.html';
+    document.body.appendChild(xFrame);
+  }
+
+  function start() {
+    syncXPixel();
+    if (script || !hasConsent()) return;
+    var page;
+    try { page = parent.location.origin + parent.location.pathname; } catch (e) { return; }
+    // The frame keeps prefill URLs out of both the SDK payload and HTTP referrer.
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    window.va('beforeSend', function (event) {
+      if (!hasConsent() || event.type !== 'pageview') return null;
+      event.url = page;
+      return event;
+    });
+    script = document.createElement('script');
+    script.src = '/_vercel/insights/script.js';
+    document.head.appendChild(script);
+  }
+
+  // A change made in the parent page also fires a storage event in this frame.
+  window.addEventListener('storage', function (e) { if (e.key === consentKey) start(); });
+  window.addEventListener('pageshow', start);
+  start();
+})();
+</script>
+</body>
+</html>

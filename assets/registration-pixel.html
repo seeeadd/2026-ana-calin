@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<title>Exit Plan ad measurement</title>
+<script>
+// This document contains no registration form or customer data.
+var sdkReady;
+function setMeasurementConsent(granted) {
+  if (sdkReady) {
+    window.oaiq('consent', granted);
+    return;
+  }
+  if (!granted) return;
+
+  // Report the registration page as the event source, retaining only the allowed ad parameters.
+  history.replaceState(null, '', '/' + location.search);
+  var queue = function () { queue.q.push(arguments); };
+  queue.q = [];
+  window.oaiq = queue;
+  queue('consent', true);
+  queue('init', { pixelId: 'T7EcAX7azB5f8UZWF2gfFz' });
+  sdkReady = new Promise(function (resolve) {
+    var script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.onload = script.onerror = function () { resolve(); };
+    script.src = 'https://bzrcdn.openai.com/sdk/oaiq.min.js';
+    document.head.appendChild(script);
+  });
+}
+function measureLead() {
+  if (!sdkReady) return;
+  window.oaiq('measure', 'lead_created', { type: 'customer_action' });
+  return sdkReady;
+}
+</script>
+</html>

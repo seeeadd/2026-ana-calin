@@ -115,10 +115,40 @@ def week(w):
 
 board = ''.join(week(w) for w in WEEKS)
 
-src = open(os.path.join(P, 'program-v8.src.html')).read()
+
+WK9ALT = {'1': 'Replies to your invitations', '2': 'A checkout that works', '3': 'Your offer page and launch emails', '4': 'Launch day, sent'}   # the four week screens from /join (example newsletter Back to Work), exported to img/lab/wk9-N.webp
+
+
+def week9(w):   # v9 (Winnow Dec 5, part 6; Sean Dec 5 "no horizontal scroll"): each week a summary card, the day titles in one list under all four
+    n, name, dates, art, days, call, win, stamp = w
+    k = sum(len(d.split(',')) for d, _ in days)   # tasks in the week (week 4 has 9: Days 22 to 30)
+    return (f'<article class="jn w{n}"><header class="jn-hd"><img src="../img/vip/paint/{art}.webp" alt="" width="64" height="64" loading="lazy">'
+            f'<div><small>Week {n}<span class="jn-dt">{dates}</span></small><h3>{name}</h3></div></header><figure class="jn-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[n]}" width="760" height="874" loading="lazy"></figure>'
+            f'<p class="jn-win">{win}</p><div class="jn-ft"><p class="jn-ch"><span>{k} tasks</span></p><p class="jn-call"><b>Live review call {n}.</b> {call}, 60 minutes.</p></div></article>')
+
+
+def days9(w):   # one week's day titles, for the "All 30 days" list under the cards
+    n, name, dates, art, days, call, win, stamp = w
+    li = ''.join(f'<li><span>{"Days" if "," in d else "Day"} {d}</span>{x}</li>' for d, x in days)
+    return f'<div class="jd w{n}"><h4>Week {n} · {name}</h4><ol class="jn-d">{li}</ol></div>'
+
+
+weeks9 = ''.join(week9(w) for w in WEEKS)
+
+
+def sum9(w):
+    n, name, dates, art, days, call, win, stamp = w
+    k = sum(len(d.split(',')) for d, _ in days)
+    return (f'<li class="sm w{n}"><figure class="sm-s"><img src="../img/lab/wk9-{n}.webp" alt="Example screen, week {n}: {WK9ALT[str(n)]}" width="760" height="874" loading="lazy"></figure>'
+            f'<div class="sm-b"><small><b>Week {n}</b> · {dates}</small><h3>{name}</h3><p class="sm-win">{win}</p><p class="sm-t">{k} tasks · live review call {n}</p></div></li>')
+sum9all = '<ol class="sm-row">' + ''.join(sum9(w) for w in WEEKS) + '</ol>'
+days9all = ''.join(days9(w) for w in WEEKS)
+
+SRC = os.environ.get('SRC', 'program-v9.src.html')   # v9 (Dec 5, Winnow's simpler page); v8 is kept as a page at /program-v8/
+src = open(os.path.join(P, SRC)).read()
 def inc(name):   # a part; its v6 buttons say which section they're in (utm_content at checkout)
     h = open(os.path.join(P, 'parts', name + '.html')).read()
-    if name.startswith('v6-'):
+    if name.startswith(('v6-', 'v9-')):
         h = re.sub(r'data-join(?! data-cta)>', 'data-join data-cta="' + name[3:] + '">', h)
     return h
 
@@ -142,12 +172,15 @@ for side, head in (('yes', '<div><h3>Join if you</h3>'), ('no', '<div><h3>Don’
         src = src.replace(head, head[:5] + '<img class="nb8-col" src="../img/lab/fit-' + side + '.' + f + '" alt="" loading="lazy">' + head[5:], 1)
 PROOF = [('lab-jessy', 'Jessy'), ('highticket', 'The High-Ticket Closer'), ('suzanne', 'Suzanne Harrison'), ('asteria', 'Asteria Rose'), ('lab-juliana', 'Juliana S.'), ('kwame', 'Kwame Twumasi-Ankrah'), ('jessica', 'Jessica Donovan'), ('jenna', 'Jenna Garagiola'), ('andrea', 'Andrea Dell'), ('stephanie', 'Stephanie Frank'), ('malinda', 'Malinda Zarate')]   # all 12, once (Winnow 3)
 TAG = {x[0]: x[1] for x in SHOTS}
+PROOF_MORE = set()   # v9: every screenshot shows, no "See all" (Sean Dec 5: "put full ss no toggle")
 DIM = {x[0]: (x[3], x[4]) for x in SHOTS}
 def pf(n, w):
-    return f'<button type="button" class="pf"><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
+    more = ' data-more' if SRC.startswith('program-v9') and n in PROOF_MORE else ''
+    return f'<button type="button" class="pf"{more}><span class="pf-tag">{TAG.get(n, "")}</span><img src="../img/wins/{n}.webp" alt="A message from {w}" width="{DIM[n][0]}" height="{DIM[n][1]}" loading="lazy"><span>{w}</span></button>'
 cols, hts = [[], [], []], [0, 0, 0]   # balanced columns: each card goes to the shortest one (Winnow 23.1)
-for n, w in PROOF:
-    k = hts.index(min(hts)); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
+for i, (n, w) in enumerate(PROOF):
+    ok = [0, 1, 2]
+    k = min(ok, key=lambda j: hts[j]); cols[k].append(pf(n, w)); hts[k] += DIM[n][1] / DIM[n][0] * 360 + 96
 src = src.replace('{{PROOFGRID}}', ''.join('<div class="pf-c">' + ''.join(c) + '</div>' for c in cols))
 CHIPS = {'Jan 5 to 11': '7 tasks', 'Jan 12 to 18': '7 tasks', 'Jan 19 to 25': '7 tasks', 'Jan 26 to Feb 1': '9 tasks'}   # depth at a glance (Jeremy's count chips)
 for when, n in CHIPS.items():
@@ -160,6 +193,27 @@ src = src.replace('<div class="ed-doc">\n', '<div class="ed-doc">\n<p class="ev-
 for k in range(1, 8):   # the mockups: Sean's Gemini photo (img/lab/mock-0N.webp) replaces Claude's flat design when it exists
     if os.path.exists(os.path.join(R, 'img/lab/mock-0%d.webp' % k)):
         src = src.replace('src="../img/lab/band-0%d.webp"' % k, 'src="../img/lab/mock-0%d.webp"' % k)
+src = src.replace('{{SUM9}}', sum9all).replace('{{WEEKS9}}', weeks9).replace('{{DAYS9}}', days9all)
+if os.path.exists(os.path.join(R, 'img/lab/real/kit.webp')):   # Sean's Gemini kit photo (GEMINI-PHYSICAL-dec5.md, prompt 00) replaces the digital still
+    src = re.sub(r'<figure class="in-shot sl2">.*?</figure>', '<figure class="in-shot sl2 kit9"><img src="../img/lab/real/kit.webp?v=39a931e9" width="1600" height="980" alt="Pictured as objects: the computer, the phone, the day pad, the workbook, the Vault box and the certificate" loading="lazy"><figcaption>Shown as objects so you can see it all at once. Everything in The Exit Lab is online.</figcaption></figure>', src, count=1, flags=re.S)
+REAL = os.path.join(R, 'img/lab/real/')   # Sean's Gemini photos, fixed and cut out (Dec 7): each replaces its digital stand-in when it exists
+def real(n): return os.path.exists(REAL + n + '.webp')
+for n, band, alt in (('02-calls', 'band-02', 'Pictured as objects: a live review call on the laptop, and the printed offer page with Ana\u2019s pink-pen notes'),
+                     ('03-coach', 'band-03', 'Pictured as objects: Ana AI Coach on the phone, helping write one sentence, beside the Exit Lab box')):
+    if real(n):
+        src = re.sub(r'<figure class="ib-pic"><picture>(?:(?!</figure>).)*?' + band + r'\.webp.*?</figure>', '<figure class="ib-pic ib-real"><img src="../img/lab/real/' + n + '.webp" alt="' + alt + '" loading="lazy"></figure>', src, count=1, flags=re.S)
+for n, old, alt in (('04-vault', r'<div class="bn9-p"><img src="\.\./img/lab/vault\.webp"[^>]*></div>', 'Pictured as objects: the Bonus Vault as an archive box, the folder Your First $1K After Corporate in front'),
+                    ('05-recordings', r'<div class="bn9-p bn9-v">.*?</div>(?=\s*<div class="bn9-t">)', 'Pictured as objects: The Exit Plan recordings playing on a laptop, beside the Exit Lab box'),
+                    ('06-worksheets', r'<div class="bn9-p"><img src="\.\./img/lab/worksheet\.webp"[^>]*></div>', 'Pictured as objects: the worksheet pack as a spiral workbook')):
+    if real(n):
+        src = re.sub(old, '<div class="bn9-p bn9-real"><img src="../img/lab/real/' + n + '.webp" alt="' + alt + '" loading="lazy"></div>', src, count=1, flags=re.S)
+if real('07-guarantee'):
+    src = src.replace('<img class="gq8-arch" src="../img/lab/brand/seal-arch.svg" alt="The Exit Lab seal" width="164" height="224" loading="lazy">', '<img class="gq8-arch gq8-real" src="../img/lab/real/07-guarantee.webp" alt="Pictured as an object: the signed guarantee on an easel, with its sealed envelope" loading="lazy">', 1)
+STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.9 6.4 5.6 11.1 12 12-6.4.9-11.1 5.6-12 12-.9-6.4-5.6-11.1-12-12C6.4 11.1 11.1 6.4 12 0z"/></svg>'
+# Ana AI Coach as its own thing (Sean, Dec 7): a blue card, AI sparkle stars, its own tag
+src = src.replace('<article class="ib" data-r><figure class="ib-pic ib-real"><img src="../img/lab/real/03-coach.webp"', '<article class="ib ib-ai" data-r><span class="ai-sp s1">' + STAR + '</span><span class="ai-sp s2">' + STAR + '</span><span class="ai-sp s3">' + STAR + '</span><span class="ai-sp s4">' + STAR + '</span><figure class="ib-pic ib-real"><img src="../img/lab/real/03-coach.webp"', 1)
+src = src.replace('<span class="ib-n">03</span><h3>Ana AI Coach, every day</h3><p>Trained on how I teach. It checks your work as you write it, at 10 pm or before work, between the calls.</p>', '<span class="ai-tag">' + STAR + 'Ana AI Coach</span><span class="ib-n">03</span><h3>Ana AI Coach, <em>every day.</em></h3><p>It checks your work as you write it, at 10 pm or before work, between the calls.</p><p class="ai-not">' + STAR + '<span>Trained on my own methods and case studies, <b>not a generic chatbot.</b></span></p>', 1)
+src = src.replace('<li><b>Ana AI Coach, every day</b>', '<li class="st-ai"><b>Ana AI Coach, every day <i class="ai-mini">' + STAR + '</i></b>', 1)
 src = src.replace('{{SPRITE}}', sprite).replace('{{VIL}}', vil).replace('{{WALL1}}', track(row1)).replace('{{WALL2}}', track(row2))
 left = re.findall(r'\{\{[^}]+\}\}', src)
 assert not left, left

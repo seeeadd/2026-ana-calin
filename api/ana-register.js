@@ -4,6 +4,10 @@
 // Needs KIT_API_KEY (a Kit v4 API key, Vercel environment variable). Optional: KIT_SEQUENCE_ID, the
 // "EP · Confirmation" sequence, so someone who signs up again gets the "You're in." email again
 // (the form's visual automation only runs the first time someone joins the form).
+// Optional: KIT_TAG_ID, Kit tag id(s), comma separated, put straight on every sign-up (for example ep_registered), so the
+// tag no longer depends on the form's automation. KIT_SUBSTACK_TAG_ID: tag id(s) only for sign-ups with ref=substack.
+// Optional: FLODESK_API_KEY and FLODESK_SEGMENT_ID (segment id(s), comma separated): every sign-up is also added to
+// Flodesk, best effort, in parallel with Kit, at most 3 seconds, never changes the answer.
 var FORM_ID = process.env.KIT_REG_FORM_ID || '10120079';
 var FIELDS = ['ref', 'situation', 'sticky_variant', 'utm_source', 'utm_medium', 'utm_campaign'];
 var dns = require('dns').promises;
@@ -26,6 +30,21 @@ function toSheet(row) {
   var post = fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, redirect: 'follow', body: JSON.stringify({ key: key, row: row }) })
     .catch(function () {});
   return Promise.race([post, new Promise(function (ok) { setTimeout(ok, 3500) })]);
+}
+
+function ids(v) { return String(v || '').split(',').map(function (x) { return x.trim() }).filter(Boolean) }
+function capped(p, ms) { return Promise.race([p.catch(function () { return 'error' }), new Promise(function (ok) { setTimeout(function () { ok('slow') }, ms) })]) }
+// Flodesk: POST /v1/subscribers creates or updates by email; the key is the Basic auth username with an empty password.
+function toFlodesk(email, name) {
+  var key = process.env.FLODESK_API_KEY;
+  if (!key) return Promise.resolve('off');
+  var body = { email: email, segment_ids: ids(process.env.FLODESK_SEGMENT_ID) };
+  if (name) body.first_name = name;
+  return capped(fetch('https://api.flodesk.com/v1/subscribers', {
+    method: 'POST',
+    headers: { Authorization: 'Basic ' + Buffer.from(key + ':').toString('base64'), 'Content-Type': 'application/json', 'User-Agent': 'Exit Plan site (exitplan.howwegrowtoday.com)' },
+    body: JSON.stringify(body)
+  }).then(function (r) { return r.ok ? 'ok' : 'error ' + r.status }), 3000);
 }
 
 module.exports = async function handler(req, res) {
@@ -60,6 +79,7 @@ module.exports = async function handler(req, res) {
       situation: fields.situation || '', again: again ? 'yes' : '', utm_source: fields.utm_source || '', utm_medium: fields.utm_medium || '',
       utm_campaign: fields.utm_campaign || '', sticky_variant: fields.sticky_variant || '', kit: kitResult });
   };
+  var flo = toFlodesk(email, name);
   try {
     var s = await kit('/subscribers', { email_address: email, first_name: name || null, fields: fields });
     if (s.status === 422 && Object.keys(fields).length) s = await kit('/subscribers', { email_address: email, first_name: name || null });
@@ -67,9 +87,13 @@ module.exports = async function handler(req, res) {
     var f = await kit('/forms/' + FORM_ID + '/subscribers', { email_address: email, referrer: String(b.referrer || req.headers.referer || '').slice(0, 500) || null });
     if (!f.ok) { await sheet(false, 'error ' + f.status); return res.status(502).json({ ok: false, error: 'kit_form_' + f.status }); }
     var again = f.status === 200; // 200 = already on the form (signed up before), 201 = first time
-    if (again && process.env.KIT_SEQUENCE_ID) await kit('/sequences/' + process.env.KIT_SEQUENCE_ID + '/subscribers', { email_address: email });
+    var tags = ids(process.env.KIT_TAG_ID).concat(fields.ref === 'substack' ? ids(process.env.KIT_SUBSTACK_TAG_ID) : []);
+    var after = tags.map(function (t) { return capped(kit('/tags/' + t + '/subscribers', { email_address: email }), 3000) });
+    if (again && process.env.KIT_SEQUENCE_ID) after.push(kit('/sequences/' + process.env.KIT_SEQUENCE_ID + '/subscribers', { email_address: email }));
+    after.push(flo);
+    await Promise.all(after);
     await sheet(again, 'ok');
-    return res.status(200).json({ ok: true, again: again });
+    return res.status(200).json({ ok: true, again: again, created: f.status === 201 });
   } catch (e) {
     await sheet(false, 'unreachable');
     return res.status(502).json({ ok: false, error: 'kit_unreachable' });

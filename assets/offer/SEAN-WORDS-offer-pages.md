@@ -1,4 +1,4 @@
-# Everything Sean sent about Ana's offer pages, word for word (Dec 1 to 2, 2026)
+# Everything Sean sent about Ana's offer pages, word for word (Dec 1 to 5, 2026)
 
 Taken from the session record, in order, unedited (only the paste wrappers removed). "[screenshot or image attached]" marks where he sent a picture. Read all of it before judging anything: this is the designer's own standard.
 
@@ -384,3 +384,25 @@ Can you link the Thrive card right away here? We don't have to wait until Decemb
 You can make these different colors. make the transition of this faster. For the FAQ, make the questions bold. And a little bit more readable for this last one, doors close on Thursday, you can put the Exit Lab logo with the door there.
 
 [screenshots attached: the three step cards (Step 1 Your People, Step 2 What to Sell, Step 3 Sell It in Writing); the receipt (order summary) with the "What happens next" timeline beside it]
+
+## 73 · 2026-12-05 UTC
+
+https://exitplan.howwegrowtoday.com/program/
+
+https://exitplan.howwegrowtoday.com/join/
+
+Okay, here are Ana's main offer websites, so you already know it. You can go to her repo to get information about these. Also, in the AH Launch Library repository, you could get guides there and everything.
+
+What I want you to do is make me the Gemini prompts for the mockups, because other than just the digital version of the mockups, I want to use physical mockups that we will make in Gemini. We'll make the design, and we're going to put it in the mockup in Gemini, so it's going to be like a real thing. Because I don't know that works more for people. They would like to see more of its worth if it's a physical thing that they would buy, because that's just how it is psychologically. Maybe we're going to do physical versions of the digital mockups already on the page.
+
+Another thing I think about the page is that it's a little bit unconventional, which is fine, but I think we can make it simpler and just more straightforward. It would really help them to understand what they're going to buy and handle all of their objections. The sales page, I want it to really help them to purchase, to help them not think anymore and just purchase. It gives them all they need to know and gives them peace of mind.
+
+Maybe we can do this through improving the design. I mean, I like the design, but make it simpler. I think we got a little bit too creative, but I still like creative. Maybe it just has to be a bit more tamed and more focused. Use Winnow to give you ideas and judgment and everything.
+
+I also want you to go through the repo about the landing pages and everything. Everything about Ana Calin is on her repository. Everything you need to know, just go through everything there.
+
+The join/join is the one we're going to use for the pitch because it's a straight checkout look. I also want you to fix the design of that because I think it needs a bit more improvement using Winnow's ideas, but I already like the layout and everything. Just maybe a little bit more design distinction. Maybe use a little bit more colors, stuff like that. But still focused, because this is the more focused version: a more direct checkout link. It's not a sales page; it's a checkout link, literally with some information underneath. I also need you to put the physical mockups here, the same mockups we used for the main page, the /program. Do you get everything that I meant already?
+
+## 74 · 2026-12-05 UTC
+
+If you need to improve the look of the mockups, like the digital versions, you can do so. If you have to change some graphics just to make a better-fitting graphic, customized using Ana's graphic technique in Vende, go for it as well. Just go through Winno and ask it for ideas. I just really want to improve this page all throughout.
