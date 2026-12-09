@@ -60,6 +60,45 @@ body{margin:0;padding:20px;background:#ccc;font-family:var(--sans);-webkit-font-
 .h.lab .sub{position:absolute;left:36px;top:258px;margin:0;font:700 14px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#1B63A9}
 .h.lab .rc{box-shadow:0 0 0 1px rgba(26,20,18,.08),0 22px 40px -18px rgba(27,99,169,.45)}
 .h.lab .rc .top img{height:24px;width:auto}
+/* Built For You header: three built pages fanned on the right */
+.h h1.dfy{font-size:52px;top:92px}
+.stack{position:absolute;right:24px;top:40px;width:250px;height:250px}
+.pg{position:absolute;width:168px;padding:12px 13px 34px;background:var(--cream);color:var(--ink);border-radius:10px;box-shadow:0 18px 34px -14px rgba(0,0,0,.65)}
+.pg:before{content:"";position:absolute;inset:0;background:url(../../../img/vip/paint/paper.webp) 0 0/256px;opacity:.25;mix-blend-mode:multiply;border-radius:inherit}
+.pg b{display:block;font:800 13px/1.1 var(--sans);margin-bottom:9px}
+.pg .bar{display:block;height:6px;border-radius:3px;background:rgba(26,20,18,.16);margin:0 0 6px}
+.pg .w4{width:40%}.pg .w5{width:50%}.pg .w6{width:60%}.pg .w7{width:70%}.pg .w8{width:80%}.pg .w9{width:90%}
+.pg .fld{display:block;height:13px;border:1.5px solid rgba(26,20,18,.2);border-radius:4px;margin:0 0 6px}
+.pg .btn{display:block;width:62%;height:15px;border-radius:8px;background:var(--sun);margin-top:9px}
+.pg .dn{position:absolute;left:13px;bottom:10px;display:inline-flex;align-items:center;gap:5px;font:800 12px/1 var(--sans);color:var(--green)}
+.pg .dn:before{content:"✓";display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#DDF0E3;font-size:10px}
+.pg.p1{left:0;top:6px;transform:rotate(-6deg)}
+.pg.p2{left:44px;top:62px;transform:rotate(2deg)}
+.pg.p3{left:82px;top:118px;transform:rotate(7deg)}
+/* the itemised receipt */
+.h.rcp{height:auto;padding:34px 0 40px;background:linear-gradient(180deg,#061428 0%,#0A1D3C 55%,#14335F 100%)}
+.h.rcp svg.sea{height:100%}
+.paper{position:relative;width:500px;margin:0 auto;padding:22px 28px 26px;background:var(--cream);color:var(--ink);border-radius:12px 12px 0 0;box-shadow:0 26px 50px -16px rgba(0,0,0,.7)}
+.paper:before{content:"";position:absolute;inset:0;background:url(../../../img/vip/paint/paper.webp) 0 0/256px;opacity:.25;mix-blend-mode:multiply;border-radius:inherit;pointer-events:none}
+.paper:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 6px 0,var(--cream) 5.5px,transparent 6px) 0 0/12px 8px repeat-x}
+.paper .hd{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1.5px dashed rgba(26,20,18,.22);font:600 13px/1 var(--sans);color:var(--mut)}
+.paper .hwg{display:inline-flex;align-items:center;gap:7px;font:700 14px/1 var(--sans);color:var(--ink)}
+.paper .hwg svg{width:22px;height:22px}
+.paper h2{margin:16px 0 2px;font:400 40px/1 var(--serif);letter-spacing:-.01em}
+.paper h2 i{color:var(--pink)}
+.paper .who{margin:0 0 6px;font:600 14px/1.3 var(--sans);color:var(--mut)}
+.paper .grp{margin-top:14px}
+.paper .k{margin:0 0 4px;padding-bottom:6px;border-bottom:1.5px solid var(--ink);font:800 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.paper .it{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid rgba(26,20,18,.1);font:600 14.5px/1.3 var(--sans)}
+.paper .it em{flex:none;font:700 12.5px/1 var(--sans);font-style:normal;color:var(--mut)}
+.paper .grp:first-of-type .it em{color:var(--green)}
+.paper .tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;padding-top:12px;border-top:2px solid var(--ink);font:800 15px/1 var(--sans)}
+.paper .tot b{font:400 38px/1 var(--serif)}
+.paper .lab{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:600 13.5px/1 var(--sans);color:var(--mut)}
+.paper .lab .ok,.paper .ok{display:inline-flex;align-items:center;gap:5px;color:var(--green);font:800 14px/1 var(--sans)}
+.paper .ok:after{content:"✓";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#DDF0E3;font-size:11px}
+.paper .stamp.big{right:26px;bottom:auto;top:96px;font-size:26px;transform:rotate(-12deg)}
+.paper .foot{margin:18px 0 0;padding-top:12px;border-top:1.5px dashed rgba(26,20,18,.22);font:italic 400 19px/1.25 var(--serif);color:var(--ink2);text-align:center}
 </style>
 </head>
 <body>
@@ -92,16 +131,42 @@ body{margin:0;padding:20px;background:#ccc;font-family:var(--sans);-webkit-font-
   </div>
 </section>
 
-<!-- 2. Built For You buyers -->
+<!-- 2. Built For You buyers: header. Done-for-you framing (Sean, Dec 9). No receipt here: the itemised receipt is its own
+     picture further down the email (bfy-receipt), so the header shows the work instead: the three things the team builds -->
 <section class="h" id="bfy-confirm">
   <div class="glow"></div><div class="sun"></div><svg class="sea"></svg>
   <div class="wm"><svg><use href="#sf"/></svg><span>Built <i>For</i> You</span></div>
-  <h1>You direct.<em>My team<br>builds.</em></h1>
-  <div class="rc">
-    <div class="top"><span>Your launch</span><svg><use href="#sf"/></svg></div>
-    <div class="row"><div class="ln">The Exit Lab<span class="ok">Paid</span></div><small>Jan 5 to Feb 1</small></div>
-    <div class="row"><div class="ln">Built For You<span class="ok">Paid</span></div><small>With Ana, Feb to Jul</small></div>
-    <span class="stamp">PAID</span>
+  <h1 class="dfy">You’re in.<em>My team takes<br>it from here.</em></h1>
+  <div class="stack">
+    <div class="pg p1"><b>Your sales page</b><i class="bar w8"></i><i class="bar w6"></i><i class="btn"></i><span class="dn">Done for you</span></div>
+    <div class="pg p2"><b>Your checkout</b><i class="bar w5"></i><i class="fld"></i><i class="fld"></i><i class="btn"></i><span class="dn">Done for you</span></div>
+    <div class="pg p3"><b>Your sales emails</b><i class="bar w9"></i><i class="bar w7"></i><i class="bar w8"></i><i class="bar w4"></i><span class="dn">Drafted for you</span></div>
+  </div>
+</section>
+
+<!-- 3. Built For You buyers: the itemised receipt, the email's second picture, after the opening lines.
+     Every line is from the order card on /built-for-you/. -->
+<section class="h rcp" id="bfy-receipt">
+  <svg class="sea"></svg>
+  <div class="paper">
+    <div class="hd"><span class="hwg"><svg><use href="#sf"/></svg>how we grow</span><span>Your receipt</span></div>
+    <h2>Built <i>For</i> You</h2>
+    <p class="who">For your launch, from Ana and her team</p>
+    <div class="grp"><p class="k">Built for you</p>
+      <div class="it"><span>Your sales page</span><em>Done for you</em></div>
+      <div class="it"><span>Your checkout</span><em>Done for you</em></div>
+      <div class="it"><span>Your thank-you page</span><em>Done for you</em></div>
+      <div class="it"><span>Your sales emails</span><em>Drafted for you</em></div></div>
+    <div class="grp"><p class="k">With Ana, February to July</p>
+      <div class="it"><span>A small group call every month</span><em>Included</em></div>
+      <div class="it"><span>Messages between calls, answered when she can</span><em>Included</em></div>
+      <div class="it"><span>A private group with the team inside, if you want it</span><em>Included</em></div></div>
+    <div class="grp"><p class="k">Also yours</p>
+      <div class="it"><span>Ana AI Coach for 3 months</span><em>Included</em></div>
+      <div class="it"><span>The Exit Plan launch kit</span><em>Included</em></div></div>
+    <div class="tot"><span>Paid today, one payment</span><b>$3,000</b></div>
+    <span class="stamp big">PAID</span>
+    <p class="foot">Your work: make your offer in the Lab, then say yes.</p>
   </div>
 </section>
 
