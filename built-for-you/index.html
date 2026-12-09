@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Meddon&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="../assets/bfy.css?v=21">
+<link rel="stylesheet" href="../assets/bfy.css?v=24">
 </head>
 <body>
 <!-- v5 (Dec 9): Sean, "im still not convinced with the current content/ copy ... its missing som." The page sold the
@@ -254,24 +254,42 @@
     </figure>
     <div class="order">
       <div class="order-top">
-        <span class="badge"><span data-places>10 places</span></span>
-        <h3>Built For You</h3>
-        <div class="order-rc"><span>The Exit Lab<small>Jan 5 to Feb 1</small></span><b class="ok">Paid <i aria-hidden="true">✓</i></b></div>
-        <div class="order-p"><b data-price>$3,000</b><small>one payment</small></div>
+        <div class="co-hd"><span class="co-k">Your order</span><span class="badge"><span data-places>10 places</span></span></div>
+        <h3 class="co-h">Your launch, <em>set&nbsp;up&nbsp;for&nbsp;you.</em></h3>
+        <div class="rl2 rl2-paid">
+          <img class="rl2-m" src="../img/lab/brand/flask.svg" alt="" width="24" height="50">
+          <span><img class="rl2-wm" src="../img/lab/brand/wordmark.svg" alt="The Exit Lab" width="126" height="24"><small>Jan 5 to Feb 1. Already yours.</small></span>
+          <b class="ok">Paid <i aria-hidden="true">✓</i></b>
+        </div>
+        <div class="rl2 rl2-new">
+          <img class="rl2-m" src="../img/bfy/brand/mark.svg" alt="" width="33" height="56">
+          <span><img class="rl2-wm" src="../img/bfy/brand/wordmark.svg" alt="Built For You" width="126" height="29"><small>Set up in January. With me February to July.</small></span>
+          <b><span data-price>$3,000</span></b>
+        </div>
+        <ul class="rl-items">
+          <li class="rl-g">Set up for you</li>
+          <li><span>Your domain</span><i></i><em>Set up</em></li>
+          <li><span>Your sales page</span><i></i><em>Set up</em></li>
+          <li><span>Your checkout</span><i></i><em>Set up</em></li>
+          <li><span>Your welcome page</span><i></i><em>Set up</em></li>
+          <li><span>Your course</span><i></i><em>Set up</em></li>
+          <li><span>Your scheduling</span><i></i><em>Set up</em></li>
+          <li><span>Your sales emails</span><i></i><em>Drafted</em></li>
+          <li class="rl-g">With me, February to July</li>
+          <li><span>A small group call every month</span><i></i><em>Included</em></li>
+          <li><span>Messages between calls, answered when I can</span><i></i><em>Included</em></li>
+          <li><span>A private group with the team inside</span><i></i><em>If you want it</em></li>
+          <li class="rl-g">Also yours</li>
+          <li><span>Ana AI Coach for 3 months <small>(the Lab gives you 30 days)</small></span><i></i><em>Included</em></li>
+          <li class="rl-b"><span class="ol-kit"><img src="../img/bfy/kit-reg.webp" alt="" width="1440" height="900" loading="lazy">My Exit Plan launch kit</span><i></i><em>Bonus</em></li>
+        </ul>
         <p class="anchor">One private 1:1 session with me is <b>$997</b>. This is your whole launch set up for you, plus six months with me.</p>
+        <div class="total"><span class="total-l">Due today</span><span class="total-v"><span data-price>$3,000</span><small>One payment</small></span></div>
         <div class="tc-slot" id="tc-slot" hidden></div>
         <!-- ThriveCart one-click embed (Built For You upsell, Exit Lab funnel). Inert here: bfy.js copies it into #tc-slot only when the link carries a ThriveCart order. It sits in the HTML so ThriveCart's Verify can find it. -->
         <template id="tc-embed"><script async src="//tinder.thrivecart.com/embed/v1/thrivecart.upsells.js"></script><div class="thrivecart-custom-upsell-target" data-thrivecart-account="creatingowners"  data-thrivecart-product="7" data-thrivecart-v="v2"></div></template>
         <a class="btn btn-big" href="#order" data-yes data-cta="order" data-busy="Opening secure checkout" data-busy2="Taking you to checkout"><span class="sf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span class="bt">Yes, do it all for me (<span data-price>$3,000</span>)</span><span class="arr" aria-hidden="true">→</span></a>
-        <p class="order-n"><span data-onenote hidden>On the card you just used. Nothing to type.</span><span data-linknote>Secure checkout. Your Lab seat is paid either way.</span></p>
-      </div>
-      <div class="order-l">
-        <p class="ol-k">Set up for you</p>
-        <ul><li>Your domain</li><li>Your sales page</li><li>Your checkout</li><li>Your welcome page</li><li>Your course</li><li>Your scheduling</li><li>Your sales emails, drafted</li></ul>
-        <p class="ol-k">With me, February to July</p>
-        <ul><li>A small group call every month</li><li>Messages between calls, answered when I can</li><li>A private group with the team inside, if you want it</li></ul>
-        <p class="ol-k">Also yours</p>
-        <ul><li>Ana AI Coach for 3 months <small>(the Lab gives you 30 days)</small></li><li class="ol-kit"><img src="../img/bfy/kit-reg.webp" alt="" width="1440" height="900" loading="lazy">My Exit Plan launch kit</li></ul>
+        <p class="secured"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V7.4a4 4 0 0 1 8 0v3.1"/></svg><span class="order-n"><span data-onenote hidden>On the card you just used. Nothing to type.</span><span data-linknote>Secure checkout. Your Lab seat is paid either way.</span></span></p>
       </div>
     </div>
     <a class="no no-c" href="/welcome/" data-no>No thanks, I’ll set up the domain, pages and emails myself</a>
@@ -356,7 +374,7 @@
 </defs></svg>
 
 <script src="../assets/busy.js?v=1"></script>
-<script src="../assets/bfy-settings.js?v=4"></script>
+<script src="../assets/bfy-settings.js?v=5"></script>
 <script src="../assets/nightsea.js?v=7" defer></script>
 <script src="../assets/bfy.js?v=7"></script>
 <script src="../assets/bfy-v2.js?v=4"></script>
