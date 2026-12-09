@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Purchase confirmation headers · The Exit Lab</title>
+<!-- Purchase confirmation email headers (Sean, Dec 9). 600 x 320 in the email, rendered at 2x to 1200 x 640 PNG
+     by tools/emails/confirm/render.js. Winnow pick in tools/offer-art/bfy/JUDGE_EMAILS.md: the paid receipt on the
+     night sea, the same look as the order page and the Built For You page. Words here are repeated in the email body. -->
+<style>
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;src:url(../../../assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(../../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;src:url(../../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
+:root{--ink:#1A1412;--ink2:#3D332E;--mut:#6B5E56;--cream:#FFFCF7;--sun:#FFD400;--pink:#DF098A;--red:#D9262F;--green:#1F7A45;
+  --serif:'Instrument Serif',Georgia,serif;--sans:'Manrope',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#ccc;font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.h{position:relative;width:600px;height:320px;overflow:hidden;margin:0 0 30px;color:#fff;
+  background:linear-gradient(180deg,#061428 0%,#0A1D3C 40%,#14335F 63%,#0D2547 63.2%,#0A1D3C 82%,#071733 100%)}
+/* sun sitting on the horizon, behind the receipt */
+.h .sun{position:absolute;right:218px;top:150px;width:104px;height:104px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%,#FFE97A 0,#FFD400 58%,rgba(255,212,0,0) 72%);clip-path:inset(0 0 50% 0)}
+.h .glow{position:absolute;right:126px;top:148px;width:300px;height:110px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,212,0,.32),rgba(255,212,0,0));filter:blur(4px)}
+.h svg.sea{position:absolute;left:0;top:0;width:600px;height:320px}
+/* wordmark */
+.h .wm{position:absolute;left:34px;top:30px;display:flex;align-items:center;gap:9px;font:700 16px/1 var(--sans);letter-spacing:.01em;color:#fff}
+.h .wm svg{width:30px;height:30px;flex:none}
+.h .wm i{font:italic 400 19px/1 var(--serif);color:var(--sun)}
+/* headline */
+.h h1{position:absolute;left:34px;top:86px;margin:0;font:400 58px/.95 var(--serif);letter-spacing:-.01em;color:#fff;text-shadow:0 2px 18px rgba(6,20,40,.5)}
+.h h1 em{display:block;font-style:italic;color:var(--sun)}
+/* the receipt */
+.rc{position:absolute;right:30px;top:30px;width:236px;padding:14px 18px 50px;background:var(--cream);color:var(--ink);
+  border-radius:12px 12px 0 0;transform:rotate(3deg);box-shadow:0 22px 40px -14px rgba(0,0,0,.6)}
+.rc:before{content:"";position:absolute;inset:0;background:url(../../../img/vip/paint/paper.webp) 0 0/256px;opacity:.28;mix-blend-mode:multiply;border-radius:inherit;pointer-events:none}
+.rc:after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;
+  background:radial-gradient(circle at 6px 0,var(--cream) 5.5px,transparent 6px) 0 0/12px 8px repeat-x}
+.rc .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:9px;border-bottom:1.5px solid var(--ink);font:800 14px/1 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:var(--mut)}
+.rc .top svg{width:22px;height:22px}
+.rc .row{padding:11px 0 10px;border-bottom:1.5px dashed rgba(26,20,18,.2)}
+.rc .row:last-of-type{border-bottom:0}
+.rc .ln{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:800 17px/1.1 var(--sans)}
+.rc .ok{display:inline-flex;align-items:center;gap:5px;color:var(--green);font:800 16px/1 var(--sans)}
+.rc .ok:after{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#DDF0E3;font-size:12px}
+.rc small{display:block;margin-top:5px;font:600 15px/1.25 var(--sans);color:var(--mut)}
+.rc .d1{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
+.rc .d1 span{font:800 15px/1 var(--sans);color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.rc .d1 b{font:400 34px/1 var(--serif);color:var(--ink)}
+.stamp{position:absolute;right:16px;bottom:12px;padding:6px 11px 5px;border:3px solid var(--red);border-radius:8px;color:var(--red);
+  font:800 22px/1 var(--sans);letter-spacing:.08em;transform:rotate(-11deg);background:rgba(255,252,247,.7)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="sf" viewBox="0 0 64 64">
+    <g fill="#FFD400" stroke="#1A1412" stroke-width="2.2" stroke-linejoin="round">
+      <ellipse cx="32" cy="9" rx="6" ry="8.5"/><ellipse cx="32" cy="55" rx="6" ry="8.5"/>
+      <ellipse cx="9" cy="32" rx="8.5" ry="6"/><ellipse cx="55" cy="32" rx="8.5" ry="6"/>
+      <ellipse cx="15.7" cy="15.7" rx="6" ry="8.5" transform="rotate(-45 15.7 15.7)"/><ellipse cx="48.3" cy="48.3" rx="6" ry="8.5" transform="rotate(-45 48.3 48.3)"/>
+      <ellipse cx="48.3" cy="15.7" rx="6" ry="8.5" transform="rotate(45 48.3 15.7)"/><ellipse cx="15.7" cy="48.3" rx="6" ry="8.5" transform="rotate(45 15.7 48.3)"/>
+    </g>
+    <circle cx="32" cy="32" r="14.5" fill="#FFD400" stroke="#1A1412" stroke-width="2.4"/>
+    <circle cx="26.6" cy="29.5" r="1.9" fill="#1A1412"/><circle cx="37.4" cy="29.5" r="1.9" fill="#1A1412"/>
+    <path d="M25.5 35.2c3.6 4.2 9.4 4.2 13 0" fill="none" stroke="#1A1412" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<!-- 1. Exit Lab buyers -->
+<section class="h" id="lab-confirm">
+  <div class="glow"></div><div class="sun"></div><svg class="sea"></svg>
+  <div class="wm"><svg><use href="#sf"/></svg>The Exit Lab</div>
+  <h1>You’re in.<em>Day 1 is<br>Tue Jan 5.</em></h1>
+  <div class="rc">
+    <div class="top"><span>Your seat</span><svg><use href="#sf"/></svg></div>
+    <div class="row"><div class="ln">The Exit Lab<span class="ok">Paid</span></div><small>Jan 5 to Feb 1 · live with Ana</small></div>
+    <div class="row"><div class="d1"><span>Day 1</span><b>Tue Jan 5</b></div></div>
+    <span class="stamp">PAID</span>
+  </div>
+</section>
+
+<!-- 2. Built For You buyers -->
+<section class="h" id="bfy-confirm">
+  <div class="glow"></div><div class="sun"></div><svg class="sea"></svg>
+  <div class="wm"><svg><use href="#sf"/></svg><span>Built <i>For</i> You</span></div>
+  <h1>You direct.<em>My team<br>builds.</em></h1>
+  <div class="rc">
+    <div class="top"><span>Your launch</span><svg><use href="#sf"/></svg></div>
+    <div class="row"><div class="ln">The Exit Lab<span class="ok">Paid</span></div><small>Jan 5 to Feb 1</small></div>
+    <div class="row"><div class="ln">Built For You<span class="ok">Paid</span></div><small>With Ana, Feb to Jul</small></div>
+    <span class="stamp">PAID</span>
+  </div>
+</section>
+
+<script>
+// stars above the horizon and light on the water below it; seeded so both renders match
+document.querySelectorAll('svg.sea').forEach(function (s) {
+  var seed = 7, r = function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646 }, H = 202, out = '';
+  for (var i = 0; i < 46; i++) { var x = r() * 600, y = r() * (H - 40); out += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (r() * .9 + .35).toFixed(2) + '" fill="#fff" opacity="' + (r() * .5 + .25).toFixed(2) + '"/>' }
+  for (var j = 0; j < 150; j++) {
+    var t = r(), y2 = H + 4 + t * t * 112, x2 = r() * 600, near = Math.max(0, 1 - Math.abs(x2 - 330) / 170),
+        w = 4 + r() * 12 * (0.6 + t), c = near > .25 && r() < near ? '#FFD400' : '#9DB8E0', op = (c === '#FFD400' ? .55 : .22) * (1 - t * .5);
+    out += '<rect x="' + x2.toFixed(1) + '" y="' + y2.toFixed(1) + '" width="' + w.toFixed(1) + '" height="1.4" rx=".7" fill="' + c + '" opacity="' + op.toFixed(2) + '"/>';
+  }
+  s.setAttribute('viewBox', '0 0 600 320'); s.innerHTML = out;
+});
+</script>
+</body>
+</html>
