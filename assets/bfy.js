@@ -55,8 +55,8 @@
   });
 
   /* Phone bar: shows once the hero's own button is gone, hides while the order card is on screen. */
-  var bar = document.getElementById('mbar'), heroBtn = document.querySelector('.mini .btn'), order = document.querySelector('.order');
-  if (bar && 'IntersectionObserver' in window) {
+  var bar = document.getElementById('mbar'), heroBtn = document.querySelector('.rc .btn'), order = document.querySelector('.order');
+  if (bar && heroBtn && order && 'IntersectionObserver' in window) {
     var heroOut = false, orderIn = false;
     var set = function(){ bar.classList.toggle('on', heroOut && !orderIn) };
     new IntersectionObserver(function(es){ heroOut = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; set() }).observe(heroBtn);

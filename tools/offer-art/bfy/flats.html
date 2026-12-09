@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Built For You · screens and printed faces for the Gemini mockups (Dec 9)</title>
+<!-- Gemini inputs for the Built For You physical mockups (tools/offer-art/bfy/GEMINI-BFY-dec9.md).
+     The buyer's pages are an EXAMPLE offer (Back to Work, The Return), the same one the page's desk figure uses and
+     captions as an example. Every Ana word is from built-for-you/index.html. Rendered at 2x by render.js into attach/. -->
+<link rel="stylesheet" href="../mock/mock.css">
+<style>
+body{padding:40px;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start;background:#d9d2c7}
+.f{flex:none;position:relative;overflow:hidden}
+/* example newsletter: forest green on warm paper, its own look, not Ana's */
+.bw{--g:#1F5A44;--g2:#2E7A5E;--bg:#FBF8F2;--t:#1C1F1D;--m:#5C625E;background:var(--bg);color:var(--t);font-family:var(--sans)}
+.bw em{font-family:var(--serif);font-style:italic;color:var(--g)}
+.bw .serif{font-family:var(--serif);font-weight:400}
+.bw .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--g);color:#fff;font-weight:700;border-radius:10px}
+/* 1. sales page, laptop 1440 x 900 */
+#sales{width:1440px;height:900px}
+#sales .nav{display:flex;justify-content:space-between;align-items:center;padding:28px 80px;border-bottom:1px solid #E8E1D4}
+#sales .nav b{font:400 30px var(--serif)}
+#sales .nav span{font:600 15px var(--sans);color:var(--m);margin-left:34px}
+#sales .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;padding:80px 80px 0}
+#sales .k{font:800 14px var(--sans);letter-spacing:.12em;color:var(--g);text-transform:uppercase}
+#sales h1{font:400 84px/.98 var(--serif);letter-spacing:-.015em;margin:22px 0 26px}
+#sales p.l{font:500 21px/1.5 var(--sans);color:var(--m);max-width:560px}
+#sales .btn{font-size:20px;padding:20px 34px;margin-top:36px}
+#sales .sm{font:500 15px var(--sans);color:var(--m);margin-top:14px}
+#sales ul{list-style:none;display:flex;flex-direction:column;gap:16px;margin-top:20px}
+#sales li{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid #E8E1D4;border-radius:14px;padding:22px 24px;font:700 19px var(--sans);box-shadow:0 10px 24px -16px rgba(0,0,0,.25)}
+#sales li i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--g);display:grid;place-items:center}
+#sales li i:after{content:"";width:11px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+#sales li small{display:block;font-weight:500;color:var(--m);font-size:15px;margin-top:3px}
+/* 2. checkout, phone 390 x 844 */
+#checkout{width:390px;height:844px;padding:64px 26px 30px;display:flex;flex-direction:column;gap:14px}
+#checkout .k{font:800 12px var(--sans);letter-spacing:.14em;color:var(--m);text-transform:uppercase}
+#checkout h2{font:400 40px/1 var(--serif)}
+#checkout .p{font:400 54px/1 var(--serif);margin-bottom:6px}
+#checkout .row{display:flex;justify-content:space-between;font:600 15px var(--sans);color:var(--m);padding:12px 0;border-bottom:1px solid #E8E1D4}
+#checkout label{font:700 13px var(--sans);color:var(--m);margin-top:8px}
+#checkout .in{border:1.5px solid #DCD3C4;border-radius:10px;padding:15px 14px;font:500 16px var(--sans);background:#fff}
+#checkout .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#checkout .btn{margin-top:auto;padding:19px;font-size:18px}
+#checkout .sec{font:500 12.5px var(--sans);color:var(--m);text-align:center}
+/* 3. thank-you page, tablet 1180 x 820 */
+#thanks{width:1180px;height:820px;display:grid;place-items:center}
+#thanks .c{width:760px;text-align:center}
+#thanks .ck{width:84px;height:84px;border-radius:50%;background:var(--g);display:grid;place-items:center;margin:0 auto 30px}
+#thanks .ck:after{content:"";width:30px;height:15px;border:solid #fff;border-width:0 0 5px 5px;transform:translateY(-3px) rotate(-45deg)}
+#thanks h1{font:400 92px/1 var(--serif);margin-bottom:18px}
+#thanks p{font:500 22px/1.5 var(--sans);color:var(--m)}
+#thanks ol{list-style:none;margin:42px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+#thanks li{background:#fff;border:1px solid #E8E1D4;border-radius:14px;padding:22px;font:700 17px/1.35 var(--sans)}
+#thanks li b{display:block;font:400 34px/1 var(--serif);color:var(--g);margin-bottom:10px}
+/* 4. sales emails, phone inbox 390 x 844 */
+#emails{width:390px;height:844px;background:#fff;padding:62px 0 0}
+#emails h3{font:800 30px var(--sans);padding:0 20px 14px;letter-spacing:-.01em}
+#emails .m{display:flex;gap:12px;padding:16px 20px;border-top:1px solid #EEE}
+#emails .av{flex:none;width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font:400 22px var(--serif)}
+#emails .m div{flex:1;min-width:0}
+#emails .t{display:flex;justify-content:space-between;font:800 15px var(--sans)}
+#emails .t span{font-weight:600;color:var(--m);font-size:13px}
+#emails .s{font:700 15px var(--sans);margin-top:3px}
+#emails .pv{font:500 14px var(--sans);color:var(--m);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#emails .dot{width:9px;height:9px;border-radius:50%;background:#2B6BE6;flex:none;margin-top:6px}
+/* 5. the launch kit box lid label, Ana's brand */
+#lid{width:900px;height:560px;background:#FFFDF8 radial-gradient(#00000006 1px,transparent 1px) 0 0/6px 6px;padding:56px 64px;display:flex;flex-direction:column;border:2px solid var(--ink)}
+#lid .top{display:flex;justify-content:space-between;align-items:center;font:700 16px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);padding-bottom:20px;border-bottom:1.5px solid var(--ink)}
+#lid .top svg{width:40px;height:40px}
+#lid h1{font:400 104px/.95 var(--serif);letter-spacing:-.015em;margin-top:40px}
+#lid h1 em{color:var(--pink-ink)}
+#lid p{font:600 24px var(--sans);color:var(--ink2);margin-top:22px}
+#lid .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:end}
+#lid .ft span{font:400 58px var(--hand);color:var(--pink-ink);transform:rotate(-4deg)}
+#lid .ft small{font:600 16px var(--sans);color:var(--ink3)}
+/* 6. folder tabs */
+#tabs{width:1200px;height:150px;display:flex;gap:14px;align-items:flex-end;background:transparent}
+#tabs span{flex:1;height:110px;border-radius:14px 14px 0 0;display:grid;place-items:center;font:700 22px var(--sans);color:var(--ink);border:2px solid var(--ink);border-bottom:0}
+#tabs span:nth-child(1){background:#8CC2EA}#tabs span:nth-child(2){background:#FFB3D3}#tabs span:nth-child(3){background:var(--sun)}#tabs span:nth-child(4){background:#BFE3C9}#tabs span:nth-child(5){background:#F4E3C8}
+/* 7. six months card (desk calendar face) */
+#cal{width:1000px;height:640px;background:#FFFDF8;padding:50px 56px;display:flex;flex-direction:column}
+#cal .k{font:800 15px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--pink-ink)}
+#cal h2{font:400 70px/1 var(--serif);margin:14px 0 34px}
+#cal h2 em{color:var(--blue)}
+#cal .g{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+#cal .g div{border:2px solid var(--ink);border-radius:16px;padding:22px 10px;text-align:center;background:#fff}
+#cal .g b{display:block;font:400 48px/1 var(--serif)}
+#cal .g small{display:block;font:700 15px var(--sans);color:var(--ink3);margin-top:12px}
+#cal .g i{display:block;width:54px;height:54px;margin:16px auto 0;border-radius:50%;border:3px solid var(--pink);transform:rotate(-8deg)}
+#cal .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font:600 18px var(--sans);color:var(--ink2)}
+#cal .ft span{font:400 40px var(--hand);color:var(--pink-ink)}
+/* 8. the sticky note */
+#note{width:420px;height:420px;background:#FFE45C;padding:46px 40px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+#note b{font:400 66px/1 var(--hand);color:var(--ink);font-weight:400;text-align:center}
+#note svg{width:150px;height:110px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="sf" viewBox="0 0 64 64"><g fill="#FFD400" stroke="#1A1412" stroke-width="1.6"><ellipse cx="32" cy="12" rx="6" ry="11"/><ellipse cx="32" cy="52" rx="6" ry="11"/><ellipse cx="12" cy="32" rx="11" ry="6"/><ellipse cx="52" cy="32" rx="11" ry="6"/><ellipse cx="18" cy="18" rx="6" ry="11" transform="rotate(-45 18 18)"/><ellipse cx="46" cy="46" rx="6" ry="11" transform="rotate(-45 46 46)"/><ellipse cx="46" cy="18" rx="6" ry="11" transform="rotate(45 46 18)"/><ellipse cx="18" cy="46" rx="6" ry="11" transform="rotate(45 18 46)"/></g><circle cx="32" cy="32" r="10" fill="#6B3E1E" stroke="#1A1412" stroke-width="1.6"/></symbol></defs></svg>
+
+<div class="f bw" id="sales">
+  <div class="nav"><b>Back to Work</b><div><span>Posts</span><span>About</span><span>The Return</span></div></div>
+  <div class="hero">
+    <div>
+      <p class="k">The Return · six weeks</p>
+      <h1 class="serif">Your first paid role <em>after a career break.</em></h1>
+      <p class="l">A six-week program for mothers going back after one to five years out. Your CV, your applications and your interviews, done with feedback every week.</p>
+      <span class="btn">Join The Return · $149</span>
+      <p class="sm">Starts Monday. One payment.</p>
+    </div>
+    <ul>
+      <li><i></i><div>Your CV rewritten for the role you want<small>Week 1, with line-by-line feedback</small></div></li>
+      <li><i></i><div>Ten applications, sent with feedback<small>Weeks 2 to 4</small></div></li>
+      <li><i></i><div>Two practice interviews<small>Weeks 5 and 6, recorded so you can watch them back</small></div></li>
+    </ul>
+  </div>
+</div>
+
+<div class="f bw" id="checkout">
+  <p class="k">Checkout</p>
+  <h2>The Return</h2>
+  <p class="p">$149.00</p>
+  <div class="row"><span>Six-week program</span><span>$149.00</span></div>
+  <label>Email</label><div class="in">you@backtowork.test</div>
+  <label>Card</label><div class="in">•••• •••• •••• 4242</div>
+  <div class="two"><div class="in">12 / 28</div><div class="in">123</div></div>
+  <span class="btn">Pay $149.00</span>
+  <p class="sec">Secure checkout</p>
+</div>
+
+<div class="f bw" id="thanks">
+  <div class="c">
+    <div class="ck"></div>
+    <h1 class="serif">You’re in.</h1>
+    <p>Welcome to The Return. Here’s what happens next.</p>
+    <ol>
+      <li><b>1</b>Check your inbox for your welcome email</li>
+      <li><b>2</b>Send me the role you want</li>
+      <li><b>3</b>See you Monday for week 1</li>
+    </ol>
+  </div>
+</div>
+
+<div class="f bw" id="emails">
+  <h3>Inbox</h3>
+  <div class="m"><span class="dot"></span><div><p class="t">Back to Work <span>Launch day</span></p><p class="s">The Return is open</p><p class="pv">Six weeks to your first paid role after a career break...</p></div></div>
+  <div class="m"><span class="dot"></span><div><p class="t">Back to Work <span>Day 2</span></p><p class="s">Your questions, answered</p><p class="pv">Do I need recent experience? What if I only have evenings...</p></div></div>
+  <div class="m"><span class="dot"></span><div><p class="t">Back to Work <span>Last day</span></p><p class="s">Last call</p><p class="pv">The Return closes tonight. Here is what week 1 looks like...</p></div></div>
+</div>
+
+<div class="f" id="lid">
+  <div class="top"><span>The Exit Plan · launch kit</span><svg><use href="#sf"/></svg></div>
+  <h1>My launch, <em>handed to you.</em></h1>
+  <p>The pages, emails and slides from The Exit Plan.</p>
+  <div class="ft"><img src="/img/signature/ana-signature-pink.svg" alt="Ana Calin" style="height:64px;transform:rotate(-3deg)"><small>Built For You · Ana Calin</small></div>
+</div>
+
+<div class="f" id="tabs"><span>Registration page</span><span>VIP page</span><span>Confirmation page</span><span>Emails</span><span>Slides</span></div>
+
+<div class="f" id="cal">
+  <p class="k">Built For You · after the Lab</p>
+  <h2>Six months <em>with me.</em></h2>
+  <div class="g">
+    <div><b>Feb</b><small>group call</small><i></i></div><div><b>Mar</b><small>group call</small><i></i></div><div><b>Apr</b><small>group call</small><i></i></div>
+    <div><b>May</b><small>group call</small><i></i></div><div><b>Jun</b><small>group call</small><i></i></div><div><b>Jul</b><small>group call</small><i></i></div>
+  </div>
+  <div class="ft"><p>A group of 10. Message me between calls.</p><img src="/img/signature/ana-signature-pink.svg" alt="Ana Calin" style="height:46px;transform:rotate(-3deg)"></div>
+</div>
+
+<div class="f" id="note"><b>built for you</b><svg viewBox="0 0 40 30"><path d="M4 16 14 25 36 4" fill="none" stroke="#DF098A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</body></html>
