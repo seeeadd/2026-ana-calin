@@ -147,19 +147,25 @@ module.exports = async function handler(req, res) {
   var first = String(pick(b, ['customer', 'first_name']) || '').trim();
   var last = String(pick(b, ['customer', 'last_name']) || '').trim();
 
-  try {
-    var sub = { email: email };
-    if (first) sub.first_name = first;
-    if (last) sub.last_name = last;
-    if (key) {
+  // Flodesk and Kit run on their own: one failing never stops the other. Any failure answers 500 so
+  // ThriveCart retries; both steps are safe to repeat.
+  var sub = { email: email };
+  if (first) sub.first_name = first;
+  if (last) sub.last_name = last;
+  var errors = [], segDone = 0, tagged = 0;
+  if (key) {
+    try {
       await flodesk('/subscribers', sub, key);   // creates them, or updates the name of someone already there
       await flodesk('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: segs }, key);
-    }
-    var tagged = 0;
-    if (process.env.KIT_API_KEY) tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full');
-    return res.status(200).json({ ok: true, segments: key ? segs.length : 0, kit: tagged, mode: String(pick(b, ['mode']) || '') });
-  } catch (e) {
-    // 500 so ThriveCart retries
-    return res.status(500).json({ ok: false, error: String(e && e.message || e) });
+      segDone = segs.length;
+    } catch (e) { errors.push('flodesk: ' + String(e && e.message || e)); }
   }
+  if (process.env.KIT_API_KEY) {
+    try { tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full'); }
+    catch (e) { errors.push('kit: ' + String(e && e.message || e)); }
+  }
+  var out = { ok: !errors.length, segments: segDone, kit: tagged, mode: String(pick(b, ['mode']) || '') };
+  if (errors.length) out.errors = errors;
+  console.log('thrivecart-webhook', JSON.stringify({ items: got, segments: segDone, kit: tagged, errors: errors, mode: out.mode }));
+  return res.status(errors.length ? 500 : 200).json(out);
 };
