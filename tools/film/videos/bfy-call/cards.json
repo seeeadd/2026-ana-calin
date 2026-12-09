@@ -1,0 +1,12 @@
+{
+ "_note": "Round 2 (Sean, Dec 9: \"keep aditing\"). One card per thing she lists, timed to her word in the EDIT's time (out/caps.json), only from 0:41 on, in the free band under the captions (y 945 to 1125 of 1280: her face fills the top). in/out are seconds of the edit. src = a real page the team built for Ana; kind = an illustrative card where nothing real exists (no names, no numbers).",
+ "cards": [
+  {"in": 41.95, "out": 43.45, "word": "welcome page", "label": "Your welcome page", "tick": "Done for you", "src": "../../../../img/bfy/hero-thanks.webp"},
+  {"in": 43.5, "out": 45.0, "word": "domain setup", "label": "Your domain", "tick": "Set up for you", "kind": "domain"},
+  {"in": 45.05, "out": 47.6, "word": "sales emails", "label": "Your sales emails", "tick": "Drafted for you", "src": "../../../../img/email/live-day1@2x.jpg"},
+  {"in": 49.6, "out": 52.2, "word": "meetings", "label": "Your meetings", "tick": "Scheduled for you", "kind": "calendar"},
+  {"in": 70.5, "out": 72.8, "word": "sales page", "label": "Your sales page", "tick": "Done for you", "src": "../../../../img/bfy/hero-sales.webp"},
+  {"in": 77.7, "out": 80.2, "word": "setup for your courses", "label": "Your course", "tick": "Set up for you", "kind": "course"},
+  {"in": 84.4, "out": 86.3, "word": "10 people", "kind": "ten"}
+ ]
+}

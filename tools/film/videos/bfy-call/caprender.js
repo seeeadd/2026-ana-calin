@@ -1,4 +1,4 @@
-// Renders the caption layer to transparent PNGs, one per change, plus an ffmpeg concat list; then encodes out/cap.mov (alpha).
+// Renders the caption and card layer (cards.json, round 2) to transparent PNGs, one per change, plus an ffmpeg concat list; then encodes out/cap.mov (alpha).
 // Run from the repo root: node tools/film/videos/bfy-call/caprender.js
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), cp = require('child_process');
 const H = __dirname, O = path.join(H, 'out'), D = path.join(O, 'cap'); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(D, { recursive: true });
@@ -11,6 +11,7 @@ fs.writeFileSync(path.join(O, 'caps.json'), JSON.stringify(caps, null, 1));
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 720, height: 1280 } });
   await p.goto('file://' + path.join(H, 'cap.html')); await p.evaluate(() => document.fonts.ready);
   await p.evaluate(c => setCaps(c), caps);
+  const cards = JSON.parse(fs.readFileSync(path.join(H, 'cards.json'))).cards; await p.evaluate(c => setCards(c), cards);
   const FPS = 30, N = Math.round(map.dur * FPS); let last = null, n = 0, list = [], run = 0, file = null;
   for (let f = 0; f < N; f++) {
     const key = await p.evaluate(t => show(t), f / FPS);

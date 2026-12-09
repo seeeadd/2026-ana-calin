@@ -1,33 +1,90 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
-<!-- Caption layer for the Built For You call video: the kit's caption look (tools/film/kit/engine.css #capP), rendered on
+<!-- Caption and card layer for the Built For You call video: the kit's caption look (tools/film/kit/engine.css #capP), rendered on
      transparent frames by caprender.js and overlaid on her by build.py. 720 x 1280. -->
 <style>
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;src:url(../../../../assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}
 @font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;src:url(../../../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
 :root{--ink:#1A1412;--pink:#DF098A}
 html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hidden}
-#cap{position:absolute;left:50px;width:620px;top:740px;text-align:center}
+/* round 2 width fix (Sean: "fix width"): 84 px each side, so the glow keeps at least 64 px (9%) clear of either edge; the preview's phone screen is 9:16 (no crop) */
+#cap{position:absolute;left:84px;width:552px;top:740px;text-align:center}
 #capP{filter:drop-shadow(0 0 5px rgba(255,248,238,.95));display:block;margin:0;font:800 54px/1.13 Manrope,sans-serif;letter-spacing:-.022em;color:var(--ink);text-wrap:balance;
   text-shadow:0 0 2px rgba(255,248,238,1),0 0 10px rgba(255,248,238,.98),0 0 24px rgba(255,248,238,.92),0 0 44px rgba(255,248,238,.7)}
 #capP span{display:inline-block;white-space:pre;-webkit-text-stroke:.17em #FFF8EE;paint-order:stroke fill}
 #capP span.h{font-size:1.22em;text-shadow:0 0 2px rgba(255,248,238,1);background:linear-gradient(transparent 14%,rgba(255,212,0,.85) 14% 90%,transparent 90%) 0 0/calc(var(--p,1)*100%) 100% no-repeat;margin:0 -.03em;padding:0 .03em}
 #capP span.pk{font-size:1.22em;color:var(--pink);background:none}
-</style></head><body><div id="cap"><p id="capP"></p></div>
+/* round 2: one card per thing she lists, in the free band under the captions (her face fills the top) */
+#card{position:absolute;left:72px;top:948px;width:576px;height:172px;opacity:0;will-change:transform}
+.cd{display:flex;align-items:center;gap:22px;height:100%;padding:12px 22px 12px 12px;border-radius:22px;background:#FFFCF7;
+  box-shadow:0 0 0 1.5px rgba(26,20,18,.08),0 18px 34px -14px rgba(0,0,0,.55)}
+.th{flex:none;width:222px;height:148px;border-radius:12px;overflow:hidden;background:#F3EADC 50% 0/cover no-repeat;box-shadow:inset 0 0 0 1.5px rgba(26,20,18,.1)}
+.tx{display:flex;flex-direction:column;gap:12px}
+.lb{font:400 40px/1.02 'Instrument Serif',Georgia,serif;color:#1A1412;letter-spacing:-.01em}
+.tk{display:inline-flex;align-items:center;gap:9px;font:800 23px/1 Manrope,sans-serif;color:#1F7A45}
+.tk:before{content:"";width:28px;height:28px;border-radius:50%;flex:none;background:#DDF0E3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F7A45' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/18px no-repeat}
+/* illustrative thumbs: generic, no names or numbers */
+.dom{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:0 16px;background:#EDF4FB}
+.dom .bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:20px;background:#fff;box-shadow:0 2px 6px rgba(26,20,18,.12);font:700 20px/1 Manrope,sans-serif;color:#1A1412}
+.dom .bar i{width:14px;height:16px;border-radius:3px;background:#1F7A45;position:relative;flex:none}
+.dom .bar i:before{content:"";position:absolute;left:3px;top:-7px;width:8px;height:9px;border:2.5px solid #1F7A45;border-bottom:0;border-radius:6px 6px 0 0}
+.dom .ln{height:10px;border-radius:5px;background:rgba(27,99,169,.22)}.dom .ln.s{width:62%}
+.cal{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:30px repeat(3,1fr);gap:6px;padding:12px;background:#FFF3C2}
+.cal b{font:800 14px/30px Manrope,sans-serif;color:#6B5E56;text-align:center}
+.cal span{border-radius:6px;background:rgba(255,255,255,.8)}
+.cal span.on{background:#1B63A9}.cal span.on2{background:#DF098A}
+.crs{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:0 14px;background:#FFF0F6}
+.crs div{display:flex;align-items:center;gap:9px;height:30px;padding:0 10px;border-radius:8px;background:#fff;font:700 16px/1 Manrope,sans-serif;color:#1A1412}
+.crs div:before{content:"";width:0;height:0;border-left:10px solid #DF098A;border-top:6px solid transparent;border-bottom:6px solid transparent;flex:none}
+.ten{justify-content:center;gap:18px;padding:12px 30px}
+.ten .n{font:400 120px/.8 'Instrument Serif',Georgia,serif;color:#1A1412;background:linear-gradient(transparent 58%,#FFD400 58% 92%,transparent 92%)}
+.ten .lb{font-size:44px}
+</style></head><body><div id="card"></div><div id="cap"><p id="capP"></p></div>
 <script>
 var capP=document.getElementById('capP'), cur=-1, CAPS=[];
 function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
 function io(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+function lines(){var y=[];capP.querySelectorAll('span').forEach(function(e){var r=e.getBoundingClientRect();y.push((r.top+r.bottom)/2)});y.sort(function(a,b){return a-b});var n=y.length?1:0;for(var i=1;i<y.length;i++)if(y[i]-y[i-1]>25)n++;return n}
 window.setCaps=function(c){CAPS=c};
+var cardEl=document.getElementById('card'), CARDS=[], curC=-1;
+function back(x){var c=1.25;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
+function cardHTML(c){
+  if(c.kind==='ten') return '<div class="cd ten"><span class="lb">Only</span><span class="n">10</span><span class="lb">places</span></div>';
+  var th;
+  if(c.src) th='<span class="th" style="background-image:url(\''+c.src+'\')"></span>';
+  else if(c.kind==='domain') th='<span class="th dom"><span class="bar"><i></i>yourname.com</span><span class="ln"></span><span class="ln s"></span></span>';
+  else if(c.kind==='calendar') th='<span class="th cal"><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b>'+['','on','','','','','','','on2','','on','','','','on'].map(function(k){return '<span class="'+k+'"></span>'}).join('')+'</span>';
+  else if(c.kind==='course') th='<span class="th crs"><div>Welcome</div><div>Lesson</div><div>Lesson</div><div>Lesson</div></span>';
+  return '<div class="cd">'+th+'<span class="tx"><span class="lb">'+c.label+'</span><span class="tk">'+c.tick+'</span></span></div>';
+}
+window.setCards=function(c){CARDS=c;return Promise.all(c.filter(function(x){return x.src}).map(function(x){return new Promise(function(r){var i=new Image();i.onload=i.onerror=r;i.src=x.src})}))};
+function showCard(t){
+  var k=-1; for(var i=0;i<CARDS.length;i++){ if(t>=CARDS[i].in && t<CARDS[i].out) k=i }
+  if(k<0){cardEl.style.opacity=0;return 'n'}
+  var c=CARDS[k]; if(k!==curC){curC=k;cardEl.innerHTML=cardHTML(c)}
+  // in: 0.4 s, eased with a small settle; out: 0.22 s, a soft lift and fade
+  var a=seg(t,c.in,c.in+.4), o=seg(t,c.out-.22,c.out);
+  var y=(1-back(a))*26 - io(o)*10, sc=.95+.05*back(a);
+  var op=Math.min(io(a)*1.6,1)*(1-io(o));
+  // quantise so still frames are reused between moves
+  y=Math.round(y*2)/2; sc=Math.round(sc*400)/400; op=Math.round(op*20)/20;
+  cardEl.style.opacity=op; cardEl.style.transform='translateY('+y+'px) scale('+sc+')';
+  return 'c'+k+':'+y+':'+sc+':'+op;
+}
+
 window.show=function(t){
   var k=-1; for(var i=0;i<CAPS.length;i++){ if(t>=CAPS[i].t0-.02 && t<CAPS[i].t1) k=i }
-  if(k<0){capP.style.opacity=0;cur=-1;return 'none'}
+  var ck=showCard(t);
+  if(k<0){capP.style.opacity=0;cur=-1;return 'none|'+ck}
   var c=CAPS[k];
   if(k!==cur){cur=k;capP.innerHTML=c.w.map(function(w,i,A){var nx=A[i+1],cl=w.pk?'pk':w.h?'h':'';return w.h&&nx&&nx.h&&!nx.pk?'<span class="'+cl+'">'+w.x+' </span>':'<span class="'+cl+'">'+w.x+'</span> '}).join('');
     // a second line must never pass 72% (922 px): rise if needed
+    // at most two lines: step the size down for long captions (54, 50, 46, 42 px)
+    var sizes=[54,50,46,42]; for(var z=0;z<sizes.length;z++){capP.style.fontSize=sizes[z]+'px'; if(lines()<=2) break}
     var top=740; document.getElementById('cap').style.top=top+'px'; var hh=capP.offsetHeight; if(top+hh>922) document.getElementById('cap').style.top=(922-hh)+'px'}
   var sp=capP.querySelectorAll('span'), key=[k];
   var o=io(seg(t,c.t0-.02,c.t0+.1)); o=Math.round(o*4)/4; capP.style.opacity=o; key.push(o);
   c.w.forEach(function(w,i){var pw=Math.round(seg(t,w.t-.05,w.t+.16)*2)/2; sp[i].style.opacity=(.88+.12*pw).toFixed(3); key.push(pw);
     if(w.h&&!w.pk){var p=Math.round(io(seg(t,w.t-.02,w.t+.3))*6)/6; sp[i].style.setProperty('--p',p); key.push(p)}});
-  return key.join(',');
+  return key.join(',')+'|'+ck;
 };
 </script></body></html>

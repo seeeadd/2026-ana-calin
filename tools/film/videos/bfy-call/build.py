@@ -1,4 +1,4 @@
-# Built For You call video: cut, speed, scale, loudness, captions. Run from the repo root:
+# Built For You call video: cut, speed, scale, loudness, captions; round 2 adds cards (cap.html), sound clean-up and a colour fix (cut.json audio, colour). Run from the repo root:
 #   python3 tools/film/videos/bfy-call/build.py base      -> out/base.mp4 (cut + 1.1x, no captions) and out/map.json
 #   python3 tools/film/videos/bfy-call/build.py final     -> out/bfy-call-720.mp4 (captions from out/cap/ overlaid, -16 LUFS)
 import json, subprocess, sys, os
@@ -29,11 +29,13 @@ if sys.argv[1] == 'base':
          '-c:v', 'libx264', '-crf', '14', '-preset', 'medium', '-c:a', 'pcm_s16le', os.path.join(O, 'base.mov')])
 elif sys.argv[1] == 'final':
     base = os.path.join(O, 'base.mov'); capv = os.path.join(O, 'cap.mov')
-    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', base, '-af', f"loudnorm=I={c['lufs']}:TP={c['tp']}:LRA=11:print_format=json", '-f', 'null', '-'], capture_output=True, text=True).stderr
+    au = c.get('audio'); pre = (au + ',') if au else ''
+    m = subprocess.run(['ffmpeg', '-hide_banner', '-i', base, '-af', f"{pre}loudnorm=I={c['lufs']}:TP={c['tp']}:LRA=11:print_format=json", '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(m[m.rindex('{'):])
     ln = f"loudnorm=I={c['lufs']}:TP={c['tp']}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true,aresample=48000"
     # two-pass at about 1 Mbps video so the web file stays near 15 MB (Wistia re-encodes anyway)
-    fc = f'[0:v][1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{ln}[a]'
+    col = c.get('colour'); vpre = f'[0:v]{col}[bv];[bv]' if col else '[0:v]'
+    fc = f'{vpre}[1:v]overlay=0:0:format=auto,format=yuv420p[v];[0:a]{pre}{ln}[a]'
     common = ['-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-b:v', '1000k', '-maxrate', '1600k', '-bufsize', '3000k',
               '-preset', 'slow', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-passlogfile', os.path.join(O, 'x264')]
     run(['ffmpeg', '-v', 'error', '-y', '-i', base, '-i', capv] + common + ['-pass', '1', '-an', '-f', 'mp4', os.devnull])

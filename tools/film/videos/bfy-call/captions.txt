@@ -1,4 +1,4 @@
-# One caption per line, her words verbatim. *word = soft yellow highlight (about 8 in the video), ^word = pink (one only).
+# One caption per line, her words verbatim. *word = soft yellow highlight (about 7 in the video; "three months" not highlighted, Dec 9 round 2: the page says Feb to Jul and its trim is undecided), ^word = pink (one only).
 # Fixes from the transcript: "Hannah" is "Ana", "kids" is "kits". Ear checks for Sean: "all up and dandy" (raw 0:16 to 0:18).
 All right, I know what you're thinking.
 We will have all the tools or the skills
@@ -44,7 +44,7 @@ done for you with this offer.
 So get on it.
 It's only for ^10 *people.
 We are going to work together
-for *three *months.
+for three months.
 I cannot commit to more
 because it will be a lot of done for you done there.
 We are also going to meet
