@@ -30,6 +30,17 @@
       else slot.appendChild(n);
     });
     slot.hidden = false;
+    $$('[data-tccue]').forEach(function(el){ el.hidden = false });
+    /* The light behind ThriveCart's box: measured, never styled on the box itself. */
+    var card = slot.closest('.order-top');
+    if (card) {
+      card.classList.add('tc-on');
+      var place = function(){ var c = card.getBoundingClientRect(), r = slot.getBoundingClientRect();
+        card.style.setProperty('--tcx', (r.left - c.left) + 'px'); card.style.setProperty('--tcw', r.width + 'px');
+        card.style.setProperty('--tcy', (r.top - c.top) + 'px'); card.style.setProperty('--tch', r.height + 'px') };
+      place(); window.addEventListener('resize', place); window.addEventListener('load', place);
+      if ('ResizeObserver' in window) new ResizeObserver(place).observe(slot); else setInterval(place, 1000);
+    }
     var own = document.querySelector('.order-top > [data-yes]'); if (own) own.hidden = true;
     $$('[data-onenote]').forEach(function(el){ el.hidden = false });
     $$('[data-linknote]').forEach(function(el){ el.hidden = true });
@@ -69,6 +80,8 @@
     var own = document.querySelector('.order-top > [data-yes]');
     if (a.getAttribute('href') === '#order') t = (slot && !slot.hidden) ? slot : (own && !own.hidden ? own : t);
     e.preventDefault();
+    var card = slot && slot.closest('.order-top');
+    if (t === slot && card) { card.classList.remove('tc-hi'); void card.offsetWidth; setTimeout(function(){ card.classList.add('tc-hi') }, still ? 0 : 450) }
     t.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: a.getAttribute('href') === '#order' ? 'center' : 'start'});
   });
 

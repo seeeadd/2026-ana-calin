@@ -35,7 +35,9 @@
   var mmss = function(x){ x = Math.max(0, Math.floor(x || 0)); return ('0' + Math.floor(x / 60)).slice(-2) + ':' + ('0' + x % 60).slice(-2) };
   var len = function(){ var d = v.duration; d = isFinite(d) && d ? Math.round(d) : 0; return d ? Math.floor(d / 60) + ':' + ('0' + d % 60).slice(-2) : '1:47' };
   v.addEventListener('loadedmetadata', function(){ $$('[data-call-len]').forEach(function(el){ el.textContent = len() }) });
-  v.addEventListener('timeupdate', function(){ t.textContent = mmss(v.currentTime) });
+  /* Sean, Dec 9: "cant see [it] but can hear sound". Her picture shows whenever the video is really moving, whatever an
+     earlier play() promise said. */
+  v.addEventListener('timeupdate', function(){ t.textContent = mmss(v.currentTime); if (!v.paused) card.classList.add('playing') });
   v.addEventListener('playing', function(){ card.classList.add('playing') });
 
   var loud = false, seen = false;
@@ -47,7 +49,7 @@
   }
   function quiet(){ /* silent, looping, only while on screen */
     if (loud || calm) return;
-    var p = v.play(); if (p && p.catch) p.catch(function(){ card.classList.remove('playing') });
+    var p = v.play(); if (p && p.catch) p.catch(function(){ if (v.paused) card.classList.remove('playing') });
   }
   function sound(){
     loud = true; v.loop = false;
