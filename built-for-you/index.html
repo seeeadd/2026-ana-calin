@@ -13,11 +13,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Meddon&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="../assets/bfy.css?v=1">
+<link rel="stylesheet" href="../assets/bfy.css?v=2">
 </head>
 <body>
 <!-- Structure follows Jay Clouse's Lab Standard upsell (seeeadd/jay-clouse-june-2026 lab-standard/): receipt-card hero,
-     what changes, already yours vs only here, the one feature band, proof, one offer, fit, sign-off. Offer facts: Slack
+     how it fits, the one feature band, already yours vs only here, one offer, fit, sign-off (order per Winnow, Dec 9). Offer facts: Slack
      #afterharvest-x-anacalin, Dec 9 (Sean's proposal; Ana: "let's do it", Ana AI Coach 3 months, upsell right after purchase). -->
 
 <!-- ============ top: paid, step 2 of 3, the upgrade bar ============ -->
@@ -37,7 +37,7 @@
       <li class="now" aria-current="step"><i>2</i>Built For You</li>
       <li><i>3</i>Welcome</li>
     </ol>
-    <a class="hd-cta btn" href="#order" data-yes data-cta="header"><span class="bt">Add it · <span data-price>$3,000</span></span></a>
+    <a class="hd-cta btn" href="#order" data-yes data-cta="header"><span class="bt">Yes, build my launch</span></a>
   </div>
 </header>
 
@@ -52,7 +52,6 @@
       <h1>You make the offer. <em>My team builds your launch.</em></h1>
       <p class="lead">In the Lab you make one offer with me. Add <b>Built For You</b> and my team turns it into your <b>sales page, checkout and thank-you page</b>. Then you keep me for <b>six months after the Lab</b>, in a group of 10.</p>
       <ul class="facts">
-        <li><b data-places>10 places</b></li>
         <li><b>6 months</b> with me after the Lab</li>
         <li><b>3 months</b> of Ana AI Coach</li>
       </ul>
@@ -69,88 +68,25 @@
     </aside>
   </div>
 
-  <!-- the three things the team builds, on the same example newsletter as /join (Back to Work, The Return) -->
-  <figure class="wrap desk" aria-label="Example: a sales page, a checkout and a thank-you page built for an example newsletter">
+  <!-- the three things the team builds, shown on Ana's real pages (Sean, Dec 8: "show Ana's real slide or page, never a stand-in") -->
+  <figure class="wrap desk" aria-label="The VIP page, its checkout and the confirmation page my team built for The Exit Plan">
     <div class="desk-in">
-      <div class="lap">
+      <div class="lap" aria-hidden="true">
         <div class="lap-scr">
-          <div class="br"><i></i><i></i><i></i><span>backtowork.com/the-return</span></div>
-          <div class="sp">
-            <div class="sp-nav"><b>Back to Work</b><span>Posts</span><span>About</span><span class="sp-sub">Subscribe</span></div>
-            <div class="sp-g">
-              <div>
-                <p class="sp-k">The Return · six weeks</p>
-                <p class="sp-h">Your first paid role <em>after a career break.</em></p>
-                <p class="sp-s">A six-week program for mothers going back after one to five years out.</p>
-                <span class="sp-b">Join The Return · $149</span>
-              </div>
-              <ul class="sp-l"><li>Your CV rewritten for the role you want</li><li>Ten applications, sent with feedback</li><li>Two practice interviews</li></ul>
-            </div>
-          </div>
+          <div class="br"><i></i><i></i><i></i><span>exitplan.howwegrowtoday.com/vip</span></div>
+          <img class="scr" src="../img/bfy/hero-sales.webp" alt="" width="1440" height="900">
         </div>
-        <div class="lap-base" aria-hidden="true"></div>
+        <div class="lap-base"></div>
       </div>
-
-      <div class="ph" aria-hidden="true">
-        <div class="ph-scr">
-          <p class="co-k">Checkout</p>
-          <p class="co-h">The Return</p>
-          <p class="co-p">$149.00</p>
-          <span class="co-f">you@backtowork.test</span>
-          <span class="co-f">•••• 4242</span>
-          <span class="co-b">Pay $149.00</span>
-        </div>
-      </div>
-
-      <div class="ty" aria-hidden="true">
-        <span class="ty-ck"><svg viewBox="0 0 16 16"><path d="M3.5 8.4 6.6 11.4 12.6 4.8"/></svg></span>
-        <p class="ty-h">You’re in.</p>
-        <p class="ty-s">Welcome to The Return. Here’s what happens next.</p>
-      </div>
-
+      <div class="ph" aria-hidden="true"><div class="ph-scr"><img src="../img/bfy/hero-checkout.webp" alt="" width="520" height="1088"></div></div>
+      <div class="ty" aria-hidden="true"><img src="../img/bfy/hero-thanks.webp" alt="" width="780" height="508"></div>
       <div class="note" aria-hidden="true"><span>built for you</span><svg viewBox="0 0 40 30"><path d="M4 16 14 25 36 4"/></svg></div>
       <span class="tag tag1" aria-hidden="true">sales page</span>
       <span class="tag tag2" aria-hidden="true">checkout</span>
       <span class="tag tag3" aria-hidden="true">thank-you page</span>
     </div>
-    <figcaption>Example screens for an example newsletter, Back to Work. Yours are built from your own offer.</figcaption>
+    <figcaption>My team built these for The Exit Plan: the VIP page, its checkout and the confirmation page. <b>Yours are built the same way, from your offer.</b></figcaption>
   </figure>
-</section>
-
-<!-- ============ what actually changes ============ -->
-<section class="sec diff">
-  <div class="wrap">
-    <div class="sh">
-      <div><p class="k">What actually changes</p><h2 class="h2">The Lab teaches you to build it. <em>Built For You builds it.</em></h2></div>
-      <p class="sh-s">Your Lab seat stays exactly as it is. This is what changes when you add Built For You.</p>
-    </div>
-    <div class="dg">
-      <article class="dc dc-a">
-        <span class="dc-k">You have this</span>
-        <h3>The Exit Lab, the method</h3>
-        <p>You learn each step and build it yourself, with me checking.</p>
-        <ul>
-          <li>30 daily tasks, one a day</li>
-          <li>Four live calls where I review your work</li>
-          <li>Ana AI Coach for 30 days</li>
-          <li>The Bonus Vault, the recordings and the worksheet pack</li>
-        </ul>
-      </article>
-      <article class="dc dc-b">
-        <span class="dc-k dc-k2">Built For You adds</span>
-        <h3>The build, and me after the Lab</h3>
-        <p>You make the offer. My team builds the launch around it.</p>
-        <ul>
-          <li><b>Your sales page, checkout and thank-you page,</b> built by my team</li>
-          <li><b>Your sales emails,</b> drafted for you</li>
-          <li><b>Six months with me</b> after the Lab: a small mastermind, a group call every month</li>
-          <li><b>Ana AI Coach for 3 months,</b> not 30 days</li>
-          <li><b>My Exit Plan launch kit:</b> pages, emails, slides</li>
-        </ul>
-      </article>
-    </div>
-    <p class="pull">Making the offer is the part only you can do. <em>Building the pages is the part my team can take off your plate.</em></p>
-  </div>
 </section>
 
 <!-- ============ how January goes ============ -->
@@ -165,70 +101,19 @@
       <li><span class="tl-d">Once your offer is set</span><div><h3>My team builds your sales page, checkout and thank-you page.</h3><p>From your offer, with my methods. You read them and ask for changes.</p></div><span class="who team">My team</span></li>
       <li><span class="tl-d">Week 3<small>Jan 19 to 25</small></span><div><h3>Your sales emails, drafted.</h3><p>Ready for you to put in your own words while the Lab works on selling in writing.</p></div><span class="who team">My team</span></li>
       <li><span class="tl-d">Week 4<small>Jan 26 to Feb 1</small></span><div><h3>You launch on pages you didn’t have to build.</h3><p>And you read your numbers with me on the last call.</p></div><span class="who you">You</span></li>
-      <li class="tl-ana"><span class="tl-d">February to July</span><div><h3>Six months with me, in a group of 10.</h3><p>A small group call every month, and you can message me in between.</p></div><span class="who ana">Me</span></li>
+      <li class="tl-ana"><span class="tl-d">February to July</span><div><h3>Six months with me, in a group of&nbsp;10.</h3><p>A small group call every month, and you can message me in between.</p></div><span class="who ana">Me</span></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ everything it includes ============ -->
-<section class="sec inc">
-  <div class="wrap">
-    <p class="k">Everything it includes</p>
-    <h2 class="h2">What’s already yours, <em>and what’s only here.</em></h2>
-
-    <div class="found">
-      <div class="found-h"><span class="num">01</span><h3>Already yours</h3><span class="chip">In your Lab seat</span></div>
-      <ul class="found-l">
-        <li>30 daily tasks</li><li>Four live review calls</li><li>Ana AI Coach, 30 days</li><li>The Bonus Vault</li><li>The Exit Plan recordings</li><li>The worksheet pack</li><li>My First Sale Guarantee</li>
-      </ul>
-      <p class="found-n">Nothing here changes. <b>Built For You adds the rest of the building.</b></p>
-    </div>
-
-    <div class="only-h"><span class="num">02</span><h3>Only in Built For You</h3><span class="chip chip-y">10 places</span></div>
-    <ol class="bl">
-      <li class="bc">
-        <div class="bc-v bc-v1" aria-hidden="true"><div class="m-page"><i class="m-bar"></i><b>Your first paid role <em>after a career break.</em></b><span></span><span></span><span class="s"></span><u>Join · $149</u></div></div>
-        <span class="n">01</span><h4>Your sales page</h4>
-        <p>Written and designed from your offer: who it’s for, what they get, the price, and the questions people ask before they buy.</p>
-      </li>
-      <li class="bc">
-        <div class="bc-v bc-v2" aria-hidden="true"><div class="m-co"><small>The Return</small><b>$149.00</b><span>Email</span><span>Card</span><u>Pay $149.00</u></div></div>
-        <span class="n">02</span><h4>Your checkout</h4>
-        <p>Set up and tested, so the first person who says yes can actually pay you.</p>
-      </li>
-      <li class="bc">
-        <div class="bc-v bc-v3" aria-hidden="true"><div class="m-ty"><i><svg viewBox="0 0 16 16"><path d="M3.5 8.4 6.6 11.4 12.6 4.8"/></svg></i><b>You’re in.</b><span></span><span class="s"></span></div></div>
-        <span class="n">03</span><h4>Your thank-you page</h4>
-        <p>Where your buyer lands after paying, with what happens next, so they feel looked after from minute one.</p>
-      </li>
-      <li class="bc">
-        <div class="bc-v bc-v4" aria-hidden="true"><div class="m-em"><span><b>The Return is open</b><small>Launch day</small></span><span><b>Your questions, answered</b><small>Day 2</small></span><span><b>Last call</b><small>Last day</small></span></div></div>
-        <span class="n">04</span><h4>Your sales emails</h4>
-        <p>Drafted from your offer, ready for you to make your own and send.</p>
-      </li>
-      <li class="bc">
-        <div class="bc-v bc-v5" aria-hidden="true"><img src="../img/lab/real/03-coach.webp" alt="" width="1100" height="752" loading="lazy"><span class="ai">✦</span></div>
-        <span class="n">05</span><h4>Ana AI Coach for 3 months</h4>
-        <p>The Lab gives you 30 days. This keeps the coach checking your work for three months in total, while you sell.</p>
-      </li>
-      <li class="bc">
-        <div class="bc-v bc-v6 fan" aria-hidden="true"><img src="../img/bfy/kit-reg.webp" alt="" width="1440" height="900" loading="lazy"><img src="../img/bfy/kit-vip.webp" alt="" width="1440" height="900" loading="lazy"><img src="../img/email/live-day2.jpg" alt="" width="1200" height="630" loading="lazy"></div>
-        <span class="n">06</span><h4>My Exit Plan launch kit</h4>
-        <p>The pages, emails and slides from this launch, the one you just watched work on you. Use them as the model for yours.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ the one thing: six months, a group of 10 ============ -->
+<!-- ============ the one thing: six months, a group of 10 (dusk on the same sea) ============ -->
 <section class="band" id="ten">
   <div class="sea" aria-hidden="true"></div>
   <div class="wrap">
     <p class="pill"><i aria-hidden="true"></i>If you read one thing on this page, read this</p>
     <div class="band-g">
       <div class="band-t">
-        <p class="k k-sun">After the Lab</p>
-        <h2 class="h2">The Lab ends February&nbsp;1. <em class="nw">I don’t.</em></h2>
+        <h2 class="h2">The Lab ends February&nbsp;<span class="n1">1</span>. <em class="nw">I don’t.</em></h2>
         <p class="band-l">The 10 people in Built For You keep me for six months, February to July.</p>
         <p>Think of it as a small mastermind. We have our own private group, with my team inside it too, since they’re building your pages. Once a month we get on a small group call, just us. Between calls you can message me, and I answer when I can.</p>
         <p>It’s small on purpose. Ten people means everyone gets real time on every call, and you get to know the other nine. One launch is a start. I’d like to be there for the next one too.</p>
@@ -246,20 +131,55 @@
   </div>
 </section>
 
-<!-- ============ proof: you've already seen the work ============ -->
-<section class="sec proof">
-  <div class="wrap proof-g">
-    <div class="proof-v" aria-hidden="true">
-      <figure class="shot s1"><img src="../img/bfy/kit-reg.webp" alt="" width="1440" height="900" loading="lazy"><figcaption>Registration</figcaption></figure>
-      <figure class="shot s2"><img src="../img/bfy/kit-vip.webp" alt="" width="1440" height="900" loading="lazy"><figcaption>VIP</figcaption></figure>
-      <figure class="shot s3"><img src="../img/bfy/kit-conf.webp" alt="" width="1440" height="900" loading="lazy"><figcaption>Confirmation</figcaption></figure>
+<!-- ============ everything it includes ============ -->
+<section class="sec inc">
+  <div class="wrap">
+    <div class="sh">
+      <div><p class="k">Everything it includes</p><h2 class="h2">The Lab teaches you to build it. <em>Built For You builds it.</em></h2></div>
+      <p class="sh-s">Your Lab seat stays exactly as it is. Making the offer is the part only you can do. Building the pages is the part my team takes off your plate.</p>
     </div>
-    <div class="proof-t">
-      <p class="k">Who builds it</p>
-      <h2 class="h2">You’ve already seen <em>my team’s work.</em></h2>
-      <p>The page you registered on, the VIP page, the confirmation page and the emails that got you to The Exit Plan: my team built all of it with me.</p>
-      <p>For the 10 people in Built For You, they build your launch the same way, from your offer.</p>
+
+    <div class="found">
+      <div class="found-h"><h3>Already yours in the Lab</h3></div>
+      <ul class="found-l">
+        <li>30 daily tasks</li><li>Four live review calls</li><li>Ana AI Coach, 30 days</li><li>The Bonus Vault</li><li>The Exit Plan recordings</li><li>The worksheet pack</li><li>The First Sale Guarantee</li>
+      </ul>
+      <p class="found-n">Nothing here changes. <b>Built For You adds the rest of the building.</b></p>
     </div>
+
+    <div class="only-h"><h3>Added with Built For You</h3></div>
+    <ol class="bl">
+      <li class="bc">
+        <div class="bc-v bc-v1" aria-hidden="true"><div class="m-shot m-lap"><img src="../img/bfy/hero-sales.webp" alt="" width="1440" height="900" loading="lazy"></div></div>
+        <h4>Your sales page</h4>
+        <p>Written and designed from your offer: who it’s for, what they get, the price, and the questions people ask before they buy.</p>
+      </li>
+      <li class="bc">
+        <div class="bc-v bc-v2" aria-hidden="true"><div class="m-shot m-ph"><img src="../img/bfy/hero-checkout.webp" alt="" width="520" height="1088" loading="lazy"></div></div>
+        <h4>Your checkout</h4>
+        <p>Set up and tested, so the first person who says yes can actually pay you.</p>
+      </li>
+      <li class="bc">
+        <div class="bc-v bc-v3" aria-hidden="true"><div class="m-shot m-ty2"><img src="../img/bfy/hero-thanks.webp" alt="" width="780" height="508" loading="lazy"></div></div>
+        <h4>Your thank-you page</h4>
+        <p>Where your buyer lands after paying, with what happens next, so they feel looked after from minute one.</p>
+      </li>
+      <li class="bc">
+        <div class="bc-v bc-v4" aria-hidden="true"><div class="m-em"><span><b>The Exit Lab closes tonight</b><small>Ana Calin</small></span><span><b>What’s the one question you still have?</b><small>Ana Calin</small></span><span><b>Day 1 replay: free for the next 48 hours</b><small>Ana Calin</small></span></div></div>
+        <h4>Your sales emails</h4>
+        <p>Drafted from your offer, the way my team wrote the Exit Plan emails, ready for you to make your own and send.</p>
+      </li>
+      <li class="bc">
+        <div class="bc-v bc-v5" aria-hidden="true"><img src="../img/lab/real/03-coach.webp" alt="" width="1100" height="752" loading="lazy"><span class="ai">✦</span></div>
+        <h4>Ana AI Coach for 3 months</h4>
+        <p>The Lab gives you 30 days. This keeps the coach checking your work for three months in total, while you sell.</p>
+      </li>
+      <li class="bc">
+        <div class="bc-v bc-v6 fan" aria-hidden="true"><img src="../img/bfy/kit-reg.webp" alt="" width="1440" height="900" loading="lazy"><img src="../img/bfy/kit-vip.webp" alt="" width="1440" height="900" loading="lazy"><img src="../img/email/live-day2.jpg" alt="" width="1200" height="630" loading="lazy"></div>
+        <h4>My Exit Plan launch kit</h4>
+        <p>The pages, emails and slides from this launch, the one you just watched work on you. Use them as the model for yours.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -273,6 +193,7 @@
         <span class="badge"><span data-places>10 places</span></span>
         <h3>Built For You</h3>
         <p>My team builds your launch, and you keep me for six months after the Lab.</p>
+        <div class="order-rc"><span>The Exit Lab<small>Jan 5 to Feb 1</small></span><b class="ok">Paid <i aria-hidden="true">✓</i></b></div>
         <div class="order-p"><b data-price>$3,000</b><small>one payment</small></div>
         <div class="tc-slot" id="tc-slot" hidden></div>
         <a class="btn btn-big" href="#order" data-yes data-cta="order" data-busy="Opening secure checkout" data-busy2="Taking you to checkout"><span class="sf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span class="bt">Yes, build my launch</span><span class="arr" aria-hidden="true">→</span></a>
@@ -282,9 +203,9 @@
         <p class="ol-k">My team builds</p>
         <ul><li>Your sales page</li><li>Your checkout</li><li>Your thank-you page</li><li>Your sales emails, drafted</li></ul>
         <p class="ol-k">You keep me</p>
-        <ul><li>Six months after the Lab, February to July</li><li>A small group call every month, a group of 10</li><li>Our private group, a small mastermind, with my team inside</li><li>Messages to me between calls</li></ul>
+        <ul><li>Six months after the Lab, February to&nbsp;July</li><li>A small group call every month, a group of&nbsp;10</li><li>Our private group, a small mastermind, with my team inside</li><li>Messages to me between calls</li></ul>
         <p class="ol-k">And</p>
-        <ul><li>Ana AI Coach for 3 months, not 30 days</li><li>My Exit Plan launch kit: pages, emails, slides</li></ul>
+        <ul><li>Ana AI Coach for 3 months, not 30&nbsp;days</li><li>My Exit Plan launch kit: pages, emails, slides</li></ul>
         <p class="ol-f">Everything in your Lab seat stays, and the building happens on top of it.</p>
       </div>
     </div>
@@ -328,11 +249,14 @@
       <div class="letter-b">
         <p>I can teach you to build a launch. What I can’t do is build it for you. There’s one of me, and I work about two hours a day.</p>
         <p><b>My team can.</b> So for 10 people, they will, and I’ll stay with those 10 for six months after the Lab.</p>
-        <p>If you’d rather build it all yourself, that’s completely fine. Close this page and I’ll see you on January 5.</p>
+        <p>If you’d rather build it all yourself, that’s completely fine. Tap “No thanks” below and I’ll see you on January 5.</p>
       </div>
       <footer class="letter-f">
-        <span class="sig">Ana</span>
-        <a class="btn" href="#order" data-yes data-cta="signoff"><span class="bt">Yes, build my launch</span><span class="arr" aria-hidden="true">→</span></a>
+        <img class="sig" src="../img/signature/ana-signature-pink.svg" alt="Ana Calin" width="1653" height="315">
+        <div class="letter-a">
+          <a class="btn" href="#order" data-yes data-cta="signoff"><span class="bt">Yes, build my launch</span><span class="arr" aria-hidden="true">→</span></a>
+          <a class="no" href="/welcome/" data-no>No thanks, take me to my welcome page</a>
+        </div>
       </footer>
     </article>
 
@@ -340,7 +264,7 @@
       <details><summary>Is this instead of The Exit Lab?</summary><p>No. It’s added to your seat. You still do the Lab with everyone from January 5: the tasks, the four calls and the coach.</p></details>
       <details><summary>Do I still have to do the work?</summary><p>Yes, the part only you can do: choosing your reader, making your offer and setting your price, with me in the Lab. My team builds everything else from it.</p></details>
       <details><summary>Who is “my team”?</summary><p>The people who built The Exit Plan with me: the registration page, the VIP page, the emails and this page.</p></details>
-      <details><summary>What happens after February 1?</summary><p>You keep me for six months, February to July: a small group call every month with the other nine, and you can message me in between. Ana AI Coach stays with you for three months in total.</p></details>
+      <details><summary>What happens after the Lab ends?</summary><p>You keep me for six months, February to July: a small group call every month with the other nine, and you can message me in between. Ana AI Coach stays with you for three months in total.</p></details>
       <details><summary>How do I pay?</summary><p data-faqpay>One payment of $3,000, on a secure checkout. Your Lab seat is already paid and doesn’t change.</p></details>
     </div>
     <p class="fq-more">Anything else? Write to me at <a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a>.</p>
@@ -374,8 +298,8 @@
 </defs></svg>
 
 <script src="../assets/busy.js?v=1"></script>
-<script src="../assets/bfy-settings.js?v=1"></script>
-<script src="../assets/bfy.js?v=1"></script>
+<script src="../assets/bfy-settings.js?v=2"></script>
+<script src="../assets/bfy.js?v=2"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
 </body>
 </html>

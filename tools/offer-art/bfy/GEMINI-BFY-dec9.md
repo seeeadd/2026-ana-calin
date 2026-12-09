@@ -6,8 +6,9 @@ Same method as `assets/offer/GEMINI-PHYSICAL-dec5.md`: one Gemini chat per photo
 paste the prompt, then paste the closing block. Claude never runs Gemini; Sean does, then sends the results back with
 their numbers. Claude checks every word at full size, crops for laptop and phone, and places them on /built-for-you/.
 
-The buyer's pages are an **example** offer (Back to Work, The Return), the same one the page's desk figure uses and
-captions as an example. Nothing here is a real customer.
+**Use Ana's real pages** (Sean, Dec 8: "show Ana's real slide or page, never a stand-in"; Winnow round 1, Dec 9):
+the screens are her Exit Plan VIP page, its checkout on a phone and her confirmation page, and the emails are her real
+Exit Plan subjects. The `a` to `c` example-brand screens stay in the folder only as a fallback if Sean prefers them.
 
 ## What you attach
 
@@ -15,10 +16,13 @@ All in `tools/offer-art/bfy/attach/` (rebuild with `BASE=http://localhost:8765 n
 
 | file | what it is |
 |---|---|
-| `a-sales-page.png` | laptop screen: the example sales page |
+| `j-real-vip-laptop.png` | laptop screen: Ana's real VIP page (the sales page) |
+| `k-real-vip-phone.png` | phone screen: the VIP page's buy button and $67 bar (the checkout) |
+| `l-real-confirmation.png` | tablet screen: Ana's real confirmation page (the thank-you page) |
+| `a-sales-page.png` | fallback only: the example-brand sales page |
 | `b-checkout.png` | phone screen: the example checkout |
 | `c-thank-you.png` | tablet screen: the example thank-you page |
-| `d-sales-emails.png` | phone screen: the three sales emails in an inbox |
+| `d-sales-emails.png` | phone screen: three of Ana's real Exit Plan email subjects in an inbox |
 | `e-kit-lid.png` | the label on the launch kit box lid |
 | `f-kit-tabs.png` | the five folder tabs |
 | `g-six-months.png` | a desk calendar card, Feb to Jul |
@@ -56,7 +60,7 @@ from the Exit Lab's morning set.)
 
 ## 01 · The handover (hero, under the receipt card)
 
-**Attach:** `a-sales-page.png` · `b-checkout.png` · `c-thank-you.png` · `h-sticky-note.png`
+**Attach:** `j-real-vip-laptop.png` · `k-real-vip-phone.png` · `l-real-confirmation.png` · `h-sticky-note.png`
 
 > Image 1 is a laptop screen, image 2 a phone screen, image 3 a tablet screen, image 4 a yellow sticky note. A
 > three-quarter view of a desk by the open window, as if a finished launch has just been handed over:

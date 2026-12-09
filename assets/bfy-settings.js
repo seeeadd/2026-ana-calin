@@ -18,6 +18,6 @@ window.BFY = {
   THRIVECART_EMBED:'',                 // the accept/decline embed code from ThriveCart, pasted as one string
   DECLINE_URL:     '/welcome/',        // "No thanks" goes here (the Lab welcome page); ?plan= is passed along
   PLACES_TOTAL:    10,
-  PLACES_LEFT:     10,                 // set by hand as people buy. 0 = full: the page sends everyone to DECLINE_URL
+  PLACES_LEFT:     10,                 // set by hand after EVERY sale (whoever sees the sale notification), or the page oversells. 0 = full: the page sends everyone to DECLINE_URL
   PRICE:           '$3,000'
 };

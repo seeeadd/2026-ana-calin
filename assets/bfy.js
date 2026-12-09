@@ -26,7 +26,7 @@
       else slot.appendChild(n);
     });
     slot.hidden = false;
-    var own = document.querySelector('.order-a > [data-yes]'); if (own) own.hidden = true;
+    var own = document.querySelector('.order-top > [data-yes]'); if (own) own.hidden = true;
     $$('[data-onenote]').forEach(function(el){ el.hidden = false });
     $$('[data-linknote]').forEach(function(el){ el.hidden = true });
     var fp = document.querySelector('[data-faqpay]');
@@ -35,8 +35,13 @@
 
   var link = !oneClick && S.CHECKOUT ? S.CHECKOUT : '';
   if (link) {
-    var m = q.match(/[?&]email=([^&]+)/);
-    if (m && !/[?&]email=/.test(link)) link += (link.indexOf('?') < 0 ? '?' : '&') + 'email=' + m[1];
+    /* Carry the buyer's email (from ?email= or Stripe's prefilled_email) so they don't type it twice. Stripe Payment
+       Links read prefilled_email; ThriveCart reads passthrough[customer_email]. */
+    var m = q.match(/[?&](?:prefilled_)?email=([^&]+)/);
+    if (m) {
+      var key = /buy\.stripe\.com/.test(link) ? 'prefilled_email' : /thrivecart/.test(link) ? 'passthrough[customer_email]' : 'email';
+      if (link.indexOf(key + '=') < 0) link += (link.indexOf('?') < 0 ? '?' : '&') + key + '=' + m[1];
+    }
   }
   yes.forEach(function(a){
     if (link) { a.href = link; return; }
@@ -54,8 +59,8 @@
     t.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: a.getAttribute('href') === '#order' ? 'center' : 'start'});
   });
 
-  /* Phone bar: shows once the hero's own button is gone, hides while the order card is on screen. */
-  var bar = document.getElementById('mbar'), heroBtn = document.querySelector('.rc .btn'), order = document.querySelector('.order');
+  /* Phone bar: shows once the whole receipt card has scrolled away, hides while the order card is on screen. */
+  var bar = document.getElementById('mbar'), heroBtn = document.querySelector('.rc'), order = document.querySelector('.order');
   if (bar && heroBtn && order && 'IntersectionObserver' in window) {
     var heroOut = false, orderIn = false;
     var set = function(){ bar.classList.toggle('on', heroOut && !orderIn) };
