@@ -27,8 +27,12 @@ HOSTS = ['ana calin', 'ana', 'sean', 'sean canela', 'how we grow', 'host', 'co-h
 #   19:42:10 From  Jane Doe  to  Everyone: draw
 #   19:42:10 From Jane Doe To Everyone:\n\tdraw
 #   19:42:10	 From Jane Doe : draw
-LINE = re.compile(r'^(\d{1,2}:\d{2}:\d{2})\s+From\s+(.+?)(?:\s+to\s+(.+?))?\s*:\s?(.*)$', re.I)
+#   2026-12-10 01:01:15 From Jane Doe to Everyone:\n\tdraw   (2026 layout: a date first; replies quote the earlier
+#   message on a "Replying to ..." line, and reactions follow as "Name:❤️" or "Name, Name:👍🏻")
+LINE = re.compile(r'^(?:\d{4}-\d{2}-\d{2}\s+)?(\d{1,2}:\d{2}:\d{2})\s+From\s+(.+?)(?:\s+to\s+(.+?))?\s*:\s?(.*)$', re.I)
 DRAW = re.compile(r'(?<![a-z])draw(?![a-z])', re.I)
+REPLY = re.compile(r'^Replying to ".*":\s*$', re.I)
+REACTION = re.compile(r'^[^:\n]{1,300}:\s*[^\w\s]{1,12}\s*$')
 NEAR = re.compile(r'(?<![a-z])(dra+w+|drw|darw|draww+|drqw|drae)(?![a-z])', re.I)
 
 
@@ -65,7 +69,10 @@ def read_chat(path):
                 cur = {'time': t, 'who': who.strip(), 'to': (to or 'Everyone').strip(), 'text': text.strip()}
                 msgs.append(cur)
             elif cur is not None and line.strip():
-                cur['text'] = (cur['text'] + ' ' + line.strip()).strip()   # new layout: the message is on the next line
+                body = line.strip()
+                if REPLY.match(body) or REACTION.match(body):
+                    continue   # someone else's words or an emoji reaction, not this person's message
+                cur['text'] = (cur['text'] + ' ' + body).strip()   # new layouts: the message is on the next line
     return msgs
 
 
@@ -155,8 +162,8 @@ def main():
                     review.append('Same name, different people (by email): ' + ', '.join(f"{p['full']} <{p['email']}>" for p in dup)
                                   + '. They are on the wheel twice; tell them apart when one wins.')
     for p in entries:
-        if not re.search(r'[A-Za-z]', p['wheel']):
-            review.append(f"Name with no letters: {p['raw']!r}. Put a readable name in wheel.txt by hand.")
+        if len(re.sub(r'[^A-Za-z]', '', p['wheel'])) < 2:
+            review.append(f"Name too short to read on the wheel: {p['raw']!r}. Ask Sean what to put, or leave it.")
 
     entries.sort(key=lambda p: tsec(p['time']))
     out = a.out or os.path.dirname(os.path.abspath(a.chat))
