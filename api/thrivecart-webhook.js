@@ -1,8 +1,9 @@
 // After a ThriveCart purchase: ThriveCart calls this, and it adds the buyer to Ana's Flodesk segments.
 //   The Exit Lab (product 7, pay in full or 2 payments)  ->  exitlab_buyer
 //   Built For You (upsell 3, the $3,000 one-click upsell) ->  Built For You buyers
-// Every Exit Lab sales email excludes exitlab_buyer, so a buyer stops getting them. The confirmation workflows in Flodesk
-// start when someone is added to one of these segments.
+// Every Exit Lab sales email excludes exitlab_buyer, so a buyer stops getting them.
+// Lab buyers are also tagged in Kit (ep_lab_full or ep_lab_2pay, plus ep_registered), as the Stripe webhook does, because
+// the buyer receipt email lives in Kit (Sean, Dec 9: "Keep it on Kit"). Needs KIT_API_KEY, already set for the site.
 //
 // Why this exists: Flodesk's own ThriveCart trigger lists products but not upsells, and ThriveCart's Flodesk rule could
 // not load Ana's segments (Dec 9). The Exit Lab is also covered by the Flodesk workflow "Exit Lab buyers (ThriveCart
@@ -72,6 +73,54 @@ async function flodesk(path, body, key) {
   return r.json().catch(function () { return {} });
 }
 
+// The Lab's 2-payment pricing option. ThriveCart names the option a buyer chose in the order's charges
+// (payment_plan_id, or a plan name such as "2 monthly payments of $850"); anything else counts as paid in full.
+var PLAN_2PAY = process.env.THRIVECART_PLAN_2PAY || '41973';
+function twoPay(b) {
+  for (var k in b) {
+    var v = b[k];
+    if (/payment_plan/.test(k) && (String(v) === PLAN_2PAY || /2 monthly payments/i.test(String(v)))) return true;
+  }
+  var ch = b.order && b.order.charges;
+  if (ch && typeof ch === 'object') {
+    for (var i in ch) {
+      var c = ch[i] || {};
+      if (String(c.payment_plan_id) === PLAN_2PAY || /2 monthly payments/i.test(String(c.payment_plan_name || ''))) return true;
+    }
+  }
+  return false;
+}
+
+// Kit: the same tags the Stripe webhook gives a Lab buyer, so Kit's buyer automation sends the receipt email
+// (tools/emails/kit-buyer-email.html). Tags are found by name, or made, unless their ids are set.
+async function kitTags(email, first, what) {
+  var kitKey = process.env.KIT_API_KEY;
+  var kit = function (p, body) {
+    return fetch('https://api.kit.com/v4' + p, {
+      method: 'POST',
+      headers: { 'X-Kit-Api-Key': kitKey, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(body)
+    });
+  };
+  var sub = await kit('/subscribers', { email_address: email, first_name: first || null });
+  if (!sub.ok) throw new Error('kit_subscriber_' + sub.status);
+  var byName = async function (envId, name) {
+    if (envId) return envId;
+    var t = await kit('/tags', { name: name });
+    if (!t.ok) throw new Error('kit_tag_lookup_' + t.status);
+    return (await t.json()).tag.id;
+  };
+  var tags = [
+    what === 'lab_plan' ? await byName(process.env.KIT_TAG_LAB_2PAY, 'ep_lab_2pay') : await byName(process.env.KIT_TAG_LAB_FULL, 'ep_lab_full'),
+    await byName(process.env.KIT_TAG_ID, 'ep_registered')
+  ];
+  for (var i = 0; i < tags.length; i++) {
+    var r = await kit('/tags/' + tags[i] + '/subscribers', { email_address: email });
+    if (!r.ok) throw new Error('kit_tag_' + r.status);
+  }
+  return tags.length;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'HEAD' || req.method === 'GET') return res.status(200).end();
@@ -103,7 +152,9 @@ module.exports = async function handler(req, res) {
     if (last) sub.last_name = last;
     await flodesk('/subscribers', sub, key);   // creates them, or updates the name of someone already there
     await flodesk('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: segs }, key);
-    return res.status(200).json({ ok: true, segments: segs.length, mode: String(pick(b, ['mode']) || '') });
+    var tagged = 0;
+    if (process.env.KIT_API_KEY) tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full');
+    return res.status(200).json({ ok: true, segments: segs.length, kit: tagged, mode: String(pick(b, ['mode']) || '') });
   } catch (e) {
     // 500 so ThriveCart retries
     return res.status(500).json({ ok: false, error: String(e && e.message || e) });
