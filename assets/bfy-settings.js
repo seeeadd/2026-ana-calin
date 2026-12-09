@@ -26,6 +26,7 @@ window.BFY = {
   /* Ana's call in the hero (assets/bfy-call.js). The card stays hidden while both are empty.
      CALL_MP4: the edit's direct mp4 (after Sean uploads it to Wistia: the mp4 asset URL from
      https://fast.wistia.com/embed/medias/<id>.json). CALL_WISTIA: a Wistia id, used once assets/wistia-vsl.js v12 exists. */
-  CALL_MP4:        '/video/bfy-call.mp4',
-  CALL_WISTIA:     ''
+  CALL_MP4:        'https://embed-ssl.wistia.com/deliveries/1a58318b81597a822274d52e66584f10/file.mp4',   // Wistia fphkvpqrvj (Dec 9), the original 720p file
+  CALL_MP4_FALLBACK: '/video/bfy-call.mp4',
+  CALL_WISTIA:     'fphkvpqrvj'
 };

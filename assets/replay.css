@@ -1057,3 +1057,5 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 @keyframes ofbSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes ofbTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.2;transform:scale(.7) rotate(70deg)}}
 @media (prefers-reduced-motion:reduce){.of-bundle img,.ofb-glow,.ofb-rays,.ofb-sp{animation:none}.ofb-sp{opacity:.85}}
+/* phones (Dec 9 sweep): the countdown's hours/min/sec labels never under 11px */
+.cd-n small{font-size:10.5px}
