@@ -906,3 +906,34 @@ html body .ring-snd{bottom:2.2%;min-height:42px}
 .hd-mk{height:46px}.hd-wm{height:27px}
 @media (max-width:640px){.hd-mk{height:40px}.hd-wm{height:23px}}
 @media (max-width:759px){.rc .rc-items .rl2:last-child{border-bottom:1px dashed rgba(26,20,18,.18)}}
+
+/* v5.6 Sean, Dec 9: "make this look better it looks messy hierarchy". One order: Built For You leads (big logo, one
+   line under it), the Lab drops to a quiet "already yours" line, then one total, then the button. $3,000 shows once in the card; the hero button just says "Yes, do it all for me". */
+.rc-h{padding-bottom:12px;border-bottom:1px solid rgba(26,20,18,.14)}
+.rc-main{display:flex;align-items:center;gap:16px;padding:22px 0 18px}
+.rc-mk{flex:none;width:auto;height:66px}
+.rc-main>span{min-width:0;line-height:0}
+.rc-wm{display:block;width:auto;height:36px;max-width:100%;margin-bottom:-6px}
+.rc-main small{display:block;margin-top:12px;font-size:16.5px;line-height:1.4;font-weight:500;color:rgba(26,20,18,.7)}
+.rc-paid{display:flex;align-items:center;gap:9px;padding:11px 14px;border-radius:12px;background:rgba(28,122,62,.07);font-size:14.5px;line-height:1.3;color:rgba(26,20,18,.62)}
+.rc-paid img{flex:none;width:auto;height:24px}
+.rc-paid span{flex:1;min-width:0}
+.rc-paid .ok{display:flex;align-items:center;gap:6px;color:#1C7A3E;font-weight:800;font-size:14.5px;white-space:nowrap}
+.rc-paid .ok i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#DDF1E3;font-style:normal;font-size:11px}
+html body .rc .rc-t{display:flex;justify-content:space-between;align-items:baseline;padding:0 0 14px;margin:0}
+html body .rc .rc-t span{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:rgba(26,20,18,.55)}
+html body .rc .rc-t b{font-family:var(--d);font-weight:400;font-size:58px;line-height:.9;color:var(--ink)}
+html body .rc .rc-n{margin-top:12px;font-size:14px}
+html body .rc .no{font-size:14.5px;margin-top:6px}
+@media (min-width:760px){
+  .has-call .rc-g{grid-template-columns:1.1fr .9fr;gap:0 48px;align-items:center}
+  .has-call .rc-items{padding-right:48px;border-right:1px solid rgba(26,20,18,.1);align-self:stretch;justify-content:center}
+  .has-call .rc-pay{padding:22px 0 4px}
+}
+@media (max-width:759px){
+  .rc-main{padding:18px 0 14px}
+  .rc-mk{height:56px}.rc-wm{height:30px;margin-bottom:-5px}
+  .rc-main small{font-size:15.5px;margin-top:10px}
+  .rc-paid{margin-bottom:20px;font-size:14px}
+  html body .rc .rc-t b{font-size:48px}
+}
