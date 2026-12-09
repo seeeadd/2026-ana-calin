@@ -68,6 +68,16 @@
     new IntersectionObserver(function(es){ orderIn = es[0].isIntersecting; set() }, {threshold: .15}).observe(order);
   }
 
+  /* The call's month ticks February to July while the band is on screen. */
+  var mo = document.querySelector('[data-month]');
+  if (mo && !still && 'IntersectionObserver' in window) {
+    var months = ['Feb','Mar','Apr','May','Jun','Jul'], mi = 0, tick = 0;
+    new IntersectionObserver(function(es){
+      if (es[0].isIntersecting && !tick) tick = setInterval(function(){ mi = (mi + 1) % months.length; mo.textContent = months[mi] }, 1400);
+      else if (!es[0].isIntersecting && tick) { clearInterval(tick); tick = 0 }
+    }).observe(mo);
+  }
+
   /* Reveal on scroll (light). */
   if ('IntersectionObserver' in window && !still) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target) } }) }, {rootMargin: '0px 0px -8% 0px'});

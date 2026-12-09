@@ -1,0 +1,111 @@
+/* The night sea behind the Built For You hero.
+   Sean, Dec 9: the stripes "look like a curtain ... make it look more like a sea".
+   A canvas: sky above a horizon just under the moon, wave crests that grow toward the viewer
+   (so the water has depth, not stripes), and a moonlight path of glitter under the moon.
+   Pauses off screen; one still frame for reduced motion. */
+(function () {
+  var cv = document.querySelector('canvas[data-nsea]');
+  if (!cv || !cv.getContext) return;
+  var host = cv.parentElement, ctx = cv.getContext('2d');
+  var moonEl = host.querySelector('.hero-moon');
+  var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W = 0, H = 0, hz = 0, mx = 0, crests = [], glit = [], stars = [], raf = 0, on = true, t0 = performance.now();
+
+  function rnd(a, b) { return a + Math.random() * (b - a) }
+  function gauss() { var u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v) }
+
+  function setup() {
+    var r = host.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    W = Math.round(r.width); H = Math.round(r.height);
+    if (!W || !H) return;
+    cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var m = moonEl && moonEl.getBoundingClientRect();
+    if (m && m.width) { mx = m.left - r.left + m.width / 2; hz = m.bottom - r.top - m.height * 0.22 }
+    else { mx = W * 0.84; hz = 150 }
+    mx = Math.min(Math.max(mx, 40), W - 20);
+    var sea = H - hz, k = W / 1440, n = Math.min(1100, Math.round(W * sea / 1700));
+    crests = []; glit = []; stars = [];
+    for (var i = 0; i < n; i++) {
+      var d = Math.pow(Math.random(), 1.7);                 // 0 at the horizon, 1 at the bottom
+      var s = 0.12 + 0.88 * d;
+      crests.push({ x: rnd(0, W), d: d, s: s, L: rnd(8, 34) * s * Math.max(k, 0.55) + 3, v: rnd(3, 9) * s,
+        w: rnd(0.5, 1.4), p: rnd(0, 6.28), a: rnd(0.09, 0.22) + 0.16 * s, c: rnd(0.08, 0.2) });
+    }
+    var g = Math.round(Math.min(700, 220 + sea * 0.5));
+    for (i = 0; i < g; i++) {
+      var dd = Math.pow(Math.random(), 1.35);
+      glit.push({ d: dd, o: gauss() * 0.45, L: rnd(4, 16) * (0.25 + dd) * Math.max(k, 0.6) + 2,
+        w: rnd(1.6, 4.2), p: rnd(0, 6.28), a: rnd(0.35, 0.9) });
+    }
+    if (hz > 50) for (i = 0; i < Math.round(W / 22); i++)
+      stars.push({ x: rnd(0, W), y: rnd(4, hz - 14), r: rnd(0.5, 1.3), w: rnd(0.4, 1.4), p: rnd(0, 6.28), a: rnd(0.2, 0.7) });
+  }
+
+  function frame(now) {
+    var t = (now - t0) / 1000, sea = H - hz;
+    // sky
+    var sky = ctx.createLinearGradient(0, 0, 0, hz);
+    sky.addColorStop(0, '#061428'); sky.addColorStop(1, '#14335F');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, W, hz + 1);
+    // water: lighter haze at the horizon, deep navy toward the viewer
+    var wt = ctx.createLinearGradient(0, hz, 0, H);
+    wt.addColorStop(0, '#173B6C'); wt.addColorStop(0.18, '#102D57'); wt.addColorStop(1, '#0A1D3B');
+    ctx.fillStyle = wt; ctx.fillRect(0, hz, W, sea);
+    // the moon's glow on the water
+    var mg = ctx.createRadialGradient(mx, hz, 0, mx, hz, Math.max(W * 0.38, 260));
+    mg.addColorStop(0, 'rgba(255,226,140,.16)'); mg.addColorStop(0.5, 'rgba(255,214,110,.05)'); mg.addColorStop(1, 'rgba(255,214,110,0)');
+    ctx.fillStyle = mg; ctx.fillRect(0, hz, W, sea);
+    // the horizon line, soft
+    var hl = ctx.createLinearGradient(0, hz - 3, 0, hz + 5);
+    hl.addColorStop(0, 'rgba(140,185,240,0)'); hl.addColorStop(0.45, 'rgba(150,195,245,.22)'); hl.addColorStop(1, 'rgba(140,185,240,0)');
+    ctx.fillStyle = hl; ctx.fillRect(0, hz - 3, W, 8);
+    // the moon's reflection: a soft column of light down the water
+    var cw = Math.max(80, W * 0.11), sy = Math.max(1, sea * 0.75 / cw);
+    ctx.save(); ctx.translate(mx, hz); ctx.scale(1, sy);
+    var col = ctx.createRadialGradient(0, 0, 0, 0, 0, cw);
+    col.addColorStop(0, 'rgba(255,230,155,.16)'); col.addColorStop(0.45, 'rgba(255,224,140,.07)'); col.addColorStop(1, 'rgba(255,224,140,0)');
+    ctx.fillStyle = col; ctx.fillRect(-cw, 0, cw * 2, cw); ctx.restore();
+    // stars
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i], sa = st.a * (0.55 + 0.45 * Math.sin(t * st.w + st.p));
+      ctx.fillStyle = 'rgba(255,248,230,' + sa.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
+    }
+    // wave crests: little arcs, small and dense far away, longer and brighter near
+    ctx.lineCap = 'round';
+    for (i = 0; i < crests.length; i++) {
+      var c = crests[i], y = hz + 3 + c.d * (sea - 3);
+      var x = ((c.x - t * c.v) % (W + 60) + W + 60) % (W + 60) - 30;
+      var f = Math.sin(t * c.w + c.p), a = c.a * (0.25 + 0.75 * f * f);
+      var pw = 16 + c.d * W * 0.16, dx = Math.abs(x - mx) / pw, moon = dx < 1.6 ? Math.pow(Math.max(0, 1 - dx / 1.6), 1.5) : 0;
+      ctx.strokeStyle = moon > 0.05
+        ? 'rgba(255,' + Math.round(222 + 20 * moon) + ',' + Math.round(160 + 40 * moon) + ',' + Math.min(0.95, a + moon * 0.55).toFixed(3) + ')'
+        : 'rgba(175,208,250,' + a.toFixed(3) + ')';
+      ctx.lineWidth = 0.6 + 1.3 * c.s;
+      var h2 = c.L / 2, lift = c.L * c.c;
+      ctx.beginPath(); ctx.moveTo(x - h2, y); ctx.quadraticCurveTo(x, y - lift, x + h2, y); ctx.stroke();
+    }
+    // the moonlight path: glitter that flickers fast, widening toward the viewer
+    for (i = 0; i < glit.length; i++) {
+      var g = glit[i], gy = hz + 2 + g.d * (sea - 2), gw = 16 + g.d * W * 0.16;
+      var gx = mx + g.o * gw + Math.sin(t * 0.6 + g.p) * 3;
+      var ff = Math.sin(t * g.w + g.p), ga = g.a * Math.max(0, ff) * (1 - Math.min(1, Math.abs(g.o) / 1.4)) * (1 - g.d * 0.3);
+      if (ga < 0.02) continue;
+      ctx.strokeStyle = 'rgba(255,240,196,' + ga.toFixed(3) + ')';
+      ctx.lineWidth = 0.8 + 1.6 * g.d;
+      ctx.beginPath(); ctx.moveTo(gx - g.L / 2, gy); ctx.lineTo(gx + g.L / 2, gy); ctx.stroke();
+    }
+  }
+
+  function loop(now) { frame(now); raf = on ? requestAnimationFrame(loop) : 0 }
+  function start() { if (!still && !raf && on) raf = requestAnimationFrame(loop) }
+
+  setup(); frame(t0 + 4000); start();
+  var rt = 0;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { setup(); frame(performance.now()) }, 120) });
+  if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { setup(); frame(performance.now()) }, 120) }).observe(host);
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) {
+    on = es[0].isIntersecting; if (on) start(); else if (raf) { cancelAnimationFrame(raf); raf = 0 }
+  }).observe(host);
+})();
