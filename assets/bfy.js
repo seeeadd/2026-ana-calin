@@ -64,6 +64,10 @@
     var a = e.target.closest && e.target.closest('a[href="#order"],a[href="#top"]');
     if (!a) return;
     var t = document.getElementById(a.getAttribute('href').slice(1)); if (!t) return;
+    /* One-click: land on ThriveCart's own Yes button (the only one that charges), not the middle of the long order section. */
+    var slot = document.getElementById('tc-slot');
+    var own = document.querySelector('.order-top > [data-yes]');
+    if (a.getAttribute('href') === '#order') t = (slot && !slot.hidden) ? slot : (own && !own.hidden ? own : t);
     e.preventDefault();
     t.scrollIntoView({behavior: still ? 'auto' : 'smooth', block: a.getAttribute('href') === '#order' ? 'center' : 'start'});
   });
