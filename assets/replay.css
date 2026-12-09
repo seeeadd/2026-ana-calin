@@ -988,3 +988,26 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
   .cd-n small{font-size:9px;letter-spacing:.06em}
   .cd-n i{line-height:34px;font-size:15px}
 }
+
+/* VIP: take it with you (Sean, Dec 9): the kit, the day's transcript, the day's slides */
+.rp-take{margin:22px 0 0}.rp-take[hidden]{display:none}
+.rp-take h3{margin:0 0 12px;font:800 12.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.tk-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.tk-c{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 14px;background:#fff;border:2px solid var(--ink);border-radius:16px;color:var(--ink);text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.tk-c:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--sun)}
+.tk-ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#FFF4B8;border:2px solid var(--ink);color:var(--blue)}
+.tk-ic svg{width:22px;height:22px}
+.tk-b{flex:1;min-width:0}.tk-b b{display:block;font:800 16.5px/1.25 var(--sans)}
+.tk-b small{display:block;margin-top:4px;font:700 11.5px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.tk-go{flex:none;width:20px;height:20px;color:var(--mut)}
+
+/* chapter times that jump the video (Sean, Dec 9: a better session summary) */
+.rp-chap li{display:flex;gap:14px;align-items:baseline}
+.rp-ts{flex:none;min-width:76px;padding:3px 8px;border:1.5px solid var(--ink);border-radius:999px;background:#FFF4B8;font:800 13px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink);cursor:pointer;text-align:center}
+.rp-ts:hover{background:var(--sun)}
+.rp-chap-n{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.rp-hw .rp-cov a{color:var(--blue);font-weight:700}
+.rp-pr{margin:18px 0 0;max-width:66ch;padding:18px 20px;background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--sun)}
+.rp-pr-h{margin:0 0 10px;font:800 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.rp-pr-p{margin:0 0 10px;padding:10px 14px;background:var(--bone);border-radius:10px;font:600 15.5px/1.5 var(--sans);color:var(--ink)}
+.rp-pr-s{margin:0;font-size:14px;color:var(--mut)}
