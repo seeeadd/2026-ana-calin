@@ -24,6 +24,9 @@
   var v = document.createElement('video');
   v.className = 'ring-v'; v.muted = true; v.loop = true; v.preload = 'metadata';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
+  /* Sean, Dec 9: 'video still not playing' (sound, no picture). The video no longer waits invisible for a 'playing' signal:
+     it is always shown, with her still as its own poster, so there is no fade-in for a browser to miss. */
+  var still = card.querySelector('.ring-still'); if (still) v.poster = still.currentSrc || still.src;
   v.src = src; v.setAttribute('aria-label', 'Ana’s call, with captions');
   /* Wistia first; if it ever fails to load, the copy on this site takes over (S.CALL_MP4_FALLBACK). */
   var fb = S.CALL_MP4_FALLBACK;
