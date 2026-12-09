@@ -18,12 +18,13 @@
   /* ThriveCart sends a buyer here with its order in the link (tco / tc_flow / order). Without one, its panel only says
      "This link does not contain an order", so anyone else (a preview, a shared link) sees our own button instead. */
   var tcOrder = /[?&](tco|tc_flow|order)=[^&]+/.test(q);
-  var oneClick = S.MODE === 'thrivecart' && S.THRIVECART_EMBED && tcOrder;
+  var tpl = document.getElementById('tc-embed'), embed = S.THRIVECART_EMBED || (tpl ? tpl.innerHTML : '');
+  var oneClick = S.MODE === 'thrivecart' && embed && tcOrder;
 
   if (oneClick) {
     /* ThriveCart's accept/decline block goes in the order card, once. Every other Yes button scrolls to it. */
     var slot = document.getElementById('tc-slot'), box = document.createElement('div');
-    box.innerHTML = S.THRIVECART_EMBED;
+    box.innerHTML = embed;
     Array.prototype.slice.call(box.childNodes).forEach(function(n){
       if (n.nodeName === 'SCRIPT') { var s = document.createElement('script'); for (var i = 0; i < n.attributes.length; i++) s.setAttribute(n.attributes[i].name, n.attributes[i].value); s.text = n.text; slot.appendChild(s) }
       else slot.appendChild(n);
