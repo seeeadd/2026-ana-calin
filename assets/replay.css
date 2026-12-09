@@ -1024,10 +1024,10 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .rp-hd .rp-w{padding-top:4px}
 @media (prefers-reduced-motion:reduce){.rp-acc .inf-r{animation:none;stroke-dasharray:none}.rp-av .crown{animation:none}}
 
-/* Day 1: four small slides as a preview strip */
-.rp-slides.rp-s4,.jay .rp-slides.rp-s4{grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 0}
-.rp-s4 img{border-radius:7px;box-shadow:0 0 0 1px var(--line),0 10px 18px -14px rgba(40,25,15,.55)}
-.rp-s4 img:first-child,.rp-s4 img:nth-child(2){transform:none}
-.rp-s4 img:nth-child(2){transition-delay:.06s}.rp-s4 img:nth-child(3){transition-delay:.12s}.rp-s4 img:nth-child(4){transition-delay:.18s}
-.rp-s4 figcaption{font-size:14.5px}
-@media (max-width:760px){.rp-slides.rp-s4,.jay .rp-slides.rp-s4{grid-template-columns:1fr 1fr;gap:8px}}
+/* Day 1: six slides, a small grid that tells the story */
+.rp-slides.rp-s6,.jay .rp-slides.rp-s6{grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.rp-s6 img{border-radius:7px;box-shadow:0 0 0 1px var(--line),0 10px 18px -14px rgba(40,25,15,.55)}
+.rp-s6 img:first-child,.rp-s6 img:nth-child(2){transform:none}
+.rp-s6 img:nth-child(2){transition-delay:.05s}.rp-s6 img:nth-child(3){transition-delay:.1s}.rp-s6 img:nth-child(4){transition-delay:.15s}.rp-s6 img:nth-child(5){transition-delay:.2s}.rp-s6 img:nth-child(6){transition-delay:.25s}
+.rp-s6 figcaption{font-size:14.5px}
+@media (max-width:760px){.rp-slides.rp-s6,.jay .rp-slides.rp-s6{grid-template-columns:1fr 1fr;gap:8px}}
