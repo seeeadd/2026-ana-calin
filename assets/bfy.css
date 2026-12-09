@@ -955,3 +955,8 @@ html body .rc .no{font-size:14.5px;margin-top:6px}
 }
 @keyframes tcNudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
 @keyframes tcGlow{0%,100%{opacity:1;transform:scale(1.12,1.25)}50%{opacity:.55;transform:scale(1.2,1.45)}}
+
+/* v5.8 Sean, Dec 9: "video still not playing" (sound, no picture). Cause: her still photo sat on top of the video and
+   covered it. The video is now above the still, always visible, with the still as its own poster (bfy-call.js). */
+.ring-v,.ring.playing .ring-v,.ring[data-state="paused"] .ring-v{opacity:1!important;transition:none;background:transparent;z-index:1}
+.ring-still{z-index:0}
