@@ -1040,3 +1040,19 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .of-bundle img{display:block;width:100%;max-width:560px;height:auto;border-radius:16px;background:#FBF8F3;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 /* the mockup is a cut-out now (no white box): no frame, a soft shadow under the products */
 .of-bundle img{background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 16px 22px rgba(0,0,0,.4))}
+/* Exit Lab mockup: light pool, slow sun rays, sparkles, gentle float (Dec 9) */
+.of-stage.of-bundle{position:relative;isolation:isolate;overflow:visible;padding:18px 14px 30px}
+.of-bundle img{position:relative;z-index:2;filter:brightness(1.05) saturate(1.04) drop-shadow(0 10px 16px rgba(6,30,60,.22));animation:ofbFloat 6s ease-in-out infinite}
+.ofb-glow{position:absolute;z-index:0;left:50%;top:50%;width:150%;height:140%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,252,242,.95),rgba(255,244,210,.8) 38%,rgba(255,226,140,.38) 62%,rgba(255,212,0,.1) 80%,transparent);filter:blur(4px);animation:ofbBreathe 5s ease-in-out infinite alternate;pointer-events:none}
+.ofb-rays{position:absolute;z-index:0;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,236,170,.34) 0deg 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 18%,rgba(0,0,0,.55) 45%,transparent 72%);mask:radial-gradient(closest-side,#000 18%,rgba(0,0,0,.55) 45%,transparent 72%);animation:ofbSpin 60s linear infinite;pointer-events:none}
+.ofb-sp{position:absolute;z-index:3;width:18px;height:18px;background:#FFF6D6;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 6px rgba(255,212,0,.9));opacity:0;animation:ofbTwinkle 3.6s ease-in-out infinite;pointer-events:none}
+.ofb-sp.s1{left:6%;top:12%;animation-delay:0s}
+.ofb-sp.s2{right:8%;top:4%;width:24px;height:24px;animation-delay:1.1s}
+.ofb-sp.s3{left:44%;top:-2%;width:13px;height:13px;animation-delay:2.2s}
+.ofb-sp.s4{right:3%;bottom:20%;width:15px;height:15px;animation-delay:.6s}
+.ofb-sp.s5{left:2%;bottom:26%;width:21px;height:21px;animation-delay:1.7s}
+@keyframes ofbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes ofbBreathe{from{opacity:.8;transform:translate(-50%,-50%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes ofbSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ofbTwinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:1;transform:scale(1) rotate(45deg)}70%{opacity:.25;transform:scale(.7) rotate(70deg)}}
+@media (prefers-reduced-motion:reduce){.of-bundle img,.ofb-glow,.ofb-rays,.ofb-sp{animation:none}.ofb-sp{opacity:.85}}
