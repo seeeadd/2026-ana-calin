@@ -126,7 +126,8 @@ module.exports = async function handler(req, res) {
   if (req.method === 'HEAD' || req.method === 'GET') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
   var key = process.env.FLODESK_API_KEY, secret = process.env.THRIVECART_SECRET;
-  if (!key || !secret) return res.status(503).json({ ok: false, error: 'not_configured' });
+  // the secret is required; each of Flodesk and Kit runs when its own key is set
+  if (!secret || (!key && !process.env.KIT_API_KEY)) return res.status(503).json({ ok: false, error: 'not_configured' });
 
   var b = parse(req);
   if (String(pick(b, ['thrivecart_secret']) || '') !== secret) return res.status(401).json({ ok: false, error: 'secret' });
@@ -150,11 +151,13 @@ module.exports = async function handler(req, res) {
     var sub = { email: email };
     if (first) sub.first_name = first;
     if (last) sub.last_name = last;
-    await flodesk('/subscribers', sub, key);   // creates them, or updates the name of someone already there
-    await flodesk('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: segs }, key);
+    if (key) {
+      await flodesk('/subscribers', sub, key);   // creates them, or updates the name of someone already there
+      await flodesk('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: segs }, key);
+    }
     var tagged = 0;
     if (process.env.KIT_API_KEY) tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full');
-    return res.status(200).json({ ok: true, segments: segs.length, kit: tagged, mode: String(pick(b, ['mode']) || '') });
+    return res.status(200).json({ ok: true, segments: key ? segs.length : 0, kit: tagged, mode: String(pick(b, ['mode']) || '') });
   } catch (e) {
     // 500 so ThriveCart retries
     return res.status(500).json({ ok: false, error: String(e && e.message || e) });
