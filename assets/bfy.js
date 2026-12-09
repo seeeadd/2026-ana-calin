@@ -9,7 +9,7 @@
   var left = typeof S.PLACES_LEFT === 'number' ? S.PLACES_LEFT : 10, total = S.PLACES_TOTAL || 10;
   if (left <= 0) { location.replace(decline); return; }
 
-  var placesText = left >= total ? total + ' places' : left + ' of ' + total + ' places left';
+  var placesText = left >= total ? 'Only ' + total + ' spots' : 'Only ' + left + ' of ' + total + ' spots left';
   $$('[data-places]').forEach(function(el){ el.textContent = placesText });
   if (S.PRICE) $$('[data-price]').forEach(function(el){ el.textContent = S.PRICE });
   $$('[data-no]').forEach(function(a){ a.href = decline });

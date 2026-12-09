@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Meddon&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="../assets/bfy.css?v=24">
+<link rel="stylesheet" href="../assets/bfy.css?v=26">
 </head>
 <body>
 <!-- v5 (Dec 9): Sean, "im still not convinced with the current content/ copy ... its missing som." The page sold the
@@ -32,8 +32,8 @@
 <header class="hd">
   <div class="hd-in">
     <a class="hd-id" href="#top" aria-label="Built For You, an Exit Lab add-on with Ana Calin">
-      <span class="bfy-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span>
-      <span class="bfy-wm"><b>Built <em>For</em> You</b><small>an Exit Lab add-on · with Ana Calin</small></span>
+      <img class="hd-mk" src="../img/bfy/brand/mark.svg" alt="" width="25" height="42">
+      <span class="bfy-wm"><img class="hd-wm" src="../img/bfy/brand/wordmark-dark.svg" alt="Built For You" width="104" height="24"><small>an Exit Lab add-on · with Ana Calin</small></span>
     </a>
     <ol class="steps" aria-label="Your order">
       <li class="done"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4 6.6 11.4 12.6 4.8"/></svg></i>Seat paid</li>
@@ -91,13 +91,22 @@
     <p class="lead-t"><span class="bfy-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span>Everything you saw from me this week, The Exit Plan itself, <b>was made by the team who’ll set up yours.</b></span></p>
 
     <aside class="rc" aria-label="Your upgrade">
-      <div class="rc-h"><span>Your upgrade</span><span class="rc-live"><i aria-hidden="true"></i><span data-places>10 places</span></span></div>
-      <div class="rc-r"><span>The Exit Lab<small>Jan 5 to Feb 1</small></span><b class="ok">Paid <i aria-hidden="true">✓</i></b></div>
-      <div class="rc-r"><span>Built For You<small>everything set up for you, and me until July</small></span><b data-price>$3,000</b></div>
-      <div class="rc-t"><span>Today</span><b data-price>$3,000</b></div>
-      <a class="btn btn-big" href="#order" data-yes data-cta="hero" data-busy="Opening secure checkout" data-busy2="Taking you to checkout"><span class="sf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span class="bt">Yes, do it all for me (<span data-price>$3,000</span>)</span><span class="arr" aria-hidden="true">→</span></a>
-      <p class="rc-n"><span data-onenote hidden>One payment, on the card you just used. Nothing to type.</span><span data-linknote>One payment. Your Lab seat is paid either way.</span></p>
-      <a class="no" href="/welcome/" data-no>No thanks, I’ll set up the domain, pages and emails myself</a>
+      <div class="rc-h"><span>Your upgrade</span><span class="rc-live"><i aria-hidden="true"></i><span data-places>Only 10 spots</span></span></div>
+      <div class="rc-g">
+        <div class="rc-items">
+          <div class="rc-main">
+            <img class="rc-mk" src="../img/bfy/brand/mark.svg" alt="" width="38" height="64">
+            <span><img class="rc-wm" src="../img/bfy/brand/wordmark.svg" alt="Built For You" width="151" height="35"><small>Everything set up for you, and me until July</small></span>
+          </div>
+          <p class="rc-paid"><img src="../img/lab/brand/flask.svg" alt="" width="12" height="25"><span>The Exit Lab, Jan 5 to Feb 1</span><b class="ok">Paid <i aria-hidden="true">✓</i></b></p>
+        </div>
+        <div class="rc-pay">
+          <div class="rc-t"><span>Due today</span><b data-price>$3,000</b></div>
+          <a class="btn btn-big" href="#order" data-yes data-cta="hero" data-busy="Opening secure checkout" data-busy2="Taking you to checkout"><span class="sf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span class="bt">Yes, do it all for me</span><span class="arr" aria-hidden="true">→</span></a>
+          <p class="rc-n"><span data-onenote hidden>One payment, on the card you just used. Nothing to type.</span><span data-linknote>One payment. Your Lab seat is paid either way.</span></p>
+          <a class="no" href="/welcome/" data-no>No thanks, I’ll set up the domain, pages and emails myself</a>
+        </div>
+      </div>
     </aside>
   </div>
 </section>
@@ -250,11 +259,11 @@
     <figure class="ten">
       <span class="ten-n" aria-hidden="true">10</span>
       <blockquote><p>“It’s only for 10 people. I cannot commit to more.”</p></blockquote>
-      <figcaption>Ana. When the places are gone, this page closes.</figcaption>
+      <figcaption>Ana. When the 10 spots are gone, this page closes.</figcaption>
     </figure>
     <div class="order">
       <div class="order-top">
-        <div class="co-hd"><span class="co-k">Your order</span><span class="badge"><span data-places>10 places</span></span></div>
+        <div class="co-hd"><span class="co-k">Your order</span><span class="badge"><span data-places>Only 10 spots</span></span></div>
         <h3 class="co-h">Your launch, <em>set&nbsp;up&nbsp;for&nbsp;you.</em></h3>
         <div class="rl2 rl2-paid">
           <img class="rl2-m" src="../img/lab/brand/flask.svg" alt="" width="24" height="50">
@@ -376,7 +385,7 @@
 <script src="../assets/busy.js?v=1"></script>
 <script src="../assets/bfy-settings.js?v=5"></script>
 <script src="../assets/nightsea.js?v=7" defer></script>
-<script src="../assets/bfy.js?v=7"></script>
+<script src="../assets/bfy.js?v=8"></script>
 <script src="../assets/bfy-v2.js?v=4"></script>
 <script src="../assets/bfy-call.js?v=4"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
