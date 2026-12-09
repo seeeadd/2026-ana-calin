@@ -1031,3 +1031,6 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .rp-s6 img:nth-child(2){transition-delay:.05s}.rp-s6 img:nth-child(3){transition-delay:.1s}.rp-s6 img:nth-child(4){transition-delay:.15s}.rp-s6 img:nth-child(5){transition-delay:.2s}.rp-s6 img:nth-child(6){transition-delay:.25s}
 .rp-s6 figcaption{font-size:14.5px}
 @media (max-width:760px){.rp-slides.rp-s6,.jay .rp-slides.rp-s6{grid-template-columns:1fr 1fr;gap:8px}}
+
+/* the Exit Lab wordmark on the dark offer card: a white file, not a filter (some phones showed it black, Dec 9) */
+.rp-offer .of-wm.of-wm-w,.rp-offer .of-logo .of-wm.of-wm-w{filter:drop-shadow(0 0 10px rgba(255,255,255,.35));-webkit-filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
