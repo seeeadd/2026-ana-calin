@@ -197,6 +197,8 @@
         <div class="order-rc"><span>The Exit Lab<small>Jan 5 to Feb 1</small></span><b class="ok">Paid <i aria-hidden="true">✓</i></b></div>
         <div class="order-p"><b data-price>$3,000</b><small>one payment</small></div>
         <div class="tc-slot" id="tc-slot" hidden></div>
+        <!-- ThriveCart one-click embed (Built For You upsell, Exit Lab funnel). Inert here: bfy.js copies it into #tc-slot only when the link carries a ThriveCart order. It sits in the HTML so ThriveCart's Verify can find it. -->
+        <template id="tc-embed"><script async src="//tinder.thrivecart.com/embed/v1/thrivecart.upsells.js"></script><div class="thrivecart-custom-upsell-target" data-thrivecart-account="creatingowners"  data-thrivecart-product="7" data-thrivecart-v="v2"></div></template>
         <a class="btn btn-big" href="#order" data-yes data-cta="order" data-busy="Opening secure checkout" data-busy2="Taking you to checkout"><span class="sf" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span><span class="bt">Yes, build my launch</span><span class="arr" aria-hidden="true">→</span></a>
         <p class="order-n"><span data-onenote hidden>On the card you just used. Nothing to type.</span><span data-linknote>Secure checkout. Your Lab seat is paid either way.</span></p>
       </div>
@@ -299,7 +301,7 @@
 <script src="../assets/busy.js?v=1"></script>
 <script src="../assets/bfy-settings.js?v=3"></script>
 <script src="../assets/nightsea.js?v=6" defer></script>
-<script src="../assets/bfy.js?v=6"></script>
+<script src="../assets/bfy.js?v=7"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
 </body>
 </html>
