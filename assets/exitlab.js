@@ -1,11 +1,10 @@
 /* The Exit Lab offer pages (/program long, /join short), v7. Every fact the pages print lives in LAB below.
    The facts are Ana's own (her drafts at howwegrowtoday.com/exit-lab/, chosen by Sean Dec 2, 2026). */
 window.LAB = {
-  /* Back on ThriveCart (Sean, Dec 9: Ana fixed the Exit Lab checkout). Both options are on ThriveCart's own checkout, and
-     the one-click Built For You upsell (/built-for-you/) only works for buyers who pay there. Old Stripe links:
-     full https://buy.stripe.com/6oU7sL14s42654kg6bc7u0H · plan https://buy.stripe.com/4gMaEX4gEgOS8gwbPVc7u0I */
-  CHECKOUT_FULL: '',
-  CHECKOUT_PLAN: '',
+  /* Dec 9: back on ThriveCart (Theia). Was: Stripe Payment Links (Sean, Dec 8: the ThriveCart Exit Lab checkout has no working payment processor).
+     Back to ThriveCart: CHECKOUT = 'https://creatingowners.thrivecart.com/the-exit-lab/' and empty the two Stripe links. */
+  CHECKOUT_FULL: '', // $1,500 in full
+  CHECKOUT_PLAN: '', // 2 payments of $850
   CHECKOUT: 'https://creatingowners.thrivecart.com/the-exit-lab/',
   CLOSED_URL: 'https://howwegrowtoday.substack.com/subscribe',     // where the buttons go once doors close
   // New York times, as UTC. Checkout is open from Dec 2 (Sean, Dec 2: "We don't have to wait until December 9");
