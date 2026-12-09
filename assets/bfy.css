@@ -538,3 +538,208 @@ em{font-style:italic}
   .rules-h{font-size:30px}
   .rules+.why{margin-top:64px}
 }
+
+/* =====================================================================================================
+   v6 page copy (Dec 9, "its missing som"): built on Ana's video. Her question in the hero, her call beside it,
+   the setup wall, February live, why 10 in her words. The call sheet and side by side are gone from the page.
+   ===================================================================================================== */
+/* hero: text, lead and the team line on the left; her call on the right; with a call, the receipt drops under the text */
+.hero-g{grid-template-rows:auto auto auto 1fr;row-gap:0}
+.hero-t{grid-column:1;grid-row:1}
+.hero-g>.lead{grid-column:1;grid-row:2}
+.lead-t{grid-column:1;grid-row:3}
+.hero-g>.rc{grid-column:2;grid-row:1 / span 4;align-self:start}
+.has-call .hero-g>.ring{grid-column:2;grid-row:1 / span 4;align-self:start}
+.has-call .hero-g>.rc{grid-column:1;grid-row:4;margin-top:36px;max-width:520px;transform:none}
+.hero h1{font-size:clamp(46px,5.5vw,78px);line-height:1}
+.hero-q{font-family:var(--t);font-style:normal;font-weight:600;font-size:clamp(19px,1.6vw,22px);line-height:1.35;color:rgba(255,248,238,.78);margin:0 0 14px;text-wrap:balance}
+.hero h1 em{margin-top:4px}
+.lead-t{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:34em;padding:14px 18px 14px 14px;border-radius:16px;background:rgba(6,20,40,.5);box-shadow:inset 0 0 0 1px rgba(255,212,0,.42);font-size:17px;line-height:1.5;color:var(--wash-80)}
+.lead-t b{color:#fff}
+.lead-t .bfy-seal{width:40px;height:40px}
+.lead-t .bfy-seal svg{width:30px;height:30px}
+
+/* Ana's call: her name and the honest status above, her phone, two buttons under it (no app's look, no sound) */
+.ring{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:6px}
+.ring-id{display:flex;align-items:center;gap:12px;text-align:left}
+.ring-id b{display:block;font-family:var(--d);font-weight:400;font-size:40px;line-height:1;color:var(--wash)}
+.ring-st{display:block;margin-top:4px;font-size:15px;font-weight:700;color:var(--sun)}
+.ring-rec{margin-top:8px;padding:3px 10px;border-radius:999px;background:rgba(255,248,238,.1);font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--wash-80)}
+.ring-ph{margin-top:18px;width:min(330px,78vw);padding:10px;border-radius:48px;background:#0A0A0B;box-shadow:0 0 0 1.5px rgba(255,255,255,.16),0 0 0 9px rgba(255,212,0,.12),0 40px 70px -30px rgba(0,0,0,.85)}
+.ring-scr{position:relative;aspect-ratio:9/16;border-radius:38px;overflow:hidden;background:#1d1a18}
+.ring-still,.ring-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ring-v{opacity:0;transition:opacity .3s var(--ease);background:#000}
+.ring.playing .ring-v,.ring[data-state="paused"] .ring-v{opacity:1}
+.ring-hit{position:absolute;inset:0;z-index:2;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ring-hit:focus-visible{outline:3px solid var(--sun);outline-offset:-6px;border-radius:38px}
+.ring[data-state="paused"] .ring-scr:after{content:"";position:absolute;left:50%;top:50%;width:74px;height:74px;translate:-50% -50%;border-radius:50%;z-index:1;pointer-events:none;
+  background:rgba(255,248,238,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231A1412'/%3E%3C/svg%3E") 56% 50%/34px no-repeat;box-shadow:0 10px 24px -8px rgba(0,0,0,.6)}
+.ring-act{display:flex;justify-content:center;gap:40px;margin-top:22px}
+.ring-b{display:flex;flex-direction:column;align-items:center;gap:9px;border:0;background:none;color:var(--wash);font:800 14.5px/1.2 var(--t);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ring-b i{position:relative;width:66px;height:66px;border-radius:50%;display:grid;place-items:center}
+.ring-b svg{width:28px;height:28px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring-yes i{background:var(--sun);border:1.5px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.ring-yes svg{fill:var(--ink);stroke:none}
+.ring-full i{box-shadow:inset 0 0 0 1.5px rgba(255,248,238,.55)}
+.ring-full svg{stroke:var(--wash)}
+.ring-b:hover i{transform:translateY(-1px)}
+.ring-b:focus-visible{outline:3px solid var(--sun);outline-offset:4px;border-radius:12px}
+.ring-yes i:after{content:"";position:absolute;inset:-2px;border-radius:50%;box-shadow:0 0 0 3px rgba(255,212,0,.7);opacity:0;pointer-events:none}
+.ring.ringing .ring-yes i:after{animation:ringp 9s ease-out infinite}
+@keyframes ringp{0%{transform:scale(1);opacity:.8}9%{transform:scale(1.55);opacity:0}11%{transform:scale(1);opacity:.8}20%{transform:scale(1.55);opacity:0}22%{transform:scale(1);opacity:.8}31%{transform:scale(1.55);opacity:0}100%{transform:scale(1.55);opacity:0}}
+.ring-end{margin-top:22px;width:min(330px,78vw)}
+.ring-end .btn{width:100%;white-space:normal;min-height:56px}
+
+/* the setup wall: a paper list, one line is yours, the rest stamped */
+.wall-s{padding-top:96px}
+.wall{position:relative;max-width:880px;margin-inline:auto;background:var(--paper);color:var(--ink);border-radius:8px;padding:30px 36px 28px;box-shadow:0 34px 70px -34px rgba(0,0,0,.7)}
+.wall:before{content:"";position:absolute;inset:0;border-radius:inherit;background:url("../img/vip/paint/tx-grain.webp") 0 0/360px;opacity:.3;mix-blend-mode:multiply;pointer-events:none}
+.wall>*{position:relative}
+.wall-h{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.wall-t{font-family:var(--hand);font-size:25px;line-height:1.2;color:var(--blue)}
+.wall-c{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-60);white-space:nowrap}
+.wl li{position:relative;display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:14px 0 14px 40px;border-top:1px dashed rgba(26,20,18,.16)}
+.wl li:first-child{border-top:0}
+.wl li:before{content:"";position:absolute;left:0;top:50%;translate:0 -50%;width:24px;height:24px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--ink);
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4 6.6 11.4 12.6 4.8' fill='none' stroke='%231B63A9' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") 50%/16px no-repeat}
+.wl-n b{display:block;font-size:19px;line-height:1.25;font-weight:800}
+.wl-n small{display:block;margin-top:2px;font-size:14.5px;line-height:1.4;color:var(--ink-60)}
+.st{justify-self:end;padding:6px 11px 5px;border:2.5px solid currentColor;border-radius:8px;color:var(--blue);background:rgba(27,99,169,.06);font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transform:rotate(-3deg)}
+.wl-you{margin-inline:-14px;padding-left:54px!important;padding-right:14px!important;border-radius:10px;background:var(--sun-t);border-top:0!important}
+.wl-you+li{border-top:0}
+.wl-you:before{left:14px!important;background-image:none!important;box-shadow:inset 0 0 0 2px var(--pink-t)!important}
+.st-you{color:var(--pink-t);background:rgba(223,9,138,.07)}
+.wall-f{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:10px;padding-top:18px;border-top:1.5px solid var(--ink)}
+.wall-f p{display:flex;align-items:center;gap:14px;font-size:15.5px;line-height:1.35;font-weight:700;color:var(--ink-60)}
+.wall-big{font-family:var(--d);font-weight:400;font-size:66px;line-height:.85;color:var(--ink-40)}
+.wall-us{color:var(--ink)!important}
+.wall-us .wall-big{color:var(--pink-t)}
+.wall-you{max-width:40em;margin:28px auto 0;text-align:center;font-size:17.5px;line-height:1.55;color:var(--wash-80)}
+.wall-you b{color:var(--wash)}
+@media (prefers-reduced-motion:no-preference){
+  .wall.pr .st{opacity:0;transform:rotate(-3deg) scale(1.7)}
+  .wall.pr.in .st{animation:stamp .32s cubic-bezier(.3,1.4,.5,1) both}
+  .wall.pr.in li:nth-child(1) .st{animation-delay:.1s}.wall.pr.in li:nth-child(2) .st{animation-delay:.32s}.wall.pr.in li:nth-child(3) .st{animation-delay:.48s}.wall.pr.in li:nth-child(4) .st{animation-delay:.64s}
+  .wall.pr.in li:nth-child(5) .st{animation-delay:.8s}.wall.pr.in li:nth-child(6) .st{animation-delay:.96s}.wall.pr.in li:nth-child(7) .st{animation-delay:1.12s}.wall.pr.in li:nth-child(8) .st{animation-delay:1.28s}
+}
+@keyframes stamp{to{opacity:1;transform:rotate(-3deg) scale(1)}}
+
+/* February: what's live, pictured with Ana's own pages (labelled), then the band as before */
+.band-h{max-width:16em;text-wrap:balance}
+.live{display:grid;grid-template-columns:1.55fr .5fr 1.15fr;gap:24px;align-items:end;margin-top:44px}
+.lv{margin:0}
+.lv figcaption{margin-top:12px;font-size:14px;font-weight:700;line-height:1.35;color:var(--wash-80);text-align:center}
+.lv-br{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#F2ECE2;border-radius:10px 10px 0 0}
+.lv-br i{width:8px;height:8px;border-radius:50%;background:#E3D8C8}
+.lv-br span{display:inline-flex;align-items:center;gap:5px;margin-left:10px;padding:2px 10px;border-radius:6px;background:#fff;font-size:11.5px;font-weight:700;color:var(--ink-80);white-space:nowrap}
+.lv-br svg{width:11px;height:11px;fill:none;stroke:#1E7A46;stroke-width:1.6}
+.lv-pg img,.lv-wl img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;border-radius:0 0 10px 10px;box-shadow:0 24px 44px -22px rgba(0,0,0,.8)}
+.lv-phone{width:100%;max-width:150px;margin-inline:auto;padding:6px;border-radius:24px;background:#0A0A0B;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 44px -22px rgba(0,0,0,.8)}
+.lv-phone img{width:100%;aspect-ratio:9/16;object-fit:cover;object-position:50% 100%;border-radius:19px}
+.live-n{margin-top:14px;text-align:center;font-size:13.5px;color:var(--wash-60)}
+.band .band-g{margin-top:64px}
+.band-t .band-l{margin-top:0}
+
+/* why only 10, in her words, over the order card */
+.ten{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;max-width:640px;margin:-8px auto 44px;padding:16px 22px 16px 16px;border-radius:18px;background:rgba(6,20,40,.55);box-shadow:inset 0 0 0 1px rgba(255,212,0,.45)}
+.ten-n{grid-row:span 2;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-family:var(--d);font-size:32px;line-height:1;box-shadow:0 0 0 1.5px var(--ink)}
+.ten blockquote p{font-family:var(--d);font-size:27px;line-height:1.15;color:var(--wash)}
+.ten figcaption{font-size:13.5px;color:var(--wash-60)}
+
+@media (max-width:1024px){
+  .hero-g,.has-call .hero-g{display:block}
+  .has-call .hero-g>.rc,.hero-g>.rc{margin-top:40px;max-width:none}
+  .ring{margin:34px 0 8px}
+  .live{grid-template-columns:1.4fr .55fr 1.1fr;gap:16px}
+}
+@media (max-width:640px){
+  .hero h1{font-size:clamp(36px,10.4vw,48px)}
+  .hero h1 em{margin-top:4px}
+  .hero-q{font-size:19px;margin-bottom:10px}
+  .ring{margin:26px 0 4px}
+  .ring-id b{font-size:34px}
+  .ring-ph{width:min(300px,80vw);border-radius:44px;padding:9px}
+  .ring-scr{border-radius:35px}
+  .ring-act{gap:30px}
+  .ring-b{font-size:14px}
+  .ring-b i{width:62px;height:62px}
+  .lead-t{font-size:16px;align-items:flex-start}
+  .lead-t .bfy-seal{width:34px;height:34px}.lead-t .bfy-seal svg{width:25px;height:25px}
+  .wall-s{padding-top:72px}
+  .wall{padding:22px 16px 20px}
+  .wall-t{font-size:21px}
+  .wall-c{display:none}
+  .wl li{grid-template-columns:1fr;gap:6px;padding:13px 0 13px 36px}
+  .wl li:before{top:15px;translate:none;width:22px;height:22px}
+  .wl-you{margin-inline:-8px;padding-left:44px!important;padding-right:8px!important}
+  .wl-you:before{left:8px!important}
+  .wl-n b{font-size:17.5px}
+  .wl-n small{font-size:14px}
+  .st{justify-self:start;font-size:11.5px;padding:4px 9px 3px;border-width:2px}
+  .wall-f{grid-template-columns:1fr;gap:10px}
+  .wall-big{font-size:52px;min-width:34px}
+  .wall-you{font-size:16px}
+  .live{grid-template-columns:1fr 1fr;gap:20px 14px}
+  .lv-pg{grid-column:1 / -1}
+  .lv-wl img{aspect-ratio:4/5}
+  .band .band-g{margin-top:48px}
+  .ten{grid-template-columns:auto 1fr;padding:14px 16px 14px 12px;margin-bottom:34px}
+  .ten-n{width:48px;height:48px;font-size:27px}
+  .ten blockquote p{font-size:22px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .order.pr.in .order-l ul:first-of-type li:nth-of-type(5){animation-delay:.48s}
+  .order.pr.in .order-l ul:first-of-type li:nth-of-type(6){animation-delay:.6s}
+  .order.pr.in .order-l ul:first-of-type li:nth-of-type(7){animation-delay:.72s}
+  .order.pr.in .order-l ul:nth-of-type(2) li{animation-delay:.86s}
+  .order.pr.in .order-l ul:nth-of-type(2) li:nth-of-type(2){animation-delay:.98s}
+  .order.pr.in .order-l ul:nth-of-type(2) li:nth-of-type(3){animation-delay:1.1s}
+  .order.pr.in .order-l ul:nth-of-type(3) li{animation-delay:1.24s}
+  .order.pr.in .order-l ul:nth-of-type(3) li:nth-of-type(2){animation-delay:1.36s}
+}
+/* the moon sits clear of Ana's name when her call is in the hero */
+.has-call .hero-moon{width:88px;height:88px;top:18px;right:1.5%}
+@media (max-width:1024px){.has-call .hero-moon{width:64px;height:64px;top:10px;right:3%}}
+@media (max-width:640px){.has-call .hero-moon{width:56px;height:56px;top:4px;right:-12px}}
+.lv{min-width:0}
+.lv-br span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){
+  .live{grid-template-columns:minmax(0,.62fr) minmax(0,1fr);align-items:end}
+  .lv-wl img{aspect-ratio:3/4}
+  .lv figcaption{font-size:13px}
+}
+@media (max-width:640px){.lv-wl img{object-position:0 0}}
+/* call: quiet scroll cue, not a link (Sean, Dec 9: "they just have to scroll") */
+.ring-cue{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;font-size:15px;color:var(--wash-60)}
+.ring-cue svg{width:18px;height:18px;fill:none;stroke:var(--sun);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.ring-cue svg{animation:none}}
+
+/* ===== v5.1 Ana's call, light (Sean, Dec 9: "very light just for the feel not literal"; autoplay silent; scroll, no jump) ===== */
+.ring-rec{margin-top:0;padding:0;background:none;font-size:15px;letter-spacing:0;color:var(--wash-80)}
+.ring-rec b{color:var(--sun)}
+.ring-ph{margin-top:14px}
+.ring-v{opacity:0}
+.ring.playing .ring-v{opacity:1}
+.ring-chip{position:absolute;top:18px;left:50%;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:20px;background:rgba(10,12,18,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;pointer-events:none;
+  font:800 13.5px/1 var(--t);color:#fff;font-variant-numeric:tabular-nums}
+.ring-chip img{width:24px;height:24px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.85)}
+.ring-chip i{width:7px;height:7px;margin-left:2px;border-radius:50%;background:#34C759;box-shadow:0 0 0 3px rgba(52,199,89,.25)}
+.ring-chip span{font-weight:700;color:rgba(255,255,255,.88)}
+.ring-snd{position:absolute;left:50%;bottom:7%;z-index:3;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px 0 13px;border:0;border-radius:26px;white-space:nowrap;cursor:pointer;
+  background:rgba(14,16,22,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1.5px rgba(255,255,255,.3);color:#fff;font:800 15.5px/1 var(--t);-webkit-tap-highlight-color:transparent}
+.ring-snd svg{width:26px;height:26px;flex:none}
+.ring-spk{fill:#fff}
+.ring-w{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;animation:ringw 1.8s ease-in-out infinite}
+@keyframes ringw{50%{opacity:.4}}
+.ring-snd:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.ring-snd[hidden],.ring-done[hidden]{display:none}
+.ring-done{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(6,20,40,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer}
+.ring-done img{width:72px;height:72px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.ring-done p{margin:4px 0 0;font:400 32px/1 var(--d);color:var(--wash)}
+.ring-done small{font-weight:700;color:var(--wash-60)}
+.ring-act{margin-top:16px}
+.ring-full i{width:48px;height:48px}
+.ring-full svg{width:22px;height:22px}
+.ring-b{font-size:13px}
+@media (prefers-reduced-motion:reduce){.ring-w{animation:none}}
