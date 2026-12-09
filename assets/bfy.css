@@ -198,6 +198,7 @@ em{font-style:italic}
 .letter-h b{display:block;font-family:var(--d);font-weight:400;font-size:28px;line-height:1.05}
 .letter-h small{font-size:13.5px;color:var(--ink-60)}
 .letter-b p{font-size:18.5px;line-height:1.7;color:var(--ink-80)}
+.letter-b p+p{margin-top:14px}
 .fit{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:22px 0 26px}
 .fit h3{font-family:var(--d);font-weight:400;font-size:28px;line-height:1.1;margin-bottom:6px}
 .fit li{position:relative;padding:10px 0 10px 32px;border-top:1px solid var(--ink-10);font-size:16px;line-height:1.5;color:var(--ink-80)}
@@ -485,3 +486,14 @@ em{font-style:italic}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+
+/* v4: the team's credentials, under the filmstrip (Sean, Dec 9) */
+.crew{max-width:900px;margin:72px auto 0;padding:30px 34px 32px;border:1px solid var(--wash-15);border-radius:22px;background:rgba(255,248,238,.04)}
+.crew-h{font-family:var(--d);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.08;letter-spacing:-.005em;color:var(--wash);text-wrap:balance}
+.crew-h em{color:var(--sun)}
+.crew p{margin-top:12px;font-size:17px;line-height:1.6;color:var(--wash-80);max-width:44em}
+.crew .crew-k{margin-top:22px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--wash-60)}
+.crew-t{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0}
+.crew-t li{font-size:14px;font-weight:600;line-height:1.3;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,212,0,.35);background:rgba(255,212,0,.06);color:var(--wash)}
+.crew+.why{margin-top:80px}
+@media(max-width:640px){.crew{margin-top:56px;padding:24px 20px 26px}.crew p{font-size:16px}.crew-t li{font-size:13.5px}.crew+.why{margin-top:64px}}
