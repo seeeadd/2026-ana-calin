@@ -61,3 +61,17 @@ offer's promise), "done for you" as the headline itself (it's a feature, not a b
   thank-you page. Then you keep me for six months after the Lab, in a group of 10."
 
 If Sean wants a test later: A vs B as a 50/50, the same way the VIP headline test was planned.
+
+## Round 3 (Dec 9, later): Sean, "Dogshit headline"
+
+Winnow r3 (full notes in `tools/offer-art/bfy/JUDGE_BUILT_FOR_YOU.md`): A sold the Lab's own promise back to someone who
+bought it a minute ago, named a chore instead of a desire, repeated the done-for-you line in the negative, and showed
+the "X without Y" formula. Now on the branch:
+
+- **H1:** The Pages You Just Bought From? My Team Built Them.
+- Done-for-you line unchanged: You make the offer. My team builds your launch.
+- The hero mockups now show the pages the buyer just used (/program, /join's order card, /welcome), so the H1 is true.
+
+Ranked alternatives: Don't Launch Alone. I'm Staying Six More Months. / Spend January on Your Offer, Not on the Tech. /
+The Lab Ends February 1. I Don't. / Don't Let Your Offer Get Stuck in the Tech.
+Open: Title Case (Ana's rule so far) or sentence case (what /program, /join, /vip and /welcome use).

@@ -65,16 +65,19 @@
     ctx.fillStyle = sky; ctx.fillRect(0, 0, W, hz + 1);
     // water: lighter haze at the horizon, deep navy toward the viewer
     var wt = ctx.createLinearGradient(0, hz, 0, H);
-    wt.addColorStop(0, '#173B6C'); wt.addColorStop(0.18, '#102D57'); wt.addColorStop(1, '#0A1D3B');
+    wt.addColorStop(0, '#14335F'); wt.addColorStop(0.18, '#102D57'); wt.addColorStop(1, '#0A1D3B');
     ctx.fillStyle = wt; ctx.fillRect(0, hz, W, sea);
     // the moon's glow on the water
     var mg = ctx.createRadialGradient(mx, hz, 0, mx, hz, Math.max(W * 0.38, 260));
     mg.addColorStop(0, 'rgba(255,226,140,.16)'); mg.addColorStop(0.5, 'rgba(255,214,110,.05)'); mg.addColorStop(1, 'rgba(255,214,110,0)');
     ctx.fillStyle = mg; ctx.fillRect(0, hz, W, sea);
     // the horizon line, soft
-    var hl = ctx.createLinearGradient(0, hz - 3, 0, hz + 5);
-    hl.addColorStop(0, 'rgba(140,185,240,0)'); hl.addColorStop(0.45, 'rgba(150,195,245,.22)'); hl.addColorStop(1, 'rgba(140,185,240,0)');
-    ctx.fillStyle = hl; ctx.fillRect(0, hz - 3, W, 8);
+    // Winnow r3: the line must not cut through the headline, so it lives only on the moon's side, and not on phones
+    if (W > 640) for (var ri = -3; ri <= 4; ri++) {
+      var wgt = Math.max(0, 1 - Math.abs(ri - 0.5) / 4), hg = ctx.createLinearGradient(0, 0, W, 0);
+      hg.addColorStop(0, 'rgba(150,195,245,0)'); hg.addColorStop(0.55, 'rgba(150,195,245,0)'); hg.addColorStop(0.78, 'rgba(150,195,245,' + (0.22 * wgt).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(150,195,245,' + (0.22 * wgt).toFixed(3) + ')');
+      ctx.fillStyle = hg; ctx.fillRect(0, hz + ri, W, 1);
+    }
     // the moon's reflection: a soft column of light down the water
     var cw = Math.max(80, W * 0.11), sy = Math.max(1, sea * 0.75 / cw);
     ctx.save(); ctx.translate(mx, hz); ctx.scale(1, sy);
