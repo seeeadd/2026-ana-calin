@@ -16,4 +16,5 @@
   once(document.querySelector('.order'), .25);
   once(document.querySelector('.sheet'), .15);
   once(document.querySelector('.mo'), .6);
+  once(document.querySelector('.roll'), .12);
 })();
