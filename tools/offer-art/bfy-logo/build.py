@@ -72,6 +72,6 @@ wb, wbox = word(K, 100); out('wordmark-dark.svg', wrap_svg((wb, wbox), 0.01, h=1
 b, box, d = lockup(C); out('lockup.svg', wrap_svg((b, box), 0.02, h=120, title=T))
 b, box, d = lockup(K); out('lockup-dark.svg', wrap_svg((b, box), 0.02, h=120, title=T))
 dst = os.path.join(ROOT, 'img', 'bfy', 'brand'); os.makedirs(dst, exist_ok=True)
-for n in ('mark.svg', 'wordmark.svg', 'lockup.svg', 'lockup-dark.svg'):
+for n in ('mark.svg', 'wordmark.svg', 'wordmark-dark.svg', 'lockup.svg', 'lockup-dark.svg'):
     shutil.copy(os.path.join(HERE, n), os.path.join(dst, n))
 print('ok')

@@ -878,3 +878,31 @@ html body .ring-snd{bottom:2.2%;min-height:42px}
 .order .secured svg{display:inline-block;vertical-align:-3px;margin:0 6px 0 0}
 .rl2-new .rl2-wm{height:29px;margin-bottom:-5px}
 @media (max-width:640px){.rl2-new .rl2-wm{height:24px;margin-bottom:-4px}}
+
+/* v5.5 Sean, Dec 9: the hero receipt was "awkwardy placed" (bottom left, empty space under the call). With the call it
+   now runs as one wide order strip under the text and the call: the two products with their logos on the left, the
+   total and the button on the right. The header carries the new Built For You logo ("change too"). */
+.rc .rl2-paid{border-top:0}
+.rc .rl2>span small{font-size:14.5px}
+.rc-pay .rc-t{padding-top:6px}
+@media (min-width:1025px){
+  .has-call .hero-g>.rc{grid-column:1 / -1;grid-row:5;justify-self:center;width:100%;max-width:1000px;margin-top:72px}
+}
+@media (min-width:760px){
+  .has-call .rc{padding:26px 34px 24px}
+  .has-call .rc-g{display:grid;grid-template-columns:1.05fr .95fr;gap:0 44px;align-items:center}
+  .has-call .rc-items{align-self:stretch;padding-right:44px;margin-right:-44px;border-right:1px dashed rgba(26,20,18,.18)}
+  .has-call .rc-items .rl2:last-child{border-bottom:0}
+  .has-call .rc-pay{padding-top:8px}
+}
+.hd-mk{flex:none;width:auto;height:42px}
+.hd-wm{display:block;width:auto;height:24px;margin-bottom:-2px}
+@media (max-width:640px){.hd-mk{height:36px}.hd-wm{height:20px}}
+@media (min-width:760px){
+  .has-call .rc-items{padding-right:0;margin-right:0;padding-right:40px;display:flex;flex-direction:column;justify-content:center}
+  .has-call .rc-g{gap:0 40px}
+  .has-call .rc .no{font-size:15px}
+}
+.hd-mk{height:46px}.hd-wm{height:27px}
+@media (max-width:640px){.hd-mk{height:40px}.hd-wm{height:23px}}
+@media (max-width:759px){.rc .rc-items .rl2:last-child{border-bottom:1px dashed rgba(26,20,18,.18)}}
