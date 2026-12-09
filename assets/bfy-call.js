@@ -25,6 +25,9 @@
   v.className = 'ring-v'; v.muted = true; v.loop = true; v.preload = 'metadata';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
   v.src = src; v.setAttribute('aria-label', 'Ana’s call, with captions');
+  /* Wistia first; if it ever fails to load, the copy on this site takes over (S.CALL_MP4_FALLBACK). */
+  var fb = S.CALL_MP4_FALLBACK;
+  v.addEventListener('error', function(){ if (fb && v.getAttribute('src') !== fb) { v.src = fb; v.load(); quiet() } });
   scr.insertBefore(v, scr.firstChild);
   card.hidden = false;
   document.documentElement.classList.add('has-call');
