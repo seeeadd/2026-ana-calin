@@ -29,6 +29,11 @@
     var own = document.querySelector('.order-top > [data-yes]'); if (own) own.hidden = true;
     $$('[data-onenote]').forEach(function(el){ el.hidden = false });
     $$('[data-linknote]').forEach(function(el){ el.hidden = true });
+    /* Our "No thanks" links press ThriveCart's own decline when its block has one, so the funnel moves on the way it expects. */
+    $$('[data-no]').forEach(function(a){ a.addEventListener('click', function(e){
+      var d = Array.prototype.slice.call(slot.querySelectorAll('a,button')).filter(function(b){ return /\b(no|decline|skip)\b/i.test(b.textContent) })[0];
+      if (d) { e.preventDefault(); d.click() }
+    }) });
     var fp = document.querySelector('[data-faqpay]');
     if (fp) fp.textContent = 'One payment of ' + (S.PRICE || '$3,000') + ', on the card you just used, so there’s nothing to type. Your Lab seat is already paid and doesn’t change.';
   }
