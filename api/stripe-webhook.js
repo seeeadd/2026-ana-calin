@@ -82,6 +82,26 @@ module.exports = async function handler(req, res) {
       out.tagged = tags.length;
     }
 
+    // Flodesk: a Lab buyer joins exitlab_buyer, which every Exit Lab sales email excludes, so the sales emails stop
+    // (Sean, Dec 10). Same segment the ThriveCart webhook uses. Runs only when FLODESK_API_KEY is set.
+    var fdKey = process.env.FLODESK_API_KEY;
+    if (fdKey && email && (what === 'lab_full' || what === 'lab_plan')) {
+      var fd = async function (path, body) {
+        var r = await fetch('https://api.flodesk.com/v1' + path, {
+          method: 'POST',
+          headers: { Authorization: 'Basic ' + Buffer.from(fdKey + ':').toString('base64'), 'Content-Type': 'application/json',
+            'User-Agent': 'exit-plan-site' },
+          body: JSON.stringify(body)
+        });
+        if (!r.ok) throw new Error('flodesk_' + r.status);
+      };
+      var fsub = { email: email };
+      if (first) fsub.first_name = first;
+      await fd('/subscribers', fsub);
+      await fd('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: [process.env.FLODESK_SEG_LAB || '6b194dbe227f833962413d06'] });
+      out.flodesk = 1;
+    }
+
     // the Google Sheet: one row per sale (best effort, never blocks the tagging)
     var url = process.env.SURVEY_SHEET_URL, skey = process.env.SURVEY_SHEET_KEY;
     if (url && skey) {
