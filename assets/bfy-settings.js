@@ -22,5 +22,10 @@ window.BFY = {
   DECLINE_URL:     '/welcome/',        // "No thanks" goes here (the Lab welcome page); ?plan= is passed along
   PLACES_TOTAL:    10,
   PLACES_LEFT:     10,                 // set by hand after EVERY sale (whoever sees the sale notification), or the page oversells. 0 = full: the page sends everyone to DECLINE_URL
-  PRICE:           '$3,000'
+  PRICE:           '$3,000',
+  /* Ana's call in the hero (assets/bfy-call.js). The card stays hidden while both are empty.
+     CALL_MP4: the edit's direct mp4 (after Sean uploads it to Wistia: the mp4 asset URL from
+     https://fast.wistia.com/embed/medias/<id>.json). CALL_WISTIA: a Wistia id, used once assets/wistia-vsl.js v12 exists. */
+  CALL_MP4:        '',
+  CALL_WISTIA:     ''
 };

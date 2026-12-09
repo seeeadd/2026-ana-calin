@@ -468,3 +468,64 @@ motion showing everything); Ana's notes (#2) not used (needs Ana's OK).
    and who saw it (VIP-only, post-purchase, tomorrow's email) before a piece goes in the roll.
 2. Screenshots of our own live pages carry simulated social proof (tickers with first names): crop or hide it before
    reuse as proof elsewhere.
+
+## Round 7 (2026-12-09): v5 copy rebuilt around Ana's call script (Quill, words)
+
+**What changed:** the page now tells the same story as Ana's recorded call. Hero: her question as a small quote line
+("But Ana, how do I set it all up?"), then the H1 Sean picked, "Just make the offer. *My team sets up everything
+else.*" Then the setup wall (8 lines from offer to live, 7 stamped Done for you), the call card, February (live, plus Ana
+Feb to Jul), proof (shortened), why 10 in Ana's words, the order card, a trimmed letter and FAQ. Cut: the call sheet,
+the side-by-side table, the old band cap, the insider headings. Every scope list and decline link now names the same
+seven things (domain, sales page, checkout, welcome page, course, scheduling, sales emails drafted).
+
+**Fixed in this round:**
+1. "your domain, bought and connected": whether the team buys the domain is not confirmed. Now "set up, connected and
+   secure".
+2. The team claim ("everything you saw this week was made by the team who'll set up yours") was said in the hero and
+   again in the why-quote. Kept once, early, in Ana's voice (hero, under the lead); the proof section shows the pieces
+   without repeating it.
+3. H1 "You don't. We do." replaced per Sean ("combine this with the previous heading"), then by Sean's pick
+   "Just make the offer. My team sets up everything else." Title tag matches.
+4. The lead opened "My team sets up everything around it", repeating the new H1's verb. Now "Around it, my team
+   handles your domain, ...".
+5. Income lines from the script ("first 10K month", "full business already live") not used anywhere. "Live by
+   February" appears only as a statement about the work.
+6. Refunds: not mentioned anywhere (no promise, no policy line).
+
+**Held:** "I won't only show you how. I'm having it done for you." is a not-X-but-Y shape, but it is Ana's own line
+from the script; kept as a quote. No client names, counts or revenue. No em or en dashes (0 in the page and the script).
+
+**Open for Sean:**
+- **Three months vs Feb to Jul.** In the video Ana says "we are going to work together for three months". The page
+  says six months, February to July. Trim that sentence from the video, or reword it.
+- The quote line reads well above the new H1 (question, then answer); no change needed. Per Sean ("use manrope for
+  but ana how do...") it is now Manrope 600, upright, soft cream, 19px on phones to 22px on desktop, quote marks kept.
+
+**Verdict:** PASS after fixes 1 to 6.
+
+## Round 7, part B (2026-12-09): v5 renders (Winnow, 1440 / 1280 / 1024 / 768 / 390 / 375 / 320)
+
+Checked with and without the local call preview (`?callsrc=local`). Zero sideways overflow at all seven widths, every
+hook present, no console errors. Full page: about 8,850 px at 1280 and 1440, 10,400 to 11,900 px on tablets and phones.
+
+**H1 wrap:** "Just make the offer." / "My team sets up" / "everything else." at 1440, 1280, 390, 375 and 320; two
+lines at 1024 and 768. No orphans; the quote line stays on one line at every width.
+
+**Fixed in this round:**
+1. The moon sat on "Ana Calin" in the call card at 1280. Moved and shrunk when the call shows.
+2. At 320 the February "live" grid overflowed (the browser-bar URL forced its min width). Min width 0, URL ellipsis,
+   new phone columns; the welcome-page crop anchored top left.
+3. Call card: if the browser refuses to play, the card now returns to ringing and resets its status line (it used to
+   say "On the call" while still). Real playback checked with a WebM stand-in: answer, timer, pause, and state all work.
+
+**Open:**
+- On phones the Answer button sits about 1,030 px down at 390 (her face shows in the first screen, and tapping her
+  face also answers). The call card design is being reworked separately (autoplay muted inside a video-call screen);
+  that port replaces this.
+- Dead CSS from v4 (`.sheet`, `.vs`, `.cap`) is still in bfy.css; remove in a cleanup pass.
+- Sean, Dec 9: "they just have to scroll to see the rest of the page not redirect". Removed both "Read it instead"
+  links and their jump code. Under the call: a quiet cue, "Everything she mentions is below", with a small yellow
+  chevron that nudges (still under reduced motion). Not a link.
+- The length label now defaults to 1:47 (the edit); the script writes the real length once the video loads.
+
+**Verdict:** PASS after fixes 1 to 3.
