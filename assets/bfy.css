@@ -939,3 +939,19 @@ html body .rc .no{font-size:14.5px;margin-top:6px}
 }
 /* phones (Dec 9 sweep): the No thanks links get a bigger invisible tap area, same look */
 @media (pointer:coarse){.no{position:relative}.no:after{content:"";position:absolute;inset:-10px -4px}}
+
+/* v5.7 Sean, Dec 9: "add a light around that area or arrows pointing to that button, so they know they should click that
+   button specifically", then "dont put on wrapper. just around it". ThriveCart's box (#tc-slot and everything inside it)
+   gets no styles at all. The light is a layer the card paints behind it (.order-top::before, placed by bfy.js measuring the
+   box), and a line plus a bouncing arrow sit above it. Arriving from any other Yes button, the light pulses three times. */
+.tc-cue{display:flex;flex-direction:column;align-items:center;gap:2px;margin:2px 0 6px;font-weight:800;font-size:15.5px;color:var(--ink)}
+.tc-cue svg{width:26px;height:26px;fill:none;stroke:#C99A00;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.order-top.tc-on{position:relative;isolation:isolate}
+.order-top.tc-on::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:var(--tcx,20px);width:var(--tcw,0);top:var(--tcy,0);height:var(--tch,0);
+  border-radius:22px;background:radial-gradient(closest-side,rgba(255,212,0,.62),rgba(255,212,0,.26) 62%,rgba(255,212,0,0));transform:scale(1.12,1.25)}
+@media (prefers-reduced-motion:no-preference){
+  .tc-cue svg{animation:tcNudge 1.3s ease-in-out infinite}
+  .order-top.tc-hi::before{animation:tcGlow 1s ease-in-out 3}
+}
+@keyframes tcNudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(5px)}}
+@keyframes tcGlow{0%,100%{opacity:1;transform:scale(1.12,1.25)}50%{opacity:.55;transform:scale(1.2,1.45)}}
