@@ -414,3 +414,57 @@ Read: the playbook repo's `README.md`, `SOP.md`, `pages/page-sop.md` (J1, J2, J1
 12. **No em dashes; sans for reading and numbers, serif for big heads; one highlight per paragraph** (README rule 6, VIP §15).
 13. **Checks before showing Sean:** 1440, 1024, 390, 320; no sideways scroll; no console errors; the phone bar never over the hero button (J12, SOP B5).
 14. **Publish only on Sean's "publish"** (SOP C).
+
+## Round 6 (2026-12-09): the team block, rebuilt (v5, branch only)
+
+Sean on the v4 block, verbatim: "looks underhwelming 3rd priority section. ask winnow and quill for ideas". Built from
+`IDEAS_TEAM_WINNOW.md` #1 and `IDEAS_TEAM_QUILL.md` A with B's claim. Sean's answers, Dec 9: the page may say the team
+made Ana's slides and ran the live days ("yes"); the team wrote her launch emails ("us too"); "full time" is true ("ye");
+the buyer-suppression and checkout-test scope was not answered ("?"), so the rules are worded as practice "in every
+launch they run".
+
+**Judged:** the local page in Chromium at 1440, 1280, 1024, 768, 390, 375 and 320; section crops at deviceScaleFactor 2
+read at 1:1; the fill-in motion checked by sampling computed opacity at 0.3, 1.2 and 3 s (stills only, motion not
+watched at speed). No horizontal overflow, no console errors, every ThriveCart and button hook present at every width.
+
+**What it is now:** the six-page strip, squared (the ±1.2° tilts are gone), then "That was one row of it. *You were
+inside one of their launches.*" at section scale (56 px at 1280, so it no longer sits under both neighbours), then
+three rows by kind with plain labels: the slides, the emails, the live room. Fifteen real pieces, all from Ana's own
+launch, five per row on desktop, the first three per row on phones (3 columns, no scroll effect). Then the claim and
+four rules. Then Ana's quote, unchanged.
+
+**Fixed in this round (before Sean sees it):**
+1. Rules were numbered 1 to 4 in yellow serif: a numbered step label (Claude mark 2) on things that are not steps.
+   Numbers removed; plain rows with hairlines.
+2. The claim line carried a second serif-italic yellow half, right under the roll head's: two in a row (template
+   count). The claim is now plain serif; the roll head keeps the only italic in the block.
+3. The Zoom-room thumbnail clipped the "Live today" pill at its left edge and the big "Day 2 is starting soon" at its
+   bottom. Re-cropped to sit clear on both.
+4. The replay page capture showed the ticker with first names ("David is here too"). Cropped below the ticker; no
+   names anywhere in the roll.
+5. The email row had the Exit Lab receipt email: a buyer on this page may not have opened it yet ("you were inside"
+   must be true one minute after paying). Swapped for the Day 3 live email; label now "we're live, and the replays".
+6. Two pale painted slides (the workshop slide) read as disabled next to the saturated ones. Swapped for the pricing
+   check slide.
+7. Phone: the live-room label promised "the videos", which phones don't show (first three only). That phrase now
+   hides on phones. The roll head's last word no longer orphans ("of&nbsp;it").
+8. Rule proof lines hide on phones; the rules block is 468 px at 390 (was 601).
+
+**Held lines:** no client names, no counts, no revenue, no After Harvest name, no em dashes. The videos are captioned
+by where they ran ("the video on the registration page"), not as made by hand; no painting is captioned hand-painted.
+
+**Deviations from the ideas, accepted:** no sticky zoom-out on desktop (rows fill in once, row by row, with reduced
+motion showing everything); Ana's notes (#2) not used (needs Ana's OK).
+
+**Open for Sean:**
+- Rule 3 "Buyers stop getting the pitch the minute they pay" and the unanswered scope question: stated as practice,
+  not as a promise for the buyer's own launch. Say if the team does set it up in the buyer's tool.
+- The Day 3 email in the roll is sent Dec 10; a buyer on Dec 9 hasn't had it yet. Swap for another piece if that matters.
+
+**Verdict:** PASS after fixes 1 to 8 (applied).
+
+**Learnings candidates:**
+1. A "you were inside it" proof is only true for pieces every buyer has already met at that moment: check send dates
+   and who saw it (VIP-only, post-purchase, tomorrow's email) before a piece goes in the roll.
+2. Screenshots of our own live pages carry simulated social proof (tickers with first names): crop or hide it before
+   reuse as proof elsewhere.
