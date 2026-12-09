@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&family=Meddon&family=Nothing+You+Could+Do&display=swap">
-<link rel="stylesheet" href="../assets/bfy.css?v=5">
+<link rel="stylesheet" href="../assets/bfy.css?v=8">
 </head>
 <body>
 <!-- Structure follows Jay Clouse's Lab Standard upsell (seeeadd/jay-clouse-june-2026 lab-standard/): receipt-card hero,
@@ -30,7 +30,7 @@
   <div class="hd-in">
     <a class="hd-id" href="#top" aria-label="Built For You, an Exit Lab add-on with Ana Calin">
       <span class="bfy-seal" aria-hidden="true"><svg viewBox="0 0 64 64"><use href="#sf"/></svg></span>
-      <span class="bfy-wm"><b>Built <em>for</em> You</b><small>an Exit Lab add-on · with Ana Calin</small></span>
+      <span class="bfy-wm"><b>Built <em>For</em> You</b><small>an Exit Lab add-on · with Ana Calin</small></span>
     </a>
     <ol class="steps" aria-label="Your order">
       <li class="done"><i aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.4 6.6 11.4 12.6 4.8"/></svg></i>Seat paid</li>
@@ -45,7 +45,7 @@
 
 <!-- ============ hero: the Aegean, the receipt card ============ -->
 <section class="hero">
-  <div class="sea" aria-hidden="true"></div>
+  <canvas class="nsea" data-nsea aria-hidden="true"></canvas>
   <div class="hero-moon" aria-hidden="true"></div>
   <div class="wrap hero-g">
     <div class="hero-t">
@@ -95,11 +95,11 @@
 <section class="sec plan">
   <div class="wrap">
     <div class="sh">
-      <div><p class="k">How it fits into the Lab</p><h2 class="h2">You do the thinking. <em>We do the building.</em></h2></div>
+      <div><p class="k">How it fits into the Lab</p><h2 class="h2">You do the thinking. We do the building.</h2></div>
       <p class="sh-s">Same tasks and calls as everyone in the Lab. Built For You runs alongside them.</p>
     </div>
     <ol class="tl">
-      <li><span class="tl-d">Weeks 1 and 2<small>Jan 5 to 18</small></span><div><h3>You find your people and make your offer.</h3><p>With me, on the tasks and calls. This is the part only you can do.</p></div><span class="who you">You, with me</span></li>
+      <li><span class="tl-d">Weeks 1 and 2<small>Jan 5 to 18</small></span><div><h3>You find your people and make your offer.</h3><p>With me, on the tasks and calls.</p></div><span class="who you">You, with me</span></li>
       <li><span class="tl-d">Once your offer is set</span><div><h3>My team builds your sales page, checkout and thank-you page.</h3><p>From your offer, with my methods. You read them and ask for changes.</p></div><span class="who team">My team</span></li>
       <li><span class="tl-d">Week 3<small>Jan 19 to 25</small></span><div><h3>Your sales emails, drafted.</h3><p>Ready for you to put in your own words while the Lab works on selling in writing.</p></div><span class="who team">My team</span></li>
       <li><span class="tl-d">Week 4<small>Jan 26 to Feb 1</small></span><div><h3>You launch on pages you didn’t have to build.</h3><p>And you read your numbers with me on the last call.</p></div><span class="who you">You</span></li>
@@ -112,7 +112,7 @@
 <section class="band" id="ten">
   <div class="sea" aria-hidden="true"></div>
   <div class="wrap">
-    <p class="pill"><i aria-hidden="true"></i>If you read one thing on this page, read this</p>
+    <p class="k k-sun">After the Lab</p>
     <div class="band-g">
       <div class="band-t">
         <h2 class="h2">The Lab ends February&nbsp;<span class="n1">1</span>. <em class="nw">I don’t.</em></h2>
@@ -120,15 +120,16 @@
         <p>Think of it as a small mastermind. We have our own private group, with my team inside it too, since they’re building your pages. Once a month we get on a small group call, just us. Between calls you can message me, and I answer when I can.</p>
         <p>It’s small on purpose. Ten people means everyone gets real time on every call, and you get to know the other nine. One launch is a start. I’d like to be there for the next one too.</p>
       </div>
-      <div class="ring" role="img" aria-label="Ana and a group of 10, you included">
-        <ol class="seats" aria-hidden="true"><li class="me"><span>you</span></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
-        <div class="ring-c"><img src="../img/real/ana-sea-face.webp" alt="" width="96" height="96"><b>Ana</b></div>
-        <p class="ring-n">a group of 10, for six months</p>
-      </div>
+      <figure class="call" aria-label="The monthly group call: Ana, you and the other nine">
+        <div class="call-bar"><span class="call-rec" aria-hidden="true"></span><b>Built For You · group call</b><span class="call-m" data-month>Feb</span></div>
+        <div class="call-g" aria-hidden="true">
+          <div class="t t-ana"><img src="../img/bfy/call-ana.webp" alt="" width="640" height="360" loading="lazy"><span class="nm">Ana Calin</span></div>
+          <div class="t t-you"><span class="you">you</span><span class="nm">You</span></div>
+          <div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div><div class="t t-o"><i></i></div>
+        </div>
+        <figcaption>One call a month, February to July. The ten of you and me.</figcaption>
+      </figure>
     </div>
-    <ol class="months" aria-label="A group call every month, February to July">
-      <li><b>Feb</b><span>group call</span></li><li><b>Mar</b><span>group call</span></li><li><b>Apr</b><span>group call</span></li><li><b>May</b><span>group call</span></li><li><b>Jun</b><span>group call</span></li><li><b>Jul</b><span>group call</span></li>
-    </ol>
     <p class="cap"><span class="cap-ic" aria-hidden="true">10</span><span><b>Ten places, because my team builds each launch by hand.</b> When they’re gone, this page closes and sends people straight to their welcome page.</span></p>
   </div>
 </section>
@@ -137,8 +138,8 @@
 <section class="sec inc">
   <div class="wrap">
     <div class="sh">
-      <div><p class="k">Everything it includes</p><h2 class="h2">The Lab teaches you to build it. <em>Built For You builds it.</em></h2></div>
-      <p class="sh-s">Your Lab seat stays exactly as it is. Making the offer is the part only you can do. Building the pages is the part my team takes off your plate.</p>
+      <div><p class="k">Everything it includes</p><h2 class="h2">What’s in Built For You</h2></div>
+      <p class="sh-s">Your Lab seat stays exactly as it is. Here’s what my team adds on top.</p>
     </div>
 
     <div class="found">
@@ -146,7 +147,6 @@
       <ul class="found-l">
         <li>30 daily tasks</li><li>Four live review calls</li><li>Ana AI Coach, 30 days</li><li>The Bonus Vault</li><li>The Exit Plan recordings</li><li>The worksheet pack</li><li>The First Sale Guarantee</li>
       </ul>
-      <p class="found-n">Nothing here changes. <b>Built For You adds the rest of the building.</b></p>
     </div>
 
     <div class="only-h"><h3>Added with Built For You</h3></div>
@@ -206,19 +206,17 @@
         <ul><li>Your sales page</li><li>Your checkout</li><li>Your thank-you page</li><li>Your sales emails, drafted</li></ul>
         <p class="ol-k">You keep me</p>
         <ul><li>Six months after the Lab, February to&nbsp;July</li><li>A small group call every month, a group of&nbsp;10</li><li>Our private group, a small mastermind, with my team inside</li><li>Messages to me between calls</li></ul>
-        <p class="ol-k">And</p>
-        <ul><li>Ana AI Coach for 3 months, not 30&nbsp;days</li><li>My Exit Plan launch kit: pages, emails, slides</li></ul>
-        <p class="ol-f">Everything in your Lab seat stays, and the building happens on top of it.</p>
+        <ul class="ol-more"><li>Ana AI Coach for 3 months, not&nbsp;30&nbsp;days</li><li>My Exit Plan launch kit: pages, emails, slides</li></ul>
       </div>
     </div>
-    <a class="no no-c" href="/welcome/" data-no>No thanks. I’ll build my own pages in the Lab.</a>
+    <a class="no no-c" href="/welcome/" data-no>No thanks, I’ll build my own pages</a>
   </div>
 </section>
 
 <!-- ============ fit ============ -->
 <section class="sec fit-s">
   <div class="wrap">
-    <div class="sh"><div><p class="k">Straight talk</p><h2 class="h2">Whether this is <em>actually for you.</em></h2></div></div>
+    <div class="sh"><div><p class="k">Straight talk</p><h2 class="h2">Whether this is actually for you.</h2></div></div>
     <div class="fit">
       <div class="fit-c fit-y">
         <h3>Add it if</h3>
@@ -301,7 +299,8 @@
 
 <script src="../assets/busy.js?v=1"></script>
 <script src="../assets/bfy-settings.js?v=2"></script>
-<script src="../assets/bfy.js?v=2"></script>
+<script src="../assets/nightsea.js?v=3" defer></script>
+<script src="../assets/bfy.js?v=4"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
 </body>
 </html>

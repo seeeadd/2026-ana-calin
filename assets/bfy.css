@@ -132,7 +132,7 @@ em{font-style:italic}
 .ty{position:absolute;left:0;bottom:4%;width:31%;padding:6px;background:#fff;border-radius:12px;box-shadow:0 24px 40px -18px rgba(4,18,38,.6);transform:rotate(-5deg);color:var(--ink)}
 .ty img{border-radius:7px}
 .note{position:absolute;right:15%;top:-6%;width:19%;aspect-ratio:1;background:url("../img/vip/paint/note-yb.webp") center/contain no-repeat;transform:rotate(7deg);display:flex;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 10px 12px rgba(4,18,38,.35))}
-.note span{font-family:var(--hand);font-size:clamp(14px,1.9vw,22px);line-height:1.1;color:var(--ink);transform:rotate(-4deg);text-align:center}
+.note span{font-family:var(--hand);font-size:clamp(13px,1.7vw,19px);padding-right:10%;line-height:1.1;color:var(--ink);transform:rotate(-4deg);text-align:center}
 .note svg{width:36%;margin-top:4px;fill:none;stroke:var(--pink-t);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:draw 1s .8s var(--ease) forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 .tag{position:absolute;padding:5px 11px;border-radius:999px;background:var(--sun);color:var(--ink);font-family:var(--hand);font-size:15px;line-height:1.2;box-shadow:0 0 0 1.5px var(--ink),0 6px 12px -6px rgba(4,18,38,.5);white-space:nowrap}
@@ -203,28 +203,11 @@ em{font-style:italic}
 /* ---------- the band: six months, a group of 10 ---------- */
 .band{padding:96px 0 90px}
 .band .wrap{position:relative}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(10,30,60,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-size:13.5px;font-weight:700;margin-bottom:38px}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--sun);animation:blink 1.8s ease-in-out infinite}
 .band-g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .band .h2{color:#FFF8EE}
 .band .h2 em{color:var(--sun)}
 .band-l{font-size:22px;line-height:1.45;font-weight:700;margin:22px 0 14px;color:#fff}
 .band-t p{color:rgba(255,248,238,.86);margin-top:12px;max-width:34em}
-.ring{position:relative;width:min(420px,100%);aspect-ratio:1;margin-inline:auto}
-.ring:before{content:"";position:absolute;inset:11%;border-radius:50%;border:1.5px dashed rgba(255,248,238,.35)}
-.seats li{position:absolute;left:50%;top:50%;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55);transform:rotate(calc(var(--i)*36deg - 90deg)) translate(min(170px,40.5vw)) rotate(calc(var(--i)*-36deg + 90deg))}
-.seats li:nth-child(1){--i:0}.seats li:nth-child(2){--i:1}.seats li:nth-child(3){--i:2}.seats li:nth-child(4){--i:3}.seats li:nth-child(5){--i:4}
-.seats li:nth-child(6){--i:5}.seats li:nth-child(7){--i:6}.seats li:nth-child(8){--i:7}.seats li:nth-child(9){--i:8}.seats li:nth-child(10){--i:9}
-.seats li.me{background:var(--sun);box-shadow:0 0 0 1.5px var(--ink),0 0 0 7px rgba(255,212,0,.25);display:grid;place-items:center}
-.seats li.me span{font-family:var(--hand);font-size:17px;color:var(--ink)}
-.ring-c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:8px}
-.ring-c img{width:clamp(78px,24%,104px);border-radius:50%;box-shadow:0 0 0 4px #FFF8EE,0 0 0 7px var(--pink),0 16px 30px -10px rgba(4,18,38,.6)}
-.ring-c b{font-family:var(--d);font-weight:400;font-size:24px}
-.ring-n{position:absolute;left:0;right:0;bottom:-30px;text-align:center;font-family:var(--hand);font-size:17px;color:var(--sun)}
-.months{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:64px}
-.months li{padding:14px 10px;border-radius:14px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:center}
-.months b{display:block;font-family:var(--d);font-weight:400;font-size:28px;line-height:1}
-.months span{font-size:12.5px;color:rgba(255,248,238,.75)}
 .cap{display:flex;align-items:center;gap:16px;margin:28px auto 0;max-width:760px;padding:16px 20px;border-radius:16px;background:rgba(10,30,60,.4);box-shadow:inset 0 0 0 1px rgba(255,212,0,.45);font-size:15.5px;line-height:1.5;color:rgba(255,248,238,.88)}
 .cap b{color:#fff}
 .cap-ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-family:var(--t);font-weight:800;font-size:17px;box-shadow:0 0 0 1.5px var(--ink)}
@@ -406,8 +389,40 @@ main,.ft,.hd{position:relative;z-index:1}
 .hero-moon{position:absolute;right:4%;top:34px;width:120px;height:120px;border-radius:50%;pointer-events:none;
   background:radial-gradient(circle at 40% 38%,#FFF9E3,#FFE79A 58%,#F2C94C);box-shadow:0 0 50px 14px rgba(255,226,122,.22),0 0 160px 60px rgba(255,212,0,.10)}
 .hero .wrap,.hero .desk{position:relative;z-index:1}
+/* Sean, Dec 9: the stripes read as a curtain. The hero is now a real night sea, drawn in assets/nightsea.js. */
+.hero:before{display:none}
+.nsea{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:block}
 @media (max-width:1024px){.hero-moon{width:84px;height:84px;top:22px;right:5%}}
 @media (max-width:640px){.hero-moon{width:64px;height:64px;top:6px;right:-14px}}
+
+/* ---- Winnow round 2 (Dec 9) ---- */
+.h2{text-wrap:balance}
+.tl h3{text-wrap:balance}
+.order-l{display:flex;flex-direction:column;justify-content:center}
+.ol-more{margin-top:14px;padding-top:12px;border-top:1px dashed var(--ink-10)}
+/* the six months, as the real thing: the monthly call, Ana speaking, you in yellow, nine more */
+.call{margin:0;border-radius:16px;overflow:hidden;background:#141A22;box-shadow:0 30px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.12)}
+.call-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0E131A;font-size:13px;color:rgba(255,255,255,.82)}
+.call-bar b{font-weight:700}
+.call-rec{width:9px;height:9px;border-radius:50%;background:#FF4D4F;box-shadow:0 0 0 3px rgba(255,77,79,.25);animation:blink 1.8s ease-in-out infinite}
+.call-m{margin-left:auto;min-width:44px;text-align:center;padding:3px 10px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:12.5px}
+.call-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px}
+.t{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#222B36;display:grid;place-items:center}
+.t-ana{grid-column:span 2;grid-row:span 3;aspect-ratio:auto;box-shadow:inset 0 0 0 3px var(--sun)}
+.t-ana img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.t-o i{width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,#3A4656 0 30%,transparent 31%),radial-gradient(ellipse 60% 42% at 50% 100%,#3A4656 0 98%,transparent 100%);opacity:.9}
+.t-you{background:var(--sun);box-shadow:inset 0 0 0 2px var(--ink)}
+.t-you .you{font-family:var(--hand);font-size:22px;color:var(--ink);transform:rotate(-4deg)}
+.nm{position:absolute;left:6px;bottom:5px;padding:2px 7px;border-radius:5px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;line-height:1.3}
+.t-you .nm{background:rgba(26,20,18,.8)}
+.call figcaption{padding:10px 14px 12px;font-family:var(--hand);font-size:16px;color:var(--sun);text-align:center;background:#0E131A}
+.band-g{align-items:center}
+@media (max-width:640px){
+  .call-g{gap:4px;padding:4px}
+  .t-you .you{font-size:16px}
+  .nm{font-size:9.5px;left:4px;bottom:3px;padding:1px 5px}
+  .call-bar{font-size:12px}
+}
 
 /* ---------- iPad and small laptops ---------- */
 @media (max-width:1024px){
@@ -472,13 +487,7 @@ main,.ft,.hd{position:relative;z-index:1}
   .bl{grid-template-columns:1fr;gap:18px}
   .bc-v{height:180px}
   .band{padding:72px 0 64px}
-  .pill{font-size:12.5px;margin-bottom:28px}
   .band-l{font-size:19px}
-  .ring{width:min(320px,88%)}
-  .seats li{transform:rotate(calc(var(--i)*36deg - 90deg)) translate(min(128px,36vw)) rotate(calc(var(--i)*-36deg + 90deg))}
-  .seats li.me span{font-size:13px}
-  .months{grid-template-columns:repeat(3,1fr);margin-top:56px}
-  .months b{font-size:24px}
   .cap{font-size:14.5px;align-items:flex-start}
   .order-top,.order-l{padding:26px 22px}
   .order-top h3{font-size:40px}
