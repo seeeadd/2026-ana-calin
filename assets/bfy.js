@@ -31,6 +31,8 @@
     });
     slot.hidden = false;
     $$('[data-tccue]').forEach(function(el){ el.hidden = false });
+    /* Sean, Dec 9: ThriveCart's box has its own decline, so ours under the card hides (one No thanks there, the real one). */
+    $$('.no-c').forEach(function(el){ el.hidden = true });
     /* The light behind ThriveCart's box: measured, never styled on the box itself. */
     var card = slot.closest('.order-top');
     if (card) {
