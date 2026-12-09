@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<!-- Caption layer for the Built For You call video: the kit's caption look (tools/film/kit/engine.css #capP), rendered on
+     transparent frames by caprender.js and overlaid on her by build.py. 720 x 1280. -->
+<style>
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;src:url(../../../../assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}
+:root{--ink:#1A1412;--pink:#DF098A}
+html,body{margin:0;width:720px;height:1280px;background:transparent;overflow:hidden}
+#cap{position:absolute;left:50px;width:620px;top:740px;text-align:center}
+#capP{filter:drop-shadow(0 0 5px rgba(255,248,238,.95));display:block;margin:0;font:800 54px/1.13 Manrope,sans-serif;letter-spacing:-.022em;color:var(--ink);text-wrap:balance;
+  text-shadow:0 0 2px rgba(255,248,238,1),0 0 10px rgba(255,248,238,.98),0 0 24px rgba(255,248,238,.92),0 0 44px rgba(255,248,238,.7)}
+#capP span{display:inline-block;white-space:pre;-webkit-text-stroke:.17em #FFF8EE;paint-order:stroke fill}
+#capP span.h{font-size:1.22em;text-shadow:0 0 2px rgba(255,248,238,1);background:linear-gradient(transparent 14%,rgba(255,212,0,.85) 14% 90%,transparent 90%) 0 0/calc(var(--p,1)*100%) 100% no-repeat;margin:0 -.03em;padding:0 .03em}
+#capP span.pk{font-size:1.22em;color:var(--pink);background:none}
+</style></head><body><div id="cap"><p id="capP"></p></div>
+<script>
+var capP=document.getElementById('capP'), cur=-1, CAPS=[];
+function seg(t,a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))}
+function io(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+window.setCaps=function(c){CAPS=c};
+window.show=function(t){
+  var k=-1; for(var i=0;i<CAPS.length;i++){ if(t>=CAPS[i].t0-.02 && t<CAPS[i].t1) k=i }
+  if(k<0){capP.style.opacity=0;cur=-1;return 'none'}
+  var c=CAPS[k];
+  if(k!==cur){cur=k;capP.innerHTML=c.w.map(function(w,i,A){var nx=A[i+1],cl=w.pk?'pk':w.h?'h':'';return w.h&&nx&&nx.h&&!nx.pk?'<span class="'+cl+'">'+w.x+' </span>':'<span class="'+cl+'">'+w.x+'</span> '}).join('');
+    // a second line must never pass 72% (922 px): rise if needed
+    var top=740; document.getElementById('cap').style.top=top+'px'; var hh=capP.offsetHeight; if(top+hh>922) document.getElementById('cap').style.top=(922-hh)+'px'}
+  var sp=capP.querySelectorAll('span'), key=[k];
+  var o=io(seg(t,c.t0-.02,c.t0+.1)); o=Math.round(o*4)/4; capP.style.opacity=o; key.push(o);
+  c.w.forEach(function(w,i){var pw=Math.round(seg(t,w.t-.05,w.t+.16)*2)/2; sp[i].style.opacity=(.88+.12*pw).toFixed(3); key.push(pw);
+    if(w.h&&!w.pk){var p=Math.round(io(seg(t,w.t-.02,w.t+.3))*6)/6; sp[i].style.setProperty('--p',p); key.push(p)}});
+  return key.join(',');
+};
+</script></body></html>

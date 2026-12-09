@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Preview · Built For You call video</title>
+<!-- Local preview of the edit (Sean: "use local host for edit preview"). Serve the repo root on localhost and open
+     /tools/film/videos/bfy-call/preview.html. Plain <video>, a phone-sized frame, the chosen still as the cover. -->
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0A1D3C;font:600 15px/1.4 system-ui,sans-serif;color:#FFF8EE}
+.ph{width:min(86vw,370px);aspect-ratio:9/16;border-radius:38px;padding:10px;background:#111;box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+video{width:100%;height:100%;border-radius:30px;object-fit:cover;background:#000;display:block}
+p{text-align:center;opacity:.75;margin:14px 0 0}
+</style></head><body><div><div class="ph"><video src="out/bfy-call-720.mp4" poster="out/still-pick.jpg" controls playsinline preload="metadata"></video></div>
+<p>Built For You · Ana's call · edit preview</p></div></body></html>

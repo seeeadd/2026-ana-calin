@@ -1,0 +1,96 @@
+{
+ "_note": "Built For You call video (Dec 9). Raw: Ana's WhatsApp selfie, 576x1024, 2:00.08. Light edit per tools/offer-art/bfy/PLAN_ANA_CALL_VIDEO.md section 2: only air comes out, no offer line is cut (Sean: \"dont cut those lines\"). gaps = [raw start, raw end, length kept]. 0:16.16 to 0:16.62 is NOT trimmed (voice there).",
+ "recording": "/tmp/claude-0/s/060562286461/scratchpad/anavid/raw.mp4",
+ "start": 0.55,
+ "end": 119.82,
+ "fadeOut": 0.3,
+ "speed": 1.1,
+ "gaps": [
+  [
+   22.12,
+   22.6,
+   0.22
+  ],
+  [
+   24.98,
+   25.38,
+   0.25
+  ],
+  [
+   33.66,
+   34.14,
+   0.22
+  ],
+  [
+   46.34,
+   47.18,
+   0.3
+  ],
+  [
+   48.56,
+   48.98,
+   0.22
+  ],
+  [
+   54.12,
+   54.72,
+   0.25
+  ],
+  [
+   59.86,
+   60.34,
+   0.25
+  ],
+  [
+   69.08,
+   69.6,
+   0.22
+  ],
+  [
+   79.92,
+   80.36,
+   0.22
+  ],
+  [
+   91.22,
+   92.24,
+   0.35
+  ],
+  [
+   97.86,
+   98.28,
+   0.22
+  ],
+  [
+   108.98,
+   109.38,
+   0.25
+  ]
+ ],
+ "lufs": -16,
+ "tp": -1.5,
+ "fadeIn": 0.25,
+ "_cutsNote": "Measured on the audio (10 ms RMS, quiet = under -37 dB, 40 ms margin): the transcript gap times overstated the air (0:46 gap has her voice from 46.90). Only air runs of 0.19 s or more are cut; shorter ones would add a jump on a handheld selfie for nothing. 0:48.6 and 0:98.0 have no air to cut.",
+ "cuts": [
+  [
+   25.085,
+   25.355
+  ],
+  [
+   33.75,
+   33.96
+  ],
+  [
+   46.52,
+   46.71
+  ],
+  [
+   60.015,
+   60.315
+  ],
+  [
+   91.475,
+   91.725
+  ]
+ ]
+}
