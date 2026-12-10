@@ -16,6 +16,8 @@
 .xl .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 .xl .tile{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .xl .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--cream)}
+.xl .tile.cut img{object-fit:contain;padding:10px 8px 0;background:radial-gradient(120% 90% at 50% 40%,#FFF8EE,#F3EBDD)}
+.xl .bonus .shot{margin:-6px -8px 14px;border-radius:12px}
 .xl .tile span{display:block;padding:9px 12px 11px;font-size:13px;font-weight:800;color:var(--ink)}
 .xl .bonus{position:relative;background:#FFF4C2;border:2px solid var(--sun);border-radius:18px;padding:26px 24px 24px;box-shadow:6px 6px 0 var(--ink)}
 .xl .bonus .tag{display:inline-block;background:var(--ink);color:var(--sun);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
@@ -67,14 +69,15 @@
   </ul>
   <div class="grid">
     <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-01.webp" alt="" loading="lazy"><span>30 daily lessons</span></div>
-    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-02.webp" alt="" loading="lazy"><span>4 live calls</span></div>
-    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-03.webp" alt="" loading="lazy"><span>Ana AI Coach</span></div>
-    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-04.webp" alt="" loading="lazy"><span>The Bonus Vault</span></div>
+    <div class="tile cut"><img src="https://exitplan.howwegrowtoday.com/img/lab/real/02-calls.webp" alt="" loading="lazy"><span>4 live calls</span></div>
+    <div class="tile cut"><img src="https://exitplan.howwegrowtoday.com/img/lab/real/03-coach.webp" alt="" loading="lazy"><span>Ana AI Coach</span></div>
+    <div class="tile cut"><img src="https://exitplan.howwegrowtoday.com/img/lab/real/04-vault.webp" alt="" loading="lazy"><span>The Bonus Vault</span></div>
   </div>
 </section>
 
 <section class="sec">
   <div class="bonus">
+    <img class="shot" src="https://exitplan.howwegrowtoday.com/img/lab/real/05-recordings.webp" alt="The Exit Lab replays on a laptop next to the yellow Exit Lab box" width="1100" height="584">
     <span class="tag">Head Start Extra Bonus</span>
     <p><mark>Join by Friday, December 11 at 11:59pm New York</mark> and you also get <b>a private 60-minute Head Start call with me</b> from Monday, January 4.</p>
     <p>Plus, <b>a bonus archive interview selection</b> with Substack co-founder, Hamish Mckenzie and several Substack bestsellers that sat with me.</p>
