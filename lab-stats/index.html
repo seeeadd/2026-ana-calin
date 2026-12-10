@@ -3,7 +3,8 @@
 <head>
 <!-- exitplan.howwegrowtoday.com/lab-stats/ (Thea, Dec 10): the Exit Lab page numbers Ana asked for, views, checkout clicks
      and sales, per New York day. Private: the numbers come from /api/ep-stats/ only with the secret word set in Vercel as
-     STATS_KEY. Counted by assets/ep-count.js (on /join/ and /program/) and api/ep-hit.js; sales by api/thrivecart-webhook.js. -->
+     STATS_KEY. Counted by assets/ep-count.js (on /join/ and /program/) and api/ep-hit.js; sales by api/thrivecart-webhook.js.
+     Visitors = different people per day (api/ep-hit.js, from Dec 10 evening); the rates use visitors, not views. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -23,7 +24,7 @@ h1{margin:0 0 4px;font:400 38px/1.05 var(--serif)}
 .key input{flex:1;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:600 15px var(--sans);background:#fff}
 button{height:46px;padding:0 18px;border:1.5px solid var(--ink);border-radius:12px;background:var(--sun);font:800 15px var(--sans);cursor:pointer}
 .msg{margin:12px 0 0;color:#B71C1C;font-weight:700}
-.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 26px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 26px}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px}
 .card b{display:block;font:400 38px/1 var(--serif)}
 .card span{display:block;margin-top:6px;color:var(--mut);font-size:12.5px;font-weight:700}
@@ -38,7 +39,7 @@ tr:last-child td{border-bottom:0}
 tr.tot td{font-weight:800;background:#FFFCF5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .note{margin-top:22px;color:var(--mut);font-size:13px}
-@media (max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.cards .card:first-child{grid-column:1/-1}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
+@media (max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
 </style>
 </head>
 <body>
@@ -51,16 +52,17 @@ tr.tot td{font-weight:800;background:#FFFCF5}
 
   <div id="out" hidden>
     <div class="cards">
-      <div class="card hi"><b id="tV">0</b><span>Page views</span></div>
-      <div class="card"><b id="tC">0</b><span>Checkout clicks</span></div>
+      <div class="card hi"><b id="tU">0</b><span>Visitors (different people each day)</span></div>
+      <div class="card"><b id="tV">0</b><span>Page views (every open)</span></div>
+      <div class="card"><b id="tC">0</b><span>Went to checkout (people)</span></div>
       <div class="card"><b id="tS">0</b><span>Sales</span></div>
-      <div class="card"><b id="tCR">–</b><span>Click rate (clicks / views)</span></div>
-      <div class="card"><b id="tSR">–</b><span>Conversion (sales / views)</span></div>
+      <div class="card"><b id="tCR">–</b><span>Click rate (checkout / visitors)</span></div>
+      <div class="card"><b id="tSR">–</b><span>Conversion (sales / visitors)</span></div>
     </div>
     <h2>Per day</h2>
-    <table><thead><tr><th>Day</th><th>Views</th><th>Clicks</th><th>Sales</th><th>Click rate</th><th>Conversion</th></tr></thead><tbody id="days"></tbody></table>
+    <table><thead><tr><th>Day</th><th>Visitors</th><th>Views</th><th>Checkout</th><th>Sales</th><th>Click rate</th><th>Conv.</th></tr></thead><tbody id="days"></tbody></table>
     <h2>Per page</h2>
-    <table><thead><tr><th>Page</th><th>Views</th><th>Clicks</th><th>Click rate</th></tr></thead><tbody id="pages"></tbody></table>
+    <table><thead><tr><th>Page</th><th>Visitors</th><th>Views</th><th>Checkout</th><th>Click rate</th></tr></thead><tbody id="pages"></tbody></table>
     <div class="two">
       <div><h2>Where views came from</h2><table><thead><tr><th>Source</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="srcs"></tbody></table></div>
       <div><h2>Phone or computer</h2><table><thead><tr><th>Device</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="devs"></tbody></table></div>
@@ -91,25 +93,31 @@ tr.tot td{font-weight:800;background:#FFFCF5}
     }, function () { ask('Could not reach the site. Try again.') });
   }
   function draw(j) {
-    var T = { v: 0, c: 0, s: 0 }, P = {}, S = {}, D = {}, rows = '';
+    // T: all days. R: only days with a visitor count (it started Dec 10), so the rates compare like with like.
+    var T = { u: 0, v: 0, c: 0, s: 0 }, R = { u: 0, c: 0, s: 0 }, P = {}, S = {}, D = {}, rows = '';
+    var dash = function (x) { return x > 0 ? x : '–' };
     j.days.forEach(function (d) {
-      var n = d.n, v = 0, c = 0, s = n.sale || 0;
+      var n = d.n, u = d.u || {}, v = 0, c = 0, s = n.sale || 0, uv = u['all|view'] || 0, uc = u['all|click'] || 0;
+      ['/join/', '/program/'].forEach(function (pg) { P[pg] = P[pg] || { v: 0, c: 0, u: 0, uc: 0 }; P[pg].u += u[pg + '|view'] || 0; P[pg].uc += u[pg + '|click'] || 0 });
       Object.keys(n).forEach(function (f) {
         var m = f.match(/^(\/[a-z0-9-]+\/)\|(view|click)(?:\|(src|dev|cta):(.+))?$/); if (!m) return;
         var ix = m[2] === 'view' ? 'v' : 'c', k = m[3];
-        if (!k) { if (ix === 'v') v += n[f]; else c += n[f]; P[m[1]] = P[m[1]] || { v: 0, c: 0 }; P[m[1]][ix] += n[f] }
+        if (!k) { if (ix === 'v') v += n[f]; else c += n[f]; P[m[1]] = P[m[1]] || { v: 0, c: 0, u: 0, uc: 0 }; P[m[1]][ix] += n[f] }
         else if (k === 'src') { S[m[4]] = S[m[4]] || { v: 0, c: 0 }; S[m[4]][ix] += n[f] }
         else if (k === 'dev') { D[m[4]] = D[m[4]] || { v: 0, c: 0 }; D[m[4]][ix] += n[f] }
       });
-      T.v += v; T.c += c; T.s += s;
-      rows = '<tr><td>' + day(d.day) + (d.day === j.today ? ' (today)' : '') + '</td><td>' + v + '</td><td>' + c + '</td><td>' + s + '</td><td>' + pct(c, v) + '</td><td>' + pct(s, v) + '</td></tr>' + rows;
+      T.u += uv; T.v += v; T.c += uc; T.s += s;
+      if (uv > 0) { R.u += uv; R.c += uc; R.s += s }
+      rows = '<tr><td>' + day(d.day) + (d.day === j.today ? ' (today)' : '') + '</td><td>' + dash(uv) + '</td><td>' + v + '</td><td>' + (uv > 0 ? uc : c) + '</td><td>' + s + '</td><td>' + pct(uc, uv) + '</td><td>' + pct(s, uv) + '</td></tr>' + rows;
     });
-    rows += '<tr class="tot"><td>Total</td><td>' + T.v + '</td><td>' + T.c + '</td><td>' + T.s + '</td><td>' + pct(T.c, T.v) + '</td><td>' + pct(T.s, T.v) + '</td></tr>';
+    rows += '<tr class="tot"><td>Total</td><td>' + T.u + '</td><td>' + T.v + '</td><td>' + T.c + '</td><td>' + T.s + '</td><td>' + pct(R.c, R.u) + '</td><td>' + pct(R.s, R.u) + '</td></tr>';
     $('days').innerHTML = rows;
-    $('tV').textContent = T.v; $('tC').textContent = T.c; $('tS').textContent = T.s; $('tCR').textContent = pct(T.c, T.v); $('tSR').textContent = pct(T.s, T.v);
-    var list = function (o, cols) { var k = Object.keys(o).sort(function (a, b) { return o[b].v - o[a].v || o[b].c - o[a].c }); return k.length ? k.slice(0, 15).map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + o[x].v + '</td><td>' + o[x].c + '</td>' + (cols ? '<td>' + pct(o[x].c, o[x].v) + '</td>' : '') + '</tr>' }).join('') : '<tr><td colspan="' + (cols ? 4 : 3) + '">Nothing yet</td></tr>' };
-    $('pages').innerHTML = list(P, true); $('srcs').innerHTML = list(S); $('devs').innerHTML = list(D);
-    $('note').textContent = 'Counted from the day the counter went live; earlier days show 0. Views count each time a page is opened (no cookies, so the same person opening it twice counts twice). Sales are Exit Lab orders from ThriveCart, test orders left out. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
+    $('tU').textContent = T.u; $('tV').textContent = T.v; $('tC').textContent = T.c; $('tS').textContent = T.s; $('tCR').textContent = pct(R.c, R.u); $('tSR').textContent = pct(R.s, R.u);
+    var pk = Object.keys(P).sort(function (a, b) { return P[b].u - P[a].u || P[b].v - P[a].v });
+    $('pages').innerHTML = pk.map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + dash(P[x].u) + '</td><td>' + P[x].v + '</td><td>' + P[x].uc + '</td><td>' + pct(P[x].uc, P[x].u) + '</td></tr>' }).join('');
+    var list = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b].v - o[a].v || o[b].c - o[a].c }); return k.length ? k.slice(0, 15).map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + o[x].v + '</td><td>' + o[x].c + '</td></tr>' }).join('') : '<tr><td colspan="3">Nothing yet</td></tr>' };
+    $('srcs').innerHTML = list(S); $('devs').innerHTML = list(D);
+    $('note').textContent = 'Visitors: different people per day (the same phone opening the page five times is one visitor; someone who comes back the next day counts again that day). Visitor counting started on Dec 10, so earlier days show views only, and the rates use only days with visitors. Checkout: people who clicked through to the ThriveCart checkout. Sales: paid Exit Lab orders reported by ThriveCart, test orders left out. The source and device tables count every open and click. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
     $('out').hidden = false;
   }
   if (key) load(); else ask();

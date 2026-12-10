@@ -21,12 +21,19 @@ module.exports = async function handler(req, res) {
 
   var days = [], today = C.nyDay();
   for (var t = FIRST; ; t += 864e5) { var d = C.nyDay(new Date(t)); if (days.indexOf(d) < 0) days.push(d); if (d >= today || days.length > 120) break }
-  var got = await C.redis(days.map(function (d) { return ['HGETALL', 'ep:' + d] }));
+  // per day: the counts, then the unique visitors (api/ep-hit.js) for each page and event, and for both pages together
+  var U = [];
+  ['/join/', '/program/', 'all'].forEach(function (p) { ['view', 'click'].forEach(function (e) { U.push(p + '|' + e) }) });
+  var cmds = [];
+  days.forEach(function (d) { cmds.push(['HGETALL', 'ep:' + d]); U.forEach(function (u) { cmds.push(['PFCOUNT', 'ep:u:' + d + ':' + u]) }) });
+  var got = await C.redis(cmds);
   if (!got) return res.status(502).json({ ok: false, error: 'store' });
+  var per = 1 + U.length;
   var out = days.map(function (d, i) {
-    var a = got[i] || [], o = {};
+    var a = got[i * per] || [], o = {}, u = {};
     for (var j = 0; j + 1 < a.length; j += 2) o[a[j]] = Number(a[j + 1]) || 0;
-    return { day: d, n: o };
+    U.forEach(function (x, k) { u[x] = Number(got[i * per + 1 + k]) || 0 });
+    return { day: d, n: o, u: u };
   });
   return res.status(200).json({ ok: true, today: today, days: out });
 };
