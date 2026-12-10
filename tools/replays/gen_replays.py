@@ -216,15 +216,40 @@ form{padding:10px 10px 9px}
   main{margin:0;max-width:none}
   h1{font-size:38px}
 }
+
+/* the replay itself: the day's title slide with Ana's Zoom tile, a big play button and a scrubber */
+.player{position:relative;display:block;aspect-ratio:16/9;background:#F3ECE0;overflow:hidden;cursor:pointer}
+.player img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease,ease)}
+.player:hover img{transform:scale(1.02)}
+.player::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,20,18,0) 55%,rgba(26,20,18,.35))}
+.player .badge{position:absolute;z-index:2;right:10px;top:10px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 6px;border-radius:6px;background:rgba(26,20,18,.82);color:#fff;font:800 10px/1 var(--sans);letter-spacing:.12em}
+.player .badge u{width:6px;height:6px;border-radius:50%;background:#E5322D;animation:blink 1.2s ease-in-out infinite}
+.player .big{position:absolute;z-index:2;left:50%;top:50%;display:grid;place-items:center;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 6px rgba(255,212,0,.35),0 10px 24px -8px rgba(26,20,18,.6);animation:breathe 2.2s ease-in-out infinite}
+.player .big svg{width:26px;height:26px;margin-left:4px;fill:var(--ink)}
+.player .bar{position:absolute;z-index:2;left:10px;right:10px;bottom:9px;height:4px;border-radius:2px;background:rgba(255,255,255,.45)}
+.player .bar i{position:absolute;left:0;top:0;bottom:0;width:22%;border-radius:2px;background:#E5322D}
+.player .bar i::after{content:"";position:absolute;right:-5px;top:-3px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #E5322D}
+@keyframes breathe{50%{box-shadow:0 0 0 12px rgba(255,212,0,0),0 10px 24px -8px rgba(26,20,18,.6)}}
+@media (prefers-reduced-motion:reduce){.player .big,.player .badge u{animation:none}}
+.win .strip{padding:6px 0;border-top:1px solid rgba(26,20,18,.08)}
+.win .track img{width:84px;height:47px;border-radius:4px}
+.win .track{gap:6px;animation:run6 40s linear infinite}
+@keyframes run6{to{transform:translateX(calc(-50% - 3px))}}
+.stage .win{max-width:340px}
+.win .track img{width:72px;height:40px}
+@media (max-height:800px){.inside{display:none}}
+@media (max-height:680px){.more{display:none}.ey{display:none}.win .strip{display:none}}
+h1{font-size:28px}
+.lead{display:none}
+@media (min-width:900px){.stage .win{max-width:none}.win .track img{width:132px;height:74px}.player .big{width:84px;height:84px;margin:-42px 0 0 -42px}.player .big svg{width:34px;height:34px}h1{font-size:38px}.lead{display:block}}
 </style>
 </head>
 <body>
 <header class="stage">
   <p class="top"><span class="brand"><img src="/img/fav/header-96.png" alt="" width="96" height="96">The Exit Plan</span><span class="rp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span id="rpL">Replay</span></span></p>
   <div class="win">
-    <div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span class="rec"><u></u>REC</span><span class="wt" id="wt">Ana is sharing her slides</span></div>
+    <a class="player" href="#jFirst" id="player" aria-label="Watch the replay: sign up below"><img id="poster" src="/img/replay/card-day{{THUMB}}.webp" alt="" width="960" height="540" fetchpriority="high"><span class="badge"><u></u>REPLAY</span><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bar" aria-hidden="true"><i></i></span></a>
     <div class="strip"><div class="track" id="track">{{IMGS}}<span aria-hidden="true" style="display:contents">{{DUP}}</span></div></div>
-    <div class="pip" aria-hidden="true"><img src="/img/real/ana-zoom-live.webp" alt="" width="640" height="400" fetchpriority="high"><span class="nm"><span class="eq"><b></b><b></b><b></b></span>Ana Calin</span></div>
   </div>
   <p class="cap" id="cap">A look inside the slides</p>
 </header>
@@ -269,7 +294,8 @@ form{padding:10px 10px 9px}
   if (!PAGE && day !== 2) $('track').innerHTML = (function () { var a = X.slides[day].map(function (f) { return '<img src="/img/slides/' + f + '.webp" alt="" width="800" height="450">' }).join(''); return a + '<span aria-hidden="true" style="display:contents">' + a + '</span>' })();
   $('rpL').textContent = 'Day ' + day + ' replay';
   $('cap').textContent = 'A look inside the Day ' + day + ' slides';
-  $('wt').textContent = 'Day ' + day + ' · Ana is sharing her slides';
+  $('poster').src = '/img/replay/card-day' + day + '.webp';
+  $('player').addEventListener('click', function (e) { e.preventDefault(); $('jFirst').focus({preventScroll: false}) });
   $('ey').textContent = 'The Exit Plan · Day ' + day + ' · ' + X.short[day];
   $('lead').textContent = X.title[day];
   var c = $('clock'), ct = $('clockT'), p2 = function (n) { return (n < 10 ? '0' : '') + n };
