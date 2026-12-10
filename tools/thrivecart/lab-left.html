@@ -1,0 +1,133 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+.xl{--ink:#1A1412;--ink2:#4A3F39;--ink3:#857870;--blue:#1b63a9;--blue-soft:#e8f2f9;--gold:#B98900;--goldt:#806000;--sun:#FFD400;--cream:#FFF8EE;--line:rgba(26,20,18,.12);font-family:'Manrope',system-ui,sans-serif;color:var(--ink);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;width:100%;box-sizing:border-box}
+.xl *{box-sizing:border-box;margin:0;padding:0}
+.xl img{display:block;max-width:100%;height:auto}
+.xl b,.xl strong{font-weight:800;color:var(--ink)}
+.xl .sec{margin-top:52px}
+.xl .sec:first-child{margin-top:0}
+.xl .kick{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--goldt);margin-bottom:8px}
+.xl h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:44px;line-height:1.02;letter-spacing:-.01em;color:var(--ink);margin-bottom:20px}
+.xl h2 em{font-style:italic;color:var(--blue)}
+.xl .ticks{list-style:none}
+.xl .ticks li{position:relative;padding:12px 0 12px 38px;border-top:1px solid var(--line);color:var(--ink2)}
+.xl .ticks li:last-child{border-bottom:1px solid var(--line)}
+.xl .ticks li:before{content:"";position:absolute;left:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%231A1412' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.xl .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.xl .tile{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.xl .tile img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--cream)}
+.xl .tile span{display:block;padding:9px 12px 11px;font-size:13px;font-weight:800;color:var(--ink)}
+.xl .bonus{position:relative;background:#FFF4C2;border:2px solid var(--sun);border-radius:18px;padding:26px 24px 24px;box-shadow:6px 6px 0 var(--ink)}
+.xl .bonus .tag{display:inline-block;background:var(--ink);color:var(--sun);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:14px}
+.xl .bonus p{color:var(--ink2)}
+.xl .bonus p+p{margin-top:10px}
+.xl mark{background:linear-gradient(transparent 55%,var(--sun) 55%);color:var(--ink);font-weight:800;padding:0 2px}
+.xl .pull{font-family:'Instrument Serif',Georgia,serif;font-size:32px;line-height:1.12;color:var(--ink);border-left:4px solid var(--blue);padding:4px 0 4px 20px}
+.xl .pull em{font-style:italic;color:var(--blue)}
+.xl .note{margin-top:14px;color:var(--ink2);font-size:15px}
+.xl .doors{margin-top:28px;background:var(--ink);color:#fff;border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:center}
+.xl .doors .ic{flex:0 0 44px;height:44px;border-radius:50%;background:var(--sun);display:flex;align-items:center;justify-content:center}
+.xl .doors p{color:rgba(255,255,255,.82);font-size:15px;line-height:1.45}
+.xl .doors b{color:var(--sun)}
+.xl .fit{display:grid;gap:10px}
+.xl .fit div{background:var(--blue-soft);border-radius:12px;padding:14px 16px 14px 46px;position:relative;font-weight:700;color:var(--ink)}
+.xl .fit div:before{content:"";position:absolute;left:16px;top:16px;width:20px;height:20px;border-radius:50%;background:var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.xl .notfor{margin-top:14px;border:1px dashed rgba(26,20,18,.3);border-radius:12px;padding:14px 16px;color:var(--ink3);font-size:15px}
+.xl .notfor b{color:var(--ink2)}
+.xl .wide{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.xl .wide img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.xl .quotes{display:grid;gap:12px}
+.xl .q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;position:relative}
+.xl .q:before{content:"\201C";position:absolute;top:-6px;right:16px;font-family:'Instrument Serif',Georgia,serif;font-size:72px;line-height:1;color:var(--sun)}
+.xl .q p{font-family:'Instrument Serif',Georgia,serif;font-size:22px;line-height:1.22;color:var(--ink);padding-right:28px}
+.xl .q cite{display:block;margin-top:10px;font-style:normal;font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.02em}
+.xl .q.big{background:var(--blue);border-color:var(--blue)}
+.xl .q.big p{color:#fff;font-size:26px}
+.xl .q.big cite{color:var(--sun)}
+.xl .results{margin-top:14px;background:var(--cream);border-radius:14px;padding:16px 18px;font-size:15px;color:var(--ink2)}
+.xl .results b{font-size:17px}
+.xl .faq{border-top:1px solid var(--line)}
+.xl .faq div{border-bottom:1px solid var(--line);padding:16px 0}
+.xl .faq h3{font-size:17px;font-weight:800;line-height:1.35;color:var(--ink);margin-bottom:6px}
+.xl .faq p{color:var(--ink2)}
+.xl .guar{margin-top:26px;background:#fff;border:2px solid var(--ink);border-radius:18px;overflow:hidden}
+.xl .guar img{width:100%;aspect-ratio:16/9.4;object-fit:cover;background:var(--cream)}
+.xl .guar p{padding:18px 20px 20px;color:var(--ink2);font-size:15px}
+.xl .guar p b:first-child{display:block;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:26px;line-height:1.1;margin-bottom:8px}
+</style>
+<div class="xl">
+
+<section class="sec">
+  <h2>What you <em>get</em></h2>
+  <ul class="ticks">
+    <li><b>30 daily lessons.</b> One task a day that gets you to own your income from skills you already have.</li>
+    <li><b>The full Substack growth challenge</b> that students swear by.</li>
+    <li><b>4 live calls of 60 minutes,</b> one a week. I review 3 to 5 people live on each call.</li>
+    <li><b>Ana AI Coach + 12 AI tools</b> I use and train every day on my experience and knowledge - responsible for all my growth.</li>
+    <li><b>Feedback on your work every day.</b></li>
+    <li><b>The Bonus Vault.</b> 15 extra lessons, workshops and prompts.</li>
+  </ul>
+  <div class="grid">
+    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-01.webp" alt="" loading="lazy"><span>30 daily lessons</span></div>
+    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-02.webp" alt="" loading="lazy"><span>4 live calls</span></div>
+    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-03.webp" alt="" loading="lazy"><span>Ana AI Coach</span></div>
+    <div class="tile"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-04.webp" alt="" loading="lazy"><span>The Bonus Vault</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="bonus">
+    <span class="tag">Head Start Extra Bonus</span>
+    <p><mark>Join by Friday, December 11 at 11:59pm New York</mark> and you also get <b>a private 60-minute Head Start call with me</b> from Monday, January 4.</p>
+    <p>Plus, <b>a bonus archive interview selection</b> with Substack co-founder, Hamish Mckenzie and several Substack bestsellers that sat with me.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <p class="pull">By day 30 you have <em>your first readers, one product with a price and a page,</em> and a sales email sent to real people.</p>
+  <p class="note">I review selected work live. The AI coach reviews everyone's work.</p>
+  <div class="doors">
+    <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></div>
+    <p><b>Doors close Thursday, December 24 at 11:59pm New York.</b> The Lab starts January 5, 2027.</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="kick">Who it's for</div>
+  <div class="fit">
+    <div>You have experience but no newsletter yet.</div>
+    <div>You have readers but nothing to sell.</div>
+    <div>You have a product that isn't selling yet.</div>
+  </div>
+  <p class="notfor"><b>Not for you</b> if you want guaranteed income, done-for-you setup, or to avoid putting a real offer in front of real people during the 30 days.</p>
+  <div class="wide"><img src="https://exitplan.howwegrowtoday.com/img/lab/flat-06.webp" alt="The worksheet pack, the offer builder and your Exit Number" loading="lazy"></div>
+</section>
+
+<section class="sec">
+  <h2>What students <em>say</em></h2>
+  <div class="quotes">
+    <div class="q big"><p>"Because of her advice I was able to monetize a 300ish audience and make over $3K in a month."</p><cite>Jill Hart, World Changer</cite></div>
+    <div class="q"><p>"It's nice to have a clear map. Still work to do, but much more satisfying, and less wheel spinning."</p><cite>Gustavo Karakey</cite></div>
+    <div class="q"><p>"What a brilliant, actionable, organised, inspiring bootcamp. Thank you, Ana."</p><cite>Jeanette Martin</cite></div>
+    <div class="q"><p>"I love the way you get straight to the point about growth and how to communicate value to your audience so they WANT to pay you."</p><cite>Shahidah Al-Amin</cite></div>
+    <div class="q"><p>"Thank you so much, this was so worth my time and money."</p><cite>Hilde Palladino</cite></div>
+  </div>
+  <p class="results"><b>$3,200 from 547 subscribers</b> on a first launch. <b>$2,400 from 198 subscribers.</b> Individual results vary.</p>
+</section>
+
+<section class="sec">
+  <h2>Questions</h2>
+  <div class="faq">
+    <div><h3>Can I join with no newsletter and no readers?</h3><p>Yes. Your first task is your Exit Number, then one reader, one topic and your Substack setup. By day 7 you invite 10 real people.</p></div>
+    <div><h3>How much time does it take?</h3><p>30 to 60 minutes a day.</p></div>
+    <div><h3>Do I get a personal review?</h3><p>I review 3 to 5 people's work live on each call, 12 to 20 across the Lab. The AI coach gives everyone feedback every day.</p></div>
+    <div><h3>Can I pay in two parts?</h3><p>Yes: 2 monthly payments of $850.</p></div>
+    <div><h3>Is income guaranteed?</h3><p>No one honest can promise a number. But my First Sale Guarantee means that if you do the work and haven't made a single sale by February 28, 2027, you get every penny back.</p></div>
+  </div>
+  <div class="guar">
+    <img src="https://exitplan.howwegrowtoday.com/img/lab/flat-07.webp" alt="The First Sale Guarantee certificate" loading="lazy">
+    <p><b>Backed by my First Sale Guarantee:</b> complete the 30 daily tasks, join at least 3 of the 4 live calls and send your sales email to at least 10 real people. If you haven't made a single sale by February 28, 2027, <b>email me your work and get every penny back,</b> on either payment option.</p>
+  </div>
+</section>
+
+</div>
