@@ -1,0 +1,251 @@
+#!/usr/bin/env python3
+"""Writes /replays/ and /replays/day-1|2|3/ for the Exit Plan site from one template.
+Run from the 2026-ana-calin checkout root."""
+import os, json
+
+SLIDES = {
+    1: [('title-day1', 'Day 1 title slide: Find your first readers'),
+        ('day1-p5', 'Mine started with twelve readers. Today, about 80,000 people read it'),
+        ('day1-p51', 'How did I get here? The hard way'),
+        ('day1-p16', 'Two copies, the workshop that barely sold'),
+        ('day1-p17', 'A whole stadium, and I forgot to sell tickets'),
+        ('day1-p20', 'What have my readers already asked me to help them do?'),
+        ('day1-p38', 'Your Exit Plan is a one-page plan to earn from what you know')],
+    2: [('title-day2', 'Day 2 title slide: Choose a product worth building a business around'),
+        ('day2-p88', 'The value staircase'),
+        ('day2-p105', 'Listen for questions about buying'),
+        ('day2-p108', 'Three questions before you build it'),
+        ('day2-p141', 'The order I use now: ask, sell it, then build')],
+    3: [('title-day3', 'Day 3 title slide: From your first sale to steady income'),
+        ('day3a', 'A slide from Day 3'),
+        ('day3b', 'A slide from Day 3')],
+}
+INSIDE = {
+    1: ['Why my first workshop sold two copies', 'The question I missed, and the one to ask your readers', 'Your Exit Plan: one page to earn from what you know'],
+    2: ['The value staircase: what people still pay for', 'Three questions to ask before you build', 'How to pick a first price to try'],
+    3: [],
+}
+TITLE = {1: 'Find your first readers and give them a reason to choose you.',
+         2: 'Choose a product worth building a business around.',
+         3: 'From your first sale to steady income.'}
+SHORT = {1: 'Your people', 2: 'What to sell', 3: 'The path'}
+
+
+def page(day):
+    # day 0 = /replays/: the newest open replay, picked in the browser
+    slides = SLIDES[day or 2]
+    imgs = ''.join('<img src="/img/slides/%s.webp" alt="Slide: %s" width="800" height="450"%s>' % (f, a, '' if i < 3 else ' loading="lazy"') for i, (f, a) in enumerate(slides))
+    dup = ''.join('<img src="/img/slides/%s.webp" alt="" width="800" height="450" loading="lazy">' % f for f, a in slides)
+    canon = '/replays/' + ('day-%d/' % day if day else '')
+    return TEMPLATE.replace('{{IMGS}}', imgs).replace('{{DUP}}', dup).replace('{{DAY}}', str(day)).replace('{{CANON}}', canon) \
+        .replace('{{DATA}}', json.dumps({'slides': {k: [f for f, a in v] for k, v in SLIDES.items()}, 'inside': INSIDE, 'title': TITLE, 'short': SHORT}, ensure_ascii=False)) \
+        .replace('{{T}}', ('Day %d replay' % day) if day else 'Replays') \
+        .replace('{{INITIAL_TITLE}}', ('Watch Day %d, <em>free</em>.' % day) if day else 'Watch the <em>replays</em>.')
+
+
+TEMPLATE = r'''<!doctype html>
+<html lang="en">
+<head>
+<!-- exitplan.howwegrowtoday.com{{CANON}} (Thea, Dec 10). Written by tools/replays/gen_replays.py: edit that, not this.
+     The Substack link to the free replays: first name and email, then straight to the replay page. /replays/ picks the
+     newest replay still open; /replays/day-N/ is one day. Same sign-up as /zoom/ (api/ana-register.js: Kit form,
+     Flodesk, the Registrants Sheet), with ref=substack and utm_medium=replays. Windows from assets/replay-settings.js. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1A1412">
+<title>The Exit Plan · {{T}}</title>
+<meta name="description" content="Watch the free replays of The Exit Plan with Ana Calin.">
+<meta property="og:title" content="The Exit Plan · {{T}}">
+<meta property="og:description" content="Watch the free replays of The Exit Plan with Ana Calin.">
+<meta property="og:image" content="https://exitplan.howwegrowtoday.com/img/share-exit-plan-first-h-20261114.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/fav/favicon.ico?v=dc986e96" sizes="any">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/manrope-normal-b222d8.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-normal-c008db.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-italic-26082c.woff2" crossorigin>
+<style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}</style>
+<style>
+:root{--ink:#1A1412;--sun:#FFD400;--pink:#F72585;--blue:#1B63A9;--cream:#FFF8EE;--mut:#5E504A;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(--sans);background:url(/img/vip/paint/tx-stucco.webp) var(--cream);background-size:460px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the screening room: a dark band with the day's real slides running past on a film strip */
+.reel{position:relative;background:var(--ink);color:#fff;padding:18px 0 0;overflow:hidden}
+.reel::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 0,rgba(255,212,0,.16),transparent 70%);pointer-events:none}
+.top{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;padding:0 18px;font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,248,238,.7)}
+.top .rp{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:var(--ink);border-radius:999px;padding:6px 11px 6px 9px}
+.top .rp svg{width:9px;height:9px;fill:var(--ink)}
+.strip{position:relative;padding:16px 0;background:#0F0B0A}
+.strip::before,.strip::after{content:"";position:absolute;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,248,238,.85) 10px 22px,transparent 22px 34px);opacity:.9}
+.strip::before{top:3px}.strip::after{bottom:3px}
+.track{display:flex;gap:14px;width:max-content;animation:run 46s linear infinite}
+.strip:hover .track{animation-play-state:paused}
+.track img{display:block;width:240px;height:135px;object-fit:cover;border-radius:6px;background:#2A211E}
+@keyframes run{to{transform:translateX(calc(-50% - 7px))}}
+@media (min-width:700px){.track img{width:300px;height:169px}}
+@media (prefers-reduced-motion:reduce){.track{animation:none}.strip{overflow-x:auto}}
+.reel .cap{position:relative;margin:0;padding:10px 18px 14px;text-align:center;font:italic 400 16px/1.3 var(--serif);color:rgba(255,248,238,.72)}
+
+main{width:100%;max-width:440px;margin:0 auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+.ey{margin:0;text-align:center;font:800 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+h1{font:400 44px/1 var(--serif);margin:8px 0 8px;text-align:center;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(transparent 70%,var(--sun) 70%);padding:0 2px}
+.lead{margin:0 auto 14px;max-width:360px;text-align:center;font:500 16px/1.4 var(--sans);color:#3D332E;text-wrap:balance}
+.clock[hidden]{display:none}
+.clock{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 16px;padding:7px 14px 7px 10px;border-radius:999px;background:#fff;border:1.5px solid rgba(247,37,133,.35);font:700 13.5px/1.25 var(--sans)}
+.clock i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
+.clock b{font-weight:800}
+.clock.gone{border-color:rgba(26,20,18,.2)}.clock.gone i{background:#9A8E86;animation:none}
+@keyframes pulse{50%{opacity:.3}}
+@media (prefers-reduced-motion:reduce){.clock i{animation:none}}
+.inside[hidden]{display:none}
+.inside{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px}
+.inside li{display:flex;gap:10px;align-items:flex-start;font:600 14.5px/1.35 var(--sans)}
+.inside li::before{content:"";flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231A1412' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat;box-shadow:0 0 0 1.5px var(--ink)}
+
+/* the ticket: the form */
+form{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:5px 5px 0 var(--ink)}
+form::before,form::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.tk{margin:0 0 10px;text-align:center;font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.field{position:relative;margin:0 0 9px}
+.field input{width:100%;height:52px;padding:0 16px;border:1.5px solid rgba(26,20,18,.22);border-radius:12px;background:#FFFDF8;font:600 16.5px/1 var(--sans);color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,212,0,.55)}
+.field .err{display:none;margin:5px 2px 0;font:700 12.5px/1.2 var(--sans);color:#C0122F;text-align:left}
+.field.bad input{border-color:#C0122F}.field.bad .err{display:block}
+.send{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:4px;padding:6px 16px 6px 6px;border:2px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font:800 19px/1.1 var(--sans);cursor:pointer;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.send .pl{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--ink)}
+.send .pl svg{width:18px;height:18px;fill:var(--sun)}
+.send .bt{flex:1;text-align:left}
+.send .ar{flex:none;width:24px;height:24px;transition:transform .2s}
+.send:hover .ar{transform:translateX(4px)}
+.send[disabled]{opacity:.85;cursor:wait}
+.note{margin:10px 0 0;text-align:center;font:500 12.5px/1.4 var(--sans);color:var(--mut);text-wrap:balance}
+
+/* the other days, small */
+.more{margin:22px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.more a,.more span{display:block;height:100%;padding:9px 6px 8px;border-radius:12px;border:1.5px solid rgba(26,20,18,.18);background:rgba(255,255,255,.7);text-align:center;text-decoration:none;color:var(--ink);font:800 11px/1.1 var(--sans);letter-spacing:.08em}
+.more b{display:block;margin-top:2px;font:400 22px/1 var(--serif);letter-spacing:0}
+.more small{display:block;margin-top:3px;font:700 10.5px/1.15 var(--sans);letter-spacing:0;color:#7A6A60}
+.more .on{background:var(--sun);border-color:var(--ink)}
+.more .on small{color:var(--ink)}
+.more .off{opacity:.5}
+.more a:hover{border-color:var(--ink)}
+</style>
+</head>
+<body>
+<header class="reel">
+  <p class="top"><span class="rp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span id="rpL">Replay</span></span><span>The Exit Plan · Ana Calin</span></p>
+  <div class="strip"><div class="track" id="track">{{IMGS}}<span aria-hidden="true" style="display:contents">{{DUP}}</span></div></div>
+  <p class="cap" id="cap">A look inside the slides</p>
+</header>
+
+<main>
+  <p class="ey" id="ey">Free replay</p>
+  <h1 id="h1">{{INITIAL_TITLE}}</h1>
+  <p class="lead" id="lead"></p>
+  <p class="clock" id="clock" hidden><i aria-hidden="true"></i><span id="clockT"></span></p>
+  <ul class="inside" id="inside" hidden></ul>
+
+  <form id="join" novalidate>
+    <p class="tk" id="tk">Your free ticket</p>
+    <div class="field"><label class="sr" for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
+    <div class="field"><label class="sr" for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="Email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
+    <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <input type="hidden" name="fields[ref]" value="substack">
+    <input type="hidden" name="fields[utm_source]" value="substack">
+    <input type="hidden" name="fields[utm_medium]" value="replays">
+    <button class="send" type="submit"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt" id="b1">Watch the replay</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <p class="note">Free. Straight to the replay. You’ll get emails from me, including the replays. Unsubscribe anytime.</p>
+  </form>
+
+  <ul class="more" id="more" aria-label="All three replays"></ul>
+</main>
+
+<script src="/assets/replay-settings.js?v=hs1"></script>
+<script src="/assets/busy.js"></script>
+<script>
+(function(){
+  var PAGE = {{DAY}}, X = {{DATA}};
+  /* each free replay is open from its unlock for freeHours (assets/replay-settings.js), the same window the replay pages use */
+  var R = window.REPLAY || {}, D = R.days || {}, H = (R.freeHours || 48) * 36e5, now = Date.now();
+  var ny = function (t) { var s = new Date(t).toLocaleString('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit'}); return s.replace(',', '').replace(' AM', ' am').replace(' PM', ' pm') };
+  var st = {}, end = {}, open = [];
+  [1, 2, 3].forEach(function (n) { var u = Date.parse((D[n] || {}).unlock || '');
+    end[n] = u + H; st[n] = !u || now < u ? 'soon' : now < end[n] ? 'open' : 'gone'; if (st[n] === 'open') open.push(n) });
+  var day = PAGE || open[open.length - 1] || 3, dest = st[day] === 'open' ? day : (open[open.length - 1] || day);
+  var $ = function (id) { return document.getElementById(id) };
+
+  /* /replays/ shows the day it picked: swap the strip to that day's slides */
+  if (!PAGE && day !== 2) $('track').innerHTML = (function () { var a = X.slides[day].map(function (f) { return '<img src="/img/slides/' + f + '.webp" alt="" width="800" height="450">' }).join(''); return a + '<span aria-hidden="true" style="display:contents">' + a + '</span>' })();
+  $('rpL').textContent = 'Day ' + day + ' replay';
+  $('cap').textContent = 'A look inside the Day ' + day + ' slides';
+  $('ey').textContent = 'The Exit Plan · Day ' + day + ' · ' + X.short[day];
+  $('lead').textContent = X.title[day];
+  var c = $('clock'), ct = $('clockT');
+  function tick() { var left = end[day] - Date.now();
+    if (st[day] === 'open' && left > 0) { var h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60;
+      ct.innerHTML = '<b>Free for ' + (h ? h + 'h ' : '') + m + 'm more</b> · ends ' + ny(end[day]) + ' NY'; c.hidden = false }
+    else if (st[day] === 'soon') { ct.innerHTML = '<b>Coming soon,</b> after the live session'; c.className = 'clock gone'; c.hidden = false }
+    else { ct.innerHTML = '<b>This free replay has ended.</b>'; c.className = 'clock gone'; c.hidden = false } }
+  tick(); setInterval(tick, 30000);
+  if (st[day] === 'open') { $('h1').innerHTML = 'Watch Day ' + day + ', <em>free</em>.'; $('b1').textContent = 'Watch Day ' + day }
+  else if (st[day] === 'soon') { $('h1').innerHTML = 'Day ' + day + ' is <em>almost here</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' now' : 'Send me the replay' }
+  else { $('h1').innerHTML = 'Day ' + day + ' has <em>ended</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' instead' : 'Send me the next one' }
+  var ins = X.inside[day] || [];
+  if (ins.length) { $('inside').innerHTML = ins.map(function (t) { return '<li></li>' }).join(''); [].forEach.call($('inside').children, function (li, i) { li.textContent = ins[i] }); $('inside').hidden = false }
+  $('more').innerHTML = [1, 2, 3].map(function (n) {
+    var lab = st[n] === 'open' ? 'Until ' + ny(end[n]) : st[n] === 'soon' ? 'Coming soon' : 'Ended', cls = n === day ? 'on' : st[n] === 'gone' ? 'off' : '';
+    var inner = 'DAY ' + n + '<b>Dec ' + (7 + n) + '</b><small>' + lab + '</small>';
+    return '<li>' + (n === day || st[n] === 'gone' ? '<span class="' + cls + '">' + inner + '</span>' : '<a href="/replays/day-' + n + '/">' + inner + '</a>') + '</li>' }).join('');
+  var DEST = '/replay-' + dest + '-free/';
+
+  var REG_URL = '/api/ana-register';
+  var form = $('join'), fn = $('jFirst'), em = $('jEmail');
+  try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
+  var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
+  [fn, em].forEach(function(i){ i.addEventListener('input', function(){ i.parentNode.classList.remove('bad'); if (i === em) emErr.textContent = emErr0 }) });
+  var gone = false, cap; function go(){ if (gone) return; gone = true; clearTimeout(cap); location.href = DEST }
+  function idle(){ clearTimeout(cap); if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn.disabled) return;
+    var ok = true;
+    if (!fn.value.trim()) { fn.parentNode.classList.add('bad'); ok = false }
+    var mail = em.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { em.parentNode.classList.add('bad'); ok = false }
+    if (!ok) { form.querySelector('.bad input').focus(); return }
+    em.value = mail;
+    if (window.AnaBusy) AnaBusy.on(btn, 'Opening the replay', 'Almost there'); else btn.disabled = true;
+    try { var j = JSON.stringify({first_name: fn.value.trim(), email: mail, ref: 'substack'}); sessionStorage.setItem('ana_reg', j); localStorage.setItem('ana_reg', j) } catch (x) {}
+    var data = new URLSearchParams(new FormData(form)); data.set('referrer', location.href);
+    data.set('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone || ''));
+    cap = setTimeout(go, 2500); /* never more than 2.5 s here: the sign-up finishes on its own (keepalive) */
+    fetch(REG_URL, {method: 'POST', body: data, headers: {'Accept': 'application/json'}, keepalive: true})
+      .then(function(r){
+        if (r.status === 400) return r.json().then(function(j){
+          if (!gone && j && (j.error === 'email' || j.error === 'email_domain')) {
+            emErr.textContent = j.error === 'email' ? 'That doesn’t look like a full email yet.' : 'That email can’t receive mail. Check the part after the @.';
+            em.parentNode.classList.add('bad'); idle(); em.focus(); return;
+          }
+          go();
+        }, go);
+        go(); /* signed up, or Kit had a problem: either way they still get the replay */
+      }, go);
+  });
+})();
+</script>
+</body>
+</html>
+'''
+
+if __name__ == '__main__':
+    for d in (0, 1, 2, 3):
+        path = 'replays/index.html' if d == 0 else 'replays/day-%d/index.html' % d
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, 'w', encoding='utf-8').write(page(d))
+        print('wrote', path)
