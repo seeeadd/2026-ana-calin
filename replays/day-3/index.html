@@ -248,6 +248,17 @@ h1{font-size:28px}
   h1{margin:4px 0 10px}.clock{margin-bottom:12px}
   form{padding:12px 12px 11px}.field{margin-bottom:10px}.note{margin-top:9px}
 }
+/* tapping the video: the empty blanks pulse red and a pill says what to do (Thea, Dec 10) */
+.hint{position:absolute;z-index:3;left:50%;top:0;transform:translate(-50%,-55%) scale(.9);margin:0;padding:6px 12px;border-radius:999px;background:#E53935;color:#fff;font:800 12px/1 var(--sans);letter-spacing:.02em;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(229,57,53,.8);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.hint::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#E53935}
+form.nudge .hint{opacity:1;transform:translate(-50%,-55%) scale(1)}
+form.nudge{animation:shake .5s ease-in-out}
+form.nudge .want input{border-color:#E53935;background:#FFF3F2;animation:ring .8s ease-in-out 5}
+form.nudge .want input::placeholder{color:#B71C1C}
+@keyframes ring{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.0)}50%{box-shadow:0 0 0 7px rgba(229,57,53,.38)}}
+@keyframes shake{15%,55%{transform:translateX(-7px)}35%,75%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){form.nudge{animation:none}}
+@media (max-width:380px){.field input::placeholder{font-size:15px}}
 </style>
 </head>
 <body class="d3">
@@ -268,9 +279,10 @@ h1{font-size:28px}
   <ul class="inside" id="inside" hidden></ul>
 
   <form id="join" novalidate>
+    <p class="hint" id="hint" aria-live="polite">Add your name and email to watch</p>
     <p class="tk" id="tk">Your free ticket</p>
     <div class="field"><label class="sr" for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
-    <div class="field"><label class="sr" for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="Email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
+    <div class="field"><label class="sr" for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="Your main email (replays go here)" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
     <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
@@ -307,7 +319,14 @@ h1{font-size:28px}
   $('rpL').textContent = 'Day ' + day + ' replay';
   $('cap').textContent = 'A look inside the Day ' + day + ' slides';
   $('poster').src = '/img/replay/card-day' + day + '.webp';
-  $('player').addEventListener('click', function (e) { e.preventDefault(); $('jFirst').focus({preventScroll: false}) });
+  var nt; function nudge(e) { if (e) e.preventDefault(); var f = $('join'), fs = [$('jFirst'), $('jEmail')], first = null;
+    fs.forEach(function (i) { var w = !i.value.trim(); i.parentNode.classList.toggle('want', w); if (w && !first) first = i });
+    if (!first) fs.forEach(function (i) { i.parentNode.classList.add('want') });
+    f.classList.remove('nudge'); void f.offsetWidth; f.classList.add('nudge');
+    f.scrollIntoView({behavior: 'smooth', block: 'center'}); (first || $('jFirst')).focus({preventScroll: true});
+    clearTimeout(nt); nt = setTimeout(function () { f.classList.remove('nudge') }, 4200) }
+  $('player').addEventListener('click', nudge); document.querySelector('.strip').addEventListener('click', nudge);
+  [$('jFirst'), $('jEmail')].forEach(function (i) { i.addEventListener('input', function () { if (i.value.trim()) i.parentNode.classList.remove('want') }) });
   $('ey').textContent = 'Free 3-day workshop · Day ' + day + ' of 3';
   $('lead').textContent = X.title[day];
   var c = $('clock'), ct = $('clockT'), p2 = function (n) { return (n < 10 ? '0' : '') + n };
