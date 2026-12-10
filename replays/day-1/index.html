@@ -71,7 +71,7 @@ main .more a,main .more span{background:#FAF7F2}
 /* each day takes its title slide's colour (Thea, Dec 10): Day 1 blue, Day 2 pink, Day 3 sunshine yellow with magenta */
 body{--acc:var(--blue);--grid:rgba(27,99,169,.03)}
 body.d1{--bg:#EEF4FB;--grid:rgba(27,99,169,.05);--acc:#1B63A9}
-body.d2{--bg:#FDEEF4;--grid:rgba(224,33,138,.05);--acc:#D0167A}
+body.d2{--bg:#FFF6F9;--grid:rgba(224,33,138,.025);--acc:#D0167A}
 body.d3{--bg:#FFF1B8;--grid:rgba(230,160,0,.09);--acc:#C2127A}
 body.d3{background-image:radial-gradient(60% 40% at 50% 0,rgba(255,212,0,.55),transparent 70%),linear-gradient(var(--grid) 50%,transparent 0),linear-gradient(90deg,var(--grid) 50%,transparent 0);background-size:auto,36px 36px,36px 36px}
 h1 em{color:var(--acc)}
@@ -303,7 +303,7 @@ h1{font-size:28px}
 
   /* /replays/ shows the day it picked: swap the strip to that day's slides */
   if (!PAGE && day !== 2) $('track').innerHTML = (function () { var a = X.slides[day].map(function (f) { return '<img src="/img/slides/' + f + '.webp" alt="" width="800" height="450">' }).join(''); return a + '<span aria-hidden="true" style="display:contents">' + a + '</span>' })();
-  document.body.className = 'd' + day; var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = {1: '#EEF4FB', 2: '#FDEEF4', 3: '#FFF1B8'}[day];
+  document.body.className = 'd' + day; var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = {1: '#EEF4FB', 2: '#FFF6F9', 3: '#FFF1B8'}[day];
   $('rpL').textContent = 'Day ' + day + ' replay';
   $('cap').textContent = 'A look inside the Day ' + day + ' slides';
   $('poster').src = '/img/replay/card-day' + day + '.webp';
