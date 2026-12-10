@@ -104,6 +104,15 @@ h2:first-child{margin-top:8px}
 .pgc .b{height:8px;border-radius:99px;background:rgba(27,99,169,.1);overflow:hidden;margin-top:10px}
 .pgc .b i{display:block;height:100%;background:var(--blue);border-radius:99px}
 
+.rp3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rp3>div{background:#F7F2EA;border-radius:14px;padding:12px 14px}
+.rp3 small{display:block;font-weight:800;font-size:12.5px;color:var(--mut)}
+.rp3 b{display:block;font:400 38px/1 var(--serif);margin:6px 0 2px}
+.rp3 p{margin:0;color:var(--mut);font-size:12.5px;font-weight:600}
+.rp3 .hl{background:#EAF1F9}
+.rp3 .hl b{color:var(--blue)}
+.rep .split{margin-top:14px}
+
 /* what stands out */
 .so{margin:16px 0 0;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--blue);border-radius:14px}
 .so h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -198,6 +207,9 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   .rt{padding:14px 12px}
   .rt b{font-size:42px}
   .pages{grid-template-columns:1fr 1fr;gap:8px}
+  .rp3{grid-template-columns:1fr 1fr;gap:8px}
+  .rp3 .hl{grid-column:1/-1}
+  .rp3 b{font-size:32px}
   .pgc{padding:14px 12px}
   .pgc .big2{flex-direction:column;gap:0}
   .pgc .big2 b{font-size:34px}
@@ -252,6 +264,18 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
         <p class="cvnote" id="cvnote"></p>
       </div>
 
+      <h2>Visitors and repeat views</h2>
+      <p class="lead">The same phone or computer opening the page again on the same day counts as one person.</p>
+      <div class="box rep">
+        <div class="rp3">
+          <div><small>Different people</small><b id="rU">0</b><p>phones and computers</p></div>
+          <div><small>Page opens</small><b id="rV">0</b><p>every open, repeats included</p></div>
+          <div class="hl"><small>Opened it more than once</small><b id="rA">–</b><p id="rAp">people who came back to the page the same day</p></div>
+        </div>
+        <div id="rbar"></div>
+        <p class="note" id="rnote"></p>
+      </div>
+
       <h2>Which page does better</h2>
       <p class="lead">Click-through rate for each Exit Lab page: out of the people who visited it, how many clicked Join.</p>
       <div class="pages" id="pgcmp"></div>
@@ -269,7 +293,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       <div class="box ch" id="trend"></div>
       <p class="note">Tap a day to see its numbers. Tap it again to look at only that day.</p>
       <details class="more"><summary>See the numbers for each day</summary>
-        <div class="box tbl"><table><thead><tr><th>Day</th><th>Visited</th><th>Clicked Join</th><th>Bought</th><th>Click-through</th><th>Conversion</th><th>Page opens</th></tr></thead><tbody id="dtab"></tbody></table></div>
+        <div class="box tbl"><table><thead><tr><th>Day</th><th>Visited</th><th>Clicked Join</th><th>Bought</th><th>Click-through</th><th>Conversion</th><th>Page opens</th><th>Opened 2+ times</th></tr></thead><tbody id="dtab"></tbody></table></div>
       </details>
     </section>
 
@@ -353,6 +377,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       <div class="box"><dl class="words">
         <dt>Visited</dt><dd>Different people who opened /join/ or /program/ that day. The same phone opening the page five times counts once. Someone who comes back the next day counts again that day. No cookies are used.</dd>
         <dt>Page opens</dt><dd>Every time the page was opened, repeats included.</dd>
+        <dt>Opened it more than once</dt><dd>People (phones or computers) who opened an Exit Lab page again on the same day. Counted from Dec 10, about 7 am New York.</dd>
         <dt>Clicked Join</dt><dd>People who clicked a button that goes to the ThriveCart checkout.</dd>
         <dt>Click-through rate</dt><dd>Out of every 100 people who visited, how many clicked Join. Clicked Join ÷ Visited.</dd>
         <dt>Conversion rate</dt><dd>Out of every 100 people who visited, how many bought. Bought ÷ Visited.</dd>
@@ -375,7 +400,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   var short = function (d) { return d === J.today ? 'Today' : day(d).replace(/^\w+ /, '') };
   var mmss = function (s) { s = Math.round(s); return s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + ('0' + s % 60).slice(-2) + ' sec' };
   var add = function (o, k, n) { o[k] = (o[k] || 0) + n };
-  var LAB = ['/join/', '/program/'];
+  var LAB = ['/join/', '/program/'], AGAIN_FROM = '2026-12-10';   // repeat views counted from Dec 10, about 7 am New York
   var SEC = {
     '/program/': [['hero', 'Top: Stop selling your time'], ['join-now', 'Order box'], ['everything', 'Everything inside'], ['bonuses', 'Three bonuses'], ['inside', 'Three stops to your first sale'], ['dec-h', 'Your January'], ['weeks', 'Week by week'], ['weeks-sum', 'January at a glance'], ['dec-end', 'That’s the month'], ['sounds', 'Before you decide'], ['eve', 'Fits the hours you have'], ['cost', 'What it costs'], ['math', 'How to think about $1,500'], ['cross', 'Three ways January can go'], ['fit', 'Is this for you?'], ['why', 'Why listen to me'], ['ana', 'Ana’s story'], ['results', 'Real people, real numbers'], ['proof', 'Word for word'], ['guarantee', 'First Sale Guarantee'], ['faq', 'Questions and answers'], ['fin', 'Bottom: doors close Dec 24']],
     '/join/': [['value', 'Top: Build one offer you own'], ['weeks', 'Four weeks, a win every week'], ['results', 'People like you, getting paid'], ['a-sec', 'Your coach and my promises'], ['guarantee', 'First sale or money back'], ['buildmap', 'January, start to finish'], ['faq', 'Quick answers'], ['sign', 'Bottom: start January']]
@@ -434,12 +459,13 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     var n = d.n, u = d.u || {}, v = (n['/join/|view'] || 0) + (n['/program/|view'] || 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
     if (!Object.keys(n).length) return { u: null, v: null, c: null, s: null, ct: null, cv: null };
     var c = uv > 0 ? uc : (n['/join/|click'] || 0) + (n['/program/|click'] || 0);
-    return { u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, ct: uv > 0 ? uc / uv * 100 : null, cv: uv > 0 ? (n.sale || 0) / uv * 100 : null };
+    var ag = u['all|again'] > 0 || (uv > 0 && d.day > AGAIN_FROM) ? u['all|again'] || 0 : null;
+    return { ag: ag, u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, ct: uv > 0 ? uc / uv * 100 : null, cv: uv > 0 ? (n.sale || 0) / uv * 100 : null };
   }
 
   /* everything for the days picked */
   function sum(days) {
-    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, pu: {}, pc: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
+    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, ra: 0, au: 0, av: 0, pu: {}, pc: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
     LAB.forEach(function (pg) { A.RE[pg] = {}; A.SE[pg] = {} });
     days.forEach(function (d) {
       var n = d.n, u = d.u || {}, uv = u['all|view'] || 0, uc = u['all|click'] || 0, v = 0, c = 0, s = n.sale || 0;
@@ -463,6 +489,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       });
       A.u += uv; A.v += v; A.c += uv > 0 ? uc : c; A.s += s;
       if (uv > 0) { A.ru += uv; A.rc += uc; A.rs += s; A.rv += v }
+      if (u['all|again'] > 0 || (uv > 0 && d.day > AGAIN_FROM)) { A.ra += u['all|again'] || 0; A.au += uv; A.av += v }   // repeat views: days counted
     });
     return A;
   }
@@ -473,13 +500,14 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     // overview: the click-through and conversion area, compared with the period before when there is one
     conv(A, prevDays());
     pageCmp(A);
+    repeats(A);
     standout(A);
     if (TAB === 'ov') trend();
     var rows = days.slice().reverse().map(function (d) {
       var k = dayNums(d);
-      return '<tr><td>' + day(d.day) + (d.day === J.today ? ' (today)' : '') + '</td><td>' + num(k.u) + '</td><td>' + num(k.c) + '</td><td>' + num(k.s) + '</td><td>' + rate(k.ct) + '</td><td>' + rate(k.cv) + '</td><td>' + num(k.v) + '</td></tr>';
+      return '<tr><td>' + day(d.day) + (d.day === J.today ? ' (today)' : '') + '</td><td>' + num(k.u) + '</td><td>' + num(k.c) + '</td><td>' + num(k.s) + '</td><td>' + rate(k.ct) + '</td><td>' + rate(k.cv) + '</td><td>' + num(k.v) + '</td><td>' + num(k.ag) + '</td></tr>';
     }).join('');
-    $('dtab').innerHTML = rows + '<tr class="tot"><td>Total</td><td>' + num(A.u) + '</td><td>' + num(A.c) + '</td><td>' + num(A.s) + '</td><td>' + rate(A.ru ? A.rc / A.ru * 100 : null) + '</td><td>' + rate(A.ru ? A.rs / A.ru * 100 : null) + '</td><td>' + num(A.v) + '</td></tr>';
+    $('dtab').innerHTML = rows + '<tr class="tot"><td>Total</td><td>' + num(A.u) + '</td><td>' + num(A.c) + '</td><td>' + num(A.s) + '</td><td>' + rate(A.ru ? A.rc / A.ru * 100 : null) + '</td><td>' + rate(A.ru ? A.rs / A.ru * 100 : null) + '</td><td>' + num(A.v) + '</td><td>' + (A.au ? num(A.ra) : '–') + '</td></tr>';
     funnel(all);
     page(A);
     traffic(A);
@@ -520,6 +548,18 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     if (!A.ru) notes.push('No visitors counted for these days yet.');
     else if (SEL === 'all') notes.push('Rates use only the days when visitors were counted (from Dec 10).');
     $('cvnote').innerHTML = notes.join(' ');
+  }
+  function repeats(A) {
+    $('rU').textContent = num(A.u); $('rV').textContent = num(A.v);
+    var has = A.au > 0, back = Math.min(A.ra, A.au), once = A.au - back;
+    $('rA').textContent = has ? num(back) : '–';
+    $('rAp').textContent = has ? in100(back, A.au) + ' visitors came back to the page the same day' : 'counted from Dec 10, about 7 am New York';
+    $('rbar').innerHTML = has ? '<div class="split"><i style="width:' + (once / A.au * 100) + '%;background:#C9BFB6"></i><i style="width:' + (back / A.au * 100) + '%;background:#1B63A9"></i></div><div class="legend"><span style="--c:#C9BFB6">Opened once: ' + num(once) + '</span><span style="--c:#1B63A9">Opened more than once: ' + num(back) + '</span></div>' : '';
+    var notes = [];
+    if (A.ru) notes.push('On average each person opened the page ' + (Math.round(A.rv / A.ru * 10) / 10) + ' times.');
+    if (has && back) notes.push('People who came back ' + (A.av > A.au ? 'opened it about ' + (Math.round((A.av - once) / back * 10) / 10) + ' times each.' : 'opened it more than once.'));
+    notes.push('Someone who comes back on a later day counts as a new person that day.');
+    $('rnote').textContent = notes.join(' ');
   }
   function pageCmp(A) {
     var best = Math.max.apply(null, [0].concat(LAB.map(function (pg) { return A.pu[pg] ? A.pc[pg] / A.pu[pg] : 0 })));

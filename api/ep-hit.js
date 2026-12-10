@@ -76,14 +76,18 @@ module.exports = async function handler(req, res) {
   if (cta && sec) cmds.push(['HINCRBY', k, f + '|btn:' + cta + '@' + sec, 1]);
   if (plan) cmds.push(['HINCRBY', k, f + '|plan:' + plan, 1]);
   // unique visitors per day (see the top): per page and event, and for the two Exit Lab pages together
-  var who = C.visitor(req, day);
+  var who = C.visitor(req, day), ai = -1;
   if (who) {
     cmds.push(['PFADD', 'ep:u:' + day + ':' + f, who], ['EXPIRE', 'ep:u:' + day + ':' + f, AGE]);
-    if (lab) cmds.push(['PFADD', 'ep:u:' + day + ':all|' + ev, who], ['EXPIRE', 'ep:u:' + day + ':all|' + ev, AGE]);
+    if (lab) { ai = cmds.length; cmds.push(['PFADD', 'ep:u:' + day + ':all|' + ev, who], ['EXPIRE', 'ep:u:' + day + ':all|' + ev, AGE]) }
   }
-  await Promise.all([
+  var done = await Promise.all([
     C.redis(cmds),
     lab ? toSheet({ kind: 'hit', page: page, event: ev, cta: cta, source: src, medium: med, device: dev, country: country, day: day }) : null
   ]);
+  // repeat views (Thea, Dec 10): PFADD answers 0 when this visitor was already seen today, so they opened an Exit Lab
+  // page again; they go into "all|again", the people who opened it more than once that day (an estimate, like the rest)
+  var got = done[0];
+  if (ev === 'view' && ai >= 0 && got && got[ai] === 0) await C.redis([['PFADD', 'ep:u:' + day + ':all|again', who], ['EXPIRE', 'ep:u:' + day + ':all|again', AGE]]);
   return res.status(204).end();
 };

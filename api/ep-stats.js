@@ -81,7 +81,7 @@ module.exports = async function handler(req, res) {
   var U = [];
   ['/join/', '/program/', 'all'].forEach(function (p) { ['view', 'click'].forEach(function (e) { U.push(p + '|' + e) }) });
   ['/replays/', '/replays/day-1/', '/replays/day-2/', '/replays/day-3/', '/replay-1-free/', '/replay-2-free/', '/replay-3-free/'].forEach(function (p) { U.push(p + '|view') });
-  U.push('live|main', 'live|vip');
+  U.push('live|main', 'live|vip', 'all|again');
   var cmds = [];
   days.forEach(function (d) { cmds.push(['HGETALL', 'ep:' + d]); U.forEach(function (u) { cmds.push(['PFCOUNT', 'ep:u:' + d + ':' + u]) }) });
   cmds.push(['HGETALL', 'ep:manual'], ['GET', 'ep:kitcache']);
