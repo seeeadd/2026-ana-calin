@@ -93,8 +93,10 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
 .field.bad input{border-color:#C0122F}.field.bad .err{display:block}
 .send{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-top:4px;padding:6px 16px 6px 6px;border:1.5px solid var(--ink);border-radius:14px;background:var(--sun);color:var(--ink);font:800 19px/1.1 var(--sans);cursor:pointer;box-shadow:2px 2px 0 var(--ink);transition:transform .12s,box-shadow .12s}
 .send:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.send .pl{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--ink)}
-.send .pl svg{width:18px;height:18px;fill:var(--sun)}
+.send .pl{position:relative;flex:none;display:grid;place-items:center;width:84px;height:47px;border-radius:8px;overflow:hidden;background:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.send .pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.send .pl svg{position:relative;width:22px;height:22px;padding:5px 4px 5px 6px;border-radius:50%;background:rgba(26,20,18,.78);fill:var(--sun)}
+@media (max-width:420px){.send .pl{width:72px;height:41px}}
 .send .bt{flex:1;text-align:left}
 .send .bt small{display:block;margin-top:3px;font:700 12px/1.1 var(--sans);letter-spacing:.02em;opacity:.72}
 .send .bt{min-width:0}.send .bt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -141,7 +143,7 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="replays">
-    <button class="send" type="submit"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt"><span id="b1">Watch the replay</span><small id="b2">Instant access · starts right away</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="send" type="submit"><span class="pl" aria-hidden="true"><img id="bthumb" src="/img/replay/thumb-day1.webp" alt="" width="320" height="180"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt"><span id="b1">Watch the replay</span><small id="b2">Instant access · watch now</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="note">Free. Straight to the replay. You’ll get emails from me, including the replays. Unsubscribe anytime.</p>
   </form>
 
@@ -186,6 +188,7 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
     var inner = 'DAY ' + n + '<b>Dec ' + (7 + n) + '</b><small>' + lab + '</small>';
     return '<li>' + (n === day || st[n] === 'gone' ? '<span class="' + cls + '">' + inner + '</span>' : '<a href="/replays/day-' + n + '/">' + inner + '</a>') + '</li>' }).join('');
   var DEST = '/replay-' + dest + '-free/';
+  $('bthumb').src = '/img/replay/thumb-day' + dest + '.webp';
 
   var REG_URL = '/api/ana-register';
   var form = $('join'), fn = $('jFirst'), em = $('jEmail');
