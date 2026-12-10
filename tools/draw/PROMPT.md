@@ -15,13 +15,13 @@ Files:
 Do this:
 1. Run `python3 tools/draw/draw.py "<chat>" --participants "<csv>" --from <start> --to <end> --exclude "<name>"`, leaving out any option I didn't give. It writes `wheel.txt`, `entries.csv` and `review.txt` next to the chat.
 2. Read the chat file yourself as well, and check the script's list against it: everyone who wrote "draw" is on it once, nobody who didn't is on it, and Ana, Sean and the team are not on it.
-3. Show me what's in `review.txt` (spellings like "drawww", or names Zoom mangled) and ask me about each one. Don't add or drop anyone without asking.
-4. Then give me the final list in one code block: one first name per line, nothing else, ready to paste into the wheel. If two people share a first name, they appear as "Maria L." and "Maria G.".
+3. Show me what's in `review.txt` (misspelled "draw"s, which are already on the list, and names too short to read) and ask me about anything that needs a decision. Don't add or drop anyone without asking.
+4. Then give me the final list in one code block: one full name per line, nothing else, ready to paste into the wheel. Zoom extras are cut ("Jill Hart-The Coach's Alchemist" becomes "Jill Hart", "Karen she/her" becomes "Karen").
 5. Under it, say how many people are on the wheel and how many repeat "draw" messages were left out.
 
 Rules:
 - One entry per person, however many times they typed "draw". People are matched by Zoom name and, if there's a participant report, by email, so a renamed or rejoined person still counts once.
-- Words that only contain "draw" ("drawing", "withdraw") don't count.
+- Misspellings count: "draww", "drawww", "drw", "darw", "draq" are all in. Words that only contain "draw" ("drawing", "withdraw") don't count, and neither does "drew".
 - Don't invent or guess names or emails. If a Zoom name has no real name in it, ask me.
 - Don't send anything to anyone. When a name is drawn, look it up in `entries.csv` and give me the full Zoom name and email, if we have one, so we can contact the winner.
 - No em dashes.

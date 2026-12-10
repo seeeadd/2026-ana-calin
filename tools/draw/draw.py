@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Ana's live draw: turn a saved Zoom chat into a clean list for the wheel.
 
-Who counts: anyone who wrote the word "draw" in the chat (any case, on its own or in a sentence: "draw", "DRAW!",
-"draw please"). Words that only contain it ("drawing", "withdraw") do not count. Near-misses ("drw", "drawww")
-are listed for a person to decide, never added on their own.
+Who counts: anyone who wrote "draw" in the chat (any case, on its own or in a sentence: "draw", "DRAW!",
+"draw please"), misspellings included ("draww", "drawww", "drw", "darw", "draq", "sraw"; Sean, Dec 11). Words that
+only contain it ("drawing", "withdraw", "drawer") do not count, and neither does "drew".
 
 One entry per person. People are matched by their Zoom name; with a participant report (Zoom > Reports >
 Usage > Participants, exported as CSV) they are matched by email too, so someone who renamed themselves mid-call
@@ -14,9 +14,9 @@ Usage:
                                      [--from 19:40:00] [--to 20:05:00] [--out DIR]
 
 Writes to DIR (default: next to the chat file):
-  wheel.txt     one first name per line, ready to paste into the wheel
+  wheel.txt     one full name per line, ready to paste into the wheel
   entries.csv   wheel name, full Zoom name, email (if known), time of their first "draw"
-  review.txt    near-misses and anything else a person should look at
+  review.txt    misspelled entries (added, listed so you can see them) and anything else to look at
 Prints the same summary.
 """
 import argparse, csv, os, re, sys, unicodedata
@@ -30,10 +30,11 @@ HOSTS = ['ana calin', 'ana', 'sean', 'sean canela', 'how we grow', 'host', 'co-h
 #   2026-12-10 01:01:15 From Jane Doe to Everyone:\n\tdraw   (2026 layout: a date first; replies quote the earlier
 #   message on a "Replying to ..." line, and reactions follow as "Name:❤️" or "Name, Name:👍🏻")
 LINE = re.compile(r'^(?:\d{4}-\d{2}-\d{2}\s+)?(\d{1,2}:\d{2}:\d{2})\s+From\s+(.+?)(?:\s+to\s+(.+?))?\s*:\s?(.*)$', re.I)
-DRAW = re.compile(r'(?<![a-z])draw(?![a-z])', re.I)
+# "draw" and its misspellings, as a whole word: draww, drawww, draaw, drw, darw, dtaw, sraw, eraw, draq, drae...
+DRAW = re.compile(r'(?<![a-z])(dra+w+|drw+|darw+|d[rtey]a+w+|[sef]ra+w+|dra+[qe]|drqw+|dr4w+)(?![a-z])', re.I)
+EXACT = re.compile(r'(?<![a-z])draw(?![a-z])', re.I)
 REPLY = re.compile(r'^Replying to ".*":\s*$', re.I)
 REACTION = re.compile(r'^[^:\n]{1,300}:\s*[^\w\s]{1,12}\s*$')
-NEAR = re.compile(r'(?<![a-z])(dra+w+|drw|darw|draww+|drqw|drae)(?![a-z])', re.I)
 
 
 def norm(s):
@@ -44,18 +45,24 @@ def norm(s):
 def clean_name(raw):
     # drop Zoom extras: "(she/her)", "| Coach", emoji, "iPhone"
     n = re.sub(r'\(.*?\)|\[.*?\]', ' ', raw)
+    n = re.sub(r'(?i)\b(she|he|they)\s*/\s*(her|him|them|they|she|he)(\s*/\s*\w+)?\b', ' ', n)   # "Karen she/her"
+    n = n.lstrip('@')   # "@AccessNewEarth"
     n = re.split(r'\s[|/\-]\s', n)[0]
+    # "Jill Hart-The Coach's Alchemist": a tagline glued on with a hyphen. Cut only when both sides have 2+ words,
+    # so "Mary-Jane Smith" and "Anna Smith-Jones" stay whole.
+    m = re.match(r'^(\S+\s+\S[^-]*?)-(\S+(?:\s+\S+)+)$', n.strip())
+    if m:
+        n = m.group(1)
     n = ''.join(ch for ch in n if unicodedata.category(ch)[0] in 'LNZP' or ch in " '-")
     n = re.sub(r"(?i)\b(iphone|ipad|android|samsung|galaxy|'s)\b", ' ', n)
     return re.sub(r'\s+', ' ', n).strip(" .,'-")
 
 
-def first_of(name):
-    parts = name.split()
-    if not parts:
-        return ''
-    f = parts[0]
-    return f[:1].upper() + f[1:] if f.islower() or f.isupper() else f
+def tidy_case(name):
+    # "jill hart" or "JILL HART" reads better on the wheel as "Jill Hart"; mixed case is left as typed
+    if name.islower() or name.isupper():
+        return name.title()
+    return name[:1].upper() + name[1:]   # "tatiana Garabedian" -> "Tatiana Garabedian"; "de Jong" inside stays
 
 
 def read_chat(path):
@@ -127,40 +134,28 @@ def main():
         who = clean_name(m['who'])
         if not who or norm(who) in hosts or norm(m['who']) in hosts:
             continue
-        hit = bool(DRAW.search(m['text']))
+        hit = DRAW.search(m['text'])
         if not hit:
-            if NEAR.search(m['text']):
-                review.append(f"{m['time']}  {m['who']}: {m['text']}   (looks like \"draw\", not added)")
             continue
+        if not EXACT.search(m['text']):
+            review.append(f"{m['time']}  {m['who']}: {m['text']}   (misspelled \"draw\", added)")
         # a private message to the host counts too: they wrote "draw" in the chat
         email = emails.get(norm(m['who'])) or emails.get(norm(who)) or ''
         key = 'e:' + email if email else 'n:' + norm(who)
         if key not in people:
-            people[key] = {'full': who, 'email': email, 'time': m['time'], 'raw': m['who']}
+            people[key] = {'full': tidy_case(who), 'email': email, 'time': m['time'], 'raw': m['who']}
 
-    # same first name for two different people: add the last initial, then the full name
+    # the wheel shows the full name (Sean, Dec 11), cleaned of Zoom extras like "| Coach" or "(she/her)"
     entries = list(people.values())
     for p in entries:
-        p['wheel'] = first_of(p['full'])
+        p['wheel'] = p['full']
     groups = {}
     for p in entries:
         groups.setdefault(p['wheel'].lower(), []).append(p)
-    for same in groups.values():
-        if len(same) < 2:
-            continue
-        for p in same:
-            parts = p['full'].split()
-            p['wheel'] = f"{first_of(p['full'])} {parts[-1][0].upper()}." if len(parts) > 1 else p['full']
-        seen = {}
-        for p in same:
-            seen.setdefault(p['wheel'].lower(), []).append(p)
-        for dup in seen.values():
-            if len(dup) > 1:
-                for p in dup:
-                    p['wheel'] = p['full']
-                if len(set(p['full'].lower() for p in dup)) < len(dup):
-                    review.append('Same name, different people (by email): ' + ', '.join(f"{p['full']} <{p['email']}>" for p in dup)
-                                  + '. They are on the wheel twice; tell them apart when one wins.')
+    for dup in groups.values():
+        if len(dup) > 1:
+            review.append('Same name, different people (by email): ' + ', '.join(f"{p['full']} <{p['email']}>" for p in dup)
+                          + '. They are on the wheel twice; tell them apart when one wins.')
     for p in entries:
         if len(re.sub(r'[^A-Za-z]', '', p['wheel'])) < 2:
             review.append(f"Name too short to read on the wheel: {p['raw']!r}. Ask Sean what to put, or leave it.")
