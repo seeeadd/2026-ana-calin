@@ -79,6 +79,12 @@ details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
 .trend{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 12px 8px;position:relative}
 .trend svg{display:block;width:100%;height:auto;overflow:visible}
 .trend g[data-d]{cursor:pointer}
+.kind{margin-left:auto;display:flex;gap:4px}
+.kind button{height:32px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:700 12.5px var(--sans);color:var(--mut)}
+.kind button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.ch .xh{opacity:0}
+.ch g:hover .xh{opacity:1}
+.ch g:hover .pt{r:6}
 #lko{display:block;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px dashed var(--line);border-radius:10px;font:600 13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
 @media (max-width:700px){.edg{grid-template-columns:repeat(2,1fr)}.lk{grid-template-columns:1fr}.fr{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
 @media (max-width:400px){th,td{padding:8px 3px;font-size:11.5px}th{font-size:10px}th:first-child,td:first-child{padding-left:8px}.wrap{padding-left:12px;padding-right:12px}}
@@ -106,8 +112,9 @@ details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
     <h2>Day by day</h2>
     <div class="seg" id="seg" role="group" aria-label="What to show">
       <button type="button" data-m="u" aria-pressed="true">Visitors</button><button type="button" data-m="v">Page views</button><button type="button" data-m="c">Went to checkout</button><button type="button" data-m="s">Sales</button><button type="button" data-m="cr">Click rate</button>
+      <span class="kind" data-for="trend"><button type="button" data-k="line" aria-pressed="true">Line</button><button type="button" data-k="bar" aria-pressed="false">Bars</button></span>
     </div>
-    <div class="trend" id="trend"></div>
+    <div class="trend ch" id="trend"></div>
     <p class="hint" style="margin-top:8px">Hover or tap a day for all its numbers; tap again to pick that day for the whole page.</p>
 
     <h2>The whole event, step by step</h2>
@@ -149,8 +156,9 @@ details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
     </div>
 
     <h2>Time of day (New York)</h2>
-    <p class="hint">Exit Lab page views per hour, all days added up. Hover or tap a bar for checkout clicks.</p>
-    <div class="hrs" id="hrs"></div>
+    <div class="seg"><p class="hint" style="margin:0;flex:1 1 220px">Exit Lab page views per hour, for the days picked at the top. Hover or tap for checkout clicks.</p>
+      <span class="kind" data-for="hrs"><button type="button" data-k="line" aria-pressed="true">Line</button><button type="button" data-k="bar" aria-pressed="false">Bars</button></span></div>
+    <div class="hrs ch" id="hrs"></div>
 
     <h2>Which email or link brought them</h2>
     <p class="hint">From the tag on the link (utm_content). Make tagged links for each email below.</p>
@@ -215,41 +223,82 @@ details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
     $('filt').innerHTML = b.map(function (x) { return '<button type="button" data-s="' + x[0] + '" aria-pressed="' + (x[0] === SEL) + '">' + esc(x[1]) + '</button>' }).join('');
   }
   $('filt').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; SEL = b.getAttribute('data-s'); filters(); draw() });
-  $('seg').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; MET = b.getAttribute('data-m'); [].forEach.call($('seg').children, function (x) { x.setAttribute('aria-pressed', x === b) }); trend() });
-  function dayNums(d) {
+  $('seg').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; MET = b.getAttribute('data-m'); [].forEach.call($('seg').querySelectorAll('button[data-m]'), function (x) { x.setAttribute('aria-pressed', x === b) }); trend() });
+  function dayNums(d) {   // null = not counted that day (the counter started Dec 10; visitors that evening)
     var n = d.n, u = d.u || {}, v = (n['/join/|view'] || 0) + (n['/program/|view'] || 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
+    if (!Object.keys(n).length) return { u: null, v: null, c: null, s: null, cr: null };
     var c = uv > 0 ? uc : (n['/join/|click'] || 0) + (n['/program/|click'] || 0);
-    return { u: uv, v: v, c: c, s: n.sale || 0, cr: uv > 0 ? uc / uv * 100 : null };
+    return { u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, cr: uv > 0 ? uc / uv * 100 : null };
   }
-  function trend() {
-    var W = Math.max(280, Math.round($('trend').clientWidth - 24)), Hh = 170, pad = 24, ds = J.days, nb = ds.length, bw = (W - 8) / Math.max(nb, 1), vals = ds.map(function (d) { return dayNums(d)[MET] });
-    var mx = Math.max.apply(null, [MET === 'cr' ? 1 : 1].concat(vals.map(function (x) { return x || 0 })));
-    var lbl = { u: 'visitors', v: 'page views', c: 'went to checkout', s: 'sales', cr: 'click rate' };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + (Hh + pad) + '" role="img" aria-label="Exit Lab ' + lbl[MET] + ' per day">';
+  var KIND = { trend: 'line', hrs: 'line' };
+  [].forEach.call(document.querySelectorAll('.kind'), function (k) {
+    k.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-k]'); if (!b) return;
+      KIND[k.getAttribute('data-for')] = b.getAttribute('data-k');
+      [].forEach.call(k.children, function (x) { x.setAttribute('aria-pressed', x === b) });
+      if (J) draw();
+    });
+  });
+  // one chart, line or bars. pts: {lab: axis label or '', v: number or null, tip, key, dim, hot}
+  function plot(id, pts, o) {
+    var box = $(id), W = Math.max(280, Math.round(box.clientWidth - 24)), Hh = o.h || 170, pad = 24, top = 22, n = pts.length, bw = (W - 8) / Math.max(n, 1);
+    var mx = Math.max.apply(null, [1].concat(pts.map(function (p) { return p.v || 0 }))), line = KIND[id] === 'line';
+    var mag = Math.pow(10, Math.floor(Math.log10(mx))); mx = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(function (m) { return m * mag }).filter(function (m) { return m >= mx })[0];   // a round top for the scale
+    var dots = n <= 16;
+    var Y = function (v) { return Hh - (v || 0) / mx * (Hh - top) }, X = function (i) { return 4 + i * bw + bw / 2 };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + (Hh + pad) + '" role="img" aria-label="' + esc(o.aria) + '">';
+    [0.5, 1].forEach(function (f) { var y = Hh - f * (Hh - top); svg += '<line x1="0" x2="' + W + '" y1="' + y + '" y2="' + y + '" stroke="rgba(26,20,18,.07)"/><text x="2" y="' + (y - 4) + '" font-size="10.5" font-weight="700" fill="#9A8B83">' + o.fmt(mx * f) + '</text>' });
     svg += '<line x1="0" x2="' + W + '" y1="' + Hh + '" y2="' + Hh + '" stroke="rgba(26,20,18,.25)"/>';
-    ds.forEach(function (d, i) {
-      var k = dayNums(d), v = vals[i], x = 4 + i * bw, bh = v ? Math.max(3, Math.round(v / mx * (Hh - 30))) : 0, on = inSel(d), w = Math.min(bw - 6, 46), cx = x + bw / 2;
-      var tt = day(d.day) + ': ' + k.u + ' visitors, ' + k.v + ' views, ' + k.c + ' to checkout, ' + k.s + ' sales' + (k.cr != null ? ', ' + (Math.round(k.cr * 10) / 10) + '% click rate' : '');
-      svg += '<g data-d="' + d.day + '" data-t="' + esc(tt) + '"><rect x="' + x + '" y="0" width="' + bw + '" height="' + (Hh + pad) + '" fill="transparent"/>';
-      if (bh) svg += '<path d="M' + (cx - w / 2) + ' ' + Hh + 'V' + (Hh - bh + 4) + 'q0 -4 4 -4h' + (w - 8) + 'q4 0 4 4V' + Hh + 'z" fill="#1B63A9" fill-opacity="' + (on ? 1 : .28) + '"/>';
-      var showV = bw >= 34 || v === Math.max.apply(null, vals.map(function (x) { return x || 0 })) || d.day === SEL;
-      if (showV && v != null && (v > 0 || MET !== 'cr')) svg += '<text x="' + cx + '" y="' + (Hh - bh - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1A1412">' + (MET === 'cr' ? (Math.round(v * 10) / 10) + '%' : v) + '</text>';
-      var every = Math.max(1, Math.ceil(nb / Math.floor(W / 56)));
-      if (i % every === 0 || i === nb - 1) svg += '<text x="' + cx + '" y="' + (Hh + 17) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B5D56">' + (d.day === J.today ? 'Today' : day(d.day).replace(/^\w+ /, '')) + '</text>';
+    if (line) {   // the area and the line, broken where there is no value
+      var segs = [], cur = [];
+      pts.forEach(function (p, i) { if (p.v == null) { if (cur.length) segs.push(cur); cur = [] } else cur.push([X(i), Y(p.v)]) });
+      if (cur.length) segs.push(cur);
+      segs.forEach(function (sg) {
+        var d = sg.map(function (q, k) { return (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1) }).join('');
+        if (sg.length > 1) svg += '<path d="' + d + 'L' + sg[sg.length - 1][0].toFixed(1) + ' ' + Hh + 'L' + sg[0][0].toFixed(1) + ' ' + Hh + 'Z" fill="rgba(27,99,169,.09)"/>';
+        svg += '<path d="' + d + '" fill="none" stroke="#1B63A9" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+      });
+    }
+    pts.forEach(function (p, i) {
+      var cx = X(i), x = 4 + i * bw, col = p.hot ? '#C2127A' : '#1B63A9';
+      svg += '<g data-t="' + esc(p.tip) + '"' + (p.key ? ' data-d="' + p.key + '"' : '') + '><rect x="' + x + '" y="0" width="' + bw + '" height="' + (Hh + pad) + '" fill="transparent"/>';
+      svg += '<line class="xh" x1="' + cx + '" x2="' + cx + '" y1="' + top + '" y2="' + Hh + '" stroke="rgba(26,20,18,.35)" stroke-dasharray="3 3"/>';
+      if (p.v != null) {
+        if (line) svg += '<circle class="pt" cx="' + cx + '" cy="' + Y(p.v) + '" r="' + (dots ? 4.5 : p.hot ? 4 : 0) + '" fill="' + col + '" fill-opacity="' + (p.dim ? .35 : 1) + '" stroke="#fff" stroke-width="2"/>';
+        else if (p.v > 0) { var w = Math.min(bw - (n > 16 ? 4 : 6), 46), bh = Math.max(3, Hh - Y(p.v)); svg += '<path d="M' + (cx - w / 2) + ' ' + Hh + 'V' + (Hh - bh + 4) + 'q0 -4 4 -4h' + (w - 8) + 'q4 0 4 4V' + Hh + 'z" fill="' + col + '" fill-opacity="' + (p.dim ? .28 : 1) + '"/>' }
+        if (p.show) svg += '<text x="' + cx + '" y="' + (Y(p.v) - 9) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1A1412">' + o.fmt(p.v) + '</text>';
+      }
+      if (p.lab) svg += '<text x="' + cx + '" y="' + (Hh + 17) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B5D56">' + esc(p.lab) + '</text>';
       svg += '</g>';
     });
-    svg += '</svg><div class="tip" id="ttip" hidden></div>';
-    var box = $('trend'); box.innerHTML = svg; var tip = $('ttip');
+    if (o.note) svg += '<text x="' + X(o.note[0]) + '" y="11" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2127A">' + esc(o.note[1]) + '</text>';
+    svg += '</svg><div class="tip" hidden></div>';
+    box.innerHTML = svg;
+    var tip = box.querySelector('.tip'), shown = '';
     function show(e) {
       var g = e.target.closest && e.target.closest('g[data-t]'); if (!g) { tip.hidden = true; return null }
       var r = box.getBoundingClientRect(), b = g.getBoundingClientRect();
-      tip.textContent = g.getAttribute('data-t'); tip.hidden = false; tip.style.whiteSpace = 'normal'; tip.style.width = Math.min(260, r.width - 20) + 'px';
-      tip.style.left = Math.min(r.width - 140, Math.max(140, b.left - r.left + b.width / 2)) + 'px'; tip.style.top = '30px';
+      tip.textContent = g.getAttribute('data-t'); tip.hidden = false; tip.style.whiteSpace = 'normal'; tip.style.width = Math.min(240, r.width - 20) + 'px';
+      tip.style.left = Math.min(r.width - 130, Math.max(130, b.left - r.left + b.width / 2)) + 'px'; tip.style.top = '6px'; tip.style.transform = 'translate(-50%,0)';
       return g;
     }
-    var shown = '';
     box.onmousemove = function (e) { show(e) }; box.onmouseleave = function () { tip.hidden = true; shown = '' };
-    box.onclick = function (e) { var g = show(e); if (!g) return; var d = g.getAttribute('data-d'); if (shown === d || e.pointerType === 'mouse') { SEL = SEL === d ? 'all' : d; filters(); draw() } else shown = d };
+    box.onclick = function (e) {
+      var g = show(e); if (!g || !o.pick) return; var d = g.getAttribute('data-d');
+      if (shown === d || e.pointerType === 'mouse') o.pick(d); else shown = d;
+    };
+  }
+  function trend() {
+    var lbl = { u: 'visitors', v: 'page views', c: 'went to checkout', s: 'sales', cr: 'click rate' }, ds = J.days, n = ds.length;
+    var W = Math.max(280, $('trend').clientWidth - 24), every = Math.max(1, Math.ceil(n / Math.floor(W / 56)));
+    var vals = ds.map(function (d) { return dayNums(d)[MET] }), mx = Math.max.apply(null, [0].concat(vals.map(function (x) { return x || 0 })));
+    plot('trend', ds.map(function (d, i) {
+      var k = dayNums(d), v = vals[i];
+      return { v: v, key: d.day, dim: !inSel(d), show: v != null && ((W - 8) / n >= 34 || v === mx || d.day === SEL),
+        lab: i % every === 0 || i === n - 1 ? (d.day === J.today ? 'Today' : day(d.day).replace(/^\w+ /, '')) : '',
+        tip: k.v == null ? day(d.day) + ': not counted yet (the counter started Dec 10)' : day(d.day) + ': ' + (k.u == null ? 'visitors not counted yet' : k.u + ' visitors') + ', ' + k.v + ' views, ' + k.c + ' to checkout, ' + k.s + ' sales' + (k.cr != null ? ', ' + (Math.round(k.cr * 10) / 10) + '% click rate' : '') };
+    }), { aria: 'Exit Lab ' + lbl[MET] + ' per day', fmt: function (v) { return MET === 'cr' ? (Math.round(v * 10) / 10) + '%' : String(Math.round(v)) },
+      pick: function (d) { SEL = SEL === d ? 'all' : d; filters(); draw() } });
   }
   function draw() {
     $('out').hidden = false;   // first, so the charts can measure their width
@@ -356,27 +405,12 @@ details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
   }
 
   function hours(H, HC) {
-    var W = Math.max(280, Math.round($('hrs').clientWidth - 24)), Hh = 180, pad = 22, bw = (W - 8) / 24, mx = Math.max.apply(null, [1].concat(Object.keys(H).map(function (x) { return H[x] })));
-    var lab = function (h) { return h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p' };
-    var svg = '<svg viewBox="0 0 ' + W + ' ' + (Hh + pad) + '" role="img" aria-label="Exit Lab page views by hour, New York time">';
-    svg += '<line x1="0" x2="' + W + '" y1="' + Hh + '" y2="' + Hh + '" stroke="rgba(26,20,18,.25)"/>';
+    var lab = function (h) { return h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p' }, narrow = $('hrs').clientWidth < 520, pts = [];
     for (var h = 0; h < 24; h++) {
-      var k = ('0' + h).slice(-2), v = H[k] || 0, c = HC[k] || 0, bh = v ? Math.max(3, Math.round(v / mx * (Hh - 26))) : 0, x = 4 + h * bw;
-      svg += '<g data-t="' + lab(h) + ': ' + v + ' views, ' + c + ' checkout clicks"><rect x="' + x + '" y="0" width="' + bw + '" height="' + (Hh + pad) + '" fill="transparent"/>';
-      if (bh) svg += '<path d="M' + (x + 3) + ' ' + Hh + 'V' + (Hh - bh + 4) + 'q0 -4 4 -4h' + (bw - 14) + 'q4 0 4 4V' + Hh + 'z" fill="' + (h === 12 ? '#C2127A' : '#1B63A9') + '"/>';
-      if (h % (W < 500 ? 6 : 3) === 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (Hh + 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#6B5D56">' + lab(h) + '</text>';
-      svg += '</g>';
+      var k = ('0' + h).slice(-2), v = H[k] || 0, c = HC[k] || 0;
+      pts.push({ v: v, hot: h === 12, lab: h % (narrow ? 6 : 3) === 0 ? lab(h) : '', tip: lab(h) + ': ' + v + ' views, ' + c + ' checkout clicks' });
     }
-    svg += '<text x="' + (4 + 12 * bw + bw / 2) + '" y="12" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2127A">live 12 pm</text></svg><div class="tip" id="tip" hidden></div>';
-    var box = $('hrs'); box.innerHTML = svg;
-    var tip = $('tip');
-    function show(e) {
-      var g = e.target.closest && e.target.closest('g[data-t]'); if (!g) { tip.hidden = true; return }
-      var r = box.getBoundingClientRect(), b = g.getBoundingClientRect();
-      tip.textContent = g.getAttribute('data-t'); tip.hidden = false;
-      tip.style.left = Math.min(r.width - 70, Math.max(70, b.left - r.left + b.width / 2)) + 'px'; tip.style.top = '28px';
-    }
-    box.onmousemove = show; box.onclick = show; box.onmouseleave = function () { tip.hidden = true };
+    plot('hrs', pts, { h: 180, aria: 'Exit Lab page views by hour, New York time', fmt: function (v) { return String(Math.round(v)) }, note: [12, 'live 12 pm'] });
   }
 
   $('mf').addEventListener('submit', function (e) {
