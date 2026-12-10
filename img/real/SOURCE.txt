@@ -15,3 +15,4 @@ ana-cabin-real: Ana in the First Class cabin, the photo Sean sent on Nov 4 (repl
 Dec 7: Sean picked the seaside opt-in still (ana-optin-gemini) as Ana's photo on /program and /join, replacing ana-studio; ana-sea-face is its face crop for the round avatars.
 ana-live-call: https://www.youtube.com/watch?v=89NX9EBX6lE (Ana's live video with Kristina God, published thumbnail maxres3.jpg), Ana's half, cropped left of the Substack mark. Used on the Day 1 Note squares.
 ana-live-call-edit: Sean's Gemini edit of ana-live-call (Dec 8, 2026), approved by Sean for the Day 1 Note squares.
+ana-zoom-live: a frame of Ana on the live Zoom call, sent by Thea on Dec 10 for the /replays/ pages (cropped to her face, Zoom name label cut off)

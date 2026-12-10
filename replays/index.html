@@ -16,20 +16,25 @@
 <meta property="og:image" content="https://exitplan.howwegrowtoday.com/img/share-exit-plan-first-h-20261114.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/fav/favicon.ico?v=dc986e96" sizes="any">
-<link rel="preload" as="image" href="/img/o/real/ana-studio.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/fav/favicon-32.png?v=dc986e96">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/fav/favicon-192.png?v=dc986e96">
+<link rel="apple-touch-icon" href="/img/fav/apple-touch-icon.png?v=dc986e96">
+<link rel="preload" as="image" href="/img/real/ana-zoom-live.webp">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/manrope-normal-b222d8.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-normal-c008db.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-italic-26082c.woff2" crossorigin>
 <style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}</style>
 <style>
-:root{--ink:#1A1412;--sun:#FFD400;--pink:#F72585;--blue:#1B63A9;--cream:#FFF8EE;--mut:#5E504A;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,Helvetica,Arial,sans-serif}
+:root{--ink:#1A1412;--sun:#FFD400;--pink:#F72585;--blue:#1B63A9;--cream:#FFF8EE;--bg:#EEF5FC;--mut:#5E504A;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,Helvetica,Arial,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(--sans);background:url(/img/vip/paint/tx-stucco.webp) var(--cream);background-size:460px}
+body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(--sans);background:linear-gradient(rgba(27,99,169,.07) 50%,transparent 0) 0 0/30px 30px,linear-gradient(90deg,rgba(27,99,169,.07) 50%,transparent 0) 0 0/30px 30px,var(--bg)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* the call: a light screen-share window, the day's real slides running past, Ana's face in the corner as on the live */
-.stage{position:relative;padding:18px 14px 4px;background:radial-gradient(70% 60% at 50% 0,rgba(255,212,0,.32),rgba(255,212,0,0) 72%)}
+.stage{position:relative;padding:16px 14px 4px;background:radial-gradient(70% 60% at 50% 0,rgba(255,212,0,.38),rgba(255,212,0,0) 72%)}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font:800 13px/1 var(--sans);letter-spacing:.02em;text-transform:none}
+.brand img{width:34px;height:34px;border-radius:50%;box-shadow:0 0 0 2px var(--ink),2px 2px 0 var(--ink)}
 .top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px;margin:0 auto 14px;font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .top .rp{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--sun);border-radius:999px;padding:6px 11px 6px 9px}
 .top .rp svg{width:9px;height:9px;fill:var(--sun)}
@@ -45,8 +50,8 @@ body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(
 .win:hover .track{animation-play-state:paused}
 .track img{display:block;width:236px;height:133px;object-fit:cover;border-radius:8px;background:#F3ECE0;box-shadow:0 0 0 1px rgba(26,20,18,.12),0 10px 18px -12px rgba(40,25,15,.55)}
 @keyframes run{to{transform:translateX(calc(-50% - 6px))}}
-.pip{position:absolute;right:10px;bottom:10px;z-index:2;width:92px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:#2A211E;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink),0 14px 22px -10px rgba(26,20,18,.6)}
-.pip img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;display:block}
+.pip{position:absolute;right:10px;bottom:10px;z-index:2;width:150px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#2A211E;box-shadow:0 0 0 3px #fff,0 0 0 4.5px var(--ink),0 14px 22px -10px rgba(26,20,18,.6)}
+.pip img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
 .pip .nm{position:absolute;left:5px;bottom:5px;display:inline-flex;align-items:center;gap:4px;padding:3px 6px 3px 5px;border-radius:5px;background:rgba(26,20,18,.66);color:#fff;font:700 9.5px/1 var(--sans)}
 .pip .eq{display:inline-flex;align-items:flex-end;gap:1.5px;height:9px}
 .pip .eq b{width:2px;background:#6EE07A;border-radius:1px;animation:eq .9s ease-in-out infinite}
@@ -54,7 +59,7 @@ body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(
 @keyframes eq{0%,100%{height:3px}50%{height:9px}}
 .pip::after{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:inset 0 0 0 2.5px #6EE07A;animation:talk 2.4s ease-in-out infinite;pointer-events:none}
 @keyframes talk{0%,100%{opacity:.25}50%{opacity:1}}
-@media (min-width:700px){.track img{width:300px;height:169px}.pip{width:138px;right:16px;bottom:14px}.stage{padding-top:24px}}
+@media (min-width:700px){.track img{width:300px;height:169px}.pip{width:230px;right:16px;bottom:14px}.stage{padding-top:24px}}
 @media (prefers-reduced-motion:reduce){.track,.pip::after,.pip .eq b,.wbar .rec u{animation:none}.strip{overflow-x:auto}}
 .cap{margin:0;padding:12px 18px 0;text-align:center;font:italic 400 16px/1.3 var(--serif);color:var(--mut)}
 
@@ -77,7 +82,7 @@ h1 em{font-style:italic;background:linear-gradient(transparent 70%,var(--sun) 70
 
 /* the ticket: the form */
 form{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px 16px 14px;box-shadow:5px 5px 0 var(--ink)}
-form::before,form::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--cream);border:2px solid var(--ink)}
+form::before,form::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
 form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-path:inset(0 50% 0 0)}
 .tk{margin:0 0 10px;text-align:center;font:800 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
 .field{position:relative;margin:0 0 9px}
@@ -90,6 +95,7 @@ form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-
 .send .pl{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--ink)}
 .send .pl svg{width:18px;height:18px;fill:var(--sun)}
 .send .bt{flex:1;text-align:left}
+.send .bt small{display:block;margin-top:3px;font:700 12px/1.1 var(--sans);letter-spacing:.02em;opacity:.72}
 .send .ar{flex:none;width:24px;height:24px;transition:transform .2s}
 .send:hover .ar{transform:translateX(4px)}
 .send[disabled]{opacity:.85;cursor:wait}
@@ -108,11 +114,11 @@ form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-
 </head>
 <body>
 <header class="stage">
-  <p class="top"><span class="rp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span id="rpL">Replay</span></span><span>The Exit Plan · Ana Calin</span></p>
+  <p class="top"><span class="brand"><img src="/img/fav/header-96.png" alt="" width="96" height="96">The Exit Plan</span><span class="rp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span id="rpL">Replay</span></span></p>
   <div class="win">
     <div class="wbar" aria-hidden="true"><i></i><i></i><i></i><span class="rec"><u></u>REC</span><span class="wt" id="wt">Ana is sharing her slides</span></div>
     <div class="strip"><div class="track" id="track"><img src="/img/slides/title-day2.webp" alt="Slide: Day 2 title slide: Choose a product worth building a business around" width="800" height="450"><img src="/img/slides/day2-p88.webp" alt="Slide: The value staircase" width="800" height="450"><img src="/img/slides/day2-p105.webp" alt="Slide: Listen for questions about buying" width="800" height="450"><img src="/img/slides/day2-p108.webp" alt="Slide: Three questions before you build it" width="800" height="450" loading="lazy"><img src="/img/slides/day2-p141.webp" alt="Slide: The order I use now: ask, sell it, then build" width="800" height="450" loading="lazy"><span aria-hidden="true" style="display:contents"><img src="/img/slides/title-day2.webp" alt="" width="800" height="450" loading="lazy"><img src="/img/slides/day2-p88.webp" alt="" width="800" height="450" loading="lazy"><img src="/img/slides/day2-p105.webp" alt="" width="800" height="450" loading="lazy"><img src="/img/slides/day2-p108.webp" alt="" width="800" height="450" loading="lazy"><img src="/img/slides/day2-p141.webp" alt="" width="800" height="450" loading="lazy"></span></div></div>
-    <div class="pip" aria-hidden="true"><img src="/img/o/real/ana-studio.webp" alt="" width="576" height="1024" fetchpriority="high"><span class="nm"><span class="eq"><b></b><b></b><b></b></span>Ana Calin</span></div>
+    <div class="pip" aria-hidden="true"><img src="/img/real/ana-zoom-live.webp" alt="" width="640" height="400" fetchpriority="high"><span class="nm"><span class="eq"><b></b><b></b><b></b></span>Ana Calin</span></div>
   </div>
   <p class="cap" id="cap">A look inside the slides</p>
 </header>
@@ -132,7 +138,7 @@ form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="replays">
-    <button class="send" type="submit"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt" id="b1">Watch the replay</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="send" type="submit"><span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt"><span id="b1">Watch the replay</span><small id="b2">Instant access · starts right away</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="note">Free. Straight to the replay. You’ll get emails from me, including the replays. Unsubscribe anytime.</p>
   </form>
 
@@ -168,8 +174,8 @@ form::before{left:-11px;clip-path:inset(0 0 0 50%)}form::after{right:-11px;clip-
     else { ct.innerHTML = '<b>This free replay has ended.</b>'; c.className = 'clock gone'; c.hidden = false } }
   tick(); setInterval(tick, 30000);
   if (st[day] === 'open') { $('h1').innerHTML = 'Watch Day ' + day + ', <em>free</em>.'; $('b1').textContent = 'Watch Day ' + day }
-  else if (st[day] === 'soon') { $('h1').innerHTML = 'Day ' + day + ' is <em>almost here</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' now' : 'Send me the replay' }
-  else { $('h1').innerHTML = 'Day ' + day + ' has <em>ended</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' instead' : 'Send me the next one' }
+  else if (st[day] === 'soon') { $('h1').innerHTML = 'Day ' + day + ' is <em>almost here</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' now' : 'Send me the replay'; if (dest === day) $('b2').textContent = 'I’ll email it to you' }
+  else { $('h1').innerHTML = 'Day ' + day + ' has <em>ended</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' instead' : 'Send me the next one'; if (dest === day) $('b2').textContent = 'I’ll email it to you' }
   var ins = X.inside[day] || [];
   if (ins.length) { $('inside').innerHTML = ins.map(function (t) { return '<li></li>' }).join(''); [].forEach.call($('inside').children, function (li, i) { li.textContent = ins[i] }); $('inside').hidden = false }
   $('more').innerHTML = [1, 2, 3].map(function (n) {
