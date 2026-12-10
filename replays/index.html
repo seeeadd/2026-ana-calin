@@ -186,11 +186,11 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
   function tick() { var left = end[day] - Date.now();
     if (st[day] === 'open' && left > 0) { var t = Math.floor(left / 1e3);
       $('cH').textContent = p2(Math.floor(t / 3600)); $('cM').textContent = p2(Math.floor(t / 60) % 60); $('cS').textContent = p2(t % 60);
-      ct.innerHTML = 'Then the free replay comes down. <b>' + ny(end[day]) + ' NY</b>'; c.hidden = false }
+      ct.innerHTML = 'Then you lose access. <b>' + ny(end[day]) + ' NY</b>'; c.hidden = false }
     else if (st[day] === 'open') { location.reload() }
     else { $('cdBox').hidden = true; c.className = 'clock gone'; c.hidden = false;
       $('clockL').textContent = st[day] === 'soon' ? 'Coming soon' : 'Ended';
-      ct.textContent = st[day] === 'soon' ? 'Up after the live session, free for ' + (R.freeHours || 48) + ' hours.' : 'This free replay has come down.' } }
+      ct.textContent = st[day] === 'soon' ? 'Up after the live session, free for ' + (R.freeHours || 48) + ' hours.' : 'Free access to this replay has ended.' } }
   tick(); setInterval(tick, 1000);
   if (st[day] === 'open') { $('h1').innerHTML = 'Watch Day ' + day + ', <em>free</em>.'; $('b1').textContent = 'Watch Day ' + day }
   else if (st[day] === 'soon') { $('h1').innerHTML = 'Day ' + day + ' is <em>almost here</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' now' : 'Send me the replay'; if (dest === day) $('b2').textContent = 'I’ll email it to you' }
