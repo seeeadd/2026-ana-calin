@@ -259,6 +259,25 @@ h1{font-size:28px}
   .send .pl{width:72px;height:41px}
   .send .bt small{font-size:12px}
   .note{font-size:11.5px}
+  /* more breathing room (Thea, Dec 10) */
+  .stage{padding-top:14px}
+  .top{margin-bottom:14px}
+  main{margin-top:14px;padding:20px 18px 16px}
+  h1{margin:6px 0 12px}
+  .clock{margin-bottom:16px}
+  .inside{gap:7px;margin-bottom:14px}
+  form{padding:16px 16px 14px}
+  .field{margin-bottom:12px}
+  .send{margin-top:4px}
+  .note{margin-top:12px}
+  .more{margin-top:14px;gap:8px}
+}
+/* short phones: keep the room but drop extras so it still fits */
+@media (max-width:899px) and (max-height:700px){
+  .stage{padding-top:10px}.top{margin-bottom:10px}
+  main{margin-top:10px;padding:16px 16px 14px}
+  h1{margin:4px 0 10px}.clock{margin-bottom:12px}
+  form{padding:12px 12px 11px}.field{margin-bottom:10px}.note{margin-top:9px}
 }
 </style>
 </head>
