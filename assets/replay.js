@@ -183,6 +183,7 @@
   (function () {
     var box = $('[data-take]'), D = R.days[DAY]; if (!box || !VIP || !D) return;
     var I = { kit: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>',
+      ai: '<path d="M12 3l1.8 4.9L18.7 9.7 13.8 11.5 12 16.4 10.2 11.5 5.3 9.7 10.2 7.9z M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
       doc: '<path d="M7 3h7l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z M14 3v4h4 M9 12h6 M9 16h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>' },
       GO = { ext: '<path d="M14 4h6v6 M20 4l-9 9 M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>',
       dl: '<path d="M12 4v11 M7 10l5 5 5-5 M5 20h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>' };
@@ -191,6 +192,7 @@
     if (D.transcript) C.push([D.transcript, 'doc', 'Day ' + DAY + ' transcript', 'Full session', 'dl', true]);
     if (D.slides) C.push([D.slides, 'doc', 'Day ' + DAY + ' slides', /canva/.test(D.slides) ? 'Open in Canva' : 'Download', /canva/.test(D.slides) ? 'ext' : 'dl', !/canva/.test(D.slides)]);
     if (DAY > 3) C = C.filter(function (c) { return c[1] === 'kit' || D.transcript === c[0] });
+    if (R.links.heysevo) C.push([R.links.heysevo, 'ai', 'HeySevo Pro, free 48h', 'Ana AI Coach included', 'ext', false]);
     $('[data-take-row]', box).innerHTML = C.map(function (c) {
       return '<a class="tk-c" href="' + c[0] + '"' + (c[5] ? ' download' : c[4] === 'ext' && /^http/.test(c[0]) ? ' target="_blank" rel="noopener"' : '') + '><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + I[c[1]] + '</svg></span><span class="tk-b"><b>' + c[2] + '</b><small>' + c[3] + '</small></span><svg class="tk-go" viewBox="0 0 24 24" aria-hidden="true">' + GO[c[4]] + '</svg></a>' }).join('');
     box.hidden = !C.length;

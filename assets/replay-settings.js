@@ -28,6 +28,7 @@ window.REPLAY = {
     live: '/live/',
     vipLive: '/vip-live/',
     vipKit: '../vip-kit-7b30e9d4a1c8/',
+    heysevo: 'https://hey-sevo-pearl.vercel.app/exit-plan-pass',   /* Ana's 48h HeySevo Pro pass (48h start when claimed). VIP replays only. '' hides it */
     vipWhatsapp: '/vip-whatsapp/',
     calculator: '../exit-number/',
     sprint: 'https://creatingowners.thrivecart.com/the-offer-clarity-sprint/?coupon=SPRINTFREE',
