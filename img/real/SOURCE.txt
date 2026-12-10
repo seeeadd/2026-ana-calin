@@ -16,3 +16,4 @@ Dec 7: Sean picked the seaside opt-in still (ana-optin-gemini) as Ana's photo on
 ana-live-call: https://www.youtube.com/watch?v=89NX9EBX6lE (Ana's live video with Kristina God, published thumbnail maxres3.jpg), Ana's half, cropped left of the Substack mark. Used on the Day 1 Note squares.
 ana-live-call-edit: Sean's Gemini edit of ana-live-call (Dec 8, 2026), approved by Sean for the Day 1 Note squares.
 ana-zoom-live: a frame of Ana on the live Zoom call, sent by Thea on Dec 10 for the /replays/ pages (cropped to her face, Zoom name label cut off)
+ana-zoom-day2: a frame of Ana on the Day 2 Zoom call, sent by Thea on Dec 10 for the Day 2 /replays/ graphic (left part, with Zoom's name label). Used in img/replay/card-day2.webp and thumb-day2.webp.
