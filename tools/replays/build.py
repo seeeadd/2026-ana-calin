@@ -107,6 +107,7 @@ def head(title, vip):
 def foot():
     return f'''<footer class="rp-foot"><div class="rp-w"><span>© 2026 Ana Calin · How We Grow</span><a href="mailto:anaxcalin@gmail.com">anaxcalin@gmail.com</a></div></footer>
 <script src="../assets/replay.js?v={ver('assets/replay.js')}"></script>
+<script src="../assets/ep-count.js?v={ver('assets/ep-count.js')}"></script>
 <iframe hidden title="Web analytics" referrerpolicy="no-referrer" src="/assets/web-analytics.html"></iframe>
 </body>
 </html>

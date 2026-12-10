@@ -15,6 +15,21 @@ function nyDay(t) {
   return p;
 }
 
+// New York hour, "00" to "23"
+function nyHour(t) {
+  var h = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: '2-digit', hourCycle: 'h23' }).format(t || new Date());
+  return ('0' + parseInt(h, 10)).slice(-2);
+}
+
+// one-way, per-day visitor code: a secret, the New York day, the connection's IP and the browser. Never stored itself:
+// it only goes into a Redis HyperLogLog (PFADD), which keeps an estimate of how many different codes it saw.
+function visitor(req, day) {
+  var ip = String(req.headers['x-forwarded-for'] || req.headers['x-real-ip'] || '').split(',')[0].trim();
+  var secret = process.env.STATS_KEY || TOKEN;
+  if (!ip || !secret) return '';
+  return require('crypto').createHash('sha256').update(secret + '|' + day + '|' + ip + '|' + String(req.headers['user-agent'] || '')).digest('hex').slice(0, 20);
+}
+
 // several Redis commands in one request; resolves to the list of results (or null when not set up / failed)
 async function redis(cmds) {
   if (!ready()) return null;
@@ -29,4 +44,4 @@ async function redis(cmds) {
   } catch (e) { return null }
 }
 
-module.exports = { ready: ready, nyDay: nyDay, redis: redis };
+module.exports = { ready: ready, nyDay: nyDay, nyHour: nyHour, visitor: visitor, redis: redis };

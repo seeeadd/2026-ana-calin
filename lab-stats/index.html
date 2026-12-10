@@ -4,7 +4,9 @@
 <!-- exitplan.howwegrowtoday.com/lab-stats/ (Thea, Dec 10): the Exit Lab page numbers Ana asked for, views, checkout clicks
      and sales, per New York day. Private: the numbers come from /api/ep-stats/ only with the secret word set in Vercel as
      STATS_KEY. Counted by assets/ep-count.js (on /join/ and /program/) and api/ep-hit.js; sales by api/thrivecart-webhook.js.
-     Visitors = different people per day (api/ep-hit.js, from Dec 10 evening); the rates use visitors, not views. -->
+     Visitors = different people per day (api/ep-hit.js, from Dec 10 evening); the rates use visitors, not views.
+     Dec 10, later: date filter, day-by-day chart, the event funnel (Kit counts + numbers typed in, api/ep-stats.js), how far
+     people read, which buttons, price option, time of day, email tags and a tagged-link maker. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -43,7 +45,42 @@ tr:last-child td{border-bottom:0}
 tr.tot td{font-weight:800;background:#FFFCF5}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .note{margin-top:22px;color:var(--mut);font-size:13px}
-@media (max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
+.hint{margin:-4px 0 10px;color:var(--mut);font-size:13px}
+.fun{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:6px 14px}
+.fr{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:4px 12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.fr:last-child{border-bottom:0}
+.fr .lb{font-weight:700;font-size:13.5px;line-height:1.25}
+.fr .lb small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.fr .bar{display:flex;align-items:center;gap:8px;min-width:0}
+.fr .bar i{display:block;height:14px;border-radius:0 4px 4px 0;background:#1B63A9;min-width:2px}
+.fr .bar b{font-weight:800;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fr .bar em{font-style:normal;color:var(--mut);font-size:12px;white-space:nowrap}
+.fr.unk .bar b{color:var(--mut);font-weight:700}
+.cell{position:relative}
+.cell .rb{position:absolute;left:0;top:7px;bottom:7px;background:rgba(27,99,169,.14);border-radius:0 4px 4px 0}
+.cell span{position:relative}
+details.ed{margin:10px 0 0}
+details.ed summary{cursor:pointer;font-weight:800;font-size:13.5px}
+.edg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.edg label{font-size:12px;font-weight:700;color:var(--mut)}
+.edg input,.lk input,.lk select{width:100%;height:40px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;font:600 14px var(--sans);background:#fff;margin-top:3px}
+.small-btn{height:40px;padding:0 14px;font-size:14px}
+.hrs{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 12px 8px;position:relative}
+.hrs svg{display:block;width:100%;height:auto;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:6px 9px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%)}
+.lk{display:grid;grid-template-columns:150px 1fr auto;gap:8px;align-items:end}
+.lk output{display:block;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px dashed var(--line);border-radius:10px;font:600 13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+.filt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.filt button{height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font:700 13px var(--sans);color:var(--ink)}
+.filt button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.seg button{height:32px;padding:0 11px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:700 12.5px var(--sans)}
+.seg button[aria-pressed="true"]{background:#1B63A9;border-color:#1B63A9;color:#fff}
+.trend{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 12px 8px;position:relative}
+.trend svg{display:block;width:100%;height:auto;overflow:visible}
+.trend g[data-d]{cursor:pointer}
+#lko{display:block;margin-top:8px;padding:10px 12px;background:#fff;border:1.5px dashed var(--line);border-radius:10px;font:600 13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all}
+@media (max-width:700px){.edg{grid-template-columns:repeat(2,1fr)}.lk{grid-template-columns:1fr}.fr{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
 @media (max-width:400px){th,td{padding:8px 3px;font-size:11.5px}th{font-size:10px}th:first-child,td:first-child{padding-left:8px}.wrap{padding-left:12px;padding-right:12px}}
 </style>
 </head>
@@ -56,6 +93,7 @@ tr.tot td{font-weight:800;background:#FFFCF5}
   <p class="msg" id="msg" hidden></p>
 
   <div id="out" hidden>
+    <div class="filt" id="filt" role="group" aria-label="Days shown"></div>
     <div class="cards">
       <div class="card hi"><b id="tU">0</b><span>Visitors (different people each day)</span></div>
       <div class="card"><b id="tV">0</b><span>Page views (every open) · <i id="tPP">–</i> per person</span></div>
@@ -64,10 +102,67 @@ tr.tot td{font-weight:800;background:#FFFCF5}
       <div class="card"><b id="tCR">–</b><span>Click rate (checkout / visitors)</span></div>
       <div class="card"><b id="tSR">–</b><span>Conversion (sales / visitors)</span></div>
     </div>
+
+    <h2>Day by day</h2>
+    <div class="seg" id="seg" role="group" aria-label="What to show">
+      <button type="button" data-m="u" aria-pressed="true">Visitors</button><button type="button" data-m="v">Page views</button><button type="button" data-m="c">Went to checkout</button><button type="button" data-m="s">Sales</button><button type="button" data-m="cr">Click rate</button>
+    </div>
+    <div class="trend" id="trend"></div>
+    <p class="hint" style="margin-top:8px">Hover or tap a day for all its numbers; tap again to pick that day for the whole page.</p>
+
+    <h2>The whole event, step by step</h2>
+    <p class="hint" id="funhint"></p>
+    <div class="fun" id="fun"></div>
+    <details class="ed" id="ed"><summary>Add the numbers only you can see (Zoom, Wistia, list size)</summary>
+      <form id="mf">
+        <div class="edg">
+          <div><label>Email list size<input inputmode="numeric" name="list"></label></div>
+          <div><label>Live Day 1 (Zoom)<input inputmode="numeric" name="live1"></label></div>
+          <div><label>Live Day 2 (Zoom)<input inputmode="numeric" name="live2"></label></div>
+          <div><label>Live Day 3 (Zoom)<input inputmode="numeric" name="live3"></label></div>
+          <div><label>VIP Q&amp;A live (Zoom)<input inputmode="numeric" name="vipq"></label></div>
+          <div><label>Replay 1 plays (Wistia)<input inputmode="numeric" name="rep1"></label></div>
+          <div><label>Replay 2 plays (Wistia)<input inputmode="numeric" name="rep2"></label></div>
+          <div><label>Replay 3 plays (Wistia)<input inputmode="numeric" name="rep3"></label></div>
+        </div>
+        <button class="small-btn">Save</button> <span class="hint" id="mmsg"></span>
+      </form>
+    </details>
+
     <h2>Per day</h2>
     <table><thead><tr><th>Day</th><th>Visitors</th><th>Views</th><th>Per person</th><th>Checkout</th><th>Sales</th><th>Click rate</th><th>Conv.</th></tr></thead><tbody id="days"></tbody></table>
     <h2>Per page</h2>
     <table><thead><tr><th>Page</th><th>Visitors</th><th>Views</th><th>Per person</th><th>Checkout</th><th>Click rate</th></tr></thead><tbody id="pages"></tbody></table>
+
+    <h2>How far people read: /program/</h2>
+    <p class="hint">Share of readers who got to each section, and the average time spent on it by those who did.</p>
+    <table><thead><tr><th>Section</th><th>Got there</th><th>Avg time</th></tr></thead><tbody id="rd-program"></tbody></table>
+    <h2>How far people read: /join/</h2>
+    <table><thead><tr><th>Section</th><th>Got there</th><th>Avg time</th></tr></thead><tbody id="rd-join"></tbody></table>
+
+    <h2>Which buttons send people to checkout</h2>
+    <table><thead><tr><th>Button</th><th>Page</th><th>Clicks</th><th>Share</th></tr></thead><tbody id="btns"></tbody></table>
+
+    <div class="two">
+      <div><h2>Price showing at the click</h2><table><thead><tr><th>Option</th><th>Clicks</th></tr></thead><tbody id="plc"></tbody></table></div>
+      <div><h2>How buyers paid</h2><table><thead><tr><th>Option</th><th>Buyers</th></tr></thead><tbody id="pls"></tbody></table></div>
+    </div>
+
+    <h2>Time of day (New York)</h2>
+    <p class="hint">Exit Lab page views per hour, all days added up. Hover or tap a bar for checkout clicks.</p>
+    <div class="hrs" id="hrs"></div>
+
+    <h2>Which email or link brought them</h2>
+    <p class="hint">From the tag on the link (utm_content). Make tagged links for each email below.</p>
+    <table><thead><tr><th>Tag</th><th>Views</th><th>Checkout</th></tr></thead><tbody id="tags"></tbody></table>
+    <h2>Make a tagged link for an email</h2>
+    <form class="lk" id="lkf" onsubmit="return false">
+      <label class="hint" style="margin:0">Page<select id="lkp"><option value="/join/">/join/</option><option value="/program/">/program/</option><option value="/replays/">/replays/</option></select></label>
+      <label class="hint" style="margin:0">Email name, e.g. headstart dec11<input id="lkn" placeholder="headstart dec11"></label>
+      <button class="small-btn" id="lkc" type="button">Copy</button>
+    </form>
+    <output id="lko"></output>
+
     <div class="two">
       <div><h2>Where views came from</h2><table><thead><tr><th>Source</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="srcs"></tbody></table></div>
       <div><h2>Phone or computer</h2><table><thead><tr><th>Device</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="devs"></tbody></table></div>
@@ -81,7 +176,17 @@ tr.tot td{font-weight:800;background:#FFFCF5}
   var key = ''; try { key = localStorage.getItem(KEY) || '' } catch (e) {}
   var pct = function (a, b) { return b > 0 ? (Math.round(a / b * 1000) / 10) + '%' : '–' };
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML };
+  var fmt = function (n) { return n == null ? 'unknown' : Number(n).toLocaleString('en-US') };
   var day = function (d) { var t = new Date(d + 'T12:00:00Z'); return t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '') };
+  var LAB = ['/join/', '/program/'];
+  // section names (assets/ep-count.js names them by id or first class), in page order
+  var SEC = {
+    '/program/': [['hero', 'Top: Stop selling your time'], ['join-now', 'Order box'], ['everything', 'Everything inside'], ['bonuses', 'Three bonuses'], ['inside', 'Three stops to your first sale'], ['dec-h', 'Your January'], ['weeks', 'Week by week'], ['weeks-sum', 'January at a glance'], ['dec-end', 'That’s the month'], ['sounds', 'Before you decide'], ['eve', 'Fits the hours you have'], ['cost', 'What it costs'], ['math', 'How to think about $1,500'], ['cross', 'Three ways January can go'], ['fit', 'Is this for you?'], ['why', 'Why listen to me'], ['ana', 'Ana’s story'], ['results', 'Real people, real numbers'], ['proof', 'Word for word'], ['guarantee', 'First Sale Guarantee'], ['faq', 'FAQ'], ['fin', 'Bottom: doors close Dec 24']],
+    '/join/': [['value', 'Top: Build one offer you own'], ['weeks', 'Four weeks, a win every week'], ['results', 'People like you, getting paid'], ['a-sec', 'Your coach and my promises'], ['guarantee', 'First sale or money back'], ['buildmap', 'January, start to finish'], ['faq', 'Quick answers'], ['sign', 'Bottom: start January']]
+  };
+  var BTN = { header: 'Top bar', mbar: 'Phone bar at the bottom', order: 'Order card', order2: 'Order card, $850 line', close: 'Last button at the bottom', hero: 'Top section', inside: 'After “Three stops”', month: 'After “That’s the month”', eve: 'After “Fits the hours you have”', cost: 'After “Three ways January can go”', wall: 'After “Real numbers”', faq: 'After the FAQ', fin: 'Bottom section' };
+  var secName = function (pg, n) { var l = (SEC[pg] || []).filter(function (x) { return x[0] === n })[0]; return l ? l[1] : n };
+  var mmss = function (s) { s = Math.round(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) };
   function say(t) { $('msg').textContent = t; $('msg').hidden = !t }
   function ask(t) { $('kf').hidden = false; $('out').hidden = true; say(t || ''); $('k').focus() }
   $('kf').addEventListener('submit', function (e) { e.preventDefault(); key = $('k').value.trim(); if (key) load() });
@@ -94,23 +199,87 @@ tr.tot td{font-weight:800;background:#FFFCF5}
       if (j.error === 'no_store') return ask('Not set up yet: the Upstash counter is not connected in Vercel.');
       if (!j.ok) return ask('Could not load the numbers. Try again in a minute.');
       try { localStorage.setItem(KEY, key) } catch (e) {}
-      $('kf').hidden = true; draw(j);
+      $('kf').hidden = true; J = j; filters(); draw();
     }, function () { ask('Could not reach the site. Try again.') });
   }
-  function draw(j) {
+  var add = function (o, k, n) { o[k] = (o[k] || 0) + n };
+  var J = null, SEL = 'all', MET = 'u';
+  function inSel(d) {
+    if (SEL === 'all') return true;
+    if (SEL === 'last3') { var i = J.days.indexOf(d); return i >= J.days.length - 3 }
+    return d.day === SEL;
+  }
+  function filters() {
+    var b = [['all', 'All days'], ['last3', 'Last 3 days']].concat(J.days.slice().reverse().map(function (d) { return [d.day, d.day === J.today ? 'Today' : day(d.day)] }));
+    if (SEL !== 'all' && SEL !== 'last3' && !J.days.some(function (d) { return d.day === SEL })) SEL = 'all';
+    $('filt').innerHTML = b.map(function (x) { return '<button type="button" data-s="' + x[0] + '" aria-pressed="' + (x[0] === SEL) + '">' + esc(x[1]) + '</button>' }).join('');
+  }
+  $('filt').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; SEL = b.getAttribute('data-s'); filters(); draw() });
+  $('seg').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; MET = b.getAttribute('data-m'); [].forEach.call($('seg').children, function (x) { x.setAttribute('aria-pressed', x === b) }); trend() });
+  function dayNums(d) {
+    var n = d.n, u = d.u || {}, v = (n['/join/|view'] || 0) + (n['/program/|view'] || 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
+    var c = uv > 0 ? uc : (n['/join/|click'] || 0) + (n['/program/|click'] || 0);
+    return { u: uv, v: v, c: c, s: n.sale || 0, cr: uv > 0 ? uc / uv * 100 : null };
+  }
+  function trend() {
+    var W = Math.max(280, Math.round($('trend').clientWidth - 24)), Hh = 170, pad = 24, ds = J.days, nb = ds.length, bw = (W - 8) / Math.max(nb, 1), vals = ds.map(function (d) { return dayNums(d)[MET] });
+    var mx = Math.max.apply(null, [MET === 'cr' ? 1 : 1].concat(vals.map(function (x) { return x || 0 })));
+    var lbl = { u: 'visitors', v: 'page views', c: 'went to checkout', s: 'sales', cr: 'click rate' };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + (Hh + pad) + '" role="img" aria-label="Exit Lab ' + lbl[MET] + ' per day">';
+    svg += '<line x1="0" x2="' + W + '" y1="' + Hh + '" y2="' + Hh + '" stroke="rgba(26,20,18,.25)"/>';
+    ds.forEach(function (d, i) {
+      var k = dayNums(d), v = vals[i], x = 4 + i * bw, bh = v ? Math.max(3, Math.round(v / mx * (Hh - 30))) : 0, on = inSel(d), w = Math.min(bw - 6, 46), cx = x + bw / 2;
+      var tt = day(d.day) + ': ' + k.u + ' visitors, ' + k.v + ' views, ' + k.c + ' to checkout, ' + k.s + ' sales' + (k.cr != null ? ', ' + (Math.round(k.cr * 10) / 10) + '% click rate' : '');
+      svg += '<g data-d="' + d.day + '" data-t="' + esc(tt) + '"><rect x="' + x + '" y="0" width="' + bw + '" height="' + (Hh + pad) + '" fill="transparent"/>';
+      if (bh) svg += '<path d="M' + (cx - w / 2) + ' ' + Hh + 'V' + (Hh - bh + 4) + 'q0 -4 4 -4h' + (w - 8) + 'q4 0 4 4V' + Hh + 'z" fill="#1B63A9" fill-opacity="' + (on ? 1 : .28) + '"/>';
+      var showV = bw >= 34 || v === Math.max.apply(null, vals.map(function (x) { return x || 0 })) || d.day === SEL;
+      if (showV && v != null && (v > 0 || MET !== 'cr')) svg += '<text x="' + cx + '" y="' + (Hh - bh - 6) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1A1412">' + (MET === 'cr' ? (Math.round(v * 10) / 10) + '%' : v) + '</text>';
+      var every = Math.max(1, Math.ceil(nb / Math.floor(W / 56)));
+      if (i % every === 0 || i === nb - 1) svg += '<text x="' + cx + '" y="' + (Hh + 17) + '" text-anchor="middle" font-size="11.5" font-weight="700" fill="#6B5D56">' + (d.day === J.today ? 'Today' : day(d.day).replace(/^\w+ /, '')) + '</text>';
+      svg += '</g>';
+    });
+    svg += '</svg><div class="tip" id="ttip" hidden></div>';
+    var box = $('trend'); box.innerHTML = svg; var tip = $('ttip');
+    function show(e) {
+      var g = e.target.closest && e.target.closest('g[data-t]'); if (!g) { tip.hidden = true; return null }
+      var r = box.getBoundingClientRect(), b = g.getBoundingClientRect();
+      tip.textContent = g.getAttribute('data-t'); tip.hidden = false; tip.style.whiteSpace = 'normal'; tip.style.width = Math.min(260, r.width - 20) + 'px';
+      tip.style.left = Math.min(r.width - 140, Math.max(140, b.left - r.left + b.width / 2)) + 'px'; tip.style.top = '30px';
+      return g;
+    }
+    var shown = '';
+    box.onmousemove = function (e) { show(e) }; box.onmouseleave = function () { tip.hidden = true; shown = '' };
+    box.onclick = function (e) { var g = show(e); if (!g) return; var d = g.getAttribute('data-d'); if (shown === d || e.pointerType === 'mouse') { SEL = SEL === d ? 'all' : d; filters(); draw() } else shown = d };
+  }
+  function draw() {
+    $('out').hidden = false;   // first, so the charts can measure their width
+    var j = Object.assign({}, J, { days: J.days.filter(inSel) });
     // T: all days. R: only days with a visitor count (it started Dec 10), so the rates compare like with like.
     var T = { u: 0, v: 0, c: 0, s: 0 }, R = { u: 0, v: 0, c: 0, s: 0 }, P = {}, S = {}, D = {}, rows = '';
+    var RE = {}, SE = {}, B = {}, PLC = {}, PLS = {}, H = {}, HC = {}, TG = {}, live = [], repU = 0;
     var dash = function (x) { return x > 0 ? x : '–' };
     var per = function (v, u) { return u > 0 ? (Math.round(v / u * 10) / 10).toFixed(1) : '–' };
+    LAB.forEach(function (pg) { P[pg] = { v: 0, c: 0, u: 0, uc: 0, vu: 0 }; RE[pg] = {}; SE[pg] = {} });
     j.days.forEach(function (d) {
       var n = d.n, u = d.u || {}, v = 0, c = 0, s = n.sale || 0, uv = u['all|view'] || 0, uc = u['all|click'] || 0;
-      ['/join/', '/program/'].forEach(function (pg) { P[pg] = P[pg] || { v: 0, c: 0, u: 0, uc: 0, vu: 0 }; P[pg].u += u[pg + '|view'] || 0; P[pg].uc += u[pg + '|click'] || 0; if (u[pg + '|view']) P[pg].vu += n[pg + '|view'] || 0 });
+      LAB.forEach(function (pg) { P[pg].u += u[pg + '|view'] || 0; P[pg].uc += u[pg + '|click'] || 0; if (u[pg + '|view']) P[pg].vu += n[pg + '|view'] || 0 });
+      if (u['live|main']) live.push(day(d.day) + ': ' + u['live|main']);
+      ['/replay-1-free/', '/replay-2-free/', '/replay-3-free/'].forEach(function (pg) { repU += u[pg + '|view'] || 0 });
       Object.keys(n).forEach(function (f) {
-        var m = f.match(/^(\/[a-z0-9-]+\/)\|(view|click)(?:\|(src|dev|cta):(.+))?$/); if (!m) return;
-        var ix = m[2] === 'view' ? 'v' : 'c', k = m[3];
-        if (!k) { if (ix === 'v') v += n[f]; else c += n[f]; P[m[1]] = P[m[1]] || { v: 0, c: 0, u: 0, uc: 0, vu: 0 }; P[m[1]][ix] += n[f] }
-        else if (k === 'src') { S[m[4]] = S[m[4]] || { v: 0, c: 0 }; S[m[4]][ix] += n[f] }
-        else if (k === 'dev') { D[m[4]] = D[m[4]] || { v: 0, c: 0 }; D[m[4]][ix] += n[f] }
+        var m = f.match(/^(\/[a-z0-9-]+\/)\|(view|click|reach|secs)(?:\|([a-z]+):(.+)|:(.+))?$/);
+        if (!m || LAB.indexOf(m[1]) < 0) { var sp = f.match(/^sale\|plan:(full|plan)$/); if (sp) add(PLS, sp[1], n[f]); return }
+        var pg = m[1], ev = m[2], k = m[3], val = m[4], x = n[f];
+        if (ev === 'reach') { add(RE[pg], m[5], x); return }
+        if (ev === 'secs') { add(SE[pg], m[5], x); return }
+        var ix = ev === 'view' ? 'v' : 'c';
+        if (!k) { if (ix === 'v') v += x; else c += x; P[pg][ix] += x }
+        else if (k === 'src') { S[val] = S[val] || { v: 0, c: 0 }; S[val][ix] += x }
+        else if (k === 'dev') { D[val] = D[val] || { v: 0, c: 0 }; D[val][ix] += x }
+        else if (k === 'tag') { TG[val] = TG[val] || { v: 0, c: 0 }; TG[val][ix] += x }
+        else if (k === 'hr') { add(ix === 'v' ? H : HC, val, x) }
+        else if (k === 'btn' && ix === 'c') { add(B, pg + '|' + val, x) }
+        else if (k === 'cta' && ix === 'c') { add(B, pg + '|' + val + '@?', 0) }
+        else if (k === 'plan' && ix === 'c') { add(PLC, val, x) }
       });
       T.u += uv; T.v += v; T.c += uc; T.s += s;
       if (uv > 0) { R.u += uv; R.v += v; R.c += uc; R.s += s }
@@ -119,13 +288,117 @@ tr.tot td{font-weight:800;background:#FFFCF5}
     rows += '<tr class="tot"><td>Total</td><td>' + T.u + '</td><td>' + T.v + '</td><td>' + per(R.v, R.u) + '</td><td>' + T.c + '</td><td>' + T.s + '</td><td>' + pct(R.c, R.u) + '</td><td>' + pct(R.s, R.u) + '</td></tr>';
     $('days').innerHTML = rows;
     $('tU').textContent = T.u; $('tV').textContent = T.v; $('tPP').textContent = per(R.v, R.u); $('tC').textContent = T.c; $('tS').textContent = T.s; $('tCR').textContent = pct(R.c, R.u); $('tSR').textContent = pct(R.s, R.u);
-    var pk = Object.keys(P).sort(function (a, b) { return P[b].u - P[a].u || P[b].v - P[a].v });
-    $('pages').innerHTML = pk.map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + dash(P[x].u) + '</td><td>' + P[x].v + '</td><td>' + per(P[x].vu, P[x].u) + '</td><td>' + P[x].uc + '</td><td>' + pct(P[x].uc, P[x].u) + '</td></tr>' }).join('');
+    $('pages').innerHTML = LAB.map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + dash(P[x].u) + '</td><td>' + P[x].v + '</td><td>' + per(P[x].vu, P[x].u) + '</td><td>' + P[x].uc + '</td><td>' + pct(P[x].uc, P[x].u) + '</td></tr>' }).join('');
+
+    // how far people read
+    LAB.forEach(function (pg) {
+      var known = (SEC[pg] || []).map(function (x) { return x[0] }), extra = Object.keys(RE[pg]).filter(function (x) { return known.indexOf(x) < 0 });
+      var all = known.concat(extra).filter(function (x) { return RE[pg][x] }), top = Math.max.apply(null, [0].concat(all.map(function (x) { return RE[pg][x] })));
+      $('rd-' + pg.replace(/\//g, '')).innerHTML = top ? all.map(function (x) {
+        var r = RE[pg][x], w = Math.round(r / top * 100);
+        return '<tr><td>' + esc(secName(pg, x)) + '</td><td class="cell"><i class="rb" style="width:' + w + '%"></i><span>' + w + '%</span></td><td>' + (SE[pg][x] ? mmss(SE[pg][x] / r) : '–') + '</td></tr>';
+      }).join('') + '<tr class="tot"><td>Readers counted</td><td>' + top + '</td><td></td></tr>' : '<tr><td colspan="3">Nothing yet</td></tr>';
+    });
+
+    // buttons: page|cta@section
+    var bk = Object.keys(B).filter(function (x) { return B[x] > 0 }).sort(function (a, b) { return B[b] - B[a] }), bt = bk.reduce(function (a, x) { return a + B[x] }, 0);
+    $('btns').innerHTML = bk.length ? bk.map(function (x) {
+      var pg = x.split('|')[0], cta = x.split('|')[1].split('@')[0];
+      return '<tr><td>' + esc(BTN[cta] || cta) + '</td><td>' + esc(pg) + '</td><td>' + B[x] + '</td><td>' + pct(B[x], bt) + '</td></tr>';
+    }).join('') : '<tr><td colspan="4">Nothing yet</td></tr>';
+
+    // price option
+    var PL = { full: 'Pay in full, $1,500', plan: '2 payments of $850' };
+    var pc = function (o) { var k = Object.keys(o); return k.length ? k.map(function (x) { return '<tr><td>' + esc(PL[x] || x) + '</td><td>' + o[x] + '</td></tr>' }).join('') : '<tr><td colspan="2">Nothing yet</td></tr>' };
+    $('plc').innerHTML = pc(PLC);
+    var kit = j.kit || {};
+    if (kit.lab_full != null || kit.lab_2pay != null) PLS = { full: kit.lab_full || 0, plan: kit.lab_2pay || 0 };
+    $('pls').innerHTML = pc(PLS);
+
+    hours(H, HC);
+    $('tags').innerHTML = (function () { var k = Object.keys(TG).sort(function (a, b) { return TG[b].v - TG[a].v }); return k.length ? k.slice(0, 30).map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + TG[x].v + '</td><td>' + TG[x].c + '</td></tr>' }).join('') : '<tr><td colspan="3">No tagged links yet</td></tr>' })();
     var list = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b].v - o[a].v || o[b].c - o[a].c }); return k.length ? k.slice(0, 15).map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + o[x].v + '</td><td>' + o[x].c + '</td></tr>' }).join('') : '<tr><td colspan="3">Nothing yet</td></tr>' };
     $('srcs').innerHTML = list(S); $('devs').innerHTML = list(D);
-    $('note').textContent = 'Visitors: different people per day (the same phone opening the page five times is one visitor; someone who comes back the next day counts again that day). Visitor counting started on Dec 10, so earlier days show views only, and the rates use only days with visitors. Checkout: people who clicked through to the ThriveCart checkout. Sales: paid Exit Lab orders reported by ThriveCart, test orders left out. Per person: page views divided by visitors on the same day; 2.0 means people opened the page twice on average. The source and device tables count every open and click. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
+    funnel(J); trend();
+    $('note').textContent = 'Visitors: different people per day (the same phone opening the page five times is one visitor; someone who comes back the next day counts again that day). Visitor counting started on Dec 10, so earlier days show views only, and the rates use only days with visitors. Checkout: people who clicked through to the ThriveCart checkout. Sales: paid Exit Lab orders reported by ThriveCart since Dec 10, test orders left out. Per person: page views divided by visitors on the same day. Reading, buttons, time of day and email tags started on Dec 10 in the evening. Reading is sent when someone leaves or switches away from the page, so a few are missed; time only counts while they scroll or tap. The source and device tables count every open and click. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
     $('out').hidden = false;
   }
+
+  function funnel(j) {
+    var T = { u: 0, c: 0 }, live = [], repU = 0;   // the funnel is always the whole event, whatever days are picked
+    j.days.forEach(function (d) { var u = d.u || {}; T.u += u['all|view'] || 0; T.c += u['all|click'] || 0; if (u['live|main']) live.push(day(d.day) + ': ' + u['live|main']); ['/replay-1-free/', '/replay-2-free/', '/replay-3-free/'].forEach(function (pg) { repU += u[pg + '|view'] || 0 }) });
+    var m = j.manual || {}, k = j.kit || {}, has = function (x) { return x != null && x !== '' };
+    var lv = [m.live1, m.live2, m.live3].filter(has), best = lv.length ? Math.max.apply(null, lv) : null;
+    var reps = [m.rep1, m.rep2, m.rep3].filter(has), rep = reps.length ? reps.reduce(function (a, b) { return a + b }, 0) : null;
+    var buyers = k.lab_full != null || k.lab_2pay != null ? (k.lab_full || 0) + (k.lab_2pay || 0) : null;
+    var reg = k.registered != null ? k.registered : null;
+    var R = [
+      ['Email list', 'typed in', has(m.list) ? m.list : null],
+      ['Registered', 'Kit tag ep_registered', reg],
+      ['Came live, best day', has(best) ? 'Zoom: ' + ['Day 1 ' + fmt(m.live1), 'Day 2 ' + fmt(m.live2), 'Day 3 ' + fmt(m.live3)].join(', ') : 'Zoom, typed in', best],
+      ['Clicked the live link', live.length ? 'from Dec 10: ' + live.join(', ') : 'counted from Day 3', live.length ? null : null],
+      ['Replay plays', 'Wistia, typed in', rep],
+      ['Opened a free replay', 'different people per day, from Dec 10', repU || null],
+      ['Bought VIP', 'Kit tag ep_vip', k.vip != null ? k.vip : null],
+      ['Saw the Exit Lab page', 'different people per day, from Dec 10', T.u || null],
+      ['Went to checkout', 'from Dec 10', T.c || null],
+      ['Bought The Exit Lab', 'Kit tags ep_lab_full + ep_lab_2pay, all time', buyers]
+    ];
+    var liveN = 0; (j.days || []).forEach(function (d) { liveN += (d.u || {})['live|main'] || 0 }); R[3][2] = liveN || null;
+    var base = reg || Math.max.apply(null, [1].concat(R.map(function (r) { return r[2] || 0 })));
+    var max = Math.max.apply(null, [1].concat(R.map(function (r) { return r[2] || 0 })));
+    $('fun').innerHTML = R.map(function (r) {
+      var n = r[2], w = n ? Math.max(1, Math.round(n / max * 100)) : 0;
+      return '<div class="fr' + (n == null ? ' unk' : '') + '"><div class="lb">' + esc(r[0]) + '<small>' + esc(r[1]) + '</small></div><div class="bar">' + (n ? '<i style="width:' + w + '%"></i>' : '') + '<b>' + fmt(n) + '</b>' + (n && reg && r[0] !== 'Email list' && r[0] !== 'Registered' ? '<em>' + pct(n, reg) + ' of registered</em>' : '') + '</div></div>';
+    }).join('');
+    $('funhint').textContent = 'Always all days. ' + (k && k.at ? 'Kit numbers as of ' + new Date(k.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ', refreshed every 10 minutes. ' : (j.kit === null ? 'Kit numbers not available (KIT_API_KEY). ' : '')) + 'Steps marked “typed in” come from the form below.';
+    var f = $('mf'); ['list', 'live1', 'live2', 'live3', 'vipq', 'rep1', 'rep2', 'rep3'].forEach(function (x) { if (f.elements[x] && document.activeElement !== f.elements[x]) f.elements[x].value = has(m[x]) ? m[x] : '' });
+  }
+
+  function hours(H, HC) {
+    var W = Math.max(280, Math.round($('hrs').clientWidth - 24)), Hh = 180, pad = 22, bw = (W - 8) / 24, mx = Math.max.apply(null, [1].concat(Object.keys(H).map(function (x) { return H[x] })));
+    var lab = function (h) { return h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p' };
+    var svg = '<svg viewBox="0 0 ' + W + ' ' + (Hh + pad) + '" role="img" aria-label="Exit Lab page views by hour, New York time">';
+    svg += '<line x1="0" x2="' + W + '" y1="' + Hh + '" y2="' + Hh + '" stroke="rgba(26,20,18,.25)"/>';
+    for (var h = 0; h < 24; h++) {
+      var k = ('0' + h).slice(-2), v = H[k] || 0, c = HC[k] || 0, bh = v ? Math.max(3, Math.round(v / mx * (Hh - 26))) : 0, x = 4 + h * bw;
+      svg += '<g data-t="' + lab(h) + ': ' + v + ' views, ' + c + ' checkout clicks"><rect x="' + x + '" y="0" width="' + bw + '" height="' + (Hh + pad) + '" fill="transparent"/>';
+      if (bh) svg += '<path d="M' + (x + 3) + ' ' + Hh + 'V' + (Hh - bh + 4) + 'q0 -4 4 -4h' + (bw - 14) + 'q4 0 4 4V' + Hh + 'z" fill="' + (h === 12 ? '#C2127A' : '#1B63A9') + '"/>';
+      if (h % (W < 500 ? 6 : 3) === 0) svg += '<text x="' + (x + bw / 2) + '" y="' + (Hh + 16) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#6B5D56">' + lab(h) + '</text>';
+      svg += '</g>';
+    }
+    svg += '<text x="' + (4 + 12 * bw + bw / 2) + '" y="12" text-anchor="middle" font-size="11.5" font-weight="800" fill="#C2127A">live 12 pm</text></svg><div class="tip" id="tip" hidden></div>';
+    var box = $('hrs'); box.innerHTML = svg;
+    var tip = $('tip');
+    function show(e) {
+      var g = e.target.closest && e.target.closest('g[data-t]'); if (!g) { tip.hidden = true; return }
+      var r = box.getBoundingClientRect(), b = g.getBoundingClientRect();
+      tip.textContent = g.getAttribute('data-t'); tip.hidden = false;
+      tip.style.left = Math.min(r.width - 70, Math.max(70, b.left - r.left + b.width / 2)) + 'px'; tip.style.top = '28px';
+    }
+    box.onmousemove = show; box.onclick = show; box.onmouseleave = function () { tip.hidden = true };
+  }
+
+  $('mf').addEventListener('submit', function (e) {
+    e.preventDefault(); var f = e.target, m = {};
+    ['list', 'live1', 'live2', 'live3', 'vipq', 'rep1', 'rep2', 'rep3'].forEach(function (x) { m[x] = f.elements[x].value.replace(/[^\d]/g, '') });
+    $('mmsg').textContent = 'Saving…';
+    fetch('/api/ep-stats/', { method: 'POST', headers: { 'x-stats-key': key, 'Content-Type': 'application/json' }, body: JSON.stringify({ manual: m }) })
+      .then(function (r) { $('mmsg').textContent = r.ok ? 'Saved.' : 'Could not save. Try again.'; if (r.ok) load() }, function () { $('mmsg').textContent = 'Could not save. Try again.' });
+  });
+
+  function link() {
+    var slug = $('lkn').value.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+    $('lko').textContent = 'https://exitplan.howwegrowtoday.com' + $('lkp').value + '?utm_source=kit&utm_medium=email' + (slug ? '&utm_content=' + slug : '');
+  }
+  $('lkn').addEventListener('input', link); $('lkp').addEventListener('change', link); link();
+  $('lkc').addEventListener('click', function () {
+    var t = $('lko').textContent;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { $('lkc').textContent = 'Copied' }, function () { $('lkc').textContent = 'Select and copy' });
+    setTimeout(function () { $('lkc').textContent = 'Copy' }, 1800);
+  });
+
+  var rz = 0; addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (J && !$('out').hidden) draw() }, 200) });
   if (key) load(); else ask();
 })();
 </script>

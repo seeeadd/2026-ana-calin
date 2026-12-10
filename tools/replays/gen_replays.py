@@ -434,6 +434,7 @@ form.nudge .want input::placeholder{color:#B71C1C}
   });
 })();
 </script>
+<script src="/assets/ep-count.js?v=EPV"></script>
 </body>
 </html>
 '''
@@ -442,5 +443,6 @@ if __name__ == '__main__':
     for d in (0, 1, 2, 3):
         path = 'replays/index.html' if d == 0 else 'replays/day-%d/index.html' % d
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, 'w', encoding='utf-8').write(page(d))
+        epv = __import__('hashlib').sha256(open('assets/ep-count.js', 'rb').read()).hexdigest()[:10]
+        open(path, 'w', encoding='utf-8').write(page(d).replace('?v=EPV', '?v=' + epv))
         print('wrote', path)

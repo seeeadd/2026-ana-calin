@@ -150,7 +150,8 @@ module.exports = async function handler(req, res) {
     var isTest = /test/i.test(String(pick(b, ['mode']) || ''));
     if (oid) {
       var fresh = await count.redis([['SADD', 'ep:orders', oid]]);
-      if (fresh && fresh[0] === 1) await count.redis([['HINCRBY', 'ep:' + count.nyDay(), isTest ? 'sale_test' : 'sale', 1], ['EXPIRE', 'ep:' + count.nyDay(), 60 * 60 * 24 * 120]]);
+      var sk = isTest ? 'sale_test' : 'sale';   // and which way they paid (Dec 10): sale|plan:full or sale|plan:plan
+      if (fresh && fresh[0] === 1) await count.redis([['HINCRBY', 'ep:' + count.nyDay(), sk, 1], ['HINCRBY', 'ep:' + count.nyDay(), sk + '|plan:' + (twoPay(b) ? 'plan' : 'full'), 1], ['EXPIRE', 'ep:' + count.nyDay(), 60 * 60 * 24 * 120]]);
     }
   }
 
