@@ -25,7 +25,25 @@
 .xls .g{display:flex;gap:10px;align-items:center;margin:12px 24px 20px;padding:11px 13px;border-radius:12px;background:#FFF4C2;font-size:14px;line-height:1.4;color:#4A3F39}
 .xls .g b{color:#1A1412;font-weight:800}
 .xls .g svg{width:22px;height:22px;flex:0 0 22px}
+/* Phones, Dec 11 (Sean: "make a more compact ver of order summary", so the form shows on the first screen):
+   one row (mark, name, price) and one line (dates, guarantee). The full ticket stays on desktop. */
+.xls .cmp{display:none;position:relative;background:#fff;border:2px solid #1A1412;border-radius:16px;box-shadow:5px 5px 0 #1A1412;overflow:hidden}
+.xls .cmp .r1{display:flex;align-items:center;gap:12px;padding:14px 16px 13px}
+.xls .cmp .mk{flex:0 0 46px;height:46px;border-radius:13px}
+.xls .cmp .mk img{width:28px;height:28px}
+.xls .cmp .nm{flex:1 1 auto;min-width:0}
+.xls .cmp .k{font-size:14.5px;color:#1b63a9;letter-spacing:.12em}
+.xls .cmp h3{font-size:32px;margin-top:3px;color:#1A1412}
+.xls .cmp .pz{text-align:right;white-space:nowrap}
+.xls .cmp .pz .big{font-size:40px;line-height:.95}
+.xls .cmp .pz .or{display:block;padding:3px 0 0;font-size:15px}
+.xls .cmp .pz .or b{font-size:15px}
+.xls .cmp .r2{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:10px 16px 11px;background:#FFF4C2;border-top:2px dashed rgba(26,20,18,.22);font-size:15px;font-weight:700;color:#1A1412}
+.xls .cmp .r2 span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.xls .cmp .r2 svg{width:19px;height:19px;flex:0 0 19px}
 @media (max-width:480px){
+  .xls .t{display:none}
+  .xls .cmp{display:block}
   .xls h3{font-size:36px}
   .xls .top{padding:16px 20px 18px}
   .xls .when,.xls .pr{padding-left:20px;padding-right:20px}
@@ -51,4 +69,13 @@
     <div class="or">or <b>2 payments of $850</b></div>
   </div>
   <div class="g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.9c0 4.6 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5.1 7.5-9.7V5.6z" fill="#FFD400" stroke="#1A1412" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.6-4.9" fill="none" stroke="#1A1412" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>First Sale Guarantee:</b> your first sale, or every penny back</span></div>
-</div></div>
+</div>
+<div class="cmp">
+  <div class="r1">
+    <div class="mk"><img src="https://exitplan.howwegrowtoday.com/img/lab/brand/flask.svg" alt="" width="28" height="28"></div>
+    <div class="nm"><div class="k">Order summary</div><h3>The Exit Lab</h3></div>
+    <div class="pz"><div class="big">$1,500</div><span class="or">or <b>2 &times; $850</b></span></div>
+  </div>
+  <div class="r2"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="#1b63a9" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="#1b63a9" stroke-width="2" stroke-linecap="round"/></svg>Jan 5 to Feb 1</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 4.5 5.6v5.9c0 4.6 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5.1 7.5-9.7V5.6z" fill="#FFD400" stroke="#1A1412" stroke-width="1.8" stroke-linejoin="round"/><path d="m8.6 12.2 2.4 2.4 4.6-4.9" fill="none" stroke="#1A1412" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>First Sale Guarantee</span></div>
+</div>
+</div>

@@ -1,0 +1,8 @@
+/* Exit Lab checkout, phones (Dec 11, Sean: "make the form ux wise better"). The phone page is zoomed to 0.78, so these sizes show at about 16px text and 47px fields: easy to tap, and iPhones stop zooming in on every field. */
+@media (max-width:767px){
+  .checkout-widget-component__input{height:auto!important;min-height:0!important}
+  .checkout-widget-component__input input,.checkout-widget-component__input select{font-size:20.5px!important;height:60px!important;line-height:1.2!important;padding:0 16px!important;border-radius:10px!important}
+  .checkout-widget-component__field-wrap-title{font-size:21px!important}
+  .checkout-widget-component__submit .tc-btn--primary{font-size:22px!important;height:70px!important;border-radius:12px!important}
+  .checkout-widget-component__coupon-wrap label{font-size:17px!important}
+}
