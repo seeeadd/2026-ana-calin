@@ -67,6 +67,43 @@ h2:first-child{margin-top:8px}
 .big .c p{margin:0;color:var(--mut);font-size:12.5px;line-height:1.35;font-weight:600}
 .big .c.hi p{color:rgba(26,20,18,.75)}
 
+/* click-through and conversion: the main area */
+.conv{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:20px 20px 16px;box-shadow:0 1px 0 rgba(26,20,18,.04)}
+.conv-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.conv-h h2{margin:0;flex:1 1 auto}
+.conv-h span{font-weight:800;font-size:13px;color:var(--mut);background:#F4EEE4;border-radius:999px;padding:5px 11px}
+.flow{display:grid;grid-template-columns:1fr 92px 1fr 92px 1fr;align-items:stretch}
+.st{background:#F7F2EA;border-radius:16px;padding:14px 14px 12px;min-width:0}
+.st small{display:block;font-weight:800;font-size:12.5px;color:var(--mut)}
+.st b{display:block;font:400 46px/1 var(--serif);margin:8px 0 4px}
+.ar{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6px;gap:2px}
+.ar svg{width:34px;height:14px;color:#B9ADA5}
+.ar b{font-weight:800;font-size:18px;color:var(--blue);line-height:1.1}
+.ar small{font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.2}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.rt{border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:3px}
+.rt.a{background:var(--blue);color:#fff}
+.rt.b{background:var(--sun)}
+.rt small{font-weight:800;font-size:13px}
+.rt b{font:400 54px/1 var(--serif);margin:6px 0 2px}
+.rt p{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+.rt.a p{color:rgba(255,255,255,.85)}
+.dl{display:inline-block;margin-top:6px;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:rgba(26,20,18,.06);color:var(--mut);align-self:flex-start}
+.dl.up{background:#E3F3E8;color:#1E7A3C}
+.dl.dn{background:#FBE5E5;color:#A3261E}
+.rt.a .dl{background:rgba(255,255,255,.18);color:#fff}
+.cvnote{margin:12px 2px 0;color:var(--mut);font-size:13px;font-weight:600}
+.cvnote b{color:var(--ink)}
+.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pgc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
+.pgc h3{margin:0;font-size:15px;font-weight:800}
+.pgc .big2{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
+.pgc .big2 b{font:400 40px/1 var(--serif);color:var(--blue)}
+.pgc .big2 span{font-weight:700;color:var(--mut);font-size:13px}
+.pgc p{margin:0;color:var(--mut);font-size:13px;font-weight:600}
+.pgc .b{height:8px;border-radius:99px;background:rgba(27,99,169,.1);overflow:hidden;margin-top:10px}
+.pgc .b i{display:block;height:100%;background:var(--blue);border-radius:99px}
+
 /* what stands out */
 .so{margin:16px 0 0;padding:16px 18px;background:#fff;border:1.5px solid var(--line);border-left:5px solid var(--blue);border-radius:14px}
 .so h3{margin:0 0 8px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
@@ -149,6 +186,22 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   .tabs{gap:2px}
   .tabs button{height:38px;padding:0 8px;font-size:13.5px}
   .big{grid-template-columns:1fr 1fr}
+  .conv{padding:16px 14px 14px;border-radius:20px}
+  .flow{grid-template-columns:1fr}
+  .st{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:10px;padding:12px 14px}
+  .st b{font-size:38px;margin:0;grid-row:1/3;grid-column:2}
+  .st small{grid-column:1}
+  .st .dl{grid-column:1;margin-top:4px}
+  .ar{flex-direction:row;justify-content:flex-start;gap:8px;padding:8px 14px}
+  .ar svg{transform:rotate(90deg);width:20px}
+  .res{grid-template-columns:1fr 1fr;gap:8px}
+  .rt{padding:14px 12px}
+  .rt b{font-size:42px}
+  .pages{grid-template-columns:1fr 1fr;gap:8px}
+  .pgc{padding:14px 12px}
+  .pgc .big2{flex-direction:column;gap:0}
+  .pgc .big2 b{font-size:34px}
+  .st{padding:10px 14px}
   .big .c b{font-size:40px}
   .two{grid-template-columns:1fr}
   .edg{grid-template-columns:1fr 1fr}
@@ -183,26 +236,40 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 
     <!-- OVERVIEW -->
     <section class="tab" id="t-ov">
-      <div class="big">
-        <div class="c hi"><small>Visited</small><b id="bU">0</b><p>different people who opened the Exit Lab page</p></div>
-        <div class="c"><small>Clicked Join</small><b id="bC">0</b><p id="bCp">people who went on to the checkout</p></div>
-        <div class="c"><small>Bought</small><b id="bS">0</b><p id="bSp">paid orders</p></div>
-        <div class="c"><small>Page opens</small><b id="bV">0</b><p id="bVp">every time the page was opened</p></div>
+      <div class="conv">
+        <div class="conv-h"><h2>Click-through and conversion</h2><span id="cvwhen">All days</span></div>
+        <div class="flow">
+          <div class="st"><small>Visited the page</small><b id="fU">0</b><span class="dl" id="dU" hidden></span></div>
+          <div class="ar"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h30m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="aCT">–</b><small>clicked Join</small></div>
+          <div class="st"><small>Clicked Join</small><b id="fC">0</b><span class="dl" id="dC" hidden></span></div>
+          <div class="ar"><svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h30m-6-5 6 5-6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><b id="aCO">–</b><small>of them bought</small></div>
+          <div class="st"><small>Bought</small><b id="fS">0</b><span class="dl" id="dS" hidden></span></div>
+        </div>
+        <div class="res">
+          <div class="rt a"><small>Click-through rate</small><b id="kCT">–</b><p id="kCTp">of visitors clicked Join</p><span class="dl" id="dCT" hidden></span></div>
+          <div class="rt b"><small>Conversion rate</small><b id="kCV">–</b><p id="kCVp">of visitors bought</p><span class="dl" id="dCV" hidden></span></div>
+        </div>
+        <p class="cvnote" id="cvnote"></p>
       </div>
+
+      <h2>Which page does better</h2>
+      <p class="lead">Click-through rate for each Exit Lab page: out of the people who visited it, how many clicked Join.</p>
+      <div class="pages" id="pgcmp"></div>
+
       <div class="so"><h3>What stands out</h3><ul id="so"></ul></div>
 
       <h2>Day by day</h2>
       <div class="ctl" id="met">
-        <button class="pill" type="button" data-m="u" aria-pressed="true">Visited</button>
-        <button class="pill" type="button" data-m="c" aria-pressed="false">Clicked Join</button>
+        <button class="pill" type="button" data-m="ct" aria-pressed="true">Click-through</button>
+        <button class="pill" type="button" data-m="cv" aria-pressed="false">Conversion</button>
+        <button class="pill" type="button" data-m="u" aria-pressed="false">Visited</button>
         <button class="pill" type="button" data-m="s" aria-pressed="false">Bought</button>
-        <button class="pill" type="button" data-m="cr" aria-pressed="false">Join rate</button>
         <span class="kind" data-for="trend"><button type="button" data-k="line" aria-pressed="true">Line</button><button type="button" data-k="bar" aria-pressed="false">Bars</button></span>
       </div>
       <div class="box ch" id="trend"></div>
       <p class="note">Tap a day to see its numbers. Tap it again to look at only that day.</p>
       <details class="more"><summary>See the numbers for each day</summary>
-        <div class="box tbl"><table><thead><tr><th>Day</th><th>Visited</th><th>Clicked Join</th><th>Bought</th><th>Join rate</th><th>Page opens</th></tr></thead><tbody id="dtab"></tbody></table></div>
+        <div class="box tbl"><table><thead><tr><th>Day</th><th>Visited</th><th>Clicked Join</th><th>Bought</th><th>Click-through</th><th>Conversion</th><th>Page opens</th></tr></thead><tbody id="dtab"></tbody></table></div>
       </details>
     </section>
 
@@ -287,7 +354,8 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
         <dt>Visited</dt><dd>Different people who opened /join/ or /program/ that day. The same phone opening the page five times counts once. Someone who comes back the next day counts again that day. No cookies are used.</dd>
         <dt>Page opens</dt><dd>Every time the page was opened, repeats included.</dd>
         <dt>Clicked Join</dt><dd>People who clicked a button that goes to the ThriveCart checkout.</dd>
-        <dt>Join rate</dt><dd>Out of every 100 people who visited, how many clicked Join.</dd>
+        <dt>Click-through rate</dt><dd>Out of every 100 people who visited, how many clicked Join. Clicked Join ÷ Visited.</dd>
+        <dt>Conversion rate</dt><dd>Out of every 100 people who visited, how many bought. Bought ÷ Visited.</dd>
         <dt>Bought</dt><dd>Paid Exit Lab orders that ThriveCart told the site about, test orders left out. On the Overview this counts from Dec 10; the Event tab shows the all-time total from Kit.</dd>
         <dt>How far people read</dt><dd>Sent when someone leaves or switches away from the page, so a few readers are missed. Time only counts while they scroll or tap, so a phone left open doesn’t add up.</dd>
         <dt>When counting started</dt><dd>Page opens and sales on Dec 10. Visited, reading, buttons, time of day and email links that evening. Earlier days show a gap.</dd>
@@ -302,7 +370,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML };
   var num = function (n) { return n == null ? '–' : Number(n).toLocaleString('en-US') };
   var pct = function (a, b) { return b > 0 ? (Math.round(a / b * 1000) / 10) + '%' : '–' };
-  var in100 = function (a, b) { if (!(b > 0)) return ''; var x = a / b * 100; return x === 0 ? 'none yet' : x < 1 ? 'fewer than 1 in 100' : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + ' in every 100' };
+  var in100 = function (a, b) { if (!(b > 0)) return ''; var x = a / b * 100, r = x < 10 ? Math.round(x * 10) / 10 : Math.round(x); return x === 0 ? 'none yet' : r < 1 ? 'fewer than 1 in 100' : r + ' in every 100' };
   var day = function (d) { var t = new Date(d + 'T12:00:00Z'); return t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '') };
   var short = function (d) { return d === J.today ? 'Today' : day(d).replace(/^\w+ /, '') };
   var mmss = function (s) { s = Math.round(s); return s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + ('0' + s % 60).slice(-2) + ' sec' };
@@ -320,7 +388,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   $('kf').addEventListener('submit', function (e) { e.preventDefault(); key = $('k').value.trim(); if (key) load() });
   $('refresh').addEventListener('click', function () { load() });
 
-  var J = null, SEL = 'all', MET = 'u', TAB = 'ov', PG = '/program/', KIND = { trend: 'line', hrs: 'line' };
+  var J = null, SEL = 'all', MET = 'ct', TAB = 'ov', PG = '/program/', KIND = { trend: 'line', hrs: 'line' };
   function load() {
     say(''); $('refresh').textContent = 'Loading…';
     fetch('/api/ep-stats/', { headers: { 'x-stats-key': key }, cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { return [r.status, j] }) }).then(function (x) {
@@ -364,17 +432,18 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   /* one day's headline numbers; null = not counted yet that day */
   function dayNums(d) {
     var n = d.n, u = d.u || {}, v = (n['/join/|view'] || 0) + (n['/program/|view'] || 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
-    if (!Object.keys(n).length) return { u: null, v: null, c: null, s: null, cr: null };
+    if (!Object.keys(n).length) return { u: null, v: null, c: null, s: null, ct: null, cv: null };
     var c = uv > 0 ? uc : (n['/join/|click'] || 0) + (n['/program/|click'] || 0);
-    return { u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, cr: uv > 0 ? uc / uv * 100 : null };
+    return { u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, ct: uv > 0 ? uc / uv * 100 : null, cv: uv > 0 ? (n.sale || 0) / uv * 100 : null };
   }
 
   /* everything for the days picked */
   function sum(days) {
-    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, P: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
+    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, pu: {}, pc: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
     LAB.forEach(function (pg) { A.RE[pg] = {}; A.SE[pg] = {} });
     days.forEach(function (d) {
       var n = d.n, u = d.u || {}, uv = u['all|view'] || 0, uc = u['all|click'] || 0, v = 0, c = 0, s = n.sale || 0;
+      LAB.forEach(function (pg) { add(A.pu, pg, u[pg + '|view'] || 0); add(A.pc, pg, u[pg + '|click'] || 0) });
       Object.keys(n).forEach(function (f) {
         var x = n[f], sp = f.match(/^sale\|plan:(full|plan)$/);
         if (sp) { add(A.PLS, sp[1], x); return }
@@ -401,28 +470,68 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   function draw() {
     $('out').hidden = false;   // first, so the charts can measure their width
     var days = J.days.filter(inSel), A = sum(days), all = sum(J.days);
-    // overview
-    $('bU').textContent = num(A.u); $('bC').textContent = num(A.c); $('bS').textContent = num(A.s); $('bV').textContent = num(A.v);
-    $('bCp').textContent = A.ru ? in100(A.rc, A.ru) + ' visitors clicked through to the checkout' : 'people who went on to the checkout';
-    $('bSp').textContent = A.ru ? in100(A.rs, A.ru) + ' visitors bought' : 'paid orders';
-    $('bVp').textContent = A.ru ? 'about ' + (Math.round(A.rv / A.ru * 10) / 10) + ' opens per visitor' : 'every time the page was opened';
+    // overview: the click-through and conversion area, compared with the period before when there is one
+    conv(A, prevDays());
+    pageCmp(A);
     standout(A);
     if (TAB === 'ov') trend();
     var rows = days.slice().reverse().map(function (d) {
       var k = dayNums(d);
-      return '<tr><td>' + day(d.day) + (d.day === J.today ? ' (today)' : '') + '</td><td>' + num(k.u) + '</td><td>' + num(k.c) + '</td><td>' + num(k.s) + '</td><td>' + (k.cr == null ? '–' : (Math.round(k.cr * 10) / 10) + '%') + '</td><td>' + num(k.v) + '</td></tr>';
+      return '<tr><td>' + day(d.day) + (d.day === J.today ? ' (today)' : '') + '</td><td>' + num(k.u) + '</td><td>' + num(k.c) + '</td><td>' + num(k.s) + '</td><td>' + rate(k.ct) + '</td><td>' + rate(k.cv) + '</td><td>' + num(k.v) + '</td></tr>';
     }).join('');
-    $('dtab').innerHTML = rows + '<tr class="tot"><td>Total</td><td>' + num(A.u) + '</td><td>' + num(A.c) + '</td><td>' + num(A.s) + '</td><td>' + pct(A.rc, A.ru) + '</td><td>' + num(A.v) + '</td></tr>';
+    $('dtab').innerHTML = rows + '<tr class="tot"><td>Total</td><td>' + num(A.u) + '</td><td>' + num(A.c) + '</td><td>' + num(A.s) + '</td><td>' + rate(A.ru ? A.rc / A.ru * 100 : null) + '</td><td>' + rate(A.ru ? A.rs / A.ru * 100 : null) + '</td><td>' + num(A.v) + '</td></tr>';
     funnel(all);
     page(A);
     traffic(A);
     manualFill();
   }
 
+  var rate = function (x) { return x == null ? '–' : (x < 10 ? Math.round(x * 10) / 10 : Math.round(x)) + '%' };
+  function prevDays() {   // the period just before the one picked: the day before, or the 3 days before
+    var ds = J.days, n = ds.length;
+    if (SEL === 'last3') return n >= 6 ? { days: ds.slice(n - 6, n - 3), label: 'the 3 days before' } : null;
+    if (SEL === 'all') return null;
+    for (var i = 1; i < n; i++) if (ds[i].day === SEL) return { days: [ds[i - 1]], label: day(ds[i - 1].day).split(' ')[0] };
+    return null;
+  }
+  function delta(id, cur, old, isRate, label) {   // "▲ 12% vs Wed" for counts, "▲ 1.2 points vs Wed" for rates
+    var el = $(id); el.hidden = true; el.className = 'dl';
+    if (label == null || cur == null || old == null || (!isRate && !old)) return;
+    var d = isRate ? cur - old : (cur - old) / old * 100, r = Math.abs(d) < 10 ? Math.round(Math.abs(d) * 10) / 10 : Math.round(Math.abs(d));
+    el.textContent = (r === 0 ? 'same as ' : (d > 0 ? '▲ ' : '▼ ') + r + (isRate ? (r === 1 ? ' point' : ' points') : '%') + ' vs ') + label;
+    if (r) el.className = 'dl ' + (d > 0 ? 'up' : 'dn');
+    el.hidden = false;
+  }
+  function conv(A, P) {
+    var B = P ? sum(P.days) : null, lab = B && B.ru ? P.label : null;
+    var ct = A.ru ? A.rc / A.ru * 100 : null, cv = A.ru ? A.rs / A.ru * 100 : null, co = A.rc ? A.rs / A.rc * 100 : null;
+    var oct = B && B.ru ? B.rc / B.ru * 100 : null, ocv = B && B.ru ? B.rs / B.ru * 100 : null;
+    $('cvwhen').textContent = SEL === 'all' ? 'All days' : SEL === 'last3' ? 'Last 3 days' : SEL === J.today ? 'Today' : day(SEL);
+    $('fU').textContent = num(A.u); $('fC').textContent = num(A.c); $('fS').textContent = num(A.s);
+    $('aCT').textContent = rate(ct); $('aCO').textContent = co == null ? '–' : rate(Math.min(co, 100)) + (co > 100 ? '+' : '');
+    $('kCT').textContent = rate(ct); $('kCV').textContent = rate(cv);
+    $('kCTp').textContent = A.ru ? in100(A.rc, A.ru) + ' visitors clicked Join' : 'of visitors clicked Join';
+    $('kCVp').textContent = A.ru ? in100(A.rs, A.ru) + ' visitors bought' : 'of visitors bought';
+    delta('dU', A.u, B && B.u, false, lab); delta('dC', A.c, B && B.c, false, lab); delta('dS', A.s, B && B.s, false, lab);
+    delta('dCT', ct, oct, true, lab); delta('dCV', cv, ocv, true, lab);
+    var left = A.rc - A.rs, notes = [];
+    if (A.rc && left > 0) notes.push('<b>' + num(left) + '</b> ' + (left === 1 ? 'person' : 'people') + ' clicked Join but haven’t bought (yet). ThriveCart’s abandoned carts can tell who.');
+    if (co > 100) notes.push('More sales than Join clicks: some buyers went straight to the checkout from an email, without visiting the page.');
+    if (!A.ru) notes.push('No visitors counted for these days yet.');
+    else if (SEL === 'all') notes.push('Rates use only the days when visitors were counted (from Dec 10).');
+    $('cvnote').innerHTML = notes.join(' ');
+  }
+  function pageCmp(A) {
+    var best = Math.max.apply(null, [0].concat(LAB.map(function (pg) { return A.pu[pg] ? A.pc[pg] / A.pu[pg] : 0 })));
+    $('pgcmp').innerHTML = ['/program/', '/join/'].map(function (pg) {
+      var u = A.pu[pg] || 0, c = A.pc[pg] || 0, r = u ? c / u * 100 : null;
+      return '<div class="pgc"><h3>' + pg + '</h3><div class="big2"><b>' + rate(r) + '</b><span>click-through</span></div><p>' + num(u) + ' visited · ' + num(c) + ' clicked Join</p><div class="b"><i style="width:' + (r && best ? Math.round(r / 100 / best * 100) : 0) + '%"></i></div></div>';
+    }).join('');
+  }
+
   /* What stands out: plain sentences from the numbers; nothing is said without enough data */
   function standout(A) {
     var out = [], rd = A.RE['/program/'], top = Math.max.apply(null, [0].concat(Object.keys(rd).map(function (x) { return rd[x] })));
-    if (A.ru) out.push('<b>' + in100(A.rc, A.ru) + '</b> visitors clicked Join, and <b>' + in100(A.rs, A.ru) + '</b> bought.');
     if (top >= 20) {
       var order = SEC['/program/'].map(function (x) { return x[0] }).filter(function (x) { return rd[x] }), worst = null;
       for (var i = 1; i < order.length; i++) { var drop = (rd[order[i - 1]] - rd[order[i]]) / top; if (!worst || drop > worst.d) worst = { d: drop, a: order[i - 1], b: order[i] } }
@@ -437,7 +546,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     if (dt >= 20) out.push('<b>' + pct(ph, dt) + '</b> of page opens are on a phone.');
     var hk = Object.keys(A.H).sort(function (a, b) { return A.H[b] - A.H[a] }), ht = hk.reduce(function (s, x) { return s + A.H[x] }, 0);
     if (ht >= 30) { var h = +hk[0]; out.push('Busiest hour: <b>' + (h === 0 ? '12 am' : h < 12 ? h + ' am' : h === 12 ? '12 pm' : (h - 12) + ' pm') + '</b> New York time.') }
-    if (out.length < 2) out.push('Not enough visits yet to say more. Check again after the next email goes out.');
+    if (!out.length) out.push('Not enough visits yet to say more. Check again after the next email goes out.');
     $('so').innerHTML = out.map(function (x) { return '<li>' + x + '</li>' }).join('');
   }
 
@@ -487,15 +596,15 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     box.onclick = function (e) { var g = show(e); if (!g || !o.pick) return; var d = g.getAttribute('data-d'); if (shown === d || e.pointerType === 'mouse') o.pick(d); else shown = d };
   }
   function trend() {
-    var names = { u: 'people who visited', c: 'people who clicked Join', s: 'sales', cr: 'join rate' }, ds = J.days, n = ds.length;
+    var names = { u: 'people who visited', s: 'sales', ct: 'click-through rate', cv: 'conversion rate' }, ds = J.days, n = ds.length;
     var W = Math.max(260, $('trend').clientWidth - 22), every = Math.max(1, Math.ceil(n / Math.floor(W / 56)));
     var vals = ds.map(function (d) { return dayNums(d)[MET] }), mx = Math.max.apply(null, [0].concat(vals.map(function (x) { return x || 0 })));
     plot('trend', ds.map(function (d, i) {
       var k = dayNums(d), v = vals[i];
       return { v: v, key: d.day, dim: !inSel(d), show: v != null && ((W - 8) / n >= 34 || v === mx || d.day === SEL),
         lab: i % every === 0 || i === n - 1 ? short(d.day) : '',
-        tip: k.v == null ? day(d.day) + ': not counted yet' : day(d.day) + ' · ' + (k.u == null ? 'visitors not counted yet' : k.u + ' visited') + ' · ' + k.c + ' clicked Join · ' + k.s + ' bought' + (k.cr != null ? ' · join rate ' + (Math.round(k.cr * 10) / 10) + '%' : '') };
-    }), { aria: 'Exit Lab ' + names[MET] + ' per day', fmt: function (v) { return MET === 'cr' ? (Math.round(v * 10) / 10) + '%' : String(Math.round(v)) },
+        tip: k.v == null ? day(d.day) + ': not counted yet' : day(d.day) + ' · ' + (k.u == null ? 'visitors not counted yet' : k.u + ' visited') + ' · ' + k.c + ' clicked Join · ' + k.s + ' bought' + (k.ct != null ? ' · click-through ' + rate(k.ct) + ' · conversion ' + rate(k.cv) : '') };
+    }), { aria: 'Exit Lab ' + names[MET] + ' per day', fmt: function (v) { return MET === 'ct' || MET === 'cv' ? rate(v) : String(Math.round(v)) },
       pick: function (d) { SEL = SEL === d ? 'all' : d; dayChips(); draw() } });
   }
 
