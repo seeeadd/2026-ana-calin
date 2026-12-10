@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- exitplan.howwegrowtoday.com/replays (Thea, Dec 10): the link for Substack posts about the replays. First name and
+     email, then straight to the newest free replay (?day=1|2|3 picks one). Same sign-up as /zoom/ (api/ana-register.js:
+     Kit form, Flodesk, the Registrants Sheet), ref=substack and utm_medium=replays so the Sheet shows where they came from.
+     The windows come from assets/replay-settings.js (unlock + freeHours), so this page and the replay pages always agree. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFF8EE">
+<title>The Exit Plan replays</title>
+<meta name="description" content="Watch the free replays of The Exit Plan with Ana Calin.">
+<meta property="og:title" content="The Exit Plan replays">
+<meta property="og:description" content="Watch the free replays of The Exit Plan with Ana Calin.">
+<meta property="og:image" content="https://exitplan.howwegrowtoday.com/img/share-exit-plan-first-h-20261114.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/fav/favicon.ico?v=dc986e96" sizes="any">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/manrope-normal-b222d8.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-normal-c008db.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/g/instrument-serif-italic-26082c.woff2" crossorigin>
+<style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-italic-26082c.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}</style>
+<link rel="preload" as="image" href="/img/o/real/ana-studio.webp">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:#1A1412;font:500 16px/1.45 Manrope,Helvetica,Arial,sans-serif;
+  padding:18px 18px calc(22px + env(safe-area-inset-bottom));
+  background:radial-gradient(60% 34% at 50% 16%,rgba(255,212,0,.22),rgba(255,212,0,0) 70%),url(/img/vip/paint/tx-stucco.webp) #FFF8EE;background-size:auto,460px}
+main{width:100%;max-width:400px;text-align:center}
+
+/* the room: Ana's real photo inside the painted laptop, a LIVE tag and a Zoom-style name label */
+.room{position:relative;width:66%;max-width:260px;margin:4px auto 2px;aspect-ratio:1200/840}
+.room .scr{position:absolute;z-index:2;left:11.9%;top:7.2%;width:76.1%;height:66%;overflow:hidden;background:#2A211E;border-radius:2px}
+.room .scr img{width:100%;height:100%;object-fit:cover;object-position:50% 37%;display:block}
+.room .lap{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.live[hidden]{display:none}.live{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:5px;background:#E5322D;color:#fff;border-radius:6px;padding:4px 7px 4px 6px;font:800 10px/1 Manrope,sans-serif;letter-spacing:.12em}
+.live i{width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.tag{position:absolute;left:4px;bottom:4px;background:rgba(26,20,18,.66);color:#fff;border-radius:4px;padding:2px 5px;font:700 8.5px/1.2 Manrope,sans-serif}
+.room .sf{position:absolute;z-index:3;right:-4%;bottom:6%;width:23%;transform:rotate(12deg)}
+.room .st{position:absolute;z-index:3;left:-3%;top:-4%;width:13%;transform:rotate(-14deg)}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+
+h1{font:400 38px/1.02 "Instrument Serif",Georgia,serif;margin:8px 0 6px;text-wrap:balance}
+h1 em{font-style:italic;background:linear-gradient(transparent 70%,#FFD400 70%);padding:0 2px}
+.sub{margin:0 auto 12px;max-width:330px;font-size:15px;text-wrap:balance}
+
+/* the three days, today lit up */
+.days{display:flex;justify-content:center;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.days li{position:relative;width:78px;padding:7px 0 6px;border:2px solid #1A1412;border-radius:12px;background:#fff;font:800 11px/1.1 Manrope,sans-serif;letter-spacing:.08em}
+.days li b{display:block;font:400 24px/1 "Instrument Serif",Georgia,serif;letter-spacing:0;margin-top:2px}
+.days li.now{background:#FFD400;box-shadow:3px 3px 0 #1A1412;transform:rotate(-2deg)}
+.days li.now::after{content:attr(data-l);position:absolute;left:50%;top:-9px;transform:translateX(-50%);background:#1A1412;color:#FFD400;border-radius:999px;padding:3px 7px;font:800 9px/1 Manrope,sans-serif;letter-spacing:.12em}
+.days li.past{opacity:.45}
+
+form{text-align:left;background:#fff;border:2px solid #1A1412;border-radius:20px;padding:14px 14px 12px;box-shadow:4px 4px 0 #1A1412}
+.field{margin:0 0 9px}
+label{display:block;font-weight:800;font-size:13px;margin:0 0 4px}
+input[type=text],input[type=email]{width:100%;font:600 16px/1.2 Manrope,sans-serif;color:#1A1412;background:#FFF8EE;border:2px solid #1A1412;border-radius:12px;padding:12px 13px;outline:none}
+input:focus{box-shadow:0 0 0 4px rgba(255,212,0,.6)}
+.err{display:none;color:#B4231F;font-size:13px;font-weight:700;margin-top:4px}
+.bad .err{display:block}
+.bad input{border-color:#B4231F}
+.send{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;background:#FFD400;color:#1A1412;border:2.5px solid #1A1412;border-radius:18px;
+  padding:10px 14px 10px 10px;text-align:left;box-shadow:4px 5px 0 #1A1412;cursor:pointer;animation:nudge 2.6s ease-in-out infinite}
+.send::after{content:"";position:absolute;inset:-6px;border-radius:24px;border:3px solid #FFD400;opacity:0;animation:ring 2.6s ease-out infinite;pointer-events:none}
+.send .zi{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#0B5CFF;border:2px solid #1A1412}
+.send .zi svg{width:27px;height:27px}
+.send .bt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.send .b1{font:800 19px/1.1 Manrope,sans-serif}
+.send .b2{font:700 12.5px/1.2 Manrope,sans-serif;opacity:.78}
+.send .ar{flex:none;width:26px;height:26px;transition:transform .2s}
+.send:hover .ar{transform:translateX(4px)}
+.send:active{transform:translate(2px,3px);box-shadow:2px 2px 0 #1A1412;animation:none}
+.send.is-busy{animation:none}.send .ab-l{justify-content:flex-start!important;font:800 18px/1.1 Manrope,sans-serif}.send.is-busy::after{display:none}
+@keyframes nudge{0%,70%,100%{transform:none}78%{transform:translateY(-2px)}86%{transform:none}}
+@keyframes ring{0%,55%{opacity:0;transform:scale(.96)}65%{opacity:.9}100%{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.send,.send::after{animation:none}}
+.meta{font-size:13px;font-weight:700;margin:10px 0 0;text-align:center;text-wrap:balance}
+.note{font-size:12px;color:#5E504A;margin:4px 0 0;text-align:center;text-wrap:balance}
+.already{margin:14px 0 0;font-size:14px}
+.already a{color:#1A1412;font-weight:800}
+@media (max-height:700px){.room{width:56%}h1{font-size:33px;margin-top:4px}.sub{font-size:14px;margin-bottom:10px}.days{margin-bottom:10px}.days li{padding:5px 0 4px}.days li b{font-size:21px}input[type=text],input[type=email]{padding:10px 12px}.send{padding:8px 12px 8px 8px}.send .zi{width:42px;height:42px}}
+@media (min-width:700px){h1{font-size:48px}.room{max-width:320px}}
+
+/* F4 one bold thing: the button */
+form{background:none;border:0;box-shadow:none;padding:0}
+input[type=text],input[type=email]{background:#fff;border:1.5px solid #d9cab6;border-radius:14px}
+input:focus{border-color:#1A1412}
+.days li{border:1.5px solid rgba(26,20,18,.2);background:rgba(255,255,255,.75);font-weight:700}
+.days li.now{background:#FFD400;border-color:#1A1412;box-shadow:none;transform:none}
+.days li.now::after{display:none}
+/* F5 type for a 40-year-old's eye */
+label{font-size:15px}
+.sub{font-size:16px}
+.meta{font-size:14px}
+.meta span{white-space:nowrap}
+.note{font-size:13px}
+.already{font-size:15px}
+@media (max-height:700px){h1{font-size:36px}.sub{font-size:15.5px}}
+</style>
+<style>
+/* F4b one moving cue (the LIVE dot): no nudge, no ring; the second line is said by the subhead already */
+.send{animation:none}.send::after{display:none}
+.onair[hidden]{display:none}
+.onair{display:flex;align-items:center;gap:10px;margin:0 auto 10px;width:max-content;max-width:100%;background:#1A1412;color:#fff;border-radius:999px;padding:7px 16px 7px 8px;font:600 13.5px/1.25 Manrope,sans-serif;text-decoration:none;box-shadow:0 6px 18px -8px rgba(26,20,18,.55);animation:drop .5s cubic-bezier(.2,.9,.3,1.25) both}
+.onair .ch{display:inline-flex;align-items:center;gap:7px;flex:none;background:#E5322D;border-radius:999px;padding:5px 10px 5px 8px;font:800 11px/1 Manrope,sans-serif;letter-spacing:.14em}
+.onair .pd{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#fff}
+.onair .pd::before,.onair .pd::after{content:'';position:absolute;inset:0;border-radius:50%;background:#fff;animation:ripple 2s ease-out infinite}
+.onair .pd::after{animation-delay:1s}
+.onair .tx{text-align:left}.onair .tx b{font-weight:800}
+/* the chip stays LIVE red before sessions too (Sean, Dec 8), and the whole chip pulses */
+.onair .ch{position:relative}
+.onair .ch::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid #E5322D;animation:chippulse 1.6s ease-out infinite;pointer-events:none}
+@keyframes chippulse{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.6)}}
+@media (prefers-reduced-motion:reduce){.onair .ch::after{animation:none;display:none}}
+@keyframes ripple{0%{transform:scale(1);opacity:.65}100%{transform:scale(3.4);opacity:0}}
+@keyframes drop{from{transform:translateY(-10px);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:380px){.onair{font-size:12.5px;gap:8px;padding-right:12px}}
+@media (prefers-reduced-motion:reduce){.onair,.onair .pd::before,.onair .pd::after{animation:none}.onair .pd::before,.onair .pd::after{display:none}}
+.when[hidden]{display:none}
+.when{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin:-6px 0 14px;font:600 14px/1.3 Manrope,sans-serif;color:#3D332E}
+.when .me{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1.5px solid rgba(26,20,18,.14);border-radius:999px;padding:5px 12px 5px 9px;color:#1A1412;font-weight:800}
+.when .me svg{width:16px;height:16px;fill:#F72585;flex:none;transform-origin:50% 100%;animation:pinhop 1.1s ease-in-out .7s 3}.when .me svg circle{fill:#fff}
+.when .me{border-color:rgba(247,37,133,.35)}
+@keyframes pinhop{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-5px) scale(1.08)}55%{transform:translateY(0) scale(1.1,.88)}70%{transform:translateY(-1.5px)}}
+@media (prefers-reduced-motion:reduce){.when .me svg{animation:none}}
+.when .ny{font-size:12.5px;color:#7A6A60}
+.ey{margin:2px 0 0;text-align:center;font:800 11px/1.3 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1B63A9}
+.days li small{display:block;margin-top:3px;font:700 10px/1.1 Manrope,sans-serif;letter-spacing:0;text-transform:none;color:#7A6A60}
+.days li.now small{color:#1A1412}
+.dayline[hidden]{display:none}
+.dayline{margin:-6px auto 12px;max-width:340px;text-align:center;font:500 14px/1.35 Manrope,sans-serif;color:#3D332E;text-wrap:balance}
+.room{width:52%}.onair{margin-bottom:6px}.when{margin:-4px 0 10px}.days{margin-bottom:10px}
+@media (min-width:700px){.room{width:66%}}
+@media (max-height:700px){.room{width:46%}.dayline{font-size:13.5px;margin-bottom:10px}.sub{margin-bottom:8px}h1{margin-bottom:4px}}
+.dayline b{font-weight:800;color:#1A1412}
+/* one screen, no scroll (Dec 8): sizes follow the screen height */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body{padding:10px 16px calc(6px + env(safe-area-inset-bottom))}
+.room{width:auto;max-width:none;height:clamp(56px,17svh,170px);margin:2px auto 4px}
+.ey{font-size:10.5px}.ey.late{color:#F72585}
+h1{font-size:clamp(30px,5.6svh,40px);margin:2px 0 8px}
+.days{margin-bottom:8px}.days li{padding:5px 0 5px}.days li b{font-size:22px}
+.when{margin:0 0 6px}
+.dayline{margin:0 auto 10px;font-size:13.5px}
+.field{margin:0 0 7px}
+input[type=text],input[type=email]{padding:11px 14px}
+.send{margin-top:9px;padding:8px 12px 8px 8px}.send .zi{width:42px;height:42px}
+.meta{font-size:12.5px;margin-top:9px}
+.note{font-size:11.5px;margin-top:2px}
+.already{margin:8px 0 0;font-size:14px}
+@media (max-height:620px){.onair{padding:5px 12px 5px 6px;font-size:12.5px;margin-bottom:4px}.onair .ch{padding:4px 8px 4px 7px;font-size:10px}
+  .days li{padding:3px 0}.days li b{font-size:19px}.days li small{font-size:10.5px;margin-top:1px}
+  .when{font-size:13px;margin-bottom:4px}.when .me{padding:3px 10px 3px 8px}.dayline{display:none}
+  input[type=text],input[type=email]{padding:9px 13px}.send{padding:6px 12px 6px 6px}.send .zi{width:38px;height:38px}.send .b1{font-size:17px}
+  .meta{margin-top:7px}.already{margin-top:5px;font-size:13px}}
+@media (min-width:700px){.room{height:200px}h1{font-size:48px}}
+</style>
+<style>
+/* the big countdown (Sean, Dec 8: people joined hours early, found an empty room and left; "mark big when the meeting is
+   starting"). Before a session it takes the laptop's place and the on-air bar steps aside; live, the laptop comes back. */
+.cd[hidden]{display:none}
+.cd{margin:0 auto 8px;text-align:center}
+.cd .cdl{margin:0 0 6px;font:800 13px/1 Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#1A1412}
+.cd .cdn{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin:0}
+.cd .u{display:flex;flex-direction:column;align-items:center;gap:4px}
+.cd .u b{display:block;min-width:1.5em;background:#FFD400;border:2.5px solid #1A1412;border-radius:16px;box-shadow:3px 4px 0 #1A1412;padding:6px 8px 5px;
+  font:800 clamp(40px,8svh,64px)/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:#1A1412}
+.cd .u i{font:800 11px/1 Manrope,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#5E504A}
+.cd .sep{font:800 clamp(34px,6.5svh,52px)/1 Manrope,sans-serif;color:#1A1412;padding-top:.18em}
+.cd .cdw{margin:10px auto 0;max-width:340px;font:600 14.5px/1.35 Manrope,sans-serif;color:#3D332E;text-wrap:balance}
+.cd .cdw b{font-weight:800;color:#1A1412}
+/* the last hour (Sean, Dec 8: "a bit more intense if it's like an hour"): hours drop away, minutes and seconds grow and
+   turn pink, the seconds tile beats, the label becomes a red pill with a blinking dot; the last 10 minutes beat faster */
+.cd.hr .uh,.cd.hr .sh{display:none}
+.cd.hr .u b{background:#F72585;color:#fff;min-width:1.6em}
+body.pre .cd.hr .u b{font-size:clamp(38px,6.6svh,62px)}
+.cd.hr .cdl{display:inline-flex;align-items:center;gap:8px;background:#E5322D;color:#fff;border-radius:999px;padding:5px 13px 5px 10px;margin-bottom:6px}
+.cd.hr .cdl::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1s ease-in-out infinite}
+.cd.hr #cS{animation:beat 1s ease-out infinite}
+.cd.hr.ten #cS,.cd.hr.ten #cM{animation:beat .5s ease-out infinite}
+@keyframes beat{0%{transform:scale(1.09) rotate(-2deg)}35%{transform:scale(1)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.cd.hr #cS,.cd.hr #cM,.cd.hr .cdl::before{animation:none}}
+body.pre .dayline,body.pre .meta,body.pre .ey{display:none}
+body.pre .note{margin-top:8px}
+@media (max-height:700px){body.pre .room{height:11svh;margin-bottom:4px}body.pre .cd{margin-bottom:4px}body.pre .cd .u b{font-size:6svh}body.pre .cd.hr .u b{font-size:6.4svh}body.pre .cd .cdw{font-size:13px;margin-top:5px}body.pre h1{margin:0 0 5px}body.pre .room{height:9svh!important}body.pre .onair{margin-bottom:3px;padding:4px 12px 4px 6px;font-size:12px}body.pre .onair .ch{padding:4px 8px 4px 7px;font-size:10px}body.pre .cd.hr .cdl{margin-bottom:3px}body.pre .cd.hr .u b{font-size:6svh}}
+body.pre .cd .u b{font-size:clamp(34px,6.4svh,56px)}body.pre .cd .sep{font-size:clamp(28px,5.2svh,44px)}body.pre .cd .cdw{margin-top:7px}
+body.pre h1{margin-bottom:6px}
+body.pre .room{height:clamp(56px,14svh,150px);margin-bottom:8px}   /* Ana stays on the page (Sean: "we need ana's graphic back"), a little smaller above the countdown */
+.saved[hidden]{display:none}
+.saved{background:#fff;border:2.5px solid #1A1412;border-radius:20px;box-shadow:4px 5px 0 #1A1412;padding:16px 16px 14px;text-align:center}
+.saved .s1{margin:0;font:400 30px/1.05 "Instrument Serif",Georgia,serif}
+.saved .s2{margin:8px 0 0;font:800 17px/1.3 Manrope,sans-serif;text-wrap:balance}
+.saved .s3{margin:8px 0 0;font:600 13px/1.4 Manrope,sans-serif;color:#5E504A;text-wrap:balance}
+.saved .s3 a{color:#5E504A;font-weight:700}
+@media (max-height:620px){.cd .u b{border-radius:12px;padding:4px 6px 3px}.cd .cdw{margin-top:6px;font-size:13px}}
+</style>
+<style>
+/* who just saved a seat (Sean, Dec 8): real first names from the same Kit feed as the registration page
+   (api/ana-feed.js, never invented), a small card that drops in from the top now and then; nothing if the feed is empty */
+.ltoast{position:fixed;left:50%;top:10px;z-index:60;display:flex;align-items:center;gap:11px;width:max-content;max-width:calc(100% - 24px);background:#fff;border:1.6px solid #1A1412;border-radius:16px;
+  padding:8px 16px 8px 8px;box-shadow:0 18px 34px -16px rgba(26,20,18,.45);font:600 14px/1.3 Manrope,sans-serif;color:#1A1412;text-align:left;
+  transform:translate(-50%,-160%);visibility:hidden;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),visibility 0s .5s}
+.ltoast.on{transform:translate(-50%,0);visibility:visible;transition:transform .5s cubic-bezier(.2,.9,.3,1.2)}
+.ltoast .ic{flex:none;width:34px;height:34px;border-radius:50%;background:#FFD400;border:1.6px solid #1A1412;display:grid;place-items:center;font-weight:800;font-size:15px}
+.ltoast b{font-weight:800}
+.ltoast small{display:block;color:#7A6A60;font-size:12px}
+@media (min-width:700px){.ltoast{left:20px;top:auto;bottom:20px;transform:translateY(160%)}.ltoast.on{transform:none}}
+@media (prefers-reduced-motion:reduce){.ltoast,.ltoast.on{transition:none}}
+</style>
+<style>
+.days li small.open{color:#1A1412}
+.days li.gone{opacity:.45}.days li.soon{opacity:.75}
+.days li.now small{font-weight:800}
+.rtag{position:absolute;left:6px;top:6px;display:inline-flex;align-items:center;gap:5px;background:#1A1412;color:#FFD400;border-radius:6px;padding:4px 7px;font:800 10px/1 Manrope,sans-serif;letter-spacing:.12em}
+.rtag svg{width:9px;height:9px;fill:#FFD400}
+.send .zi{background:#1A1412}
+</style>
+</head>
+<body>
+<main>
+  <div class="room" aria-hidden="true">
+    <div class="scr"><img src="/img/o/real/ana-studio.webp" alt="" width="576" height="1024" fetchpriority="high"><span class="rtag"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg>REPLAY</span><span class="tag">Ana Calin</span></div>
+    <img class="lap" src="/img/vip/paint/laptop.webp" alt="" width="1200" height="840">
+    <img class="sf" src="/img/vip/paint/dk-sunflower.webp" alt="" loading="lazy">
+    <img class="st" src="/img/o/vip/paint/star-a.webp" alt="" loading="lazy">
+  </div>
+
+  <p class="ey">The Exit Plan · free replays</p>
+  <h1>Watch the <em>replays</em>.</h1>
+
+  <ul class="days" id="days">
+    <li data-n="1">DAY 1<b>Dec 8</b><small>Your people</small></li>
+    <li data-n="2">DAY 2<b>Dec 9</b><small>What to sell</small></li>
+    <li data-n="3">DAY 3<b>Dec 10</b><small>The path</small></li>
+  </ul>
+  <p class="dayline" id="dayline" hidden></p>
+
+  <form id="join" novalidate>
+    <div class="field"><label class="sr" for="jFirst">First name</label><input type="text" id="jFirst" name="first_name" placeholder="First name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" required><span class="err">Add your first name</span></div>
+    <div class="field"><label class="sr" for="jEmail">Email</label><input type="email" id="jEmail" name="email_address" placeholder="Email you actually check" autocomplete="email" inputmode="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" required><span class="err">Check that email once more.</span></div>
+    <input type="text" name="ep_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <input type="hidden" name="fields[ref]" value="substack">
+    <input type="hidden" name="fields[utm_source]" value="substack">
+    <input type="hidden" name="fields[utm_medium]" value="replays">
+    <button class="send" type="submit"><span class="zi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#FFD400"><path d="M8 5.5l11 6.5-11 6.5z"/></svg></span><span class="bt"><span class="b1" id="b1">Watch the replay</span></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <p class="meta"><span>Free</span> · <span>Straight to the replay</span></p>
+    <p class="note">You’ll get emails from me, including the replays. Unsubscribe anytime.</p>
+  </form>
+</main>
+
+<script src="/assets/replay-settings.js?v=hs1"></script>
+<script src="/assets/busy.js"></script>
+<script>
+(function(){
+  /* each free replay: open from its unlock for freeHours (assets/replay-settings.js), the same window the replay pages use */
+  var R = window.REPLAY || {}, D = R.days || {}, H = (R.freeHours || 48) * 36e5, now = Date.now(), NAMES = ['', 'Your people', 'What to sell', 'The path'];
+  var LINE = ['', 'Find your first readers and give them a reason to choose you.', 'Choose a product worth building a business around.', 'From your first sale to steady income.'];
+  var ny = function (t) { return new Date(t).toLocaleString('en-US', {timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', minute: '2-digit'}).replace(',', '').toLowerCase().replace(/^./, function (c) { return c.toUpperCase() }) };
+  var st = {}, open = [], ask = +((location.search.match(/[?&]day=([123])/) || [])[1] || 0);
+  [1, 2, 3].forEach(function (n) { var d = D[n] || {}, u = Date.parse(d.unlock || '');
+    st[n] = !u || now < u ? 'soon' : now < u + H ? 'open' : 'gone'; if (st[n] === 'open') open.push(n) });
+  var pick = ask && st[ask] === 'open' ? ask : open[open.length - 1] || 0;
+  [].forEach.call(document.querySelectorAll('#days li'), function (li) { var n = +li.getAttribute('data-n'), s = li.querySelector('small'), u = Date.parse((D[n] || {}).unlock || '');
+    if (st[n] === 'open') { s.textContent = 'Until ' + ny(u + H) + ' NY'; s.className = 'open' }
+    else if (st[n] === 'soon') { s.textContent = 'Coming soon'; li.className = 'soon' }
+    else { s.textContent = 'Ended'; li.className = 'gone' }
+    if (n === pick) li.className = 'now' });
+  var dl = document.getElementById('dayline');
+  if (pick) { dl.innerHTML = '<b>Day ' + pick + ' replay.</b> '; dl.appendChild(document.createTextNode(LINE[pick])); dl.hidden = false; document.getElementById('b1').textContent = 'Watch Day ' + pick }
+  else { dl.innerHTML = '<b>The next replay is on its way.</b> Sign up and I’ll email it to you.'; dl.hidden = false; document.getElementById('b1').textContent = 'Send me the replay' }
+  var DEST = pick ? '/replay-' + pick + '-free/' : '/replay-3-free/';
+
+  var REG_URL = '/api/ana-register';
+  var form = document.getElementById('join'), fn = document.getElementById('jFirst'), em = document.getElementById('jEmail');
+  try { var prev = JSON.parse(sessionStorage.getItem('ana_reg') || localStorage.getItem('ana_reg') || '{}'); if (prev.first_name && !fn.value) fn.value = prev.first_name; if (prev.email && !em.value) em.value = prev.email } catch (x) {}
+  var btn = form.querySelector('.send'), emErr = em.parentNode.querySelector('.err'), emErr0 = emErr.textContent;
+  [fn, em].forEach(function(i){ i.addEventListener('input', function(){ i.parentNode.classList.remove('bad'); if (i === em) emErr.textContent = emErr0 }) });
+  var gone = false, cap; function go(){ if (gone) return; gone = true; clearTimeout(cap); location.href = DEST }
+  function idle(){ clearTimeout(cap); if (window.AnaBusy) AnaBusy.off(btn); btn.disabled = false }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (btn.disabled) return;
+    var ok = true;
+    if (!fn.value.trim()) { fn.parentNode.classList.add('bad'); ok = false }
+    var mail = em.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) { em.parentNode.classList.add('bad'); ok = false }
+    if (!ok) { form.querySelector('.bad input').focus(); return }
+    em.value = mail;
+    if (window.AnaBusy) AnaBusy.on(btn, 'Opening the replay', 'Almost there'); else btn.disabled = true;
+    try { var j = JSON.stringify({first_name: fn.value.trim(), email: mail, ref: 'substack'}); sessionStorage.setItem('ana_reg', j); localStorage.setItem('ana_reg', j) } catch (x) {}
+    var data = new URLSearchParams(new FormData(form)); data.set('referrer', location.href);
+    data.set('tz', (Intl.DateTimeFormat().resolvedOptions().timeZone || ''));
+    cap = setTimeout(go, 2500); /* never more than 2.5 s here: the sign-up finishes on its own (keepalive) */
+    fetch(REG_URL, {method: 'POST', body: data, headers: {'Accept': 'application/json'}, keepalive: true})
+      .then(function(r){
+        if (r.status === 400) return r.json().then(function(j){
+          if (!gone && j && (j.error === 'email' || j.error === 'email_domain')) {
+            emErr.textContent = j.error === 'email' ? 'That doesn’t look like a full email yet.' : 'That email can’t receive mail. Check the part after the @.';
+            em.parentNode.classList.add('bad'); idle(); em.focus(); return;
+          }
+          go();
+        }, go);
+        go(); /* signed up, or Kit had a problem: either way they still get the replay */
+      }, go);
+  });
+})();
+</script>
+</body>
+</html>
