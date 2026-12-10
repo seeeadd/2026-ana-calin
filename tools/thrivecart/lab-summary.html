@@ -2,7 +2,7 @@
 <style>
 /* Order summary, Dec 10 (Sean: "make this design look better improve with winnow"): a ticket that reads like the /join/ order.
    Winnow R1 fixes: phone sizes (11px+ after the 0.78 zoom), equal payment options, real notches, clean guarantee wrap,
-   kicker contrast, bonus-box radius and shadow. The card leaves 6px right and bottom for its shadow, so ThriveCart's box never cuts it. */
+   kicker contrast, bonus-box radius and shadow. Phone styles at 480px: ThriveCart puts each HTML block in a frame as wide as the block (502 desktop, 452 phone). The card leaves 6px right and bottom for its shadow, so ThriveCart's box never cuts it. */
 .xls{font-family:'Manrope',system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1A1412;padding:0 6px 6px 0}
 .xls *{margin:0;padding:0;box-sizing:border-box}
 .xls .t{position:relative;background:#fff;border:2px solid #1A1412;border-radius:18px;box-shadow:6px 6px 0 #1A1412;overflow:visible}
@@ -25,7 +25,7 @@
 .xls .g{display:flex;gap:10px;align-items:center;margin:12px 24px 20px;padding:11px 13px;border-radius:12px;background:#FFF4C2;font-size:14px;line-height:1.4;color:#4A3F39}
 .xls .g b{color:#1A1412;font-weight:800}
 .xls .g svg{width:22px;height:22px;flex:0 0 22px}
-@media (max-width:600px){
+@media (max-width:480px){
   .xls h3{font-size:36px}
   .xls .top{padding:16px 20px 18px}
   .xls .when,.xls .pr{padding-left:20px;padding-right:20px}
