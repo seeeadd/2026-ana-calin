@@ -242,6 +242,24 @@ form{padding:10px 10px 9px}
 h1{font-size:28px}
 .lead{display:none}
 @media (min-width:900px){.stage .win{max-width:none}.win .track img{width:132px;height:74px}.player .big{width:84px;height:84px;margin:-42px 0 0 -42px}.player .big svg{width:34px;height:34px}h1{font-size:38px}.lead{display:block}}
+
+/* phones: the form is the star, the player a smaller preview above it (Thea, Dec 10) */
+@media (max-width:899px){
+  .stage .win{max-width:250px;border-radius:12px}
+  .win .strip{display:none}
+  .player .big{width:46px;height:46px;margin:-23px 0 0 -23px}.player .big svg{width:20px;height:20px;margin-left:3px}
+  .player .badge{top:6px;right:6px;padding:3px 6px 3px 5px;font-size:8.5px}
+  .player .bar{left:7px;right:7px;bottom:6px;height:3px}
+  main{padding:14px 14px 12px}
+  h1{font-size:30px}
+  form{padding:12px 12px 11px}
+  .field{margin-bottom:9px}
+  .field input{height:54px;font-size:17px;padding:0 16px}
+  .send{min-height:62px;font-size:20px}
+  .send .pl{width:72px;height:41px}
+  .send .bt small{font-size:12px}
+  .note{font-size:11.5px}
+}
 </style>
 </head>
 <body>
