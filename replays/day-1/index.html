@@ -63,7 +63,10 @@ body{min-height:100vh;min-height:100dvh;color:var(--ink);font:500 16px/1.45 var(
 @media (prefers-reduced-motion:reduce){.track,.pip::after,.pip .eq b,.wbar .rec u{animation:none}.strip{overflow-x:auto}}
 .cap{margin:0;padding:12px 18px 0;text-align:center;font:italic 400 16px/1.3 var(--serif);color:var(--mut)}
 
-main{width:100%;max-width:440px;margin:0 auto;padding:22px 18px calc(28px + env(safe-area-inset-bottom))}
+main{width:auto;max-width:480px;margin:14px 10px calc(24px + env(safe-area-inset-bottom));padding:24px 18px 22px;background:#fff;border-radius:22px;box-shadow:0 0 0 1px rgba(26,20,18,.06),0 20px 44px -30px rgba(26,20,18,.4)}
+@media (min-width:520px){main{margin:16px auto 32px;padding:28px 22px 24px}}
+main form{border-color:rgba(26,20,18,.12);box-shadow:none;background:#FFFCF6}
+main .more a,main .more span{background:#FAF7F2}
 .ey{margin:0;text-align:center;font:800 11px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
 h1{font:400 44px/1 var(--serif);margin:8px 0 8px;text-align:center;text-wrap:balance}
 h1 em{font-style:italic;background:linear-gradient(transparent 70%,var(--sun) 70%);padding:0 2px}
@@ -94,6 +97,8 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
 .send .pl svg{width:18px;height:18px;fill:var(--sun)}
 .send .bt{flex:1;text-align:left}
 .send .bt small{display:block;margin-top:3px;font:700 12px/1.1 var(--sans);letter-spacing:.02em;opacity:.72}
+.send .bt{min-width:0}.send .bt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.send .bt small{font-size:11px;letter-spacing:0}.send{gap:10px;padding-right:12px}}
 .send .ar{flex:none;width:24px;height:24px;transition:transform .2s}
 .send:hover .ar{transform:translateX(4px)}
 .send[disabled]{opacity:.85;cursor:wait}
