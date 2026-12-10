@@ -11,7 +11,7 @@
 window.REPLAY = {
   days: {
     1: { live: '2026-12-08T17:00:00Z', unlock: '2026-12-09T09:53:00Z', wistia: 'l35o0fg73c', still: '/img/replay/day1-thumb.jpg', transcript: '../assets/vip/day1-transcript.pdf', slides: 'https://canva.link/p1gdn78ja5ke6md' },   /* Tue Dec 8. Uploaded Dec 9 (Sean): the free 48 hours run from the upload, to Fri Dec 11 4:53 AM New York; VIP keeps it */
-    2: { live: '2026-12-09T17:00:00Z', unlock: '2026-12-09T19:30:00Z', wistia: 'bg3faxiich' },   /* Wed Dec 9 */
+    2: { live: '2026-12-09T17:00:00Z', unlock: '2026-12-09T19:30:00Z', wistia: 'bg3faxiich', transcript: '../assets/vip/day2-transcript.pdf', slides: 'https://canva.link/906iclgzdqti5lu' },   /* Wed Dec 9 */
     3: { live: '2026-12-10T17:00:00Z', unlock: '2026-12-10T19:30:00Z', wistia: '' },   /* Thu Dec 10 */
     4: { live: '2026-12-11T17:00:00Z', unlock: '2026-12-11T19:30:00Z', wistia: '' }    /* VIP Q&A, Fri Dec 11 */
   },
