@@ -72,10 +72,18 @@ h1{font:400 44px/1 var(--serif);margin:8px 0 8px;text-align:center;text-wrap:bal
 h1 em{font-style:italic;background:linear-gradient(transparent 70%,var(--sun) 70%);padding:0 2px}
 .lead{margin:0 auto 14px;max-width:360px;text-align:center;font:500 16px/1.4 var(--sans);color:#3D332E;text-wrap:balance}
 .clock[hidden]{display:none}
-.clock{display:flex;align-items:center;justify-content:center;gap:8px;width:max-content;max-width:100%;margin:0 auto 16px;padding:7px 14px 7px 10px;border-radius:999px;background:#fff;border:1.5px solid rgba(247,37,133,.35);font:700 13.5px/1.25 var(--sans)}
-.clock i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--pink);animation:pulse 1.6s ease-in-out infinite}
-.clock b{font-weight:800}
-.clock.gone{border-color:rgba(26,20,18,.2)}.clock.gone i{background:#9A8E86;animation:none}
+.clock{margin:0 auto 18px;padding:12px 12px 11px;max-width:340px;border-radius:16px;background:#FFF4F8;border:1.5px solid rgba(247,37,133,.28);text-align:center}
+.clock .cl{display:flex;align-items:center;justify-content:center;gap:7px;margin:0 0 8px;font:800 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#C2185B}
+.clock .cl i{width:7px;height:7px;border-radius:50%;background:var(--pink);animation:pulse 1.4s ease-in-out infinite}
+.clock .cd[hidden]{display:none}
+.clock .cd{display:flex;justify-content:center;align-items:flex-start;gap:6px}
+.clock .u{display:grid;justify-items:center;gap:4px;min-width:58px}
+.clock .u b{display:block;width:100%;padding:8px 0 7px;border-radius:10px;background:#fff;box-shadow:0 0 0 1px rgba(26,20,18,.1),0 4px 10px -6px rgba(26,20,18,.35);font:800 28px/1 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+.clock .u small{font:700 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.clock .sep{padding-top:7px;font:800 24px/1 var(--sans);color:rgba(26,20,18,.3)}
+.clock .cw{margin:10px 0 0;font:600 13px/1.4 var(--sans);color:#3D332E;text-wrap:balance}
+.clock .cw b{font-weight:800;color:var(--ink)}
+.clock.gone{background:#F6F3EF;border-color:rgba(26,20,18,.12)}.clock.gone .cl{color:var(--mut)}.clock.gone .cl i{background:#9A8E86;animation:none}
 @keyframes pulse{50%{opacity:.3}}
 @media (prefers-reduced-motion:reduce){.clock i{animation:none}}
 .inside[hidden]{display:none}
@@ -132,7 +140,7 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
   <p class="ey" id="ey">Free replay</p>
   <h1 id="h1">Watch Day 2, <em>free</em>.</h1>
   <p class="lead" id="lead"></p>
-  <p class="clock" id="clock" hidden><i aria-hidden="true"></i><span id="clockT"></span></p>
+  <div class="clock" id="clock" hidden><p class="cl"><i aria-hidden="true"></i><span id="clockL">Free replay ends in</span></p><div class="cd" id="cdBox" role="timer" aria-live="off"><span class="u"><b id="cH">00</b><small>hours</small></span><span class="sep">:</span><span class="u"><b id="cM">00</b><small>min</small></span><span class="sep">:</span><span class="u"><b id="cS">00</b><small>sec</small></span></div><p class="cw" id="clockT"></p></div>
   <ul class="inside" id="inside" hidden></ul>
 
   <form id="join" novalidate>
@@ -171,13 +179,16 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
   $('wt').textContent = 'Day ' + day + ' · Ana is sharing her slides';
   $('ey').textContent = 'The Exit Plan · Day ' + day + ' · ' + X.short[day];
   $('lead').textContent = X.title[day];
-  var c = $('clock'), ct = $('clockT');
+  var c = $('clock'), ct = $('clockT'), p2 = function (n) { return (n < 10 ? '0' : '') + n };
   function tick() { var left = end[day] - Date.now();
-    if (st[day] === 'open' && left > 0) { var h = Math.floor(left / 36e5), m = Math.floor(left / 6e4) % 60;
-      ct.innerHTML = '<b>Free for ' + (h ? h + 'h ' : '') + m + 'm more</b> · ends ' + ny(end[day]) + ' NY'; c.hidden = false }
-    else if (st[day] === 'soon') { ct.innerHTML = '<b>Coming soon,</b> after the live session'; c.className = 'clock gone'; c.hidden = false }
-    else { ct.innerHTML = '<b>This free replay has ended.</b>'; c.className = 'clock gone'; c.hidden = false } }
-  tick(); setInterval(tick, 30000);
+    if (st[day] === 'open' && left > 0) { var t = Math.floor(left / 1e3);
+      $('cH').textContent = p2(Math.floor(t / 3600)); $('cM').textContent = p2(Math.floor(t / 60) % 60); $('cS').textContent = p2(t % 60);
+      ct.innerHTML = 'At <b>' + ny(end[day]) + ' New York</b> this free replay comes down and you lose access.'; c.hidden = false }
+    else if (st[day] === 'open') { location.reload() }
+    else { $('cdBox').hidden = true; c.className = 'clock gone'; c.hidden = false;
+      $('clockL').textContent = st[day] === 'soon' ? 'Coming soon' : 'Free replay ended';
+      ct.textContent = st[day] === 'soon' ? 'The replay goes up after the live session. It stays free for ' + (R.freeHours || 48) + ' hours.' : 'This free replay has come down.' } }
+  tick(); setInterval(tick, 1000);
   if (st[day] === 'open') { $('h1').innerHTML = 'Watch Day ' + day + ', <em>free</em>.'; $('b1').textContent = 'Watch Day ' + day }
   else if (st[day] === 'soon') { $('h1').innerHTML = 'Day ' + day + ' is <em>almost here</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' now' : 'Send me the replay'; if (dest === day) $('b2').textContent = 'I’ll email it to you' }
   else { $('h1').innerHTML = 'Day ' + day + ' has <em>ended</em>.'; $('b1').textContent = dest !== day ? 'Watch Day ' + dest + ' instead' : 'Send me the next one'; if (dest === day) $('b2').textContent = 'I’ll email it to you' }
