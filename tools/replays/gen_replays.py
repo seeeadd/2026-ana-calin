@@ -171,6 +171,51 @@ form{position:relative;background:#fff;border:1.5px solid rgba(26,20,18,.16);bor
 .more .on small{color:var(--ink)}
 .more .off{opacity:.5}
 .more a:hover{border-color:var(--ink)}
+
+/* one screen, no scroll (Thea, Dec 10): everything tightened on phones; side by side on wide screens */
+.stage{padding:10px 10px 0}
+.top{margin-bottom:8px;gap:6px 8px}
+.brand{font-size:12.5px}.brand img{width:26px;height:26px}
+.top .rp{padding:5px 10px 5px 8px;font-size:10px}
+.wbar{padding:6px 10px;font-size:11px}
+.strip{padding:8px 0}
+.track{gap:8px;animation-name:run8}
+.track img{width:150px;height:84px;border-radius:6px}
+@keyframes run8{to{transform:translateX(calc(-50% - 4px))}}
+.pip{width:96px;right:8px;bottom:6px}
+.cap{display:none}
+main{margin:6px 10px calc(6px + env(safe-area-inset-bottom));padding:12px 14px 10px}
+.ey{font-size:10px}
+h1{font-size:30px;margin:3px 0 2px}
+.lead{font-size:14px;margin-bottom:8px}
+.clock{margin-bottom:8px;padding:6px 10px 5px}
+.clock .cw{margin-top:4px;font-size:11.5px}
+.inside{gap:4px;margin-bottom:10px}
+.inside li{font-size:13px;gap:8px}
+.inside li::before{width:15px;height:15px;background-size:10px}
+form{padding:10px 10px 9px}
+.tk{display:none}
+.field{margin-bottom:7px}
+.field input{height:44px;font-size:16px}
+.send{min-height:50px;margin-top:2px}
+.send .pl{width:64px;height:36px}
+.note{margin-top:7px;font-size:11px}
+.more{margin-top:8px;gap:6px}
+.more a,.more span{padding:5px 4px 4px}
+.more b{font-size:17px;margin-top:1px}
+.more small{font-size:9.5px;margin-top:2px}
+@media (max-height:700px){.inside{display:none}.lead{display:none}}
+@media (min-width:520px){main{margin:10px auto 16px;padding:18px 20px 16px}}
+@media (min-width:900px){
+  body{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:32px;align-items:center;max-width:1200px;margin:0 auto;min-height:100vh;padding:24px 32px;box-sizing:border-box}
+  .stage{padding:0;background:none}
+  .top{justify-content:flex-start;margin-bottom:12px}
+  .track img{width:320px;height:180px}
+  .pip{width:210px;right:14px;bottom:12px}
+  .cap{display:block;padding:10px 0 0;font-size:15px}
+  main{margin:0;max-width:none}
+  h1{font-size:38px}
+}
 </style>
 </head>
 <body>
