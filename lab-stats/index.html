@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- exitplan.howwegrowtoday.com/lab-stats/ (Thea, Dec 10): the Exit Lab page numbers Ana asked for, views, checkout clicks
+     and sales, per New York day. Private: the numbers come from /api/ep-stats/ only with the secret word set in Vercel as
+     STATS_KEY. Counted by assets/ep-count.js (on /join/ and /program/) and api/ep-hit.js; sales by api/thrivecart-webhook.js. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>The Exit Lab · page numbers</title>
+<link rel="icon" href="/favicon.ico">
+<style>@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(/assets/fonts/g/instrument-serif-normal-c008db.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fonts/g/manrope-normal-b222d8.woff2) format('woff2')}</style>
+<style>
+:root{--ink:#1A1412;--sun:#FFD400;--mut:#6B5D56;--line:rgba(26,20,18,.12);--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#FFF8EE;color:var(--ink);font:500 15px/1.45 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding:28px 18px 60px}
+h1{margin:0 0 4px;font:400 38px/1.05 var(--serif)}
+.sub{margin:0 0 22px;color:var(--mut);font-size:14px}
+.key{display:flex;gap:8px;max-width:420px}
+.key input{flex:1;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:12px;font:600 15px var(--sans);background:#fff}
+button{height:46px;padding:0 18px;border:1.5px solid var(--ink);border-radius:12px;background:var(--sun);font:800 15px var(--sans);cursor:pointer}
+.msg{margin:12px 0 0;color:#B71C1C;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:6px 0 26px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.card b{display:block;font:400 38px/1 var(--serif)}
+.card span{display:block;margin-top:6px;color:var(--mut);font-size:12.5px;font-weight:700}
+.card.hi{background:var(--sun);border-color:transparent}
+.card.hi span{color:var(--ink)}
+h2{margin:26px 0 10px;font:800 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1.5px solid var(--line);border-radius:14px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:9px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);background:#FFFCF5}
+tr:last-child td{border-bottom:0}
+tr.tot td{font-weight:800;background:#FFFCF5}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{margin-top:22px;color:var(--mut);font-size:13px}
+@media (max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}.cards .card:first-child{grid-column:1/-1}.two{grid-template-columns:1fr}th,td{padding:8px 6px;font-size:12.5px}th{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>The Exit Lab · page numbers</h1>
+  <p class="sub" id="sub">Views of the Exit Lab pages, clicks to the checkout and sales, per day (New York time).</p>
+
+  <form class="key" id="kf" hidden><input id="k" type="password" placeholder="Secret word" autocomplete="current-password"><button>Show</button></form>
+  <p class="msg" id="msg" hidden></p>
+
+  <div id="out" hidden>
+    <div class="cards">
+      <div class="card hi"><b id="tV">0</b><span>Page views</span></div>
+      <div class="card"><b id="tC">0</b><span>Checkout clicks</span></div>
+      <div class="card"><b id="tS">0</b><span>Sales</span></div>
+      <div class="card"><b id="tCR">–</b><span>Click rate (clicks / views)</span></div>
+      <div class="card"><b id="tSR">–</b><span>Conversion (sales / views)</span></div>
+    </div>
+    <h2>Per day</h2>
+    <table><thead><tr><th>Day</th><th>Views</th><th>Clicks</th><th>Sales</th><th>Click rate</th><th>Conversion</th></tr></thead><tbody id="days"></tbody></table>
+    <h2>Per page</h2>
+    <table><thead><tr><th>Page</th><th>Views</th><th>Clicks</th><th>Click rate</th></tr></thead><tbody id="pages"></tbody></table>
+    <div class="two">
+      <div><h2>Where views came from</h2><table><thead><tr><th>Source</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="srcs"></tbody></table></div>
+      <div><h2>Phone or computer</h2><table><thead><tr><th>Device</th><th>Views</th><th>Clicks</th></tr></thead><tbody id="devs"></tbody></table></div>
+    </div>
+    <p class="note" id="note"></p>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id) }, KEY = 'ep_stats_key';
+  var key = ''; try { key = localStorage.getItem(KEY) || '' } catch (e) {}
+  var pct = function (a, b) { return b > 0 ? (Math.round(a / b * 1000) / 10) + '%' : '–' };
+  var esc = function (t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML };
+  var day = function (d) { var t = new Date(d + 'T12:00:00Z'); return t.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(',', '') };
+  function say(t) { $('msg').textContent = t; $('msg').hidden = !t }
+  function ask(t) { $('kf').hidden = false; $('out').hidden = true; say(t || ''); $('k').focus() }
+  $('kf').addEventListener('submit', function (e) { e.preventDefault(); key = $('k').value.trim(); if (key) load() });
+  function load() {
+    say('');
+    fetch('/api/ep-stats/', { headers: { 'x-stats-key': key }, cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { return [r.status, j] }) }).then(function (x) {
+      var s = x[0], j = x[1];
+      if (s === 401) { try { localStorage.removeItem(KEY) } catch (e) {} return ask('That secret word is not right.') }
+      if (j.error === 'no_key') return ask('Not set up yet: STATS_KEY is missing in Vercel.');
+      if (j.error === 'no_store') return ask('Not set up yet: the Upstash counter is not connected in Vercel.');
+      if (!j.ok) return ask('Could not load the numbers. Try again in a minute.');
+      try { localStorage.setItem(KEY, key) } catch (e) {}
+      $('kf').hidden = true; draw(j);
+    }, function () { ask('Could not reach the site. Try again.') });
+  }
+  function draw(j) {
+    var T = { v: 0, c: 0, s: 0 }, P = {}, S = {}, D = {}, rows = '';
+    j.days.forEach(function (d) {
+      var n = d.n, v = 0, c = 0, s = n.sale || 0;
+      Object.keys(n).forEach(function (f) {
+        var m = f.match(/^(\/[a-z0-9-]+\/)\|(view|click)(?:\|(src|dev|cta):(.+))?$/); if (!m) return;
+        var ix = m[2] === 'view' ? 'v' : 'c', k = m[3];
+        if (!k) { if (ix === 'v') v += n[f]; else c += n[f]; P[m[1]] = P[m[1]] || { v: 0, c: 0 }; P[m[1]][ix] += n[f] }
+        else if (k === 'src') { S[m[4]] = S[m[4]] || { v: 0, c: 0 }; S[m[4]][ix] += n[f] }
+        else if (k === 'dev') { D[m[4]] = D[m[4]] || { v: 0, c: 0 }; D[m[4]][ix] += n[f] }
+      });
+      T.v += v; T.c += c; T.s += s;
+      rows = '<tr><td>' + day(d.day) + (d.day === j.today ? ' (today)' : '') + '</td><td>' + v + '</td><td>' + c + '</td><td>' + s + '</td><td>' + pct(c, v) + '</td><td>' + pct(s, v) + '</td></tr>' + rows;
+    });
+    rows += '<tr class="tot"><td>Total</td><td>' + T.v + '</td><td>' + T.c + '</td><td>' + T.s + '</td><td>' + pct(T.c, T.v) + '</td><td>' + pct(T.s, T.v) + '</td></tr>';
+    $('days').innerHTML = rows;
+    $('tV').textContent = T.v; $('tC').textContent = T.c; $('tS').textContent = T.s; $('tCR').textContent = pct(T.c, T.v); $('tSR').textContent = pct(T.s, T.v);
+    var list = function (o, cols) { var k = Object.keys(o).sort(function (a, b) { return o[b].v - o[a].v || o[b].c - o[a].c }); return k.length ? k.slice(0, 15).map(function (x) { return '<tr><td>' + esc(x) + '</td><td>' + o[x].v + '</td><td>' + o[x].c + '</td>' + (cols ? '<td>' + pct(o[x].c, o[x].v) + '</td>' : '') + '</tr>' }).join('') : '<tr><td colspan="' + (cols ? 4 : 3) + '">Nothing yet</td></tr>' };
+    $('pages').innerHTML = list(P, true); $('srcs').innerHTML = list(S); $('devs').innerHTML = list(D);
+    $('note').textContent = 'Counted from the day the counter went live; earlier days show 0. Views count each time a page is opened (no cookies, so the same person opening it twice counts twice). Sales are Exit Lab orders from ThriveCart, test orders left out. Updated ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + '.';
+    $('out').hidden = false;
+  }
+  if (key) load(); else ask();
+})();
+</script>
+</body>
+</html>

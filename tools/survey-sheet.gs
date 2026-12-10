@@ -66,6 +66,7 @@ function doPost(e) {
     if (b.key !== KEY) return out({ ok: false, error: 'key' });
     var r = b.row || {}, t = TABS[r.kind];
     if (r.kind === 'waitlist') return out(waitlist(r));   // one row per email, updated in place (see below)
+    if (r.kind === 'hit') return out(hit(r));             // the Exit Lab page counter (api/ep-hit.js), see below
     if (!t) return out({ ok: false, error: 'kind' });
     var sh = tab(t);
     var vals = [new Date(), r.page, r.first, r.email, r.ref, r.tz].concat(t.keys.map(function (k) { return r[k] == null ? '' : r[k] }));
@@ -170,6 +171,52 @@ function testThrivecart() {
 }
 
 function doGet() { return out({ ok: true, sheet: 'The Exit Plan survey' }) }
+
+// The Exit Lab page counter (Thea, Dec 10): api/ep-hit.js sends one row per view of /join/ or /program/ and per click to
+// the checkout. Nothing personal: page, event, button, where they came from, phone or computer, country.
+// "Exit Lab funnel" (made on the first hit) adds it up per day with the sales from "Exit Lab sales" (live orders, not
+// refunded). Views and clicks use the New York day; sales use this spreadsheet's own time zone (File > Settings).
+var HIT = { name: 'Exit Lab page', head: ['Time', 'Day (New York)', 'Page', 'Event', 'Button', 'Source', 'Medium', 'Device', 'Country'] };
+function hit(r) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet(), sh = ss.getSheetByName(HIT.name);
+  if (!sh) {
+    sh = ss.insertSheet(HIT.name);
+    sh.getRange(1, 1, 1, HIT.head.length).setValues([HIT.head]).setFontWeight('bold').setBackground('#FFD400');
+    sh.setFrozenRows(1);
+    sh.getRange('A:A').setNumberFormat('yyyy-mm-dd hh:mm');
+    sh.getRange('B:B').setNumberFormat('@');   // kept as text, so the funnel can match it
+    funnel(ss);
+  }
+  var safe = function (v) { v = v == null ? '' : String(v).slice(0, 80); return /^[=+\-@]/.test(v) ? "'" + v : v };
+  var ev = r.event === 'click' ? 'click' : 'view';
+  sh.appendRow([new Date(), safe(r.day), safe(r.page), ev, safe(r.cta), safe(r.source), safe(r.medium), safe(r.device), safe(r.country)]);
+  return { ok: true };
+}
+function funnel(ss) {
+  var f = ss.getSheetByName('Exit Lab funnel'); if (f) return;
+  f = ss.insertSheet('Exit Lab funnel');
+  var head = ['Day', 'Page views', 'Checkout clicks', 'Sales', 'Click rate (clicks / views)', 'Conversion (sales / views)'];
+  f.getRange(1, 1, 1, head.length).setValues([head]).setFontWeight('bold').setBackground('#FFD400');
+  f.setFrozenRows(1);
+  var rows = [], n = 17;   // Dec 9 to Dec 25 (doors close Dec 24)
+  for (var i = 0; i < n; i++) {
+    var r = i + 2, d = 'TEXT($A' + r + ',"yyyy-mm-dd")';
+    rows.push([new Date(2026, 11, 9 + i),
+      '=COUNTIFS(\'Exit Lab page\'!$B:$B,' + d + ',\'Exit Lab page\'!$D:$D,"view")',
+      '=COUNTIFS(\'Exit Lab page\'!$B:$B,' + d + ',\'Exit Lab page\'!$D:$D,"click")',
+      '=IFERROR(COUNTIFS(\'Exit Lab sales\'!$B:$B,">="&$A' + r + ',\'Exit Lab sales\'!$B:$B,"<"&($A' + r + '+1),\'Exit Lab sales\'!$D:$D,"<>test",\'Exit Lab sales\'!$L:$L,"<>yes"),0)',
+      '=IF(B' + r + '>0,C' + r + '/B' + r + ',"")', '=IF(B' + r + '>0,D' + r + '/B' + r + ',"")']);
+  }
+  var t = n + 2;
+  rows.push(['Total', '=SUM(B2:B' + (t - 1) + ')', '=SUM(C2:C' + (t - 1) + ')', '=SUM(D2:D' + (t - 1) + ')', '=IF(B' + t + '>0,C' + t + '/B' + t + ',"")', '=IF(B' + t + '>0,D' + t + '/B' + t + ',"")']);
+  f.getRange(2, 1, rows.length, head.length).setValues(rows);
+  f.getRange('A2:A' + (t - 1)).setNumberFormat('ddd mmm d');
+  f.getRange('E2:F' + t).setNumberFormat('0.0%');
+  f.getRange(t, 1, 1, head.length).setFontWeight('bold');
+  f.setColumnWidths(1, head.length, 170);
+}
+// Run once from the editor to check the counter tabs. Delete the test row after.
+function testHit() { Logger.log(JSON.stringify(hit({ day: Utilities.formatDate(new Date(), 'America/New_York', 'yyyy-MM-dd'), page: '/join/', event: 'view', source: 'test-delete-me', device: 'computer' }))) }
 
 function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON) }
 

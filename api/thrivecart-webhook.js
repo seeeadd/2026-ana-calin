@@ -21,6 +21,7 @@
 // Only order.success counts (the first payment, so 2-payment buyers are tagged right away). Rebills, refunds and other
 // products are answered "ignored". Test-mode orders are tagged too, so a test with your own email shows up in Flodesk;
 // never test with a lead's email.
+var count = require('./_count');
 var FLODESK = 'https://api.flodesk.com/v1';
 var LAB_PRODUCT = '7';
 var BFY_UPSELL = '3';
@@ -141,6 +142,17 @@ module.exports = async function handler(req, res) {
   if (got.indexOf('upsell-' + BFY_UPSELL) >= 0) segs.push(SEG_BFY, SEG_LAB);   // Built For You buyers are Lab buyers
   segs = segs.filter(function (s, i) { return segs.indexOf(s) === i });
   if (!segs.length) return res.status(200).json({ ok: true, ignored: 'other_product' });
+
+  // the Exit Lab page counter (api/_count.js, Dec 10): one sale per order id, so a ThriveCart retry never counts twice.
+  // Test orders are counted apart ("sale_test"). Only the order id is kept, never who bought. Does nothing if not set up.
+  if (segs.indexOf(SEG_LAB) >= 0) {
+    var oid = String(pick(b, ['order_id']) || pick(b, ['invoice_id']) || '').replace(/[^\w-]/g, '').slice(0, 60);
+    var isTest = /test/i.test(String(pick(b, ['mode']) || ''));
+    if (oid) {
+      var fresh = await count.redis([['SADD', 'ep:orders', oid]]);
+      if (fresh && fresh[0] === 1) await count.redis([['HINCRBY', 'ep:' + count.nyDay(), isTest ? 'sale_test' : 'sale', 1], ['EXPIRE', 'ep:' + count.nyDay(), 60 * 60 * 24 * 120]]);
+    }
+  }
 
   var email = String(pick(b, ['customer', 'email']) || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'email' });
