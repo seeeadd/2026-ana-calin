@@ -1108,34 +1108,78 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 @media (prefers-reduced-motion:reduce){.kv-hs-shot{transition:none}}
 
 /* ---- the VIP Q&A link on every VIP page (Thea, Dec 11: "add vip link everywhere on vip replay"), drawn by replay.js:
-   a Greek-blue bar under the ticker with the yellow Zoom button (a red dot while it's live), then the recording after;
-   the same link leads "Yours, as a VIP" and "Take it with you" */
+   a Greek-blue bar under the ticker. Thea, Dec 11: "make the graphic more realistic instead of just an icon, and a timer,
+   more visible": Ana's real Zoom frame in a small Zoom window (a VIP / red LIVE / REC pill, her name tag), and the
+   countdown in big cream boxes like the replay frame's. The same link leads "Yours, as a VIP" and "Take it with you". */
 .rp-qa-w{margin-top:14px}
-.rp-qa-w[hidden],.rp-res a[data-qa-res][hidden]{display:none}
-.rp-qa{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 12px;border-radius:18px;background:var(--blue);color:#fff;text-decoration:none;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 32px -20px rgba(27,99,169,.95);transition:transform .2s var(--ease)}
+.rp-kit .rp-qa-w{margin-bottom:14px}
+.rp-qa-w[hidden],.rp-res a[data-qa-res][hidden],.qa-cd[hidden]{display:none}
+.rp-qa{position:relative;display:flex;align-items:center;gap:20px;padding:12px 14px 12px 12px;border-radius:22px;color:#fff;text-decoration:none;overflow:hidden;
+  background:radial-gradient(120% 140% at 0% 0%,#2D7BC4 0%,var(--blue) 46%,#154F88 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 18px 36px -20px rgba(21,79,136,.95);transition:transform .2s var(--ease)}
 .rp-qa:hover{transform:translateY(-1px)}
 .rp-qa:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
-.qa-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
-.qa-ic svg{width:24px;height:24px}
-.qa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.qa-t>b{display:flex;align-items:center;gap:8px;font:800 16.5px/1.25 var(--sans)}
-.qa-t small{font:600 14px/1.4 var(--sans);color:rgba(255,255,255,.86)}
-.qa-t small b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
-.qa-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--sun);color:var(--ink);font:800 15px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.qa-go .ar{width:17px;height:17px}
+/* the Zoom window */
+.qa-win{flex:none;width:176px;border-radius:12px;background:#1C1C1E;padding:0 0 4px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 24px -10px rgba(0,0,0,.6);transform:rotate(-1.6deg)}
+.qa-chrome{display:flex;align-items:center;gap:4px;height:18px;padding:0 8px}
+.qa-chrome i{width:6px;height:6px;border-radius:50%;background:#FF5F57}
+.qa-chrome i+i{background:#FEBC2E}.qa-chrome i+i+i{background:#28C840}
+.qa-chrome em{margin-left:6px;font:700 9.5px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden}
+.qa-shot{position:relative;display:block;margin:0 4px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#2a2522}
+.qa-shot img{display:block;width:100%;height:100%;object-fit:cover}
+.qa-pill{position:absolute;top:6px;left:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;background:var(--sun);color:var(--ink);font:800 9.5px/1 var(--sans);letter-spacing:.06em}
+.rp-qa[data-st=live] .qa-pill{background:#E5262F;color:#fff}
+.rp-qa:not([data-st=pre]):not([data-st=live]) .qa-pill{background:rgba(0,0,0,.6);color:#fff}
+.qa-pill i{width:6px;height:6px;border-radius:50%;background:#fff;animation:qaB 1.2s infinite}
+@keyframes qaB{50%{opacity:.25}}
+.qa-tag{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:4px;background:rgba(0,0,0,.62);font:700 9.5px/1 var(--sans);color:#fff}
+.qa-play{display:none}
+.rp-qa[data-st=ready] .qa-play{display:grid;position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
+.rp-qa[data-st=ready] .qa-play:after{content:"";margin:auto;border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translateX(2px)}
+/* the words */
+.qa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.qa-k{display:flex;align-items:center;gap:7px;font:800 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.qa-t>b{font:400 30px/1.05 var(--serif);letter-spacing:-.005em}
+.qa-when{font:600 14px/1.4 var(--sans);color:rgba(255,255,255,.86)}
 .qa-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#FF4D57;box-shadow:0 0 0 0 rgba(255,77,87,.7);animation:qaP 1.6s infinite}
 @keyframes qaP{70%{box-shadow:0 0 0 9px rgba(255,77,87,0)}100%{box-shadow:0 0 0 0 rgba(255,77,87,0)}}
+/* the timer */
+.qa-cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qa-cd-k{font:800 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.qa-bx{display:flex;gap:7px;font-variant-numeric:tabular-nums}
+.qa-bx>span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;padding:10px 6px 8px;border-radius:13px;background:rgba(255,248,238,.97);box-shadow:0 10px 22px -12px rgba(0,0,0,.65)}
+.qa-bx b{font:800 32px/1 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.qa-bx small{font:800 9.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rp-qa[data-st=live] .qa-bx b{color:#C21F28}
+.qa-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:14px;background:var(--sun);color:var(--ink);font:800 16px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -10px rgba(0,0,0,.55)}
+.qa-go .ar{width:18px;height:18px}
+/* tablets: the timer and button share a second line beside the window */
+@media (max-width:1080px){
+  .rp-qa{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"win t t" "win cd go";gap:12px 18px}
+  .qa-win{grid-area:win}.qa-t{grid-area:t}.qa-cd{grid-area:cd;align-items:flex-start;flex-direction:row;align-items:center;gap:10px}.qa-go{grid-area:go}
+}
+/* phones: window and words, then the timer full width, then the button */
 @media (max-width:760px){
   .rp-qa-w{margin-top:10px}
-  .rp-qa{flex-wrap:wrap;gap:10px 12px;padding:12px}
-  .qa-ic{width:38px;height:38px;border-radius:11px}
-  .qa-t>b{font-size:15.5px}
-  .qa-t small{font-size:13px}
-  .qa-go{width:100%}
+  .rp-qa{grid-template-columns:112px 1fr;grid-template-areas:"win t" "cd cd" "go go";gap:12px;padding:12px;border-radius:18px}
+  .qa-win{width:112px;border-radius:9px}
+  .qa-chrome{height:13px;padding:0 6px;gap:3px}.qa-chrome i{width:4.5px;height:4.5px}.qa-chrome em{display:none}
+  .qa-shot{margin:0 3px;border-radius:5px}
+  .qa-pill{top:4px;left:4px;padding:2px 5px;font-size:8.5px}
+  .qa-tag{left:4px;bottom:4px;font-size:8.5px;padding:2px 4px}
+  .qa-k{font-size:10.5px}
+  .qa-t>b{font-size:23px}
+  .qa-when{font-size:12.5px}
+  .qa-cd{flex-direction:column;align-items:stretch;gap:6px}
+  .qa-cd-k{text-align:center}
+  .qa-bx>span{flex:1;min-width:0}
+  .qa-bx b{font-size:34px}
+  .qa-go{width:100%;min-height:52px}
 }
 .rp-res a[data-qa-res] b{color:var(--blue)}
 .tk-c.tk-qa{background:var(--blue);border-color:var(--blue);color:#fff}
-.tk-c.tk-qa .tk-ic{background:var(--sun);border-color:var(--ink);color:var(--ink)}
 .tk-c.tk-qa small,.tk-c.tk-qa .tk-go{color:rgba(255,255,255,.86)}
-.rp-kit .rp-qa-w{margin-bottom:14px}
+.tk-ic.tk-ana{position:relative;overflow:visible;padding:0;border-color:#fff;background:#2a2522}
+.tk-ana img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+.tk-ana i{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);color:var(--ink)}
+.tk-ana i svg{width:13px;height:13px}

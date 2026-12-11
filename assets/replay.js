@@ -116,7 +116,6 @@
     }
   }
   var AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    CAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m15.5 10.6 5-3v8.8l-5-3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>',
     qaLast = '', qaBar = null, qaRes = null;
   function qaLink(el, href, live) { if (el.getAttribute('href') !== href) el.setAttribute('href', href); if (live) { el.target = '_blank'; el.rel = 'noopener' } else { el.removeAttribute('target'); el.removeAttribute('rel') } }
   function qaHTML(el, h) { if (el.innerHTML !== h) el.innerHTML = h }
@@ -129,7 +128,13 @@
       var at = $('.kit-sea') || $('main.rp-main');
       if (at) {
         qaBar = d.createElement('div'); qaBar.className = 'rp-w rp-qa-w';
-        qaBar.innerHTML = '<a class="rp-qa" data-qa-bar><span class="qa-ic">' + CAM + '</span><span class="qa-t"><b></b><small></small></span><span class="qa-go"><span></span>' + AR + '</span></a>';
+        /* Thea, Dec 11: "make the graphic more realistic instead of just an icon, and a timer, more visible": Ana's real
+           Zoom frame (img/real/ana-zoom-live.webp) in a small Zoom window, and the countdown in big boxes */
+        qaBar.innerHTML = '<a class="rp-qa" data-qa-bar><span class="qa-win" aria-hidden="true"><span class="qa-chrome"><i></i><i></i><i></i><em>VIP Q&amp;A · Zoom</em></span>'
+          + '<span class="qa-shot"><img src="../img/real/ana-zoom-live.webp" alt="" width="640" height="400"><span class="qa-pill"></span><span class="qa-tag">Ana Calin</span><span class="qa-play"></span></span></span>'
+          + '<span class="qa-t"><small class="qa-k"></small><b></b><small class="qa-when"></small></span>'
+          + '<span class="qa-cd" role="timer"><small class="qa-cd-k"></small><span class="qa-bx"><span><b data-qh></b><small>hours</small></span><span><b data-qm></b><small>min</small></span><span><b data-qs></b><small>sec</small></span></span></span>'
+          + '<span class="qa-go"><span></span>' + AR + '</span></a>';
         at.parentNode.insertBefore(qaBar, at);
       }
     }
@@ -139,10 +144,22 @@
       a.classList.toggle('live', qs === 'live');
       if (show) {
         qaLink(a, on ? R.links.vipLive : rec, on);
-        qaHTML($('b', a), qs === 'pre' ? 'Your VIP Q&amp;A with Ana, on Zoom' : qs === 'live' ? '<i class="qa-dot"></i>The VIP Q&amp;A is live now' : 'The VIP Q&amp;A recording');
-        qaHTML($('small', a), qs === 'pre' ? when(T(Q.live)) + ' · starts in <b>' + short(T(Q.live) - t) + '</b>'
+        a.setAttribute('data-st', qs === 'after' ? st4 : qs);
+        qaHTML($('.qa-k', a), qs === 'pre' ? 'VIP only · live on Zoom' : qs === 'live' ? '<i class="qa-dot"></i>Live now on Zoom' : 'VIP only · yours for life');
+        qaHTML($('.qa-t > b', a), qs === 'pre' ? 'Your VIP Q&amp;A with Ana' : qs === 'live' ? 'The VIP Q&amp;A is live now' : 'The VIP Q&amp;A recording');
+        qaHTML($('.qa-when', a), qs === 'pre' ? when(T(Q.live))
           : qs === 'live' ? 'Ana is on Zoom until ' + fmt(T(Q.live) + LIVE, TZ, false) + tz + '. Come in, it\u2019s not too late.'
-          : st4 === 'ready' ? 'Ready to watch. Yours for life.' : st4 === 'proc' ? 'Processing. It\u2019s ready here soon.' : 'Unlocks ' + when(T(Q.unlock)) + '.');
+          : st4 === 'ready' ? 'Ready to watch, any time.' : st4 === 'proc' ? 'Processing. It\u2019s ready here soon.' : 'Unlocks ' + when(T(Q.unlock)) + '.');
+        qaHTML($('.qa-pill', a), qs === 'live' ? '<i></i>LIVE' : qs === 'pre' ? 'VIP' : 'REC');
+        /* the timer: to the start, then to the end while it's live, then to the recording */
+        var to = qs === 'pre' ? T(Q.live) : qs === 'live' ? T(Q.live) + LIVE : st4 === 'wait' ? T(Q.unlock) : 0, cd = $('.qa-cd', a);
+        cd.hidden = !to;
+        if (to) {
+          var q = parts(to - t);
+          qaHTML($('.qa-cd-k', a), qs === 'pre' ? 'Starts in' : qs === 'live' ? 'Ends in' : 'Unlocks in');
+          qaHTML($('[data-qh]', a), pad(q.H)); qaHTML($('[data-qm]', a), pad(q.m)); qaHTML($('[data-qs]', a), pad(q.s));
+          cd.setAttribute('aria-label', $('.qa-cd-k', a).textContent + ' ' + q.H + ' hours ' + q.m + ' minutes');
+        }
         qaHTML($('.qa-go span', a), qs === 'pre' ? 'Join on Zoom' : qs === 'live' ? 'Join now' : 'Watch');
       }
     }
@@ -270,7 +287,7 @@
     if (DAY > 3) C = C.filter(function (c) { return c[1] === 'kit' || c[7] === 'qa' || D.transcript === c[0] });
     if (R.links.heysevo) C.push([R.links.heysevo, 'ai', 'HeySevo Pro, free 48h', 'Ana AI Coach included', 'ext', false]);
     $('[data-take-row]', box).innerHTML = C.map(function (c) {
-      return '<a class="tk-c' + (c[7] === 'qa' ? ' tk-qa' : '') + '" href="' + c[0] + '"' + (c[7] === 'qa' ? ' data-qa-take' : '') + (c[5] ? ' download' : c[6] || (c[4] === 'ext' && /^http/.test(c[0])) ? ' target="_blank" rel="noopener"' : '') + '><span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + I[c[1]] + '</svg></span><span class="tk-b"><b>' + c[2] + '</b><small>' + c[3] + '</small></span><svg class="tk-go" viewBox="0 0 24 24" aria-hidden="true">' + GO[c[4]] + '</svg></a>' }).join('');
+      return '<a class="tk-c' + (c[7] === 'qa' ? ' tk-qa' : '') + '" href="' + c[0] + '"' + (c[7] === 'qa' ? ' data-qa-take' : '') + (c[5] ? ' download' : c[6] || (c[4] === 'ext' && /^http/.test(c[0])) ? ' target="_blank" rel="noopener"' : '') + '>' + (c[7] === 'qa' ? '<span class="tk-ic tk-ana" aria-hidden="true"><img src="../img/real/ana-zoom-live.webp" alt="" width="640" height="400"><i>' + I[c[1]].replace(/^/, '<svg viewBox="0 0 24 24">') + '</svg></i></span>' : '<span class="tk-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + I[c[1]] + '</svg></span>') + '<span class="tk-b"><b>' + c[2] + '</b><small>' + c[3] + '</small></span><svg class="tk-go" viewBox="0 0 24 24" aria-hidden="true">' + GO[c[4]] + '</svg></a>' }).join('');
     box.hidden = !C.length;
   }
   buildTake();
