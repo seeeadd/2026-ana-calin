@@ -32,7 +32,7 @@ DAYS = {
         keep='You’ll leave knowing <mark>who to reach, what you want to be known for, and where to start finding those people.</mark>',
         next='Then we get to the decision that turns this into a business: what would you sell them? Bring your Exit Number.'),
     2: dict(
-        name='What to sell', step='What to sell', date='Wed Dec 9', poster='day2a', slides=('day2a', 'day2b'), label='Day 2 of 3',
+        name='What to sell', step='What to sell', date='Wed Dec 9', poster='replay/card-day2', slides=('day2a', 'day2b'), label='Day 2 of 3',
         h1='Choose a product <em>worth building a business around.</em>',
         intro='You’re choosing what you’ll spend your time building, what customers will pay you for, and the work you’ll have to deliver. I’ll show you the part of my business I’d start with today, and how I’d decide whether that direction made sense for you.',
         covered=[
@@ -44,7 +44,7 @@ DAYS = {
         keep='You’ll leave with <mark>a product direction, the result someone would buy it for, a starting price,</mark> and what you still need to check with potential customers.',
         next='Bring your notes from the first two days.'),
     3: dict(
-        name='First sale to steady income', step='Steady income', date='Thu Dec 10', poster='replay/day3-thumb', slides=('day3-p37', 'day3-p35', 'day3-p52', 'day3-p63'), label='Day 3 of 3',
+        name='First sale to steady income', step='Steady income', date='Thu Dec 10', poster='replay/card-day3', slides=('day3-p37', 'day3-p35', 'day3-p52', 'day3-p63'), label='Day 3 of 3',
         h1='From your first sale <em>to steady income.</em>',
         intro='What would it take for this business to replace your salary? A first customer would tell you something important: someone is willing to pay you. I’ll show you what comes after that: where the next customers could come from, what you can keep selling, and how the work fits into the life you’re trying to build.',
         covered=[
@@ -157,7 +157,7 @@ def episodes(cur, vip):
 
 def offer_card(d, where):
     """Jason (V01 41:47): what you get, the promise big, the price small, one button."""
-    hide = ' data-reveal hidden' if d == 2 and where == 'page' else ''
+    hide = ''  # Thea, Dec 11: the Exit Lab card shows from the start on every day (Day 2 used to wait until 55 min in)
     return f'''<aside class="rp-offer" data-offer{hide}>
   <div class="of-sea" aria-hidden="true"><i class="of-w1"></i><i class="of-w2"></i><i class="of-gl"></i><img class="of-boat" src="../img/lab/lab-boat.webp" alt="" width="88" height="60" loading="lazy"></div>
   <div class="of-in">
