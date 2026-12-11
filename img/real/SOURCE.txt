@@ -18,3 +18,4 @@ ana-live-call-edit: Sean's Gemini edit of ana-live-call (Dec 8, 2026), approved 
 ana-zoom-live: a frame of Ana on the live Zoom call, sent by Thea on Dec 10 for the /replays/ pages (cropped to her face, Zoom name label cut off)
 ana-zoom-day2: a frame of Ana on the Day 2 Zoom call, sent by Thea on Dec 10 (second pick) for the Day 2 /replays/ graphic (left part, with Zoom's name label). Used in img/replay/card-day2.webp and thumb-day2.webp.
 ana-zoom-day3: a frame of Ana on the Day 3 Zoom call, sent by Thea on Dec 11 for the Day 3 replay graphics (left part, with Zoom's name label). Used in img/replay/card-day3.webp, thumb-day3.webp and day3-thumb.webp (the Day 3 card on the replay pages).
+ana-zoom-day3-mic: a frame of Ana on the Day 3 Zoom call holding the mic, sent by Thea on Dec 11 for the Day 3 replay Substack picture (Zoom's name label is cropped out by the picture-in-picture). Used in tools/emails/graphics.html #replay-day3-substack.
