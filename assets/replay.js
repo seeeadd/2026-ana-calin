@@ -116,7 +116,9 @@
     }
   }
   var AR = '<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    qaLast = '', qaBar = null, qaRes = null;
+    ZM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h7A2.5 2.5 0 0 1 15 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 3 16.5Zm13.5 3 4-2.8c.6-.4 1.5 0 1.5.8v7c0 .8-.9 1.2-1.5.8l-4-2.8Z"/></svg>',
+    PL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
+    qaLast = '', qaBar = null, qaRes = null, qaHd = null;
   function qaLink(el, href, live) { if (el.getAttribute('href') !== href) el.setAttribute('href', href); if (live) { el.target = '_blank'; el.rel = 'noopener' } else { el.removeAttribute('target'); el.removeAttribute('rel') } }
   function qaHTML(el, h) { if (el.innerHTML !== h) el.innerHTML = h }
   function paintQA() {
@@ -134,7 +136,7 @@
           + '<span class="qa-shot"><img src="../img/real/ana-zoom-live.webp" alt="" width="640" height="400"><span class="qa-pill"></span><span class="qa-tag">Ana Calin</span><span class="qa-play"></span></span></span>'
           + '<span class="qa-t"><small class="qa-k"></small><b></b><small class="qa-when"></small></span>'
           + '<span class="qa-cd" role="timer"><small class="qa-cd-k"></small><span class="qa-bx"><span><b data-qh></b><small>hours</small></span><span><b data-qm></b><small>min</small></span><span><b data-qs></b><small>sec</small></span></span></span>'
-          + '<span class="qa-go"><span></span>' + AR + '</span></a>';
+          + '<span class="qa-go"><i class="qa-zm"></i><span class="qa-gl"></span>' + AR + '</span></a>';
         at.parentNode.insertBefore(qaBar, at);
       }
     }
@@ -160,7 +162,27 @@
           qaHTML($('[data-qh]', a), pad(q.H)); qaHTML($('[data-qm]', a), pad(q.m)); qaHTML($('[data-qs]', a), pad(q.s));
           cd.setAttribute('aria-label', $('.qa-cd-k', a).textContent + ' ' + q.H + ' hours ' + q.m + ' minutes');
         }
-        qaHTML($('.qa-go span', a), qs === 'pre' ? 'Join on Zoom' : qs === 'live' ? 'Join now' : 'Watch');
+        qaHTML($('.qa-gl', a), qs === 'pre' ? 'Join on Zoom' : qs === 'live' ? 'Join now' : 'Watch');
+        qaHTML($('.qa-zm', a), on ? ZM : PL);
+      }
+    }
+    /* the header: Ana's Zoom photo with the Zoom tile, the timer, beside "Your VIP kit" (Thea, Dec 11: "add on header add visual") */
+    var hw = $('.rp-hd .rp-w');
+    if (hw && !qaHd) {
+      qaHd = d.createElement('a'); qaHd.className = 'rp-hqa'; qaHd.setAttribute('data-qa-hd', '');
+      qaHd.innerHTML = '<span class="hq-av"><img src="../img/real/ana-zoom-live.webp" alt="" width="640" height="400"><i class="hq-z"></i></span><span class="hq-t"><b></b><small></small></span>';
+      hw.insertBefore(qaHd, $('.rp-kitbtn', hw));
+    }
+    if (qaHd) {
+      qaHd.hidden = !show;
+      qaHd.setAttribute('data-st', qs === 'after' ? stateOf(4) : qs);
+      if (show) {
+        qaLink(qaHd, on ? R.links.vipLive : rec, on);
+        var hp = parts((qs === 'pre' ? T(Q.live) : T(Q.live) + LIVE) - t);
+        qaHTML($('.hq-z', qaHd), on ? ZM : PL);
+        qaHTML($('b', qaHd), qs === 'pre' ? 'VIP Q&amp;A on Zoom' : qs === 'live' ? '<i class="qa-dot"></i>Live now' : 'VIP Q&amp;A');
+        qaHTML($('small', qaHd), on ? (qs === 'pre' ? 'Starts in ' : 'Join · ends in ') + '<span>' + pad(hp.H) + ':' + pad(hp.m) + ':' + pad(hp.s) + '</span>' : 'Watch the recording');
+        qaHd.setAttribute('aria-label', qs === 'pre' ? 'Join the VIP Q&A on Zoom' : qs === 'live' ? 'The VIP Q&A is live: join on Zoom' : 'Watch the VIP Q&A recording');
       }
     }
     /* "Yours, as a VIP" */

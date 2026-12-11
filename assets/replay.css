@@ -1111,70 +1111,73 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
    a Greek-blue bar under the ticker. Thea, Dec 11: "make the graphic more realistic instead of just an icon, and a timer,
    more visible": Ana's real Zoom frame in a small Zoom window (a VIP / red LIVE / REC pill, her name tag), and the
    countdown in big cream boxes like the replay frame's. The same link leads "Yours, as a VIP" and "Take it with you". */
-.rp-qa-w{margin-top:14px}
-.rp-kit .rp-qa-w{margin-bottom:14px}
+.rp-qa-w{margin-top:18px}
+.rp-kit .rp-qa-w{margin-bottom:18px}
 .rp-qa-w[hidden],.rp-res a[data-qa-res][hidden],.qa-cd[hidden]{display:none}
-.rp-qa{position:relative;display:flex;align-items:center;gap:20px;padding:12px 14px 12px 12px;border-radius:22px;color:#fff;text-decoration:none;overflow:hidden;
+.rp-qa{position:relative;display:flex;align-items:center;gap:30px;padding:22px 26px 22px 22px;border-radius:26px;color:#fff;text-decoration:none;overflow:hidden;
   background:radial-gradient(120% 140% at 0% 0%,#2D7BC4 0%,var(--blue) 46%,#154F88 100%);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 18px 36px -20px rgba(21,79,136,.95);transition:transform .2s var(--ease)}
 .rp-qa:hover{transform:translateY(-1px)}
 .rp-qa:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 /* the Zoom window */
-.qa-win{flex:none;width:176px;border-radius:12px;background:#1C1C1E;padding:0 0 4px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 24px -10px rgba(0,0,0,.6);transform:rotate(-1.6deg)}
-.qa-chrome{display:flex;align-items:center;gap:4px;height:18px;padding:0 8px}
-.qa-chrome i{width:6px;height:6px;border-radius:50%;background:#FF5F57}
+.qa-win{flex:none;width:228px;border-radius:12px;background:#1C1C1E;padding:0 0 4px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 12px 24px -10px rgba(0,0,0,.6);transform:rotate(-1.6deg)}
+.qa-chrome{display:flex;align-items:center;gap:5px;height:22px;padding:0 10px}
+.qa-chrome i{width:7px;height:7px;border-radius:50%;background:#FF5F57}
 .qa-chrome i+i{background:#FEBC2E}.qa-chrome i+i+i{background:#28C840}
-.qa-chrome em{margin-left:6px;font:700 9.5px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden}
+.qa-chrome em{margin-left:6px;font:700 10.5px/1 var(--sans);font-style:normal;color:rgba(255,255,255,.62);white-space:nowrap;overflow:hidden}
 .qa-shot{position:relative;display:block;margin:0 4px;aspect-ratio:16/10;border-radius:7px;overflow:hidden;background:#2a2522}
 .qa-shot img{display:block;width:100%;height:100%;object-fit:cover}
-.qa-pill{position:absolute;top:6px;left:6px;display:inline-flex;align-items:center;gap:4px;padding:3px 7px;border-radius:5px;background:var(--sun);color:var(--ink);font:800 9.5px/1 var(--sans);letter-spacing:.06em}
+.qa-pill{position:absolute;top:8px;left:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border-radius:6px;background:var(--sun);color:var(--ink);font:800 11px/1 var(--sans);letter-spacing:.06em}
 .rp-qa[data-st=live] .qa-pill{background:#E5262F;color:#fff}
 .rp-qa:not([data-st=pre]):not([data-st=live]) .qa-pill{background:rgba(0,0,0,.6);color:#fff}
 .qa-pill i{width:6px;height:6px;border-radius:50%;background:#fff;animation:qaB 1.2s infinite}
 @keyframes qaB{50%{opacity:.25}}
-.qa-tag{position:absolute;left:6px;bottom:6px;padding:3px 6px;border-radius:4px;background:rgba(0,0,0,.62);font:700 9.5px/1 var(--sans);color:#fff}
+.qa-tag{position:absolute;left:8px;bottom:8px;padding:4px 7px;border-radius:5px;background:rgba(0,0,0,.62);font:700 11px/1 var(--sans);color:#fff}
 .qa-play{display:none}
 .rp-qa[data-st=ready] .qa-play{display:grid;position:absolute;inset:0;margin:auto;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 6px 16px -6px rgba(0,0,0,.6)}
 .rp-qa[data-st=ready] .qa-play:after{content:"";margin:auto;border-left:11px solid var(--ink);border-top:7px solid transparent;border-bottom:7px solid transparent;transform:translateX(2px)}
 /* the words */
-.qa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.qa-k{display:flex;align-items:center;gap:7px;font:800 12px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
-.qa-t>b{font:400 30px/1.05 var(--serif);letter-spacing:-.005em}
-.qa-when{font:600 14px/1.4 var(--sans);color:rgba(255,255,255,.86)}
+.qa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.qa-k{display:flex;align-items:center;gap:7px;font:800 13px/1.2 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--sun)}
+.qa-t>b{font:400 38px/1.02 var(--serif);letter-spacing:-.005em}
+.qa-when{font:600 15.5px/1.45 var(--sans);color:rgba(255,255,255,.86)}
 .qa-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#FF4D57;box-shadow:0 0 0 0 rgba(255,77,87,.7);animation:qaP 1.6s infinite}
 @keyframes qaP{70%{box-shadow:0 0 0 9px rgba(255,77,87,0)}100%{box-shadow:0 0 0 0 rgba(255,77,87,0)}}
 /* the timer */
-.qa-cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
-.qa-cd-k{font:800 11.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
-.qa-bx{display:flex;gap:7px;font-variant-numeric:tabular-nums}
-.qa-bx>span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:62px;padding:10px 6px 8px;border-radius:13px;background:rgba(255,248,238,.97);box-shadow:0 10px 22px -12px rgba(0,0,0,.65)}
-.qa-bx b{font:800 32px/1 var(--sans);color:var(--ink);letter-spacing:-.01em}
-.qa-bx small{font:800 9.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.qa-cd{flex:none;display:flex;flex-direction:column;align-items:center;gap:9px}
+.qa-cd-k{white-space:nowrap;font:800 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.qa-bx{display:flex;gap:9px;font-variant-numeric:tabular-nums}
+.qa-bx>span{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:76px;padding:14px 8px 11px;border-radius:15px;background:rgba(255,248,238,.97);box-shadow:0 10px 22px -12px rgba(0,0,0,.65)}
+.qa-bx b{font:800 40px/1 var(--sans);color:var(--ink);letter-spacing:-.01em}
+.qa-bx small{font:800 10.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
 .rp-qa[data-st=live] .qa-bx b{color:#C21F28}
-.qa-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border-radius:14px;background:var(--sun);color:var(--ink);font:800 16px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -10px rgba(0,0,0,.55)}
+.qa-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:66px;padding:0 22px 0 10px;border-radius:18px;background:var(--sun);color:var(--ink);font:800 17px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 20px -10px rgba(0,0,0,.55)}
 .qa-go .ar{width:18px;height:18px}
 /* tablets: the timer and button share a second line beside the window */
 @media (max-width:1080px){
-  .rp-qa{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"win t t" "win cd go";gap:12px 18px}
+  .rp-qa{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"win t t" "win cd go";gap:18px 26px}
+  .qa-win{width:210px}
   .qa-win{grid-area:win}.qa-t{grid-area:t}.qa-cd{grid-area:cd;align-items:flex-start;flex-direction:row;align-items:center;gap:10px}.qa-go{grid-area:go}
 }
 /* phones: window and words, then the timer full width, then the button */
 @media (max-width:760px){
   .rp-qa-w{margin-top:10px}
-  .rp-qa{grid-template-columns:112px 1fr;grid-template-areas:"win t" "cd cd" "go go";gap:12px;padding:12px;border-radius:18px}
-  .qa-win{width:112px;border-radius:9px}
+  .rp-qa{grid-template-columns:124px 1fr;grid-template-areas:"win t" "cd cd" "go go";gap:16px 14px;padding:16px;border-radius:22px}
+  .qa-win{width:124px;border-radius:9px}
   .qa-chrome{height:13px;padding:0 6px;gap:3px}.qa-chrome i{width:4.5px;height:4.5px}.qa-chrome em{display:none}
   .qa-shot{margin:0 3px;border-radius:5px}
   .qa-pill{top:4px;left:4px;padding:2px 5px;font-size:8.5px}
   .qa-tag{left:4px;bottom:4px;font-size:8.5px;padding:2px 4px}
   .qa-k{font-size:10.5px}
-  .qa-t>b{font-size:23px}
+  .qa-t{gap:5px}
+  .qa-t>b{font-size:26px}
   .qa-when{font-size:12.5px}
-  .qa-cd{flex-direction:column;align-items:stretch;gap:6px}
+  .qa-cd{flex-direction:column;align-items:stretch;gap:8px}
   .qa-cd-k{text-align:center}
   .qa-bx>span{flex:1;min-width:0}
-  .qa-bx b{font-size:34px}
-  .qa-go{width:100%;min-height:52px}
+  .qa-bx>span{padding:14px 6px 11px}
+  .qa-bx b{font-size:40px}
+  .qa-go{width:100%;min-height:62px}
 }
 .rp-res a[data-qa-res] b{color:var(--blue)}
 .tk-c.tk-qa{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -1183,3 +1186,35 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .tk-ana img{width:100%;height:100%;object-fit:cover;border-radius:10px}
 .tk-ana i{position:absolute;right:-7px;bottom:-7px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--sun);border:2px solid var(--ink);color:var(--ink)}
 .tk-ana i svg{width:13px;height:13px}
+/* the Zoom tile on the button (the camera from the confirmation page's Zoom block); a play button once it's the recording */
+.qa-zm{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#2D8CFF;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 10px -4px rgba(21,79,136,.8)}
+.qa-zm svg{width:26px;height:26px;fill:#fff}
+@media (max-width:760px){.qa-zm{width:42px;height:42px}.qa-zm svg{width:24px;height:24px}}
+/* the header: Ana's Zoom photo with the Zoom tile, and the timer (Thea, Dec 11: "add on header add visual") */
+.rp-hqa{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:4px 14px 4px 4px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 18px -10px rgba(21,79,136,.9)}
+.rp-hqa[hidden]{display:none}
+.rp-hqa+.rp-kitbtn{margin-left:-8px}
+.rp-hqa:hover{filter:brightness(1.06)}
+.rp-hqa:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hq-av{position:relative;flex:none;width:52px;height:36px;border-radius:9px;overflow:visible}
+.hq-av img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.hq-z{position:absolute;right:-6px;bottom:-5px;display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#2D8CFF;box-shadow:0 0 0 2px var(--blue)}
+.hq-z svg{width:13px;height:13px;fill:#fff}
+.rp-hqa[data-st=live] .hq-av img{box-shadow:0 0 0 2px #FF4D57}
+.hq-t{display:flex;flex-direction:column;gap:3px;line-height:1}
+.hq-t b{display:flex;align-items:center;gap:6px;font:800 14px/1 var(--sans)}
+.hq-t small{font:700 12px/1 var(--sans);color:rgba(255,255,255,.82)}
+.hq-t small span{font-weight:800;color:var(--sun);font-variant-numeric:tabular-nums}
+@media (max-width:760px){
+  .rp-hqa{gap:9px;min-height:40px;padding:3px 10px 3px 3px;border-radius:12px}
+  .hq-av{width:40px;height:32px}
+  .hq-t b{font-size:12.5px}
+  .hq-t small{font-size:11px}
+  .rp-hqa+.rp-kitbtn{margin-left:-10px}
+}
+/* small phones: the header keeps Ana, the Zoom tile and the timer; "Your VIP kit" shrinks to its arrow */
+@media (max-width:440px){
+  .rp-vip .rp-hd .rp-brand b{display:none}
+  .rp-hqa+.rp-kitbtn{font-size:0;gap:5px;padding:0 11px}
+  .rp-hqa+.rp-kitbtn:after{content:"Kit";font-size:13px}
+}
