@@ -1106,3 +1106,36 @@ body.rp{background:linear-gradient(rgba(255,252,247,.5),rgba(255,252,247,.5)),ur
 .kv-hs:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 @media (max-width:560px){.kv-hs{grid-template-columns:1fr;gap:14px}.kv-hs-shot{transform:rotate(-1deg)}}
 @media (prefers-reduced-motion:reduce){.kv-hs-shot{transition:none}}
+
+/* ---- the VIP Q&A link on every VIP page (Thea, Dec 11: "add vip link everywhere on vip replay"), drawn by replay.js:
+   a Greek-blue bar under the ticker with the yellow Zoom button (a red dot while it's live), then the recording after;
+   the same link leads "Yours, as a VIP" and "Take it with you" */
+.rp-qa-w{margin-top:14px}
+.rp-qa-w[hidden],.rp-res a[data-qa-res][hidden]{display:none}
+.rp-qa{display:flex;align-items:center;gap:14px;padding:10px 10px 10px 12px;border-radius:18px;background:var(--blue);color:#fff;text-decoration:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 32px -20px rgba(27,99,169,.95);transition:transform .2s var(--ease)}
+.rp-qa:hover{transform:translateY(-1px)}
+.rp-qa:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.qa-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.24)}
+.qa-ic svg{width:24px;height:24px}
+.qa-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.qa-t>b{display:flex;align-items:center;gap:8px;font:800 16.5px/1.25 var(--sans)}
+.qa-t small{font:600 14px/1.4 var(--sans);color:rgba(255,255,255,.86)}
+.qa-t small b{color:#fff;font-weight:800;font-variant-numeric:tabular-nums}
+.qa-go{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;background:var(--sun);color:var(--ink);font:800 15px/1 var(--sans);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.qa-go .ar{width:17px;height:17px}
+.qa-dot{flex:none;width:9px;height:9px;border-radius:50%;background:#FF4D57;box-shadow:0 0 0 0 rgba(255,77,87,.7);animation:qaP 1.6s infinite}
+@keyframes qaP{70%{box-shadow:0 0 0 9px rgba(255,77,87,0)}100%{box-shadow:0 0 0 0 rgba(255,77,87,0)}}
+@media (max-width:760px){
+  .rp-qa-w{margin-top:10px}
+  .rp-qa{flex-wrap:wrap;gap:10px 12px;padding:12px}
+  .qa-ic{width:38px;height:38px;border-radius:11px}
+  .qa-t>b{font-size:15.5px}
+  .qa-t small{font-size:13px}
+  .qa-go{width:100%}
+}
+.rp-res a[data-qa-res] b{color:var(--blue)}
+.tk-c.tk-qa{background:var(--blue);border-color:var(--blue);color:#fff}
+.tk-c.tk-qa .tk-ic{background:var(--sun);border-color:var(--ink);color:var(--ink)}
+.tk-c.tk-qa small,.tk-c.tk-qa .tk-go{color:rgba(255,255,255,.86)}
+.rp-kit .rp-qa-w{margin-bottom:14px}
