@@ -1,6 +1,7 @@
 # Day N transcript PDF for the VIP replay pages, from the Wistia captions (Sean, Dec 9).
 # python3 tools/transcripts/build.py <wistia-id> <day> "<title>" "<date>"  ->  assets/vip/day<N>-transcript.pdf
-import json, sys, html, urllib.request, subprocess, os
+import json, sys, html, urllib.request, subprocess, os, tempfile
+TMP = tempfile.mkdtemp()
 mid, day, title, date = sys.argv[1:5]
 cap = json.load(urllib.request.urlopen('https://fast.wistia.com/embed/captions/%s.json' % mid))
 lines = cap['captions'][0]['hash']['lines']
@@ -29,6 +30,6 @@ p{margin:0 0 11px}.t{display:inline-block;width:50px;font:700 8pt/1 MR;color:#8A
 </style><p class="k">The Exit Plan · VIP</p><h1>Day %(d)s · <em>%(ti)s</em></h1><p class="m">Ana Calin · %(da)s · full session transcript</p>%(b)s
 <p class="n">Transcribed automatically from the recording, so a few words may be off. For VIPs, please don't share.</p>''' % dict(r=root, d=day, ti=html.escape(title), da=html.escape(date), b=body)
 os.makedirs('assets/vip', exist_ok=True)
-open('/tmp/claude-0/s/105658441718/tr/t.html', 'w').write(doc)
-subprocess.run(['node', '-e', '''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file:///tmp/claude-0/s/105658441718/tr/t.html');await p.waitForTimeout(500);await p.pdf({path:'assets/vip/day%s-transcript.pdf',format:'Letter',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%%;text-align:center;font:8px sans-serif;color:#999">Page <span class=pageNumber></span> of <span class=totalPages></span></div>',margin:{top:'20mm',bottom:'18mm',left:'20mm',right:'20mm'}});await b.close()})()''' % day], check=True)
+open(os.path.join(TMP, 't.html'), 'w').write(doc)
+subprocess.run(['node', '-e', '''const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+process.argv[1]+'');await p.waitForTimeout(500);await p.pdf({path:'assets/vip/day%s-transcript.pdf',format:'Letter',printBackground:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%%;text-align:center;font:8px sans-serif;color:#999">Page <span class=pageNumber></span> of <span class=totalPages></span></div>',margin:{top:'20mm',bottom:'18mm',left:'20mm',right:'20mm'}});await b.close()})()''' % day, os.path.join(TMP, 't.html')], check=True)
 print(len(paras), 'paragraphs')
