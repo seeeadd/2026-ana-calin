@@ -44,7 +44,7 @@ DAYS = {
         keep='You’ll leave with <mark>a product direction, the result someone would buy it for, a starting price,</mark> and what you still need to check with potential customers.',
         next='Bring your notes from the first two days.'),
     3: dict(
-        name='First sale to steady income', step='Steady income', date='Thu Dec 10', poster='replay/day3-thumb', slides=('day3a', 'day3b'), label='Day 3 of 3',
+        name='First sale to steady income', step='Steady income', date='Thu Dec 10', poster='replay/day3-thumb', slides=('day3-p37', 'day3-p35', 'day3-p52', 'day3-p63'), label='Day 3 of 3',
         h1='From your first sale <em>to steady income.</em>',
         intro='What would it take for this business to replace your salary? A first customer would tell you something important: someone is willing to pay you. I’ll show you what comes after that: where the next customers could come from, what you can keep selling, and how the work fits into the life you’re trying to build.',
         covered=[

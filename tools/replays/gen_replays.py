@@ -17,8 +17,10 @@ SLIDES = {
         ('day2-p108', 'Three questions before you build it'),
         ('day2-p141', 'The order I use now: ask, sell it, then build')],
     3: [('title-day3', 'Day 3 title slide: From your first sale to steady income'),
-        ('day3a', 'A slide from Day 3'),
-        ('day3b', 'A slide from Day 3')],
+        ('day3-p37', 'A clear email answers four things. Who it’s for, what they get, the price, how to buy'),
+        ('day3-p35', 'The whole email she sends. Subject: The Return is open'),
+        ('day3-p52', 'Where does the next sale come from? I put the offer where people are already reading'),
+        ('day3-p63', 'One round. Invite real people, make the one offer they ask for, sell it by email, deliver, go again')],
 }
 INSIDE = {
     1: ['Why my first workshop sold two copies', 'The question I missed, and the one to ask your readers', 'Your Exit Plan: one page to earn from what you know'],
@@ -310,7 +312,7 @@ form.nudge .want input::placeholder{color:#B71C1C}
 <header class="stage">
   <p class="top"><span class="brand"><img src="/img/fav/header-96.png" alt="" width="96" height="96">The Exit Plan</span><span class="rp"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg><span id="rpL">Replay</span></span></p>
   <div class="win">
-    <a class="player" href="#jFirst" id="player" aria-label="Watch the replay: sign up below"><img id="poster" src="/img/replay/card-day{{THUMB}}.webp?v=f3" alt="" width="960" height="540" fetchpriority="high"><span class="badge"><u></u>REPLAY</span><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><path d="M10.4 10.3v5.4l4.2-2.7z"/></svg></span><span class="bar" aria-hidden="true"><i></i></span></a>
+    <a class="player" href="#jFirst" id="player" aria-label="Watch the replay: sign up below"><img id="poster" src="/img/replay/card-day{{THUMB}}.webp?v=f4" alt="" width="960" height="540" fetchpriority="high"><span class="badge"><u></u>REPLAY</span><span class="big" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><path d="M10.4 10.3v5.4l4.2-2.7z"/></svg></span><span class="bar" aria-hidden="true"><i></i></span></a>
     <div class="strip"><div class="track" id="track">{{IMGS}}<span aria-hidden="true" style="display:contents">{{DUP}}</span></div></div>
   </div>
   <p class="cap" id="cap">A look inside the slides</p>
@@ -332,14 +334,14 @@ form.nudge .want input::placeholder{color:#B71C1C}
     <input type="hidden" name="fields[ref]" value="substack">
     <input type="hidden" name="fields[utm_source]" value="substack">
     <input type="hidden" name="fields[utm_medium]" value="replays">
-    <button class="send" type="submit"><span class="pl" aria-hidden="true"><img id="bthumb" src="/img/replay/thumb-day{{THUMB}}.webp?v=f3" alt="" width="320" height="180"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><path d="M10.4 10.3v5.4l4.2-2.7z"/></svg></span><span class="bt"><span id="b1">Watch the replay</span><small id="b2">Instant access · watch now</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+    <button class="send" type="submit"><span class="pl" aria-hidden="true"><img id="bthumb" src="/img/replay/thumb-day{{THUMB}}.webp?v=f4" alt="" width="320" height="180"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/><path d="M10.4 10.3v5.4l4.2-2.7z"/></svg></span><span class="bt"><span id="b1">Watch the replay</span><small id="b2">Instant access · watch now</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="#1A1412" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
     <p class="note">Free. Straight to the replay. You’ll get emails from me, including the replays. Unsubscribe anytime.</p>
   </form>
 
   <ul class="more" id="more" aria-label="All three replays"></ul>
 </main>
 
-<script src="/assets/replay-settings.js?v=hs1"></script>
+<script src="/assets/replay-settings.js?v=d3w1"></script>
 <script src="/assets/busy.js"></script>
 <script>
 (function(){
@@ -363,7 +365,7 @@ form.nudge .want input::placeholder{color:#B71C1C}
   document.body.className = 'd' + day; var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = {1: '#EEF4FB', 2: '#FFF6F9', 3: '#FFF1B8'}[day];
   $('rpL').textContent = 'Day ' + day + ' replay';
   $('cap').textContent = 'A look inside the Day ' + day + ' slides';
-  $('poster').src = '/img/replay/card-day' + day + '.webp?v=f3';
+  $('poster').src = '/img/replay/card-day' + day + '.webp?v=f4';
   var nt; function nudge(e) { if (e) e.preventDefault(); var f = $('join'), fs = [$('jFirst'), $('jEmail')], first = null;
     fs.forEach(function (i) { var w = !i.value.trim(); i.parentNode.classList.toggle('want', w); if (w && !first) first = i });
     if (!first) fs.forEach(function (i) { i.parentNode.classList.add('want') });
@@ -397,7 +399,7 @@ form.nudge .want input::placeholder{color:#B71C1C}
     var inner = 'DAY ' + n + '<b>Dec ' + (7 + n) + '</b><small>' + lab + '</small>';
     return '<li>' + (lt[n] ? '<a class="' + cls + '" href="' + JOIN + '">' + inner + '</a>' : n === day || st[n] === 'gone' ? '<span class="' + cls + '">' + inner + '</span>' : '<a href="/replays/day-' + n + '/">' + inner + '</a>') + '</li>' }).join('');
   var DEST = '/replay-' + dest + '-free/';
-  $('bthumb').src = '/img/replay/thumb-day' + dest + '.webp?v=f3';
+  $('bthumb').src = '/img/replay/thumb-day' + dest + '.webp?v=f4';
 
   var REG_URL = '/api/ana-register';
   var form = $('join'), fn = $('jFirst'), em = $('jEmail');
