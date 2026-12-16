@@ -1244,3 +1244,44 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 #inside .w6-live.l1 .q{left:16px;width:52%}
 #inside .w6-live.l4 .z{flex-direction:row}
 #inside .w6-live.l2 .o .ln.x:after{display:block;margin:2px 0 0}
+/* Ana a bit smaller (Sean) */
+#inside .w6-live.l1 .cam{height:168px}
+#inside .w6-live.l2 .bd{height:190px}
+#inside .w6-live.l2 .o{width:66%;height:164px}
+#inside .w6-live.l2 .cam{width:38%;height:118px;bottom:8px}
+#inside .w6-live.l4 .cam{height:126px}
+#inside .w6-live.l6 .bd{grid-template-columns:1fr 76px}
+#inside .w6-live.l6 .cam{min-height:150px;height:150px;align-self:end}
+#inside .w6-live.l6 .cam .nm{font-size:0;gap:0;left:auto;right:4px;padding:4px}
+/* six ways v3: one kind of object per card, Ana worked in differently */
+/* 1: her video post, readers' comments beside it */
+#inside .xr-six figure.w6-reel{background:transparent!important;box-shadow:none;overflow:visible;display:grid;grid-template-columns:112px 1fr;gap:12px;align-items:center;padding:0 4px;text-align:left}
+#inside .w6-reel .vp{position:relative;height:190px;border-radius:14px;overflow:hidden;transform:rotate(-3deg);border:3px solid #fff;box-shadow:0 16px 26px -12px rgba(0,0,0,.8);background:#2a1f17}
+#inside .w6-reel .vp video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+#inside .w6-reel .vp .nm{position:absolute;left:6px;right:6px;bottom:6px;padding:3px 6px;border-radius:6px;background:rgba(0,0,0,.55);font:700 10px/1.1 var(--sans);color:#fff;text-align:center}
+#inside .w6-reel .cm{background:#fff;border-radius:14px;padding:9px 10px;box-shadow:0 16px 26px -14px rgba(0,0,0,.7);font-family:var(--sans);color:#1d1d1d;transform:rotate(1deg)}
+#inside .w6-reel .cm p{margin:0}
+#inside .w6-reel .cm .h{font:800 12px/1 var(--sans);padding-bottom:6px;border-bottom:1px solid #eee}
+#inside .w6-reel .cm .h b{display:inline-block;margin-left:3px;padding:2px 6px;border-radius:99px;background:#E0322B;color:#fff;font-size:10px}
+#inside .w6-reel .cm .r{display:grid;grid-template-columns:20px 1fr;gap:7px;padding:7px 0;border-bottom:1px solid #f2f2f2;font-size:11.5px!important;line-height:1.3!important}
+#inside .w6-reel .cm .r:last-child{border:0;padding-bottom:0}
+#inside .w6-reel .cm .r i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:800 9.5px/1 var(--sans);font-style:normal;color:#fff}
+#inside .w6-reel .cm .r b{display:block;font-size:11px;margin-bottom:1px}
+#inside .w6-reel .cm mark{background:#FFE66B;padding:0 1px}
+/* 2: Ana as a polaroid clipped to the offer sheet */
+#inside .w6-paper .pol{position:absolute;z-index:3;right:-6px;top:-10px;width:96px;padding:5px 5px 18px;background:#fff;box-shadow:0 12px 20px -8px rgba(0,0,0,.65);transform:rotate(6deg)}
+#inside .w6-paper .pol video{display:block;width:100%!important;height:92px!important;object-fit:cover;object-position:50% 25%;background:#2a1f17}
+#inside .w6-paper .pol b{position:absolute;left:0;right:0;bottom:3px;text-align:center;font:italic 600 11px/1 var(--sans);color:#C4221B}
+#inside .w6-paper .pol .clip{position:absolute;left:10px;top:-14px;width:12px;height:30px;transform:rotate(-8deg)}
+#inside .w6-paper .sh{left:44%!important}
+#inside .w6-paper .n{display:none}
+/* 6: the sheet, with Ana as a round video bubble */
+#inside .xr-six figure.w6-gs{overflow:visible}
+#inside .w6-gs .tb{border-radius:16px 16px 0 0}
+#inside .w6-gs .bub{position:absolute;z-index:3;right:-8px;bottom:-12px;width:78px;height:78px;border-radius:50%;overflow:hidden;border:3px solid #FFD400;box-shadow:0 12px 20px -8px rgba(0,0,0,.7);background:#2a1f17}
+#inside .w6-gs .bub video{width:100%!important;height:100%!important;object-fit:cover;object-position:50% 20%}
+@media (max-width:640px){#inside .xr-six figure.w6-reel{grid-template-columns:100px 1fr;gap:10px}#inside .w6-reel .vp{height:172px}#inside .w6-paper .pol{width:84px;right:0}#inside .w6-paper .pol video{height:80px!important}#inside .w6-gs .bub{width:66px;height:66px;right:-4px}}
+#inside .w6-paper .pol{top:auto;bottom:-8px;right:-12px;width:84px;transform:rotate(5deg)}
+#inside .w6-paper .pol video{height:78px!important}
+#inside .w6-gs .bub{bottom:auto;top:-22px;right:-12px;width:66px;height:66px}
+@media (max-width:640px){#inside .w6-paper .pol{width:76px;right:-4px}#inside .w6-paper .pol video{height:70px!important}#inside .w6-gs .bub{width:58px;height:58px;top:-18px;right:-6px}}
