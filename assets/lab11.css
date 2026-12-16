@@ -859,3 +859,8 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
   .xr .xr-hd .xr-plus{font-size:16px;padding:12px 14px}
   .xr-hb .xr-gtee{border-radius:16px;font-size:13.5px;align-items:flex-start;padding:8px 12px 8px 8px}
 }
+/* Dec 16, Sean: "put the visual somewhere": the call window and kit sit right under the headline (Yahya's video slot),
+   then the proof, the Plus box and the button. */
+.xr-hc>.xr-hv{margin-top:34px}
+.xr-hc>.xr-hd{margin-top:30px}
+@media (max-width:640px){.xr-hc>.xr-hv{margin-top:24px}.xr-hc>.xr-hd{margin-top:20px}}
