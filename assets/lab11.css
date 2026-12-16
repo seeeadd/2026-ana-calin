@@ -750,3 +750,97 @@ body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
 .xr-hd .xr-lede b{font-weight:800;color:var(--esp)}
 .xr-hd .xr-lede u{text-decoration:none;font-weight:800;color:var(--esp);background:linear-gradient(transparent 70%,var(--sun) 70%,var(--sun) 95%,transparent 95%);padding:0 2px}
 .xr-hp-you b svg{stroke:var(--esp)}
+
+/* ==== the hero's direction, carried through the page (Dec 16, Sean: "use that direction for the rest of the page,
+   combine it with the design you've already made"): sans headings with the sun marker, light panels with yellow only as
+   an accent, cream chips with a small branded icon for every eyebrow and badge, bold on the phrases that sell. ==== */
+body[data-page=exit-lab]{background:#FFFCF4}
+/* headings */
+body[data-page=exit-lab] .xr .xr-h h2,body[data-page=exit-lab] .xr .xr-gq h2{font:800 clamp(32px,3.9vw,52px)/1.08 var(--sans);letter-spacing:-.035em;color:var(--esp);max-width:920px;margin-left:auto;margin-right:auto;text-wrap:balance}
+body[data-page=exit-lab] .xr .xr-h h2 em,body[data-page=exit-lab] .xr .xr-gq h2 em{font-style:normal;color:var(--esp);background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+body[data-page=exit-lab] .xr .xr-h.d h2,body[data-page=exit-lab] .xr .blu .xr-h h2{color:#FFFCF4}
+body[data-page=exit-lab] .xr .xr-h.d h2 em,body[data-page=exit-lab] .xr .blu .xr-h h2 em{color:var(--sun);background:none;padding:0}
+body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:19px;line-height:1.5}
+body[data-page=exit-lab] .xr .xr-h>p b{font-weight:800}
+body[data-page=exit-lab] .xr .xr-h:not(.d)>p:not(.xr-eye) b{color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-h.d>p b,body[data-page=exit-lab] .xr .blu .xr-h>p b{color:#fff}
+/* card titles and captions: the same sans, no italics */
+body[data-page=exit-lab] .xr :is(.xr-flow .t,.xr-two-h,.xr-six h3,.xr-gift-h,.xr-ph-s .h,.xr-br-s .h,.xr-bon h3,.xr-win b,.xr-rc-c h3,.xr-pay-o b,.xr-tl-c h3,.xr-ana h3,.xr-team h3,.xr-ana-n b,.xr-who-t,.xr-rcpt-r>b,.xr-rcpt-due b){font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:-.025em}
+body[data-page=exit-lab] .xr .xr-flow .t{font-size:19px;line-height:1.3}
+body[data-page=exit-lab] .xr .xr-two-h{font-size:24px}
+body[data-page=exit-lab] .xr .xr-six h3{font-size:19px;line-height:1.3}
+body[data-page=exit-lab] .xr .xr-gift-h{font-size:21px;line-height:1.3}
+body[data-page=exit-lab] .xr :is(.xr-ph-s .h,.xr-br-s .h){font-size:19px;line-height:1.15}
+body[data-page=exit-lab] .xr :is(.xr-ph-s .b i,.xr-br-s .b i){font-family:var(--sans);font-weight:800;font-size:12px}
+body[data-page=exit-lab] .xr .xr-bon h3{font-size:30px;line-height:1.1}
+body[data-page=exit-lab] .xr .xr-win b{font-size:24px;line-height:1.12}
+body[data-page=exit-lab] .xr .xr-rc-c h3{font-size:26px}
+body[data-page=exit-lab] .xr .xr-tl-c h3{font-size:22px;line-height:1.2}
+body[data-page=exit-lab] .xr :is(.xr-ana h3,.xr-team h3){font-size:42px;line-height:1.05}
+body[data-page=exit-lab] .xr .xr-ana-n b{font-size:28px}
+body[data-page=exit-lab] .xr .xr-who-t{font-size:22px}
+body[data-page=exit-lab] .xr .xr-rcpt-r>b{font-size:32px}
+body[data-page=exit-lab] .xr .xr-rcpt-due b{font-size:40px}
+/* icon chips: eyebrows and badges */
+.xr .ki{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp);color:var(--esp);font-style:normal}
+.xr .ki svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+body[data-page=exit-lab] .xr .xr-eye{display:inline-flex;align-items:center;gap:9px;padding:5px 16px 5px 5px;border-radius:99px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);font:700 15px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-h.d .xr-eye,body[data-page=exit-lab] .xr .blu .xr-eye{box-shadow:3px 3px 0 var(--sun);border-color:#FFFCF5}
+.xr .xr-eye .cal{display:flex;flex-direction:column;width:28px;border-radius:6px;overflow:hidden;border:1.5px solid var(--esp);background:#fff;text-align:center}
+.xr .xr-eye .cal small{display:block;padding:2px 0 1px;background:var(--red);color:#fff;font:800 7.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.xr .xr-eye .cal strong{display:block;padding:2px 0;font:800 13px/1 var(--sans);color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 15px 4px 4px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:800 13px/1 var(--sans);letter-spacing:.04em;white-space:nowrap}
+body[data-page=exit-lab] .xr .xr-badge .ki{width:24px;height:24px}
+body[data-page=exit-lab] .xr .xr-badge .ki svg{width:13px;height:13px}
+body[data-page=exit-lab] .xr .xr-badge.g{background:#FFFCF5;color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-badge.g .ki{background:#F7B9C4}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge{padding:3px 11px 3px 3px;font-size:11px;gap:6px}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge .ki{width:19px;height:19px}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge .ki svg{width:10px;height:10px}
+/* panels: the yellow and kraft fields go light; yellow stays as an accent (offset shadow, markers, stubs) */
+body[data-page=exit-lab] .xr .xr-panel.sun,body[data-page=exit-lab] .xr .xr-panel.kr{background:#fff;border:2px solid var(--esp);box-shadow:10px 10px 0 var(--sun)}
+body[data-page=exit-lab] .xr .xr-panel.kr{box-shadow:10px 10px 0 #F3EADC}
+body[data-page=exit-lab] .xr .xr-panel.sun .btn .sf-b,body[data-page=exit-lab] .xr .xr-panel.kr .btn .sf-b{background:var(--sun)!important}
+.sun .xr-h .xr-eye{color:var(--esp)}
+/* guarantee: a light card with a shield badge instead of the painted seal */
+body[data-page=exit-lab] .xr .xr-gq{background:#fff;border:2px solid var(--esp);box-shadow:10px 10px 0 var(--sun)}
+.xr .xr-shield{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--sun);border:2px solid var(--esp);box-shadow:4px 4px 0 var(--esp);color:var(--esp)}
+.xr .xr-shield svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  body[data-page=exit-lab] .xr .xr-h h2,body[data-page=exit-lab] .xr .xr-gq h2{font-size:30px;line-height:1.12}
+  body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:17px}
+  body[data-page=exit-lab] .xr .xr-eye{font-size:13.5px;padding:4px 13px 4px 4px;gap:7px}
+  .xr .ki{width:22px;height:22px}.xr .ki svg{width:12px;height:12px}
+  body[data-page=exit-lab] .xr .xr-panel.sun,body[data-page=exit-lab] .xr .xr-panel.kr,body[data-page=exit-lab] .xr .xr-gq{box-shadow:6px 6px 0 var(--sun)}
+  body[data-page=exit-lab] .xr .xr-panel.kr{box-shadow:6px 6px 0 #F3EADC}
+  body[data-page=exit-lab] .xr :is(.xr-ana h3,.xr-team h3){font-size:34px}
+  body[data-page=exit-lab] .xr .xr-bon h3{font-size:25px}
+  .xr .xr-shield{width:76px;height:76px}.xr .xr-shield svg{width:38px;height:38px}
+}
+/* Yahya's hero order (Dec 16, Sean: "follow Yahya's structure with the copy and the reference page"): pre-line, the
+   two-line headline, the "Even if" line, a short proof paragraph, the button, a "Doors close in" line. */
+.xr-hero .xr-ht .xr-pre{margin:26px auto 0!important;font:700 26px/1.25 var(--sans);letter-spacing:-.02em;color:var(--esp);text-align:center}
+.xr-hero .xr-ht .xr-pre em{font-style:normal;color:var(--blue,#1B63A9)}
+.xr-hero h1{margin-top:10px}
+.xr-hero .xr-ht .xr-sub{margin:14px auto 0!important;font:800 26px/1.2 var(--sans);letter-spacing:-.02em;color:var(--esp);text-align:center}
+body[data-page=exit-lab] .xr .xr-hd .xr-lede{max-width:700px;font-size:19px;line-height:1.55;text-wrap:pretty}
+.xr-hb .xr-cd{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0!important;font:500 17px/1.2 var(--sans);color:rgba(43,31,18,.7)}
+.xr-hb .xr-cd .k{color:var(--red);font-weight:800}
+.xr-hb .xr-cd span b{font-size:20px;font-weight:800;color:var(--esp)}
+.xr-hb .xr-price{margin-top:8px!important;font-size:14.5px!important}
+@media (max-width:640px){
+  .xr-hero .xr-ht .xr-pre{font-size:19px;margin-top:20px!important}
+  .xr-hero .xr-ht .xr-sub{font-size:19px;margin-top:12px!important}
+  body[data-page=exit-lab] .xr .xr-hd .xr-lede{font-size:16.5px}
+  .xr-hb .xr-cd{font-size:14px;gap:4px 10px}.xr-hb .xr-cd span b{font-size:17px}
+  .xr-hb .xr-cd .k{flex-basis:100%;text-align:center}
+}
+/* bonus cards: a row of three icon chips, like the reference's bonus cards */
+.xr .xr-bon-f{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.xr .xr-bon-f li{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:99px;background:#FFFCF5;border:1.5px solid var(--esp);font:700 13.5px/1 var(--sans);color:var(--esp)}
+.xr .xr-bon-f .ki{width:24px;height:24px}.xr .xr-bon-f .ki svg{width:13px;height:13px}
+/* gift ribbons as icon chips; gift #2 keeps a pink icon so the two gifts stay distinct */
+body[data-page=exit-lab] .xr .xr-gift .xr-rib{display:inline-flex;align-items:center;gap:8px;padding:4px 16px 4px 4px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:800 13.5px/1 var(--sans);letter-spacing:.04em}
+body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib{box-shadow:3px 3px 0 var(--sun)}
+body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
+.xr-gq .xr-eye{margin-top:8px}
