@@ -77,3 +77,10 @@
   addEventListener('resize', upd);
   upd();
 })();
+/* header: red edge in the last 48 hours before doors close (Dec 24, 11:59 pm New York) */
+(function () {
+  var CLOSE = Date.parse('2026-12-25T04:59:00Z'), h = document.querySelector('.xr-hx');
+  if (!h) return;
+  function tick() { var left = CLOSE - Date.now(); h.classList.toggle('xr-urgent', left > 0 && left < 48 * 3600e3) }
+  tick(); setInterval(tick, 60e3);
+})();
