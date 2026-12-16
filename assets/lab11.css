@@ -1858,3 +1858,5 @@ body[data-page=exit-lab] #everything .xr-badge.g .ki{background:#C4221B;color:#f
 .xr-fin .xr-fin-r{max-width:640px;text-wrap:balance;margin:28px auto 0!important;font:600 18px/1.45 var(--sans);color:rgba(255,255,255,.92);text-align:center}
 .xr-fin .xr-fin-r+.xr-fin-b{margin-top:8px!important}
 @media (max-width:640px){.xr-fin .xr-fin-r{font-size:16.5px}}
+/* $1,400,000+ written out (Dec 16): on phones the label drops under a long number instead of crowding it */
+@media (max-width:640px){body[data-page=exit-lab] .xr .xr-ana-n li{display:block}body[data-page=exit-lab] .xr .xr-ana-n b{min-width:0;white-space:nowrap}}
