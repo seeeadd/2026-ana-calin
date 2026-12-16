@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <!-- exitplan.howwegrowtoday.com/lab-stats/ (Thea, Dec 10): the Exit Lab page numbers Ana asked for: who visited the Exit Lab
-     pages (/join/ and /program/), who clicked through to the ThriveCart checkout and who bought, per New York day.
+     pages (/join/, /program/ and, from Dec 16, /exit-lab/), who clicked through to the ThriveCart checkout and who bought, per New York day.
      Private: the numbers come from /api/ep-stats/ only with the secret word set in Vercel as STATS_KEY.
      Counted by assets/ep-count.js and api/ep-hit.js; live-link clicks by api/ana-live.js; sales by api/thrivecart-webhook.js;
      the event funnel adds Kit tag counts and numbers typed in here (api/ep-stats.js).
@@ -94,7 +94,7 @@ h2:first-child{margin-top:8px}
 .rt.a .dl{background:rgba(255,255,255,.18);color:#fff}
 .cvnote{margin:12px 2px 0;color:var(--mut);font-size:13px;font-weight:600}
 .cvnote b{color:var(--ink)}
-.pages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pgc{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px}
 .pgc h3{margin:0;font-size:15px;font-weight:800}
 .pgc .big2{display:flex;align-items:baseline;gap:8px;margin:8px 0 2px}
@@ -207,6 +207,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   .rt{padding:14px 12px}
   .rt b{font-size:42px}
   .pages{grid-template-columns:1fr 1fr;gap:8px}
+  .pages .pgc:first-child{grid-column:1/-1}
   .rp3{grid-template-columns:1fr 1fr;gap:8px}
   .rp3 .hl{grid-column:1/-1}
   .rp3 b{font-size:32px}
@@ -310,6 +311,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       <h2>How far people read</h2>
       <p class="lead">Out of every 10 people who started reading, how many got to each part of the page, and how long they spent there.</p>
       <div class="ctl" id="pgsel">
+        <button class="pill" type="button" data-p="/exit-lab/" aria-pressed="false">/exit-lab/</button>
         <button class="pill" type="button" data-p="/program/" aria-pressed="true">/program/</button>
         <button class="pill" type="button" data-p="/join/" aria-pressed="false">/join/</button>
       </div>
@@ -367,7 +369,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       <p class="lead">Use this link in a Kit email instead of the plain one. Then Traffic shows how many people that email brought.</p>
       <div class="box">
         <div class="lk">
-          <label>Page<select id="lkp"><option value="/program/">/program/</option><option value="/join/">/join/</option><option value="/replays/">/replays/</option></select></label>
+          <label>Page<select id="lkp"><option value="/exit-lab/">/exit-lab/</option><option value="/program/">/program/</option><option value="/join/">/join/</option><option value="/replays/">/replays/</option></select></label>
           <label>Name of the email<input id="lkn" placeholder="e.g. headstart dec11"></label>
         </div>
         <div class="link"><output id="lko"></output><button class="btn" id="lkc" type="button">Copy</button></div>
@@ -375,7 +377,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 
       <h2>What the words mean</h2>
       <div class="box"><dl class="words">
-        <dt>Visited</dt><dd>Different people who opened /join/ or /program/ that day. The same phone opening the page five times counts once. Someone who comes back the next day counts again that day. No cookies are used.</dd>
+        <dt>Visited</dt><dd>Different people who opened /join/, /program/ or /exit-lab/ that day. The same phone opening the page five times counts once. Someone who comes back the next day counts again that day. No cookies are used.</dd>
         <dt>Page opens</dt><dd>Every time the page was opened, repeats included.</dd>
         <dt>Opened it more than once</dt><dd>People (phones or computers) who opened an Exit Lab page again on the same day. Counted from Dec 10, about 7 am New York.</dd>
         <dt>Clicked Join</dt><dd>People who clicked a button that goes to the ThriveCart checkout.</dd>
@@ -383,7 +385,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
         <dt>Conversion rate</dt><dd>Out of every 100 people who visited, how many bought. Bought ÷ Visited.</dd>
         <dt>Bought</dt><dd>Paid Exit Lab orders that ThriveCart told the site about, test orders left out. On the Overview this counts from Dec 10; the Event tab shows the all-time total from Kit.</dd>
         <dt>How far people read</dt><dd>Sent when someone leaves or switches away from the page, so a few readers are missed. Time only counts while they scroll or tap, so a phone left open doesn’t add up.</dd>
-        <dt>When counting started</dt><dd>Page opens and sales on Dec 10. Visited, reading, buttons, time of day and email links that evening. Earlier days show a gap.</dd>
+        <dt>When counting started</dt><dd>Page opens and sales on Dec 10. Visited, reading, buttons, time of day and email links that evening. Earlier days show a gap. /exit-lab/ is counted from Dec 16.</dd>
       </dl></div>
     </section>
   </div>
@@ -400,12 +402,14 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   var short = function (d) { return d === J.today ? 'Today' : day(d).replace(/^\w+ /, '') };
   var mmss = function (s) { s = Math.round(s); return s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min ' + ('0' + s % 60).slice(-2) + ' sec' };
   var add = function (o, k, n) { o[k] = (o[k] || 0) + n };
-  var LAB = ['/join/', '/program/'], AGAIN_FROM = '2026-12-10';   // repeat views counted from Dec 10, about 7 am New York
+  var LAB = ['/join/', '/program/', '/exit-lab/'], AGAIN_FROM = '2026-12-10';   // repeat views counted from Dec 10, about 7 am New York
   var SEC = {
     '/program/': [['hero', 'Top: Stop selling your time'], ['join-now', 'Order box'], ['everything', 'Everything inside'], ['bonuses', 'Three bonuses'], ['inside', 'Three stops to your first sale'], ['dec-h', 'Your January'], ['weeks', 'Week by week'], ['weeks-sum', 'January at a glance'], ['dec-end', 'That’s the month'], ['sounds', 'Before you decide'], ['eve', 'Fits the hours you have'], ['cost', 'What it costs'], ['math', 'How to think about $1,500'], ['cross', 'Three ways January can go'], ['fit', 'Is this for you?'], ['why', 'Why listen to me'], ['ana', 'Ana’s story'], ['results', 'Real people, real numbers'], ['proof', 'Word for word'], ['guarantee', 'First Sale Guarantee'], ['faq', 'Questions and answers'], ['fin', 'Bottom: doors close Dec 24']],
+    '/exit-lab/': [['xr-hero', 'Top: Let me coach you myself'], ['inside', '6 ways to get paid for what you know'], ['extras', 'Christmas gifts'], ['proof', 'It works wherever you start'], ['everything', 'Everything you get'], ['weeks', 'The first 4 weeks'], ['example', 'What that looks like for an editor'], ['guarantee', 'First sale or every penny back'], ['ana', 'The team'], ['faq', 'Questions people ask'], ['xr-fin', 'Bottom: spots close Dec 24']],
     '/join/': [['value', 'Top: Build one offer you own'], ['weeks', 'Four weeks, a win every week'], ['results', 'People like you, getting paid'], ['a-sec', 'Your coach and my promises'], ['guarantee', 'First sale or money back'], ['buildmap', 'January, start to finish'], ['faq', 'Quick answers'], ['sign', 'Bottom: start January']]
   };
-  var BTN = { header: 'Bar at the top of the page', mbar: 'Bar at the bottom of the phone screen', order: 'Order box', order2: 'Order box, the $850 line', close: 'Last button, bottom of the page', hero: 'Top of the page', inside: 'After “Three stops”', month: 'After “That’s the month”', eve: 'After “Fits the hours you have”', cost: 'After “Three ways January can go”', wall: 'After “Real people, real numbers”', faq: 'After the questions and answers', fin: 'Bottom of the page' };
+  var BTN = { header: 'Bar at the top of the page', mbar: 'Bar at the bottom of the phone screen', order: 'Order box', order2: 'Order box, the $850 line', close: 'Last button, bottom of the page', hero: 'Top of the page', inside: 'After “Three stops”', month: 'After “That’s the month”', eve: 'After “Fits the hours you have”', cost: 'After “Three ways January can go”', wall: 'After “Real people, real numbers”', faq: 'After the questions and answers', fin: 'Bottom of the page',
+    six: 'After “6 ways”', extras: 'After the Christmas gifts', proof: 'After “It works no matter where you’re starting”', recap: 'After “Everything you get”', weeks: 'After the first 4 weeks', example: 'After the editor example', guarantee: 'After the guarantee', ana: 'After “The team”', final: 'Last button, bottom of the page' };
   var SRC = { direct: 'Typed in, bookmark or app (no link info)', kit: 'Kit emails', email: 'Emails', substack: 'Substack', exitplan: 'The Exit Plan site', 'exitplan.howwegrowtoday.com': 'The Exit Plan site', 'l.instagram.com': 'Instagram', 'instagram.com': 'Instagram', 'm.facebook.com': 'Facebook', 'l.facebook.com': 'Facebook', 'facebook.com': 'Facebook', 'lm.facebook.com': 'Facebook', 'youtube.com': 'YouTube', 'm.youtube.com': 'YouTube', 'google.com': 'Google', 'linkedin.com': 'LinkedIn', 'lnkd.in': 'LinkedIn', 'substack.com': 'Substack', 'zoom.us': 'Zoom' };
   var secName = function (pg, n) { var l = (SEC[pg] || []).filter(function (x) { return x[0] === n })[0]; return l ? l[1] : n };
   function say(t) { $('msg').textContent = t; $('msg').hidden = !t }
@@ -413,7 +417,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   $('kf').addEventListener('submit', function (e) { e.preventDefault(); key = $('k').value.trim(); if (key) load() });
   $('refresh').addEventListener('click', function () { load() });
 
-  var J = null, SEL = 'all', MET = 'ct', TAB = 'ov', PG = '/program/', KIND = { trend: 'line', hrs: 'line' };
+  var J = null, SEL = 'all', MET = 'ct', TAB = 'ov', PG = '/program/', PGSET = false, KIND = { trend: 'line', hrs: 'line' };
   function load() {
     say(''); $('refresh').textContent = 'Loading…';
     fetch('/api/ep-stats/', { headers: { 'x-stats-key': key }, cache: 'no-store' }).then(function (r) { return r.json().then(function (j) { return [r.status, j] }) }).then(function (x) {
@@ -444,7 +448,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   }
   $('days').addEventListener('click', function (e) { var b = e.target.closest('button[data-s]'); if (!b) return; SEL = b.getAttribute('data-s'); dayChips(); draw() });
   $('met').addEventListener('click', function (e) { var b = e.target.closest('button[data-m]'); if (!b) return; MET = b.getAttribute('data-m'); [].forEach.call(this.querySelectorAll('button[data-m]'), function (x) { x.setAttribute('aria-pressed', x === b) }); trend() });
-  $('pgsel').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b) return; PG = b.getAttribute('data-p'); [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b) }); draw() });
+  $('pgsel').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b) return; PG = b.getAttribute('data-p'); PGSET = true; [].forEach.call(this.children, function (x) { x.setAttribute('aria-pressed', x === b) }); draw() });
   [].forEach.call(document.querySelectorAll('.kind'), function (k) {
     k.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-k]'); if (!b) return;
@@ -456,9 +460,9 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 
   /* one day's headline numbers; null = not counted yet that day */
   function dayNums(d) {
-    var n = d.n, u = d.u || {}, v = (n['/join/|view'] || 0) + (n['/program/|view'] || 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
+    var n = d.n, u = d.u || {}, v = LAB.reduce(function (t, p) { return t + (n[p + '|view'] || 0) }, 0), uv = u['all|view'] || 0, uc = u['all|click'] || 0;
     if (!Object.keys(n).length) return { u: null, v: null, c: null, s: null, ct: null, cv: null };
-    var c = uv > 0 ? uc : (n['/join/|click'] || 0) + (n['/program/|click'] || 0);
+    var c = uv > 0 ? uc : LAB.reduce(function (t, p) { return t + (n[p + '|click'] || 0) }, 0);
     var ag = u['all|again'] > 0 || (uv > 0 && d.day > AGAIN_FROM) ? u['all|again'] || 0 : null;
     return { ag: ag, u: uv > 0 || !v ? uv : null, v: v, c: c, s: n.sale || 0, ct: uv > 0 ? uc / uv * 100 : null, cv: uv > 0 ? (n.sale || 0) / uv * 100 : null };
   }
@@ -497,6 +501,10 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   function draw() {
     $('out').hidden = false;   // first, so the charts can measure their width
     var days = J.days.filter(inSel), A = sum(days), all = sum(J.days);
+    if (!PGSET) {   // the Page tab opens on the page most people visited in the days shown, until one is picked
+      PG = ['/program/', '/exit-lab/', '/join/'].sort(function (a, b) { return (A.pu[b] || 0) - (A.pu[a] || 0) })[0];
+      [].forEach.call($('pgsel').children, function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-p') === PG) });
+    }
     // overview: the click-through and conversion area, compared with the period before when there is one
     conv(A, prevDays());
     pageCmp(A);
@@ -563,7 +571,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   }
   function pageCmp(A) {
     var best = Math.max.apply(null, [0].concat(LAB.map(function (pg) { return A.pu[pg] ? A.pc[pg] / A.pu[pg] : 0 })));
-    $('pgcmp').innerHTML = ['/program/', '/join/'].map(function (pg) {
+    $('pgcmp').innerHTML = ['/exit-lab/', '/program/', '/join/'].map(function (pg) {
       var u = A.pu[pg] || 0, c = A.pc[pg] || 0, r = u ? c / u * 100 : null;
       return '<div class="pgc"><h3>' + pg + '</h3><div class="big2"><b>' + rate(r) + '</b><span>click-through</span></div><p>' + num(u) + ' visited · ' + num(c) + ' clicked Join</p><div class="b"><i style="width:' + (r && best ? Math.round(r / 100 / best * 100) : 0) + '%"></i></div></div>';
     }).join('');

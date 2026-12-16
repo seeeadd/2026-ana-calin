@@ -79,7 +79,7 @@ module.exports = async function handler(req, res) {
   for (var t = FIRST; ; t += 864e5) { var d = C.nyDay(new Date(t)); if (days.indexOf(d) < 0) days.push(d); if (d >= today || days.length > 120) break }
   // per day: the counts, then the different people (api/ep-hit.js, api/ana-live.js) for each page and event
   var U = [];
-  ['/join/', '/program/', 'all'].forEach(function (p) { ['view', 'click'].forEach(function (e) { U.push(p + '|' + e) }) });
+  ['/join/', '/program/', '/exit-lab/', 'all'].forEach(function (p) { ['view', 'click'].forEach(function (e) { U.push(p + '|' + e) }) });
   ['/replays/', '/replays/day-1/', '/replays/day-2/', '/replays/day-3/', '/replay-1-free/', '/replay-2-free/', '/replay-3-free/'].forEach(function (p) { U.push(p + '|view') });
   U.push('live|main', 'live|vip', 'all|again');
   var cmds = [];

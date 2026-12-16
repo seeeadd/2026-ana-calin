@@ -1,5 +1,5 @@
 // The Exit Lab page counter (Thea, Dec 10; Ana asked for views, clicks and sales of the Exit Lab page).
-// assets/ep-count.js on /join/ and /program/ posts here: a "view" when the page opens, a "click" when someone heads to
+// assets/ep-count.js on /join/, /program/ and /exit-lab/ (added Dec 16) posts here: a "view" when the page opens, a "click" when someone heads to
 // the checkout. No cookies and nothing personal: the page, the event, the button, where they came from (utm_source or
 // the referring site), phone or computer, and the country Vercel reads from the connection. The IP is never kept.
 // Unique visitors per day (Thea, Dec 10), the way cookieless tools such as Plausible do it: a one-way hash of a secret
@@ -21,7 +21,7 @@
 var C = require('./_count');
 
 var ORIGINS = /^https:\/\/(2026-ana-calin[a-z0-9-]*\.vercel\.app|exitplan\.howwegrowtoday\.com)$/;
-var LAB = ['/join/', '/program/'];
+var LAB = ['/join/', '/program/', '/exit-lab/'];
 var PAGES = LAB.concat(['/replays/', '/replays/day-1/', '/replays/day-2/', '/replays/day-3/', '/replay-1-free/', '/replay-2-free/', '/replay-3-free/']);
 var BOTS = /bot|crawl|spider|slurp|preview|facebookexternalhit|headless|lighthouse|pingdom|monitor|curl|wget|python|node-fetch|axios/i;
 var AGE = 60 * 60 * 24 * 120;
@@ -75,7 +75,7 @@ module.exports = async function handler(req, res) {
   if (sec) cmds.push(['HINCRBY', k, f + '|in:' + sec, 1]);
   if (cta && sec) cmds.push(['HINCRBY', k, f + '|btn:' + cta + '@' + sec, 1]);
   if (plan) cmds.push(['HINCRBY', k, f + '|plan:' + plan, 1]);
-  // unique visitors per day (see the top): per page and event, and for the two Exit Lab pages together
+  // unique visitors per day (see the top): per page and event, and for the Exit Lab pages together
   var who = C.visitor(req, day), ai = -1;
   if (who) {
     cmds.push(['PFADD', 'ep:u:' + day + ':' + f, who], ['EXPIRE', 'ep:u:' + day + ':' + f, AGE]);

@@ -1,4 +1,4 @@
-/* The Exit Lab page counter (Thea, Dec 10), on /join/ and /program/ (and the replay pages, views only): one "view" when
+/* The Exit Lab page counter (Thea, Dec 10), on /join/, /program/ and /exit-lab/ (Dec 16) (and the replay pages, views only): one "view" when
    the page opens, one "click" when someone heads to the checkout (a [data-join] button while the doors are open). No
    cookies, nothing saved in the browser, no names or emails: only the page, the event, the button and where they came
    from (utm_source, or the site they came from). Sent to /api/ep-hit/, which counts it (see api/ep-hit.js). Read the
@@ -10,12 +10,12 @@
 (function () {
   if (navigator.webdriver) return;
   var page = location.pathname.replace(/\/?$/, '/');
-  if (!/^\/(join|program|replays(\/day-[123])?|replay-[123]-free)\/$/.test(page)) return;   // the pages counted (api/ep-hit.js)
+  if (!/^\/(join|program|exit-lab|replays(\/day-[123])?|replay-[123]-free)\/$/.test(page)) return;   // the pages counted (api/ep-hit.js)
   var q = new URLSearchParams(location.search);
   var src = q.get('utm_source') || '';
   if (!src && document.referrer) try { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h !== location.hostname) src = h } catch (e) {}
   var med = q.get('utm_medium') || '', tag = q.get('utm_content') || q.get('utm_campaign') || '';
-  var lab = page === '/join/' || page === '/program/';
+  var lab = page === '/join/' || page === '/program/' || page === '/exit-lab/';
   function send(o) {
     o.p = page; o.s = src.slice(0, 60); o.m = med.slice(0, 40); o.g = tag.slice(0, 60);
     var body = JSON.stringify(o);
