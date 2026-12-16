@@ -565,3 +565,20 @@ html:not([data-offer=build]) .xr-hs{border-top:0;padding-top:0;margin-top:20px}
 body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
 .xr-hkit .l{text-shadow:0 0 3px #F3EADC,0 0 3px #F3EADC,0 0 3px #F3EADC,0 0 6px #F3EADC,0 0 6px #F3EADC}
 @media (max-width:640px){.xr-hero:before{background:radial-gradient(300px 300px at 50% 64%,rgba(255,212,0,.28) 0%,rgba(255,212,0,0) 70%)}}
+/* hero v7 bg, round 3 (Dec 16, Sean: kraft "looks sad"): butter-cream field for the words, and a bright sun stage with
+   soft rays behind Ana and the kit, so the colour lives around the visual. */
+.xr-hero{background:#FFF6DF}
+.xr-hero:before{background:radial-gradient(900px 300px at 50% 0%,rgba(255,224,101,.45),rgba(255,224,101,0) 70%)}
+.xr-hv:before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:150px;bottom:-14px;width:min(1180px,calc(100vw - 48px));border-radius:40px;
+  background:radial-gradient(closest-side at 50% 38%,rgba(255,240,170,.9),rgba(255,240,170,0)),
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,236,140,.55) 0deg 6deg,rgba(255,236,140,0) 6deg 18deg),var(--sun)}
+.xr-hkit .l{text-shadow:0 0 3px var(--sun),0 0 3px var(--sun),0 0 3px var(--sun),0 0 6px var(--sun),0 0 6px var(--sun)}
+.xr-hp{border-color:var(--esp)}
+@media (max-width:640px){
+  .xr-hero:before{background:radial-gradient(400px 200px at 50% 0%,rgba(255,224,101,.45),rgba(255,224,101,0) 70%)}
+  .xr-hv:before{top:110px;width:calc(100vw - 20px);border-radius:28px}
+}
+.xr-hv:before{background:radial-gradient(closest-side at 50% 38%,rgba(255,240,170,.95),rgba(255,240,170,0)),
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,236,140,.4) 0deg 6deg,rgba(255,236,140,0) 6deg 18deg),var(--sun)}
+.xr-hs{margin-top:56px}
+@media (max-width:640px){.xr-hs{margin-top:40px}}
