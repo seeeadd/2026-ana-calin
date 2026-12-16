@@ -654,8 +654,8 @@ body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
 @media (max-width:640px){.xr-hero h1{font-size:34px;line-height:1.08;letter-spacing:-.03em}}
 @media (max-width:360px){.xr-hero h1{font-size:30px}}
 @media (min-width:901px){
-  .xr-hero h1{font-size:58px;max-width:none}
-  .xr-hero .xr-hl{display:inline-block;margin-top:4px}
+  .xr-hero h1{font-size:62px;max-width:980px;text-wrap:balance}
+  .xr-hero .xr-hl{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 }
 /* call window v2 (Dec 16, Sean: "the live review call of Ana [should] have better UI"): a light app window with a
    toolbar (dots, title, mic / camera / share, LIVE), Ana as the active speaker (sun ring, name tag with mic and level
