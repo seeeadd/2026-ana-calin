@@ -53,3 +53,27 @@
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close() });
   }
 })();
+
+/* ---- timeline: as you scroll, the line fills with sun and each week lights up when the line reaches it
+   (Dec 16, Sean: "where's the scroll animation each where it lights up", as on the reference page) */
+(function () {
+  var tl = document.querySelector('.xr-tl');
+  if (!tl) return;
+  tl.classList.add('tl-js');
+  var items = [].slice.call(tl.children), q = false;
+  function upd() {
+    q = false;
+    var r = tl.getBoundingClientRect(), mark = innerHeight * 0.6;
+    var p = (mark - r.top - 20) / Math.max(1, r.height - 40);
+    tl.style.setProperty('--tlp', Math.max(0, Math.min(1, p)).toFixed(4));
+    items.forEach(function (li) {
+      if (!li.offsetParent) return;
+      var lr = li.getBoundingClientRect();
+      var dot = innerWidth < 900 ? lr.top + 24 : lr.top + lr.height / 2;
+      li.classList.toggle('lit', dot < mark);
+    });
+  }
+  addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(upd) } }, { passive: true });
+  addEventListener('resize', upd);
+  upd();
+})();
