@@ -1,0 +1,55 @@
+/* /exit-lab/ v3 (Dec 16): the time until enrollment closes (header plate, hero line, phone bar, the big boxes), the
+   reader's own close time, the header slimming and the phone bar (as on /program/), and the proof viewer.
+   Checkout links: assets/exitlab.js ([data-join]); the close time is LAB.CLOSES there. */
+(function () {
+  var d = document, L = window.LAB || {}, CLOSES = L.CLOSES || Date.UTC(2026, 11, 25, 4, 59);
+  var qs = new URLSearchParams(location.search), t0 = Date.now();
+  var now = function () { return qs.get('now') ? Date.parse(qs.get('now')) + (Date.now() - t0) : Date.now() };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n };
+  var els = {}; ['d', 'h', 'm', 's'].forEach(function (k) { els[k] = d.querySelectorAll('[data-cd="' + k + '"]') });
+
+  /* ---- the countdown, every second */
+  function tick() {
+    var t = Math.max(0, CLOSES - now());
+    if (!t) { d.querySelectorAll('.lcd,.pb-cd,.xr-cd,.xr-big').forEach(function (e) { e.hidden = true }); return false }
+    var v = { d: String(Math.floor(t / 864e5)), h: pad(Math.floor(t / 36e5) % 24), m: pad(Math.floor(t / 6e4) % 60), s: pad(Math.floor(t / 1e3) % 60) };
+    Object.keys(v).forEach(function (k) { els[k].forEach(function (e) { if (e.textContent !== v[k]) e.textContent = v[k] }) });
+    return true;
+  }
+  if (tick()) { var iv = setInterval(function () { if (!tick()) clearInterval(iv) }, 1000) }
+  if (CLOSES - now() < 864e5) d.querySelectorAll('.lcd').forEach(function (e) { e.classList.add('last') });
+
+  /* ---- "11:59 pm New York" in the reader's own time */
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && !/New_York|Detroit|Toronto/.test(tz)) {
+      var lt = new Date(CLOSES).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: tz }).replace(' AM', ' am').replace(' PM', ' pm');
+      d.querySelectorAll('[data-local-close]').forEach(function (e) { e.textContent = e.closest('.hx') ? 'Doors close ' + lt + ' · ' + tz.split('/').pop().replace(/_/g, ' ') : '(' + lt + ' where you are)' });
+    }
+  } catch (e) {}
+
+  /* ---- the header slims once you scroll; the phone bar comes in after the hero (as on /program/) */
+  (function () {
+    var fb = d.querySelector('.fb'), on = false, q = false, pbar = d.getElementById('pbar'), hero = d.querySelector('[data-hero]');
+    function upd() {
+      q = false; var y = scrollY;
+      if (fb) { if (!on && y > 160) { on = true; fb.classList.add('min') } else if (on && y < 90) { on = false; fb.classList.remove('min') } }
+      if (pbar) pbar.classList.toggle('on', hero ? hero.getBoundingClientRect().bottom < 0 : y > 600);
+    }
+    addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(upd) } }, { passive: true }); upd();
+  })();
+
+  /* ---- proof: tap a screenshot to read it big; Esc, a tap or the button closes it */
+  var lb = d.querySelector('.xl-lb'), big = lb && lb.querySelector('img'), back = null;
+  function close() { lb.hidden = true; big.removeAttribute('src'); if (back) back.focus() }
+  d.querySelectorAll('.pf').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img'); back = b;
+      big.src = im.currentSrc || im.src; big.alt = im.alt; lb.hidden = false; lb.querySelector('button').focus();
+    });
+  });
+  if (lb) {
+    lb.addEventListener('click', close);
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !lb.hidden) close() });
+  }
+})();
