@@ -21,6 +21,7 @@
 // Only order.success counts (the first payment, so 2-payment buyers are tagged right away). Rebills, refunds and other
 // products are answered "ignored". Test-mode orders are tagged too, so a test with your own email shows up in Flodesk;
 // never test with a lead's email.
+var count = require('./_count');
 var FLODESK = 'https://api.flodesk.com/v1';
 var LAB_PRODUCT = '7';
 var BFY_UPSELL = '3';
@@ -142,24 +143,42 @@ module.exports = async function handler(req, res) {
   segs = segs.filter(function (s, i) { return segs.indexOf(s) === i });
   if (!segs.length) return res.status(200).json({ ok: true, ignored: 'other_product' });
 
+  // the Exit Lab page counter (api/_count.js, Dec 10): one sale per order id, so a ThriveCart retry never counts twice.
+  // Test orders are counted apart ("sale_test"). Only the order id is kept, never who bought. Does nothing if not set up.
+  if (segs.indexOf(SEG_LAB) >= 0) {
+    var oid = String(pick(b, ['order_id']) || pick(b, ['invoice_id']) || '').replace(/[^\w-]/g, '').slice(0, 60);
+    var isTest = /test/i.test(String(pick(b, ['mode']) || ''));
+    if (oid) {
+      var fresh = await count.redis([['SADD', 'ep:orders', oid]]);
+      var sk = isTest ? 'sale_test' : 'sale';   // and which way they paid (Dec 10): sale|plan:full or sale|plan:plan
+      if (fresh && fresh[0] === 1) await count.redis([['HINCRBY', 'ep:' + count.nyDay(), sk, 1], ['HINCRBY', 'ep:' + count.nyDay(), sk + '|plan:' + (twoPay(b) ? 'plan' : 'full'), 1], ['EXPIRE', 'ep:' + count.nyDay(), 60 * 60 * 24 * 120]]);
+    }
+  }
+
   var email = String(pick(b, ['customer', 'email']) || '').trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, error: 'email' });
   var first = String(pick(b, ['customer', 'first_name']) || '').trim();
   var last = String(pick(b, ['customer', 'last_name']) || '').trim();
 
-  try {
-    var sub = { email: email };
-    if (first) sub.first_name = first;
-    if (last) sub.last_name = last;
-    if (key) {
+  // Flodesk and Kit run on their own: one failing never stops the other. Any failure answers 500 so
+  // ThriveCart retries; both steps are safe to repeat.
+  var sub = { email: email };
+  if (first) sub.first_name = first;
+  if (last) sub.last_name = last;
+  var errors = [], segDone = 0, tagged = 0;
+  if (key) {
+    try {
       await flodesk('/subscribers', sub, key);   // creates them, or updates the name of someone already there
       await flodesk('/subscribers/' + encodeURIComponent(email) + '/segments', { segment_ids: segs }, key);
-    }
-    var tagged = 0;
-    if (process.env.KIT_API_KEY) tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full');
-    return res.status(200).json({ ok: true, segments: key ? segs.length : 0, kit: tagged, mode: String(pick(b, ['mode']) || '') });
-  } catch (e) {
-    // 500 so ThriveCart retries
-    return res.status(500).json({ ok: false, error: String(e && e.message || e) });
+      segDone = segs.length;
+    } catch (e) { errors.push('flodesk: ' + String(e && e.message || e)); }
   }
+  if (process.env.KIT_API_KEY) {
+    try { tagged = await kitTags(email, first, twoPay(b) ? 'lab_plan' : 'lab_full'); }
+    catch (e) { errors.push('kit: ' + String(e && e.message || e)); }
+  }
+  var out = { ok: !errors.length, segments: segDone, kit: tagged, mode: String(pick(b, ['mode']) || '') };
+  if (errors.length) out.errors = errors;
+  console.log('thrivecart-webhook', JSON.stringify({ items: got, segments: segDone, kit: tagged, errors: errors, mode: out.mode }));
+  return res.status(errors.length ? 500 : 200).json(out);
 };
