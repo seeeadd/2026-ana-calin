@@ -300,6 +300,51 @@ body[data-page=exit-lab] .xr-panel:not(.sun):not(.kr) .btn .bt,body[data-page=ex
 .xr-film img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:1.5px solid var(--ink);background:#fff}
 .xr-film span{font-size:12.5px;font-weight:700;color:var(--ink3);text-align:center}
 
+/* Dec 16, round 2 (Sean: "these 2 should look more distinct", "too zoomed", "button here fades", "not visual enough") */
+/* gift #1: a light card, her reader's page on a desk; gift #2: an espresso card, the email over the sea */
+.xr-gift.g1 .xr-rib{background:var(--sun);color:var(--ink)}
+.xr-gift.g1 .xr-gift-v{background:radial-gradient(rgba(26,20,18,.12) 1.2px,transparent 1.4px) 0 0/16px 16px,#F3EADC}
+.xr-br{position:absolute;left:7%;top:30px;width:74%;border-radius:12px;background:#fff;border:1.5px solid var(--ink);box-shadow:0 22px 34px -20px rgba(26,20,18,.6);overflow:hidden;text-align:left;color:var(--ink)}
+.xr-br-top{display:flex;align-items:center;gap:5px;padding:8px 10px;background:#F1ECE4;border-bottom:1px solid var(--line)}
+.xr-br-top i{width:7px;height:7px;border-radius:50%;background:#D8CFC4}
+.xr-br-top span{flex:1;margin-left:8px;padding:3px 10px;border-radius:99px;background:#fff;font-size:10px;color:var(--ink3)}
+.xr-br-s{padding:16px 18px 20px}
+.xr-br-s .b{display:flex;align-items:center;gap:6px;font-weight:800;font-size:12px}
+.xr-br-s .b i{font-style:normal;width:20px;height:20px;border-radius:6px;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--serif);font-size:14px}
+.xr-br-s .h{font:400 28px/1.02 var(--serif);margin-top:10px;max-width:15ch}
+.xr-br-s .p{font-size:12px;line-height:1.45;color:var(--ink2);margin-top:8px;max-width:30ch}
+.xr-br-s .c{display:inline-block;margin-top:12px;background:var(--blue);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:8px 14px}
+.xr-gift.g1 .xr-ph{position:absolute;right:6%;bottom:-40px;width:150px;margin:0;transform:rotate(4deg)}
+.xr-gift.g1 .xr-ph-s{padding:10px 10px 30px}
+.xr-gift.g1 .xr-ph-s .h{font-size:18px}
+.xr-gift.g1 .xr-ph-s .p{font-size:10px}
+.xr-gift.g2{background:radial-gradient(500px 300px at 50% 0,rgba(255,212,0,.14),transparent 70%),url(../img/vip/paint/tx-grain.webp) center/260px,var(--esp);color:#fff}
+.xr-gift.g2 .xr-rib{background:var(--pink);color:#fff;border-color:var(--ink)}
+.xr-gift.g2 h3{color:#fff}
+.xr-gift.g2 .xr-gift-v{border-color:rgba(255,255,255,.25)}
+.xr-gift.g2 .xr-gift-h{color:var(--sun)}
+.xr-gift.g2>p:not(.xr-rib):not(.xr-gift-h){color:rgba(255,255,255,.82)}
+.xr-gift.g2 .xr-ok li{color:#fff}
+.xr-gift.g2 .xr-mail{width:300px}
+/* the ticket's yellow stub turns cream on the yellow panel, so the button keeps its edge */
+body[data-page=exit-lab] .xr-panel.sun .btn .sf-b{background:#FFF4D6!important}
+/* bonus pictures: the whole product, not a crop */
+.xr-bon figure{background:radial-gradient(circle at 50% 55%,#fff 0,#F3EADC 75%);display:grid;place-items:center;padding:18px}
+.xr-bon figure img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 18px rgba(60,40,20,.22))}
+/* the recap: a picture for every line */
+.xr-rc-c li{flex-direction:row;align-items:center;gap:16px;padding:12px 16px 12px 12px}
+.xr-rc-c li>div{display:flex;flex-direction:column;min-width:0}
+.xr .xr-rc-i{flex:none;width:96px;height:76px;object-fit:contain;border-radius:10px;background:radial-gradient(circle at 50% 55%,#fff 0,#F3EADC 80%);padding:6px}
+.xr-rc-c.pink li{padding-top:22px}
+
+/* gift #1: her real pages, printed, on the desk */
+.xr-gift.g1 .xr-gift-v{overflow:hidden;background:#fff}
+.xr .xr-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.xr-gift.g1 .xr-tag{left:14px;right:auto;top:auto;bottom:14px;background:var(--esp);color:var(--sun);border-color:var(--ink)}
+/* bonus pictures sit inside their frame (a grid item ignores height:100%) */
+.xr-bon figure{position:relative}
+.xr-bon figure img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
+
 /* questions */
 .xr-faq{max-width:900px!important}
 .xr-faq details{border-bottom:1.5px solid rgba(26,20,18,.14)}
@@ -417,6 +462,12 @@ body[data-page=exit-lab] .xr-panel:not(.sun):not(.kr) .btn .bt,body[data-page=ex
   .xr-big b{font-size:40px}
   .xr-big span{font-size:12px}
   .xr-foot-l{flex-wrap:wrap;gap:14px}
+  .xr-br{left:5%;width:82%;top:22px}
+  .xr-br-s .h{font-size:22px}
+  .xr-gift.g1 .xr-ph{width:118px;right:3%;bottom:-50px}
+  .xr-gift.g2 .xr-mail{width:min(270px,100%)}
+  .xr .xr-rc-i{width:68px;height:56px}
+  .xr-rc-c li{gap:12px}
   .xr-who{padding:24px 16px 20px;margin-top:-30px!important;margin-bottom:80px!important}
   .xr-who-t{font-size:25px;padding-right:0}
   .xr-who-k{display:none}
@@ -433,3 +484,383 @@ body[data-page=exit-lab] .xr-panel:not(.sun):not(.kr) .btn .bt,body[data-page=ex
   .xr-hero h1{font-size:43px}
   .xr-h h2{font-size:35px}
 }
+
+/* ---- hero v7 (Dec 16, Sean: "less overwhelming", "make the bg different", "similar to yahya's page very simple",
+   "dont remove visuals maybe put it in middle"): one centred column on a flat sun field. Tag, headline, one line,
+   a big button, the price; then Ana's real portrait with the kit in front of her, in the middle; then the two gifts. */
+.xr-hero{position:relative;padding:118px 0 56px;text-align:center;background:var(--sun);border-radius:0 0 48px 48px;margin-bottom:24px;isolation:isolate}
+.xr-hero:before{content:"";position:absolute;inset:0;height:auto;z-index:-1;opacity:1;-webkit-mask:none;mask:none;border-radius:inherit;
+  background:radial-gradient(700px 520px at 50% 68%,#FFE88A 0%,rgba(255,232,138,0) 70%)}
+.xr-hero:after{display:none}
+.xr-hc{display:flex;flex-direction:column;align-items:center;width:min(1000px,calc(100% - 48px));margin:0 auto;padding-top:28px}
+.xr-hero .xr-pill{background:var(--esp);color:#FFF4D6;box-shadow:none;font-size:13px;padding:10px 18px;letter-spacing:.12em}
+.xr-hero .xr-pill i{background:rgba(255,244,214,.35)}
+.xr-hero .xr-pill span{color:var(--sun)}
+.xr-hero h1{font:400 76px/1 var(--serif);letter-spacing:-.025em;margin:24px auto 0;max-width:920px;color:var(--esp)}
+.xr-hero .xr-hl{display:inline;background:linear-gradient(transparent 60%,#FFF4D6 60%,#FFF4D6 92%,transparent 92%)}
+.xr-hd .xr-lede{margin:22px auto 0!important;max-width:620px;text-wrap:balance;font-size:21px;line-height:1.5;color:var(--esp)}
+.xr-hd .xr-full{margin:14px auto 0!important;max-width:620px}
+.xr-hb{display:flex;flex-direction:column;align-items:center}
+.xr-hb .xr-go{margin-top:34px;min-width:440px}
+body[data-page=exit-lab] .xr-hero .btn .sf-b{background:#FFF4D6!important}
+.xr-hb .btn .bt{white-space:nowrap}
+.xr-hb .xr-price{margin-top:16px;font-size:15.5px;color:rgba(43,31,18,.75)}
+.xr-hb .xr-price b{color:var(--esp)}
+/* the visual, in the middle */
+.xr-hv{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:56px;width:100%}
+.xr-hp{position:relative;width:400px;height:500px;margin:0;border-radius:28px;overflow:hidden;border:2px solid var(--esp);box-shadow:0 30px 60px -30px rgba(43,31,18,.6);background:#E9DDD0}
+.xr-hp img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
+.xr-hlive{position:absolute;left:16px;top:16px;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:99px;background:var(--cream);border:1.5px solid var(--esp);font:800 13.5px/1 var(--sans);color:var(--esp)}
+.xr-hlive i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(224,38,60,.2)}
+.xr-hkit{position:relative;width:760px;max-width:100%;margin-top:-170px}
+.xr-hkit img{width:100%;height:auto;filter:drop-shadow(0 18px 22px rgba(43,31,18,.22))}
+.xr-hkit .l{position:absolute;font:700 15px/1 var(--sans);color:var(--esp);white-space:nowrap;
+  text-shadow:0 0 3px var(--sun),0 0 3px var(--sun),0 0 3px var(--sun),0 0 6px var(--sun),0 0 6px var(--sun)}
+.xr-hkit .l1{left:9%;top:-3%}
+.xr-hkit .l2{right:-4%;top:57%}
+.xr-hkit .l3{right:-2%;top:16%}
+.xr-hkit .l4{left:50%;top:56%}
+/* the two gifts */
+.xr-hs{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;width:100%;margin-top:40px;padding-top:26px;border-top:1.5px dashed rgba(43,31,18,.3);text-align:left}
+.xr-hs-i{display:flex;align-items:center;gap:16px;font-size:17px;line-height:1.35;color:var(--esp)}
+.xr-hs-i b{color:var(--esp)}
+.xr-hs-i img.pg{flex:none;width:140px;height:88px;object-fit:cover;object-position:top;border:1.5px solid var(--esp);border-radius:8px;background:#fff}
+.xr-hs-i img.hwg{flex:none;width:70px;height:auto;background:#fff;border-radius:8px;padding:8px 10px;border:1.5px solid var(--esp);box-sizing:content-box}
+.xr-hs-n{grid-column:1/-1;font-size:14px;color:rgba(43,31,18,.7);text-align:center}
+html:not([data-offer=build]) .xr-hs{border-top:0;padding-top:0;margin-top:20px}
+@media (max-width:900px){
+  .xr-hero h1{font-size:60px}
+  .xr-hkit{width:620px;margin-top:-140px}
+}
+@media (max-width:640px){
+  .xr-hero{padding:104px 0 40px;border-radius:0 0 32px 32px}
+  .xr-hc{width:calc(100% - 36px);padding-top:28px}
+  .xr-hero .xr-pill{font-size:11px;padding:8px 14px}
+  .xr-hero .xr-pill em{display:none}
+  .xr-hero h1{font-size:42px;line-height:1.03;margin-top:18px}
+  .xr-hd .xr-lede{font-size:17.5px;margin-top:16px!important}
+  .xr-hb .xr-go{min-width:0;width:100%;margin-top:26px}
+  .xr-hb .xr-price{font-size:14px}
+  .xr-hv{margin-top:36px}
+  .xr-hp{width:250px;height:320px;border-radius:22px}
+  .xr-hlive{left:10px;top:10px;font-size:11.5px;padding:7px 10px}
+  .xr-hkit{width:min(360px,100%);margin-top:-100px}
+  .xr-hkit .l{font-size:12.5px}
+  .xr-hkit .l2,.xr-hkit .l3{display:none}
+  .xr-hkit .l1{left:2%;top:0}
+  .xr-hs{grid-template-columns:1fr;margin-top:30px}
+  .xr-hs-i{font-size:15.5px}
+  .xr-hs-i img.pg{width:110px;height:69px}
+  .xr-hs-i img.hwg{width:52px}
+}
+@media (max-width:360px){
+  .xr-hero h1{font-size:37px}
+  .xr-hb .btn .bt{font-size:17px!important}
+}
+/* hero v7 bg, round 2 (Dec 16, Sean: "too yellow"): kraft field; yellow only as the headline marker, the button stub
+   and a soft glow behind Ana. */
+.xr-hero{background:#F3EADC}
+.xr-hero:before{background:radial-gradient(520px 460px at 50% 66%,rgba(255,212,0,.28) 0%,rgba(255,212,0,0) 70%)}
+.xr-hero .xr-hl{background:linear-gradient(transparent 60%,var(--sun) 60%,var(--sun) 92%,transparent 92%)}
+body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
+.xr-hkit .l{text-shadow:0 0 3px #F3EADC,0 0 3px #F3EADC,0 0 3px #F3EADC,0 0 6px #F3EADC,0 0 6px #F3EADC}
+@media (max-width:640px){.xr-hero:before{background:radial-gradient(300px 300px at 50% 64%,rgba(255,212,0,.28) 0%,rgba(255,212,0,0) 70%)}}
+/* hero v7 bg, round 3 (Dec 16, Sean: kraft "looks sad"): butter-cream field for the words, and a bright sun stage with
+   soft rays behind Ana and the kit, so the colour lives around the visual. */
+.xr-hero{background:#FFF6DF}
+.xr-hero:before{background:radial-gradient(900px 300px at 50% 0%,rgba(255,224,101,.45),rgba(255,224,101,0) 70%)}
+.xr-hv:before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);top:150px;bottom:-14px;width:min(1180px,calc(100vw - 48px));border-radius:40px;
+  background:radial-gradient(closest-side at 50% 38%,rgba(255,240,170,.9),rgba(255,240,170,0)),
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,236,140,.55) 0deg 6deg,rgba(255,236,140,0) 6deg 18deg),var(--sun)}
+.xr-hkit .l{text-shadow:0 0 3px var(--sun),0 0 3px var(--sun),0 0 3px var(--sun),0 0 6px var(--sun),0 0 6px var(--sun)}
+.xr-hp{border-color:var(--esp)}
+@media (max-width:640px){
+  .xr-hero:before{background:radial-gradient(400px 200px at 50% 0%,rgba(255,224,101,.45),rgba(255,224,101,0) 70%)}
+  .xr-hv:before{top:110px;width:calc(100vw - 20px);border-radius:28px}
+}
+.xr-hv:before{background:radial-gradient(closest-side at 50% 38%,rgba(255,240,170,.95),rgba(255,240,170,0)),
+  repeating-conic-gradient(from 0deg at 50% 38%,rgba(255,236,140,.4) 0deg 6deg,rgba(255,236,140,0) 6deg 18deg),var(--sun)}
+.xr-hs{margin-top:56px}
+@media (max-width:640px){.xr-hs{margin-top:40px}}
+/* Ana's call window (Dec 16, Sean: "make Ana's screen better, it looks very empty") and complete, readable kit labels
+   ("fix the text on the mockup ... complete, readable, and placed properly"). */
+.xr-hp{width:420px;height:520px;display:flex;flex-direction:column;background:var(--esp);border-radius:22px}
+.xr-hp-bar{flex:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 14px;background:var(--esp);color:#FFF4D6;font:700 13.5px/1 var(--sans)}
+.xr-hp-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,244,214,.28)}
+.xr-hp-bar span{margin-left:8px}
+.xr-hp-bar em{margin-left:auto;font-style:normal;font:800 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:6px 9px 5px 20px;border-radius:99px;position:relative}
+.xr-hp-bar em:before{content:"";position:absolute;left:8px;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#fff}
+.xr-hp-v{position:relative;flex:1;overflow:hidden;border-radius:0 0 20px 20px;background:#E9DDD0}
+.xr .xr-hp-v>img{position:absolute;width:112%;max-width:none;height:auto;left:-7%;top:-178px;object-fit:fill}
+.xr-hp-name{position:absolute;left:12px;top:12px;margin:0;padding:7px 11px;border-radius:8px;background:rgba(43,31,18,.78);color:#fff;font:700 13px/1 var(--sans)}
+.xr-hp-share{position:absolute;right:12px;top:12px;width:132px;padding:5px 5px 7px;border-radius:10px;background:var(--cream);border:1.5px solid var(--esp);box-shadow:3px 3px 0 var(--esp)}
+.xr .xr-hp-share img{display:block;width:100%;height:72px;object-fit:cover;object-position:top;border-radius:6px}
+.xr-hp-share span{display:block;margin-top:6px;font:700 11.5px/1 var(--sans);color:var(--esp);text-align:center}
+.xr-hp-cap{position:absolute;left:50%;bottom:-1px;transform:translate(-50%,0);display:none}
+.xr-hlive{display:none}
+/* labels: a dot on the item, a short line, a cream chip outside the kit */
+.xr-hkit{padding-bottom:46px}
+.xr-hkit .l{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--esp);box-shadow:0 0 0 3px #FFF4D6;text-shadow:none;font:inherit;z-index:2;--d:56px}
+.xr-hkit .l:before{content:"";position:absolute;background:var(--esp)}
+.xr-hkit .l b{position:absolute;white-space:nowrap;padding:9px 14px 8px;border-radius:99px;background:#FFFCF5;border:1.5px solid var(--esp);box-shadow:3px 3px 0 var(--esp);font:700 14.5px/1 var(--sans);color:var(--esp)}
+.xr-hkit .l.xk-t,.xr-hkit .l.xk-w{--side:l}
+.xr-hkit .xk-t,.xr-hkit .xk-w{}
+.xr-hkit .xk-t:before,.xr-hkit .xk-w:before{right:5px;top:4.25px;width:var(--d);height:1.5px}
+.xr-hkit .xk-t b,.xr-hkit .xk-w b{right:calc(5px + var(--d));top:50%;transform:translateY(-50%)}
+.xr-hkit .xk-v:before,.xr-hkit .xk-c:before{left:5px;top:4.25px;width:var(--d);height:1.5px}
+.xr-hkit .xk-v b,.xr-hkit .xk-c b{left:calc(5px + var(--d));top:50%;transform:translateY(-50%)}
+.xr-hkit .xk-g:before{left:4.25px;top:5px;width:1.5px;height:var(--d)}
+.xr-hkit .xk-g b{top:calc(5px + var(--d));left:50%;transform:translateX(-50%)}
+.xr-hkit .xk-t{left:24%;top:21%;--d:118px}
+.xr-hkit .xk-w{left:5%;top:52%;--d:52px}
+.xr-hkit .xk-g{left:62%;top:91%;--d:22px}
+.xr-hkit .xk-v{left:96%;top:36%;--d:44px}
+.xr-hkit .xk-c{left:92%;top:79%;--d:76px}
+.xr-hkit .l1,.xr-hkit .l2,.xr-hkit .l3,.xr-hkit .l4{display:none}
+@media (max-width:1180px){
+  .xr-hkit{width:640px;margin-top:-150px}
+  .xr-hkit .xk-t{--d:64px}.xr-hkit .xk-w{--d:22px}.xr-hkit .xk-v{--d:20px}.xr-hkit .xk-c{--d:36px}
+}
+/* phones and small tablets: no room beside the kit, so the labels become a row of chips under it */
+@media (max-width:980px){
+  .xr-hkit{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding-bottom:0}
+  .xr-hkit img{flex:0 0 100%}
+  .xr-hkit .l,.xr-hkit .l2,.xr-hkit .l3{position:static;display:block;width:auto;height:auto;margin:0;background:none;box-shadow:none}
+  .xr-hkit .l:before{display:none}
+  .xr-hkit .l b{position:static;transform:none!important;display:block;font-size:13px;padding:8px 12px 7px;box-shadow:2px 2px 0 var(--esp)}
+}
+@media (max-width:640px){
+  .xr-hp{width:270px;height:350px;border-radius:18px}
+  .xr-hp-bar{height:34px;font-size:12px;padding:0 11px;gap:5px}
+  .xr-hp-bar i{width:7px;height:7px}
+  .xr-hp-bar em{font-size:9.5px;padding:5px 7px 4px 16px}.xr-hp-bar em:before{left:6px;width:5px;height:5px;margin-top:-2.5px}
+  .xr .xr-hp-v>img{width:120%;left:-12%;top:-128px}
+  .xr-hp-name{left:8px;top:8px;font-size:11px;padding:5px 8px}
+  .xr-hp-share{right:8px;top:8px;width:92px;padding:4px 4px 5px;box-shadow:2px 2px 0 var(--esp)}
+  .xr .xr-hp-share img{height:50px}
+  .xr-hp-share span{font-size:9.5px;margin-top:4px}
+  .xr-hkit{margin-top:-96px}
+}
+@media (max-width:980px){.xr-hkit{align-content:flex-start;row-gap:8px}}
+/* Dec 16, Sean: "make the background lighter", "make the heading sans-serif instead of serif". The sunburst stage is
+   gone ("think of something fresh"); the hero is a light cream field until the new background lands. */
+.xr-hero{background:#FFFCF4}
+.xr-hero:before{background:radial-gradient(800px 260px at 50% 0%,rgba(255,224,101,.22),rgba(255,224,101,0) 70%)}
+.xr-hv:before{display:none}
+.xr-hero h1{font:800 64px/1.04 var(--sans);letter-spacing:-.035em;max-width:900px;color:var(--esp)}
+.xr-hero .xr-hl{font-style:normal;color:var(--esp);background:linear-gradient(transparent 64%,var(--sun) 64%,var(--sun) 94%,transparent 94%)}
+.xr-hkit .l{box-shadow:0 0 0 3px #FFFCF4}
+@media (max-width:900px){.xr-hero h1{font-size:50px}}
+@media (max-width:640px){.xr-hero h1{font-size:34px;line-height:1.08;letter-spacing:-.03em}}
+@media (max-width:360px){.xr-hero h1{font-size:30px}}
+@media (min-width:901px){
+  .xr-hero h1{font-size:62px;max-width:980px;text-wrap:balance}
+  .xr-hero .xr-hl{display:inline;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+}
+/* call window v2 (Dec 16, Sean: "the live review call of Ana [should] have better UI"): a light app window with a
+   toolbar (dots, title, mic / camera / share, LIVE), Ana as the active speaker (sun ring, name tag with mic and level
+   bars), and a side rail: your shared sales page and your own tile. */
+.xr-hp{width:540px;height:520px;display:flex;flex-direction:column;background:#FFFCF5;border:2px solid var(--esp);border-radius:22px;box-shadow:6px 6px 0 var(--esp),0 40px 60px -30px rgba(43,31,18,.45);overflow:hidden}
+.xr-hp-bar{flex:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:#FFFCF5;color:var(--esp);border-bottom:1.5px solid rgba(43,31,18,.12);font:700 14px/1 var(--sans)}
+.xr-hp-bar i{background:none;width:auto;height:auto;border-radius:0}
+.xr-hp-dots{display:flex;gap:6px}
+.xr-hp-dots i{width:11px!important;height:11px!important;border-radius:50%!important;border:1.5px solid var(--esp)}
+.xr-hp-dots i:nth-child(1){background:#F2A08E!important}.xr-hp-dots i:nth-child(2){background:var(--sun)!important}.xr-hp-dots i:nth-child(3){background:#BFD7EE!important}
+.xr-hp-t{margin-left:4px}
+.xr-hp-ctl{display:flex;gap:6px;margin-left:auto}
+.xr-hp-ctl i{display:grid;place-items:center;width:30px!important;height:30px!important;border-radius:9px!important;background:#F3EADC!important;color:var(--esp)}
+.xr-hp-ctl i.on{background:var(--blue,#1B63A9)!important;color:#fff}
+.xr-hp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xr-hp-bar em{margin-left:4px}
+.xr-hp-body{flex:1;display:flex;gap:10px;padding:10px;min-height:0;background:#F3EADC}
+.xr-hp-v{position:relative;flex:1;overflow:hidden;border-radius:14px;background:#E9DDD0;box-shadow:0 0 0 3px var(--sun),0 0 0 4.5px var(--esp)}
+.xr .xr-hp-v>img{position:absolute;width:118%;max-width:none;height:auto;left:-9%;top:-160px}
+.xr-hp-name{position:absolute;left:10px;top:10px;margin:0;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:9px;background:rgba(43,31,18,.8);color:#fff;font:700 13px/1 var(--sans)}
+.xr-hp-name svg{width:14px;height:14px}
+.xr-hp-eq{display:flex;align-items:flex-end;gap:2px;height:12px;margin-left:2px}
+.xr-hp-eq i{width:3px;border-radius:2px;background:var(--sun);animation:xrEq 1s ease-in-out infinite}
+.xr-hp-eq i:nth-child(1){height:6px}.xr-hp-eq i:nth-child(2){height:12px;animation-delay:.2s}.xr-hp-eq i:nth-child(3){height:8px;animation-delay:.4s}
+@keyframes xrEq{50%{transform:scaleY(.45)}}
+.xr-hp-eq i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.xr-hp-eq i{animation:none}}
+.xr-hp-rail{flex:none;width:132px;display:flex;flex-direction:column;gap:10px}
+.xr-hp-rail .xr-hp-share{position:static;width:auto;padding:0;border:1.5px solid var(--esp);border-radius:12px;background:#fff;box-shadow:none;overflow:hidden}
+.xr .xr-hp-rail .xr-hp-share img{height:84px;border-radius:0}
+.xr-hp-rail .xr-hp-share span{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:7px 4px;background:var(--blue,#1B63A9);color:#fff;font:700 11.5px/1 var(--sans)}
+.xr-hp-rail .xr-hp-share svg{width:13px;height:13px}
+.xr-hp-you{position:relative;height:104px;border-radius:12px;background:var(--esp);display:grid;place-items:center}
+.xr-hp-you b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--esp);font:800 14px/1 var(--sans)}
+.xr-hp-you span{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;color:#FFF4D6;font:700 11px/1 var(--sans)}
+.xr-hp-you svg{width:12px;height:12px;color:#F2A08E}
+.xr-hp-share:not(.xr-hp-rail .xr-hp-share){display:none}
+@media (max-width:640px){
+  .xr-hp{width:min(330px,100%);height:360px;border-radius:18px;box-shadow:4px 4px 0 var(--esp),0 30px 40px -24px rgba(43,31,18,.45)}
+  .xr-hp-bar{height:40px;padding:0 10px;gap:7px;font-size:12px}
+  .xr-hp-dots{gap:4px}.xr-hp-dots i{width:9px!important;height:9px!important}
+  .xr-hp-ctl{gap:4px}.xr-hp-ctl i{width:24px!important;height:24px!important;border-radius:7px!important}
+  .xr-hp svg{width:13px;height:13px}
+  .xr-hp-bar em{font-size:9.5px;padding:5px 7px 4px 16px}
+  .xr-hp-body{padding:7px;gap:7px}
+  .xr .xr-hp-v>img{width:125%;left:-12%;top:-110px}
+  .xr-hp-name{left:7px;top:7px;font-size:11px;padding:5px 8px 5px 6px}
+  .xr-hp-rail{width:78px;gap:7px}
+  .xr .xr-hp-rail .xr-hp-share img{height:50px}
+  .xr-hp-rail .xr-hp-share span{font-size:8.5px;padding:5px 2px;gap:3px}
+  .xr-hp-rail .xr-hp-share svg{display:none}
+  .xr-hp-you{height:64px}.xr-hp-you b{width:30px;height:30px;font-size:10.5px}
+  .xr-hp-you span{font-size:8.5px;left:5px;bottom:5px}.xr-hp-you svg{width:9px;height:9px}
+  .xr-hp-t{display:none}
+}
+@media (max-width:360px){.xr-hp-ctl{display:none}}
+.xr-hp-bar,.xr-hp-body{align-self:stretch}
+.xr-hp-you b svg{width:24px;height:24px;stroke-width:2.2}
+/* label icons (Dec 16, Sean: "add graphics or icons before the words ... an Ana-branded graphic beside it") */
+.xr-hkit .l b{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px}
+.xr-hkit .ki{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp);color:var(--esp);position:relative}
+.xr-hkit .ki svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.xr-hkit .ki.ana{background:#E9DDD0}
+.xr .xr-hkit .ki.ana img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:none}
+.xr-hkit .ki.ana s{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp)}
+.xr-hkit .ki.ana s svg{width:9px;height:9px;fill:var(--esp);stroke:none}
+@media (max-width:980px){
+  .xr-hkit .l b{padding:4px 11px 4px 4px;gap:6px}
+  .xr-hkit .ki{width:23px;height:23px}
+  .xr-hkit .ki svg{width:12.5px;height:12.5px}
+  .xr-hkit .ki.ana s{width:12px;height:12px;right:-4px;bottom:-3px}.xr-hkit .ki.ana s svg{width:7px;height:7px}
+}
+.xr-hp-bar .xr-hp-ctl{margin-left:auto}.xr-hp-bar .xr-hp-dots{margin-left:0}
+/* hero tag (Dec 16, Sean: "make this more obvious and easier to read ... put a graphic on January") */
+.xr-hero .xr-tag2{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 16px;border-radius:99px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:700 16px/1 var(--sans);letter-spacing:0;text-transform:none}
+.xr .xr-tag2 .fl{width:13px;height:26px}
+.xr-hero .xr-tag2 b{font-weight:800;color:var(--esp)}
+.xr-hero .xr-tag2 i{width:1.5px;height:24px;background:rgba(43,31,18,.25)}
+.xr-tag2 .cal{display:flex;flex-direction:column;width:34px;border-radius:7px;overflow:hidden;border:1.5px solid var(--esp);background:#fff;text-align:center;box-shadow:2px 2px 0 var(--sun)}
+.xr-tag2 .cal small{display:block;padding:3px 0 2px;background:var(--red);color:#fff;font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.xr-tag2 .cal strong{display:block;padding:3px 0 3px;font:800 16px/1 var(--sans);color:var(--esp)}
+.xr-hero .xr-tag2 .tx{color:var(--esp)}
+.xr-hero .xr-tag2 em{font-style:normal;font-weight:600;color:rgba(43,31,18,.7)}
+@media (max-width:640px){
+  .xr-hero .xr-tag2{gap:9px;padding:6px 14px 6px 12px;font-size:14px}
+  .xr .xr-tag2 .fl{width:11px;height:22px}
+  .xr-tag2 .cal{width:29px}.xr-tag2 .cal small{font-size:8px}.xr-tag2 .cal strong{font-size:14px}
+  .xr-hero .xr-tag2 em{display:none}
+}
+@media (max-width:360px){.xr-hero .xr-tag2{font-size:13px;gap:7px}}
+/* lede emphasis (Dec 16, Sean: "add formatting or emphasis on the description under the headline") */
+.xr-hd .xr-lede b{font-weight:800;color:var(--esp)}
+.xr-hd .xr-lede u{text-decoration:none;font-weight:800;color:var(--esp);background:linear-gradient(transparent 70%,var(--sun) 70%,var(--sun) 95%,transparent 95%);padding:0 2px}
+.xr-hp-you b svg{stroke:var(--esp)}
+
+/* ==== the hero's direction, carried through the page (Dec 16, Sean: "use that direction for the rest of the page,
+   combine it with the design you've already made"): sans headings with the sun marker, light panels with yellow only as
+   an accent, cream chips with a small branded icon for every eyebrow and badge, bold on the phrases that sell. ==== */
+body[data-page=exit-lab]{background:#FFFCF4}
+/* headings */
+body[data-page=exit-lab] .xr .xr-h h2,body[data-page=exit-lab] .xr .xr-gq h2{font:800 clamp(32px,3.9vw,52px)/1.08 var(--sans);letter-spacing:-.035em;color:var(--esp);max-width:920px;margin-left:auto;margin-right:auto;text-wrap:balance}
+body[data-page=exit-lab] .xr .xr-h h2 em,body[data-page=exit-lab] .xr .xr-gq h2 em{font-style:normal;color:var(--esp);background:linear-gradient(transparent 62%,var(--sun) 62%,var(--sun) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .06em}
+body[data-page=exit-lab] .xr .xr-h.d h2,body[data-page=exit-lab] .xr .blu .xr-h h2{color:#FFFCF4}
+body[data-page=exit-lab] .xr .xr-h.d h2 em,body[data-page=exit-lab] .xr .blu .xr-h h2 em{color:var(--sun);background:none;padding:0}
+body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:19px;line-height:1.5}
+body[data-page=exit-lab] .xr .xr-h>p b{font-weight:800}
+body[data-page=exit-lab] .xr .xr-h:not(.d)>p:not(.xr-eye) b{color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-h.d>p b,body[data-page=exit-lab] .xr .blu .xr-h>p b{color:#fff}
+/* card titles and captions: the same sans, no italics */
+body[data-page=exit-lab] .xr :is(.xr-flow .t,.xr-two-h,.xr-six h3,.xr-gift-h,.xr-ph-s .h,.xr-br-s .h,.xr-bon h3,.xr-win b,.xr-rc-c h3,.xr-pay-o b,.xr-tl-c h3,.xr-ana h3,.xr-team h3,.xr-ana-n b,.xr-who-t,.xr-rcpt-r>b,.xr-rcpt-due b){font-family:var(--sans);font-style:normal;font-weight:800;letter-spacing:-.025em}
+body[data-page=exit-lab] .xr .xr-flow .t{font-size:19px;line-height:1.3}
+body[data-page=exit-lab] .xr .xr-two-h{font-size:24px}
+body[data-page=exit-lab] .xr .xr-six h3{font-size:19px;line-height:1.3}
+body[data-page=exit-lab] .xr .xr-gift-h{font-size:21px;line-height:1.3}
+body[data-page=exit-lab] .xr :is(.xr-ph-s .h,.xr-br-s .h){font-size:19px;line-height:1.15}
+body[data-page=exit-lab] .xr :is(.xr-ph-s .b i,.xr-br-s .b i){font-family:var(--sans);font-weight:800;font-size:12px}
+body[data-page=exit-lab] .xr .xr-bon h3{font-size:30px;line-height:1.1}
+body[data-page=exit-lab] .xr .xr-win b{font-size:24px;line-height:1.12}
+body[data-page=exit-lab] .xr .xr-rc-c h3{font-size:26px}
+body[data-page=exit-lab] .xr .xr-tl-c h3{font-size:22px;line-height:1.2}
+body[data-page=exit-lab] .xr :is(.xr-ana h3,.xr-team h3){font-size:42px;line-height:1.05}
+body[data-page=exit-lab] .xr .xr-ana-n b{font-size:28px}
+body[data-page=exit-lab] .xr .xr-who-t{font-size:22px}
+body[data-page=exit-lab] .xr .xr-rcpt-r>b{font-size:32px}
+body[data-page=exit-lab] .xr .xr-rcpt-due b{font-size:40px}
+/* icon chips: eyebrows and badges */
+.xr .ki{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp);color:var(--esp);font-style:normal}
+.xr .ki svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+body[data-page=exit-lab] .xr .xr-eye{display:inline-flex;align-items:center;gap:9px;padding:5px 16px 5px 5px;border-radius:99px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);font:700 15px/1 var(--sans);letter-spacing:0;text-transform:none;color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-h.d .xr-eye,body[data-page=exit-lab] .xr .blu .xr-eye{box-shadow:3px 3px 0 var(--sun);border-color:#FFFCF5}
+.xr .xr-eye .cal{display:flex;flex-direction:column;width:28px;border-radius:6px;overflow:hidden;border:1.5px solid var(--esp);background:#fff;text-align:center}
+.xr .xr-eye .cal small{display:block;padding:2px 0 1px;background:var(--red);color:#fff;font:800 7.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.xr .xr-eye .cal strong{display:block;padding:2px 0;font:800 13px/1 var(--sans);color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-badge{display:inline-flex;align-items:center;gap:8px;padding:4px 15px 4px 4px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:800 13px/1 var(--sans);letter-spacing:.04em;white-space:nowrap}
+body[data-page=exit-lab] .xr .xr-badge .ki{width:24px;height:24px}
+body[data-page=exit-lab] .xr .xr-badge .ki svg{width:13px;height:13px}
+body[data-page=exit-lab] .xr .xr-badge.g{background:#FFFCF5;color:var(--esp)}
+body[data-page=exit-lab] .xr .xr-badge.g .ki{background:#F7B9C4}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge{padding:3px 11px 3px 3px;font-size:11px;gap:6px}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge .ki{width:19px;height:19px}
+body[data-page=exit-lab] .xr .xr-rc-c li .xr-badge .ki svg{width:10px;height:10px}
+/* panels: the yellow and kraft fields go light; yellow stays as an accent (offset shadow, markers, stubs) */
+body[data-page=exit-lab] .xr .xr-panel.sun,body[data-page=exit-lab] .xr .xr-panel.kr{background:#fff;border:2px solid var(--esp);box-shadow:10px 10px 0 var(--sun)}
+body[data-page=exit-lab] .xr .xr-panel.kr{box-shadow:10px 10px 0 #F3EADC}
+body[data-page=exit-lab] .xr .xr-panel.sun .btn .sf-b,body[data-page=exit-lab] .xr .xr-panel.kr .btn .sf-b{background:var(--sun)!important}
+.sun .xr-h .xr-eye{color:var(--esp)}
+/* guarantee: a light card with a shield badge instead of the painted seal */
+body[data-page=exit-lab] .xr .xr-gq{background:#fff;border:2px solid var(--esp);box-shadow:10px 10px 0 var(--sun)}
+.xr .xr-shield{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);display:grid;place-items:center;width:96px;height:96px;border-radius:50%;background:var(--sun);border:2px solid var(--esp);box-shadow:4px 4px 0 var(--esp);color:var(--esp)}
+.xr .xr-shield svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:640px){
+  body[data-page=exit-lab] .xr .xr-h h2,body[data-page=exit-lab] .xr .xr-gq h2{font-size:30px;line-height:1.12}
+  body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:17px}
+  body[data-page=exit-lab] .xr .xr-eye{font-size:13.5px;padding:4px 13px 4px 4px;gap:7px}
+  .xr .ki{width:22px;height:22px}.xr .ki svg{width:12px;height:12px}
+  body[data-page=exit-lab] .xr .xr-panel.sun,body[data-page=exit-lab] .xr .xr-panel.kr,body[data-page=exit-lab] .xr .xr-gq{box-shadow:6px 6px 0 var(--sun)}
+  body[data-page=exit-lab] .xr .xr-panel.kr{box-shadow:6px 6px 0 #F3EADC}
+  body[data-page=exit-lab] .xr :is(.xr-ana h3,.xr-team h3){font-size:34px}
+  body[data-page=exit-lab] .xr .xr-bon h3{font-size:25px}
+  .xr .xr-shield{width:76px;height:76px}.xr .xr-shield svg{width:38px;height:38px}
+}
+/* Yahya's hero order (Dec 16, Sean: "follow Yahya's structure with the copy and the reference page"): pre-line, the
+   two-line headline, the "Even if" line, a short proof paragraph, the button, a "Doors close in" line. */
+.xr-hero .xr-ht .xr-pre{margin:26px auto 0!important;font:700 26px/1.25 var(--sans);letter-spacing:-.02em;color:var(--esp);text-align:center}
+.xr-hero .xr-ht .xr-pre em{font-style:normal;color:var(--blue,#1B63A9)}
+.xr-hero h1{margin-top:10px}
+.xr-hero .xr-ht .xr-sub{margin:14px auto 0!important;font:800 26px/1.2 var(--sans);letter-spacing:-.02em;color:var(--esp);text-align:center}
+body[data-page=exit-lab] .xr .xr-hd .xr-lede{max-width:700px;font-size:19px;line-height:1.55;text-wrap:pretty}
+.xr-hb .xr-cd{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:18px 0 0!important;font:500 17px/1.2 var(--sans);color:rgba(43,31,18,.7)}
+.xr-hb .xr-cd .k{color:var(--red);font-weight:800}
+.xr-hb .xr-cd span b{font-size:20px;font-weight:800;color:var(--esp)}
+.xr-hb .xr-price{margin-top:8px!important;font-size:14.5px!important}
+@media (max-width:640px){
+  .xr-hero .xr-ht .xr-pre{font-size:19px;margin-top:20px!important}
+  .xr-hero .xr-ht .xr-sub{font-size:19px;margin-top:12px!important}
+  body[data-page=exit-lab] .xr .xr-hd .xr-lede{font-size:16.5px}
+  .xr-hb .xr-cd{font-size:14px;gap:4px 10px}.xr-hb .xr-cd span b{font-size:17px}
+  .xr-hb .xr-cd .k{flex-basis:100%;text-align:center}
+}
+/* bonus cards: a row of three icon chips, like the reference's bonus cards */
+.xr .xr-bon-f{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.xr .xr-bon-f li{display:flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:99px;background:#FFFCF5;border:1.5px solid var(--esp);font:700 13.5px/1 var(--sans);color:var(--esp)}
+.xr .xr-bon-f .ki{width:24px;height:24px}.xr .xr-bon-f .ki svg{width:13px;height:13px}
+/* gift ribbons as icon chips; gift #2 keeps a pink icon so the two gifts stay distinct */
+body[data-page=exit-lab] .xr .xr-gift .xr-rib{display:inline-flex;align-items:center;gap:8px;padding:4px 16px 4px 4px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:800 13.5px/1 var(--sans);letter-spacing:.04em}
+body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib{box-shadow:3px 3px 0 var(--sun)}
+body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
+.xr-gq .xr-eye{margin-top:8px}
+/* promise lead-in lines (the reference's "Most programs ... So I'm doing the opposite.") */
+.xr .xr-gq-p{max-width:640px;margin:16px auto 0;font-size:18px;line-height:1.5;color:var(--esp)}
+.xr .xr-gq-p+.xr-gq-p{margin-top:6px}
+.xr .xr-gq-p b{font-weight:800}
+.xr-ana .xr-ana-n{margin-top:18px}
+/* Sean: "plus my team will even make you a sales page fully done for you ... and you'll get featured in my newsletter",
+   with the scarcity and the guarantee in the hero */
+.xr .xr-hd .xr-plus{max-width:700px;margin:14px auto 0;padding:14px 20px;border-radius:16px;background:#FFF4D6;border:2px solid var(--esp);box-shadow:4px 4px 0 var(--esp);font-size:18px;line-height:1.5;color:var(--esp);text-wrap:pretty}
+.xr .xr-hd .xr-plus b{font-weight:800}
+.xr-hb .xr-gtee{display:inline-flex;align-items:center;gap:10px;margin:14px auto 0!important;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;border:1.5px solid rgba(43,31,18,.25);font-size:15px;line-height:1.35;color:var(--esp);text-align:left}
+.xr-hb .xr-gtee b{font-weight:800}
+@media (max-width:640px){
+  .xr .xr-hd .xr-plus{font-size:16px;padding:12px 14px}
+  .xr-hb .xr-gtee{border-radius:16px;font-size:13.5px;align-items:flex-start;padding:8px 12px 8px 8px}
+}
+/* Dec 16, Sean: "put the visual somewhere": the call window and kit sit right under the headline (Yahya's video slot),
+   then the proof, the Plus box and the button. */
+.xr-hc>.xr-hv{margin-top:34px}
+.xr-hc>.xr-hd{margin-top:30px}
+@media (max-width:640px){.xr-hc>.xr-hv{margin-top:24px}.xr-hc>.xr-hd{margin-top:20px}}
