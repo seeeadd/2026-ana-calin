@@ -997,3 +997,16 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
   .xr .xr-alert-v .xr-bw img{height:110px}
   .xr .xr-alert-v .xr-feat{transform:translate(-50%,-50%) scale(.6) rotate(2deg)}
 }
+/* Dec 16, Sean: "dont make that bonus too bulky": shorter pictures, tighter padding, smaller type. */
+@media (min-width:761px){
+  .xr .xr-hd .xr-alert{max-width:760px;margin-top:26px;padding:24px 12px 12px;box-shadow:5px 5px 0 #E0322B;border-width:2px}
+  .xr .xr-alert-g{gap:10px}
+  .xr .xr-alert-i.a1,.xr .xr-alert-i.a2{gap:9px;padding:8px 8px 11px;border-radius:12px}
+  .xr .xr-alert-v{height:96px;border-radius:9px}
+  .xr .xr-bw{width:74%;margin-top:12px}
+  .xr .xr-alert-v .xr-bw img{height:80px}
+  .xr .xr-alert-v .xr-feat{transform:translate(-50%,-50%) scale(.44) rotate(2deg)}
+  .xr .xr-stamp{font-size:8.5px;padding:3px 6px;bottom:6px;right:6px}
+  .xr .xr-alert-i>p{padding:0 4px;font-size:14.5px;line-height:1.42}
+  .xr .xr-alert-i>p small{font-size:12px;margin-top:4px}
+}
