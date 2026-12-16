@@ -894,8 +894,29 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 .xr .xr-alert-i img{flex:none;border-radius:8px;border:1.5px solid rgba(43,31,18,.18)}
 .xr .xr-alert-i img.pg{width:88px;height:70px;object-fit:cover;object-position:left top}
 .xr .xr-alert-i img.hwg{width:88px;height:70px;object-fit:contain;padding:6px 10px;background:#FFD400}
-.xr .xr-alert-i p{margin:0!important;font:400 15.5px/1.45 var(--sans);color:var(--esp)}
-.xr .xr-alert-i p b{font-weight:800}
-.xr .xr-alert-i small{display:block;margin-top:6px;font:700 12.5px/1.35 var(--sans);color:#C4221B}
-@media (max-width:760px){.xr .xr-alert-g{grid-template-columns:1fr}.xr .xr-hd .xr-alert{padding:28px 12px 12px;box-shadow:5px 5px 0 #E0322B}.xr .xr-alert-i img.pg,.xr .xr-alert-i img.hwg{width:72px;height:58px}.xr .xr-alert-i p{font-size:15px}}
+.xr .xr-alert-i>p{margin:0!important;font:400 15.5px/1.45 var(--sans);color:var(--esp)}
+.xr .xr-alert-i>p b{font-weight:800}
+.xr .xr-alert-i>p small{display:block;margin-top:6px;font:700 12.5px/1.35 var(--sans);color:#C4221B}
+@media (max-width:760px){.xr .xr-alert-g{grid-template-columns:1fr}.xr .xr-hd .xr-alert{padding:28px 12px 12px;box-shadow:5px 5px 0 #E0322B}.xr .xr-alert-i img.pg,.xr .xr-alert-i img.hwg{width:72px;height:58px}.xr .xr-alert-i>p{font-size:15px}}
 @media (max-width:360px){.xr .xr-alert-k{font-size:11.5px;padding-right:12px}}
+/* Dec 16, Sean: "better visuals for this first": each bonus tile leads with a big picture (the real sales page in a
+   browser frame; a How We Grow email showing a featured launch), a red rubber stamp, then the approved copy. */
+.xr .xr-alert-i.a1,.xr .xr-alert-i.a2{flex-direction:column;align-items:stretch;gap:14px;padding:12px 12px 16px}
+.xr .xr-alert-i>p{padding:0 6px}
+.xr .xr-alert-v{position:relative;height:190px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 120%,#FFE680 0,#FFF3C4 55%,#FFF8E6 100%);border:1.5px solid rgba(43,31,18,.12)}
+.xr .xr-alert-i.a2 .xr-alert-v{background:radial-gradient(circle at 50% 120%,#CFE0F3 0,#E9F1FA 55%,#F6F9FD 100%)}
+.xr .xr-bw{width:82%;margin-top:18px;border-radius:9px 9px 0 0;overflow:hidden;background:#fff;border:1.5px solid var(--esp);border-bottom:0;box-shadow:0 18px 30px -16px rgba(43,31,18,.55);transform:rotate(-2deg)}
+.xr .xr-bw-bar{display:flex;align-items:center;gap:4px;margin:0!important;padding:5px 8px;background:#F3EADC;border-bottom:1px solid rgba(43,31,18,.15)}
+.xr .xr-bw-bar i{width:6px;height:6px;border-radius:50%;background:#E0322B}
+.xr .xr-bw-bar i:nth-child(2){background:#FFD400}
+.xr .xr-bw-bar i:nth-child(3){background:#5BB974}
+.xr .xr-bw-bar span{margin-left:8px;padding:1px 8px;border-radius:99px;background:#fff;font:700 9.5px/1.5 var(--sans);color:rgba(43,31,18,.65);white-space:nowrap}
+.xr .xr-alert-v .xr-bw img{display:block;width:100%;height:150px;object-fit:cover;object-position:center 12%;border:0;border-radius:0}
+.xr .xr-alert-v .xr-mail{width:250px;margin-top:6px;padding:11px 13px 12px;box-shadow:0 18px 30px -16px rgba(26,20,18,.55)}
+.xr .xr-alert-v .xr-mail-top img{width:38px;height:auto;border:0;border-radius:0}
+.xr .xr-alert-v .xr-mail .s{font-size:13.5px;margin-top:8px}
+.xr .xr-alert-v .xr-mail .c{margin-top:8px;padding:7px 10px;font-size:12px}
+.xr .xr-alert-v .xr-mail .c b{font-size:13px}
+.xr .xr-alert-v p{margin:0!important}
+.xr .xr-stamp{position:absolute;bottom:12px;right:12px;padding:5px 10px;border:2.5px solid #E0322B;border-radius:7px;background:rgba(255,255,255,.92);color:#E0322B;font:900 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg);box-shadow:2px 2px 0 rgba(224,50,43,.25)}
+@media (max-width:760px){.xr .xr-alert-v{height:176px}.xr .xr-alert-v .xr-mail{width:min(250px,86%)}}
