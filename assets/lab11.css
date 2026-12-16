@@ -1768,3 +1768,22 @@ body .xr-hx.hx.fb.lab-fb.xr-urgent .xr-hx-msg b{color:#E0322B}
 @media (max-width:420px){
   #weeks .xr-tl li:nth-child(n) img.phy{right:-6px;bottom:-38px;scale:.56}
 }
+
+/* CTA label: Yahya's one-label pattern, "Join The Exit Lab January Group" */
+@media (max-width:640px){#exit-lab-x,.xr-el{display:none}}
+body .xr-hx.hx.fb.lab-fb .btn.sm{width:auto!important;min-width:220px;padding-left:14px;padding-right:14px;white-space:nowrap}
+@media (max-width:760px){body .xr-hx.hx.fb.lab-fb .btn.sm .bq{display:none!important}body .xr-hx.hx.fb.lab-fb .btn.sm{min-width:0}}
+@media (max-width:640px){#exit-lab .xr-x,a.btn.big .bt{font-size:17px!important;white-space:nowrap}}
+@media (max-width:370px){a.btn.big .bt{font-size:15.5px!important;white-space:normal}a.btn.big{max-width:100%}body .xr-hx.hx.fb.lab-fb .btn.sm{padding-left:50px!important;padding-right:10px!important}}
+
+/* closing countdown, urgent like the reference: dark tiles, white digits, red glow */
+.xr-fin .xr-fin-k{font-size:17px;letter-spacing:.08em;color:#fff}
+.xr-fin .xr-fin-k b{color:#FF4A3D;font-weight:800}
+.xr-fin .xr-big p{background:linear-gradient(180deg,#2A1A10,#150D07)!important;color:#fff!important;border:1.5px solid rgba(255,74,61,.55)!important;box-shadow:0 0 0 4px rgba(224,50,43,.12),0 0 34px rgba(224,50,43,.38),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.xr-fin .xr-big b{color:#fff;text-shadow:0 2px 18px rgba(255,74,61,.45)}
+.xr-fin .xr-big span{color:rgba(255,255,255,.62)!important;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.xr-fin .xr-big p:last-child{border-color:#FF4A3D!important;animation:xr-pulse 1s ease-in-out infinite}
+.xr-fin .xr-big p:last-child b{color:#FF6A5E}
+@keyframes xr-pulse{0%,100%{box-shadow:0 0 0 4px rgba(224,50,43,.12),0 0 30px rgba(224,50,43,.35)}50%{box-shadow:0 0 0 6px rgba(224,50,43,.22),0 0 46px rgba(224,50,43,.6)}}
+@media (prefers-reduced-motion:reduce){.xr-fin .xr-big p:last-child{animation:none}}
+@media (max-width:640px){.xr-fin .xr-fin-k{font-size:14px}.xr-fin .xr-big span{font-size:10px;letter-spacing:.08em}}
