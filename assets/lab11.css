@@ -1561,3 +1561,8 @@ body .xr-hx.hx.fb.lab-fb.xr-urgent .xr-hx-msg b{color:#E0322B}
 /* no text under 8.5px */
 #inside .w7-zm .nv span{font-size:9px}
 #inside .w7-gm .me{font-size:9px}
+/* card 1: Ana's vertical video (from the upsell page footage) as a small story tile */
+#inside .w7-cm .lm{width:54px!important;height:84px!important;border-radius:11px!important}
+#inside .w7-cm .lm video{object-position:50% 25%}
+@media (max-width:640px){#inside .w7-cm .lm{width:48px!important;height:74px!important}}
+#inside .w7-cm .lm{width:46px!important;height:70px!important;bottom:6px!important}#inside .w7-cm .lmc{bottom:0!important}
