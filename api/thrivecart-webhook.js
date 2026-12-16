@@ -74,6 +74,27 @@ async function flodesk(path, body, key) {
   return r.json().catch(function () { return {} });
 }
 
+// Where the buyer opened the checkout (Thea, Dec 16): the site's Join buttons add passthrough[ep_page] to the ThriveCart
+// link (exit-lab, program or join; assets/exitlab.js and assets/offer-lab.js), and ThriveCart sends passthrough values
+// back with the order (support.thrivecart.com/?p=622). No ep_page means the checkout was opened from the ThriveCart link
+// itself: an email, a post, the Zoom chat. The docs don't show the exact field layout, so any of passthrough[ep_page],
+// a nested passthrough object or a JSON string is read. Answers the page name, '' for the ThriveCart link itself.
+function fromPage(b) {
+  var find = function (o, d) {
+    if (!o || typeof o !== 'object' || d > 3) return null;
+    if (o.ep_page != null) return o.ep_page;
+    for (var k in o) {
+      if (/ep_page\]$/.test(k)) return o[k];
+      var v = o[k];
+      if (typeof v === 'string' && /ep_page/.test(v) && /^\s*\{/.test(v)) { try { v = JSON.parse(v) } catch (e) {} }
+      var r = find(v, d + 1); if (r != null) return r;
+    }
+    return null;
+  };
+  var v = String(find(b, 0) || '').toLowerCase().replace(/[^a-z-]/g, '').slice(0, 20);
+  return !v ? '' : /^(exit-lab|program|join)$/.test(v) ? v : 'other';
+}
+
 // The Lab's 2-payment pricing option. ThriveCart names the option a buyer chose in the order's charges
 // (payment_plan_id, or a plan name such as "2 monthly payments of $850"); anything else counts as paid in full.
 var PLAN_2PAY = process.env.THRIVECART_PLAN_2PAY || '41973';
@@ -151,7 +172,12 @@ module.exports = async function handler(req, res) {
     if (oid) {
       var fresh = await count.redis([['SADD', 'ep:orders', oid]]);
       var sk = isTest ? 'sale_test' : 'sale';   // and which way they paid (Dec 10): sale|plan:full or sale|plan:plan
-      if (fresh && fresh[0] === 1) await count.redis([['HINCRBY', 'ep:' + count.nyDay(), sk, 1], ['HINCRBY', 'ep:' + count.nyDay(), sk + '|plan:' + (twoPay(b) ? 'plan' : 'full'), 1], ['EXPIRE', 'ep:' + count.nyDay(), 60 * 60 * 24 * 120]]);
+      // and where they opened the checkout (Dec 16): sale|via:site plus sale|page:exit-lab, or sale|via:direct
+      var hk = 'ep:' + count.nyDay(), via = fromPage(b);
+      var cmds = [['HINCRBY', hk, sk, 1], ['HINCRBY', hk, sk + '|plan:' + (twoPay(b) ? 'plan' : 'full'), 1], ['HINCRBY', hk, sk + '|via:' + (via ? 'site' : 'direct'), 1]];
+      if (via) cmds.push(['HINCRBY', hk, sk + '|page:' + via, 1]);
+      cmds.push(['EXPIRE', hk, 60 * 60 * 24 * 120]);
+      if (fresh && fresh[0] === 1) await count.redis(cmds);
     }
   }
 
@@ -179,6 +205,6 @@ module.exports = async function handler(req, res) {
   }
   var out = { ok: !errors.length, segments: segDone, kit: tagged, mode: String(pick(b, ['mode']) || '') };
   if (errors.length) out.errors = errors;
-  console.log('thrivecart-webhook', JSON.stringify({ items: got, segments: segDone, kit: tagged, errors: errors, mode: out.mode }));
+  console.log('thrivecart-webhook', JSON.stringify({ items: got, segments: segDone, kit: tagged, errors: errors, mode: out.mode, from: fromPage(b) || 'thrivecart-link' }));
   return res.status(errors.length ? 500 : 200).json(out);
 };

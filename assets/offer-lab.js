@@ -124,6 +124,7 @@
     if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
     if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
     if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref.replace(/[^\w-]/g, '_').slice(0, 200)));
+    p.push('passthrough[ep_page]=' + encodeURIComponent(window.OFFER_PAGE || 'join'));   /* which page sent them to checkout (Dec 16): api/thrivecart-webhook.js counts it for /lab-stats/ */
     p.push('utm_source=exitplan', 'utm_medium=' + (window.OFFER_PAGE || 'join'), 'utm_content=' + encodeURIComponent((cta ? cta + '_' : '') + (a.getAttribute('data-setplan') || plan)));
     return u + (u.indexOf('?') < 0 ? '?' : '&') + p.join('&');
   }

@@ -39,6 +39,7 @@ window.LAB = {
     if (email) p.push('passthrough[customer_email]=' + encodeURIComponent(email));
     if (first) p.push('passthrough[customer_firstname]=' + encodeURIComponent(first));
     if (ref) p.push('passthrough[partner]=' + encodeURIComponent(ref));
+    p.push('passthrough[ep_page]=' + encodeURIComponent(page));   /* which page sent them to checkout (Dec 16): api/thrivecart-webhook.js counts it for /lab-stats/ */
     p.push('utm_source=exitplan', 'utm_medium=' + page);
     if (cta) p.push('utm_content=' + encodeURIComponent(cta));
     return L.CHECKOUT + (L.CHECKOUT.indexOf('?') < 0 ? '?' : '&') + p.join('&');

@@ -210,6 +210,8 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
   .pages .pgc:first-child{grid-column:1/-1}
   .rp3{grid-template-columns:1fr 1fr;gap:8px}
   .rp3 .hl{grid-column:1/-1}
+  .rp3.by .hl{grid-column:auto}
+  .rp3.by>div:last-child{grid-column:1/-1}
   .rp3 b{font-size:32px}
   .pgc{padding:14px 12px}
   .pgc .big2{flex-direction:column;gap:0}
@@ -263,6 +265,18 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
           <div class="rt b"><small>Conversion rate</small><b id="kCV">–</b><p id="kCVp">of visitors bought</p><span class="dl" id="dCV" hidden></span></div>
         </div>
         <p class="cvnote" id="cvnote"></p>
+      </div>
+
+      <h2>Where buyers opened the checkout</h2>
+      <p class="lead">Through a Join button on the site, or straight from the ThriveCart link itself (an email, a post, the Zoom chat).</p>
+      <div class="box rep">
+        <div class="rp3 by">
+          <div><small>Through the site</small><b id="bS">–</b><p>a Join button on an Exit Lab page</p></div>
+          <div class="hl"><small>From the ThriveCart link</small><b id="bD">–</b><p>opened the checkout link directly</p></div>
+          <div><small>Not split</small><b id="bN">–</b><p>bought before Dec 16, when this started</p></div>
+        </div>
+        <div id="bbar"></div>
+        <p class="note" id="bnote"></p>
       </div>
 
       <h2>Visitors and repeat views</h2>
@@ -384,6 +398,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
         <dt>Click-through rate</dt><dd>Out of every 100 people who visited, how many clicked Join. Clicked Join ÷ Visited.</dd>
         <dt>Conversion rate</dt><dd>Out of every 100 people who visited, how many bought. Bought ÷ Visited.</dd>
         <dt>Bought</dt><dd>Paid Exit Lab orders that ThriveCart told the site about, test orders left out. On the Overview this counts from Dec 10; the Event tab shows the all-time total from Kit.</dd>
+        <dt>Where buyers opened the checkout</dt><dd>“Through the site” means they clicked a Join button on /exit-lab/, /program/ or /join/. “From the ThriveCart link” means they opened the checkout link itself, for example from an email, a post or the Zoom chat. Counted from Dec 16.</dd>
         <dt>How far people read</dt><dd>Sent when someone leaves or switches away from the page, so a few readers are missed. Time only counts while they scroll or tap, so a phone left open doesn’t add up.</dd>
         <dt>When counting started</dt><dd>Page opens and sales on Dec 10. Visited, reading, buttons, time of day and email links that evening. Earlier days show a gap. /exit-lab/ is counted from Dec 16.</dd>
       </dl></div>
@@ -469,7 +484,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
 
   /* everything for the days picked */
   function sum(days) {
-    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, ra: 0, au: 0, av: 0, pu: {}, pc: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
+    var A = { u: 0, v: 0, c: 0, s: 0, ru: 0, rc: 0, rs: 0, rv: 0, ra: 0, au: 0, av: 0, pu: {}, pc: {}, RE: {}, SE: {}, B: {}, PLC: {}, PLS: {}, VIA: {}, SP: {}, H: {}, HC: {}, TG: {}, S: {}, D: {} };
     LAB.forEach(function (pg) { A.RE[pg] = {}; A.SE[pg] = {} });
     days.forEach(function (d) {
       var n = d.n, u = d.u || {}, uv = u['all|view'] || 0, uc = u['all|click'] || 0, v = 0, c = 0, s = n.sale || 0;
@@ -477,6 +492,8 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
       Object.keys(n).forEach(function (f) {
         var x = n[f], sp = f.match(/^sale\|plan:(full|plan)$/);
         if (sp) { add(A.PLS, sp[1], x); return }
+        var sv = f.match(/^sale\|(via|page):([a-z-]+)$/);   // where they opened the checkout (Dec 16, api/thrivecart-webhook.js)
+        if (sv) { add(sv[1] === 'via' ? A.VIA : A.SP, sv[2], x); return }
         var m = f.match(/^(\/[a-z0-9-]+\/)\|(view|click|reach|secs)(?:\|([a-z]+):(.+)|:(.+))?$/);
         if (!m || LAB.indexOf(m[1]) < 0) return;
         var pg = m[1], ev = m[2], k = m[3], val = m[4];
@@ -507,6 +524,7 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     }
     // overview: the click-through and conversion area, compared with the period before when there is one
     conv(A, prevDays());
+    buyersFrom(A);
     pageCmp(A);
     repeats(A);
     standout(A);
@@ -556,6 +574,17 @@ dl.words dd{margin:2px 0 0;color:var(--mut);font-size:14px}
     if (!A.ru) notes.push('No visitors counted for these days yet.');
     else if (SEL === 'all') notes.push('Rates use only the days when visitors were counted (from Dec 10).');
     $('cvnote').innerHTML = notes.join(' ');
+  }
+  function buyersFrom(A) {   // site Join button vs the ThriveCart link itself; sales before Dec 16 carry neither
+    var site = A.VIA.site || 0, direct = A.VIA.direct || 0, ns = Math.max(0, A.s - site - direct), t = site + direct + ns;
+    $('bS').textContent = num(site); $('bD').textContent = num(direct); $('bN').textContent = num(ns);
+    $('bN').parentNode.hidden = !ns; $('bN').parentNode.parentNode.style.gridTemplateColumns = ns ? '' : 'repeat(2,1fr)';
+    $('bbar').innerHTML = t ? '<div class="split"><i style="width:' + (site / t * 100) + '%;background:#1B63A9"></i><i style="width:' + (direct / t * 100) + '%;background:#E8A317"></i><i style="width:' + (ns / t * 100) + '%;background:#C9BFB6"></i></div><div class="legend"><span style="--c:#1B63A9">Through the site: ' + num(site) + '</span><span style="--c:#E8A317">From the ThriveCart link: ' + num(direct) + '</span>' + (ns ? '<span style="--c:#C9BFB6">Not split: ' + num(ns) + '</span>' : '') + '</div>' : '';
+    var pg = { 'exit-lab': '/exit-lab/', program: '/program/', join: '/join/', other: 'another page' }, notes = [];
+    if (site) notes.push('Through the site: ' + Object.keys(pg).filter(function (k) { return A.SP[k] }).map(function (k) { return pg[k] + ' ' + num(A.SP[k]) }).join(' · ') + '.');
+    if (!t) notes.push('No sales for these days yet.');
+    else if (ns) notes.push('Counted from Dec 16. Sales before that show as not split.');
+    $('bnote').textContent = notes.join(' ');
   }
   function repeats(A) {
     $('rU').textContent = num(A.u); $('rV').textContent = num(A.v);
