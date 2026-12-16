@@ -1336,3 +1336,22 @@ body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{background:#2B1F12;box-shadow:0 4px 10px 
 body .xr-hx.hx.fb.lab-fb .btn.sm{background:#2B1F12!important}
 body .xr-hx.hx.fb.lab-fb .btn.sm .bt,body .xr-hx.hx.fb.lab-fb .btn.sm svg.ar{color:#FFD400!important}
 body .xr-hx.hx.fb.lab-fb .btn.sm .bq{color:rgba(255,244,220,.65)!important}
+/* header: one thin row (Sean: too thick) */
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u b:after{display:none!important}
+body .xr-hx.hx.fb.lab-fb .hx-bar{padding:7px 16px!important;gap:14px}
+body .xr-hx.hx.fb.lab-fb .xr-hx-msg{flex:0 1 auto;padding:0;margin:0 0 0 auto;max-width:300px;text-align:right;font-size:11.5px;line-height:1.35;letter-spacing:.07em}
+body .xr-hx.hx.fb.lab-fb .hx-cd{gap:5px}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{min-width:44px;padding:4px 5px 3px;border-radius:7px}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u b{font-size:17px!important}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u small{font-size:8.5px!important;margin-top:2px}
+body .xr-hx.hx.fb.lab-fb .btn.sm{height:42px!important;min-height:42px!important}
+@media (min-width:761px){body .xr-hx.hx.fb.lab-fb .hx-bar>.btn.sm{flex:none;margin-left:0;width:220px}}
+@media (max-width:1100px){body .xr-hx.hx.fb.lab-fb .xr-hx-msg{max-width:210px;font-size:10.5px}}
+@media (max-width:760px){
+  body .xr-hx.hx.fb.lab-fb .xr-hx-msg{display:none}
+  body .xr-hx.hx.fb.lab-fb .hx-bar{padding:6px 8px!important;gap:6px}
+  body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{min-width:38px;padding:4px 3px 3px}
+  body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u b{font-size:15px!important}
+  body .xr-hx.hx.fb.lab-fb .btn.sm{height:40px!important;min-height:40px!important}
+}
+@media (max-width:1100px) and (min-width:761px){body .xr-hx.hx.fb.lab-fb .xr-hx-msg{max-width:290px;font-size:10px;letter-spacing:.05em}}
