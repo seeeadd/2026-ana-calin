@@ -657,3 +657,96 @@ body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
   .xr-hero h1{font-size:58px;max-width:none}
   .xr-hero .xr-hl{display:inline-block;margin-top:4px}
 }
+/* call window v2 (Dec 16, Sean: "the live review call of Ana [should] have better UI"): a light app window with a
+   toolbar (dots, title, mic / camera / share, LIVE), Ana as the active speaker (sun ring, name tag with mic and level
+   bars), and a side rail: your shared sales page and your own tile. */
+.xr-hp{width:540px;height:520px;display:flex;flex-direction:column;background:#FFFCF5;border:2px solid var(--esp);border-radius:22px;box-shadow:6px 6px 0 var(--esp),0 40px 60px -30px rgba(43,31,18,.45);overflow:hidden}
+.xr-hp-bar{flex:none;display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;background:#FFFCF5;color:var(--esp);border-bottom:1.5px solid rgba(43,31,18,.12);font:700 14px/1 var(--sans)}
+.xr-hp-bar i{background:none;width:auto;height:auto;border-radius:0}
+.xr-hp-dots{display:flex;gap:6px}
+.xr-hp-dots i{width:11px!important;height:11px!important;border-radius:50%!important;border:1.5px solid var(--esp)}
+.xr-hp-dots i:nth-child(1){background:#F2A08E!important}.xr-hp-dots i:nth-child(2){background:var(--sun)!important}.xr-hp-dots i:nth-child(3){background:#BFD7EE!important}
+.xr-hp-t{margin-left:4px}
+.xr-hp-ctl{display:flex;gap:6px;margin-left:auto}
+.xr-hp-ctl i{display:grid;place-items:center;width:30px!important;height:30px!important;border-radius:9px!important;background:#F3EADC!important;color:var(--esp)}
+.xr-hp-ctl i.on{background:var(--blue,#1B63A9)!important;color:#fff}
+.xr-hp svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.xr-hp-bar em{margin-left:4px}
+.xr-hp-body{flex:1;display:flex;gap:10px;padding:10px;min-height:0;background:#F3EADC}
+.xr-hp-v{position:relative;flex:1;overflow:hidden;border-radius:14px;background:#E9DDD0;box-shadow:0 0 0 3px var(--sun),0 0 0 4.5px var(--esp)}
+.xr .xr-hp-v>img{position:absolute;width:118%;max-width:none;height:auto;left:-9%;top:-160px}
+.xr-hp-name{position:absolute;left:10px;top:10px;margin:0;display:flex;align-items:center;gap:6px;padding:6px 10px 6px 8px;border-radius:9px;background:rgba(43,31,18,.8);color:#fff;font:700 13px/1 var(--sans)}
+.xr-hp-name svg{width:14px;height:14px}
+.xr-hp-eq{display:flex;align-items:flex-end;gap:2px;height:12px;margin-left:2px}
+.xr-hp-eq i{width:3px;border-radius:2px;background:var(--sun);animation:xrEq 1s ease-in-out infinite}
+.xr-hp-eq i:nth-child(1){height:6px}.xr-hp-eq i:nth-child(2){height:12px;animation-delay:.2s}.xr-hp-eq i:nth-child(3){height:8px;animation-delay:.4s}
+@keyframes xrEq{50%{transform:scaleY(.45)}}
+.xr-hp-eq i{transform-origin:bottom}
+@media (prefers-reduced-motion:reduce){.xr-hp-eq i{animation:none}}
+.xr-hp-rail{flex:none;width:132px;display:flex;flex-direction:column;gap:10px}
+.xr-hp-rail .xr-hp-share{position:static;width:auto;padding:0;border:1.5px solid var(--esp);border-radius:12px;background:#fff;box-shadow:none;overflow:hidden}
+.xr .xr-hp-rail .xr-hp-share img{height:84px;border-radius:0}
+.xr-hp-rail .xr-hp-share span{display:flex;align-items:center;justify-content:center;gap:5px;margin:0;padding:7px 4px;background:var(--blue,#1B63A9);color:#fff;font:700 11.5px/1 var(--sans)}
+.xr-hp-rail .xr-hp-share svg{width:13px;height:13px}
+.xr-hp-you{position:relative;height:104px;border-radius:12px;background:var(--esp);display:grid;place-items:center}
+.xr-hp-you b{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sun);color:var(--esp);font:800 14px/1 var(--sans)}
+.xr-hp-you span{position:absolute;left:6px;bottom:6px;display:flex;align-items:center;gap:4px;color:#FFF4D6;font:700 11px/1 var(--sans)}
+.xr-hp-you svg{width:12px;height:12px;color:#F2A08E}
+.xr-hp-share:not(.xr-hp-rail .xr-hp-share){display:none}
+@media (max-width:640px){
+  .xr-hp{width:min(330px,100%);height:360px;border-radius:18px;box-shadow:4px 4px 0 var(--esp),0 30px 40px -24px rgba(43,31,18,.45)}
+  .xr-hp-bar{height:40px;padding:0 10px;gap:7px;font-size:12px}
+  .xr-hp-dots{gap:4px}.xr-hp-dots i{width:9px!important;height:9px!important}
+  .xr-hp-ctl{gap:4px}.xr-hp-ctl i{width:24px!important;height:24px!important;border-radius:7px!important}
+  .xr-hp svg{width:13px;height:13px}
+  .xr-hp-bar em{font-size:9.5px;padding:5px 7px 4px 16px}
+  .xr-hp-body{padding:7px;gap:7px}
+  .xr .xr-hp-v>img{width:125%;left:-12%;top:-110px}
+  .xr-hp-name{left:7px;top:7px;font-size:11px;padding:5px 8px 5px 6px}
+  .xr-hp-rail{width:78px;gap:7px}
+  .xr .xr-hp-rail .xr-hp-share img{height:50px}
+  .xr-hp-rail .xr-hp-share span{font-size:8.5px;padding:5px 2px;gap:3px}
+  .xr-hp-rail .xr-hp-share svg{display:none}
+  .xr-hp-you{height:64px}.xr-hp-you b{width:30px;height:30px;font-size:10.5px}
+  .xr-hp-you span{font-size:8.5px;left:5px;bottom:5px}.xr-hp-you svg{width:9px;height:9px}
+  .xr-hp-t{display:none}
+}
+@media (max-width:360px){.xr-hp-ctl{display:none}}
+.xr-hp-bar,.xr-hp-body{align-self:stretch}
+.xr-hp-you b svg{width:24px;height:24px;stroke-width:2.2}
+/* label icons (Dec 16, Sean: "add graphics or icons before the words ... an Ana-branded graphic beside it") */
+.xr-hkit .l b{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px}
+.xr-hkit .ki{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp);color:var(--esp);position:relative}
+.xr-hkit .ki svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.xr-hkit .ki.ana{background:#E9DDD0}
+.xr .xr-hkit .ki.ana img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:none}
+.xr-hkit .ki.ana s{position:absolute;right:-5px;bottom:-4px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--sun);border:1.5px solid var(--esp)}
+.xr-hkit .ki.ana s svg{width:9px;height:9px;fill:var(--esp);stroke:none}
+@media (max-width:980px){
+  .xr-hkit .l b{padding:4px 11px 4px 4px;gap:6px}
+  .xr-hkit .ki{width:23px;height:23px}
+  .xr-hkit .ki svg{width:12.5px;height:12.5px}
+  .xr-hkit .ki.ana s{width:12px;height:12px;right:-4px;bottom:-3px}.xr-hkit .ki.ana s svg{width:7px;height:7px}
+}
+.xr-hp-bar .xr-hp-ctl{margin-left:auto}.xr-hp-bar .xr-hp-dots{margin-left:0}
+/* hero tag (Dec 16, Sean: "make this more obvious and easier to read ... put a graphic on January") */
+.xr-hero .xr-tag2{display:inline-flex;align-items:center;gap:12px;padding:7px 20px 7px 16px;border-radius:99px;background:#FFFCF5;border:2px solid var(--esp);box-shadow:3px 3px 0 var(--esp);color:var(--esp);font:700 16px/1 var(--sans);letter-spacing:0;text-transform:none}
+.xr .xr-tag2 .fl{width:13px;height:26px}
+.xr-hero .xr-tag2 b{font-weight:800;color:var(--esp)}
+.xr-hero .xr-tag2 i{width:1.5px;height:24px;background:rgba(43,31,18,.25)}
+.xr-tag2 .cal{display:flex;flex-direction:column;width:34px;border-radius:7px;overflow:hidden;border:1.5px solid var(--esp);background:#fff;text-align:center;box-shadow:2px 2px 0 var(--sun)}
+.xr-tag2 .cal small{display:block;padding:3px 0 2px;background:var(--red);color:#fff;font:800 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.xr-tag2 .cal strong{display:block;padding:3px 0 3px;font:800 16px/1 var(--sans);color:var(--esp)}
+.xr-hero .xr-tag2 .tx{color:var(--esp)}
+.xr-hero .xr-tag2 em{font-style:normal;font-weight:600;color:rgba(43,31,18,.7)}
+@media (max-width:640px){
+  .xr-hero .xr-tag2{gap:9px;padding:6px 14px 6px 12px;font-size:14px}
+  .xr .xr-tag2 .fl{width:11px;height:22px}
+  .xr-tag2 .cal{width:29px}.xr-tag2 .cal small{font-size:8px}.xr-tag2 .cal strong{font-size:14px}
+  .xr-hero .xr-tag2 em{display:none}
+}
+@media (max-width:360px){.xr-hero .xr-tag2{font-size:13px;gap:7px}}
+/* lede emphasis (Dec 16, Sean: "add formatting or emphasis on the description under the headline") */
+.xr-hd .xr-lede b{font-weight:800;color:var(--esp)}
+.xr-hd .xr-lede u{text-decoration:none;font-weight:800;color:var(--esp);background:linear-gradient(transparent 70%,var(--sun) 70%,var(--sun) 95%,transparent 95%);padding:0 2px}
+.xr-hp-you b svg{stroke:var(--esp)}
