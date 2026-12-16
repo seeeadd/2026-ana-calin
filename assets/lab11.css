@@ -642,3 +642,18 @@ body[data-page=exit-lab] .xr-hero .btn .sf-b{background:var(--sun)!important}
   .xr-hkit{margin-top:-96px}
 }
 @media (max-width:980px){.xr-hkit{align-content:flex-start;row-gap:8px}}
+/* Dec 16, Sean: "make the background lighter", "make the heading sans-serif instead of serif". The sunburst stage is
+   gone ("think of something fresh"); the hero is a light cream field until the new background lands. */
+.xr-hero{background:#FFFCF4}
+.xr-hero:before{background:radial-gradient(800px 260px at 50% 0%,rgba(255,224,101,.22),rgba(255,224,101,0) 70%)}
+.xr-hv:before{display:none}
+.xr-hero h1{font:800 64px/1.04 var(--sans);letter-spacing:-.035em;max-width:900px;color:var(--esp)}
+.xr-hero .xr-hl{font-style:normal;color:var(--esp);background:linear-gradient(transparent 64%,var(--sun) 64%,var(--sun) 94%,transparent 94%)}
+.xr-hkit .l{box-shadow:0 0 0 3px #FFFCF4}
+@media (max-width:900px){.xr-hero h1{font-size:50px}}
+@media (max-width:640px){.xr-hero h1{font-size:34px;line-height:1.08;letter-spacing:-.03em}}
+@media (max-width:360px){.xr-hero h1{font-size:30px}}
+@media (min-width:901px){
+  .xr-hero h1{font-size:58px;max-width:none}
+  .xr-hero .xr-hl{display:inline-block;margin-top:4px}
+}
