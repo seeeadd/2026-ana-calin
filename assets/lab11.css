@@ -1290,3 +1290,40 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 @media (min-width:1600px){.xr-fin{background-size:1600px auto!important;padding-top:576px!important}}
 @media (max-width:760px){.xr-fin{background-image:url(../img/lab/ana-close-m.webp)!important;padding-top:calc(76vw)!important}}
 .xr-fin .xr-fin-k{text-shadow:0 2px 14px rgba(0,0,0,.5)}
+/* sticky header, Yahya's structure in Ana's colours: a full-width band, the deadline line on top, countdown boxes and the button below */
+body .xr-hx.hx.fb.lab-fb{display:block!important;position:sticky;top:0;z-index:60;padding:0!important;background:#2B1F12;box-shadow:0 10px 24px -14px rgba(0,0,0,.7);pointer-events:auto}
+body .xr-hx.hx.fb.lab-fb .xr-hx-msg{margin:0;padding:8px 12px 0;text-align:center;font:700 12px/1.3 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:rgba(255,244,220,.82)}
+body .xr-hx.hx.fb.lab-fb .xr-hx-msg b{color:#FFD400;font-weight:800}
+body .xr-hx.hx.fb.lab-fb .hx-bar{width:min(1180px,100%)!important;height:auto!important;margin:0 auto;padding:6px 16px 9px!important;gap:16px;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .xr-hx.hx.fb.lab-fb .hx-id{flex:1 1 0}
+body .xr-hx.hx.fb.lab-fb .hx-wm img{filter:brightness(0) invert(.96) sepia(.25)}
+body .xr-hx.hx.fb.lab-fb .hx-cd{flex:none;margin:0!important;height:auto!important;padding:0!important;background:transparent!important;box-shadow:none!important;gap:6px}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-k,body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-c{display:none!important}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:54px;padding:6px 6px 5px;border-radius:9px;background:#3D2D1D;box-shadow:inset 0 0 0 1px rgba(255,244,220,.08)}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u b{min-width:0!important;padding:0!important;background:none!important;font:800 21px/1 var(--sans)!important;color:#FFF4DC!important;font-variant-numeric:tabular-nums}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u.s b{color:#FF8A70!important}
+body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u small{display:block!important;margin-top:3px;font:600 10px/1 var(--sans)!important;color:rgba(255,244,220,.6)!important;text-transform:capitalize}
+body .xr-hx.hx.fb.lab-fb .btn.sm{flex:none}
+body .xr-hx.hx.fb.lab-fb .hx-bar>.btn.sm{margin-left:0}
+body .xr-hx.hx.fb.lab-fb .hx-id+.hx-cd+.btn{margin-left:auto}
+@media (min-width:761px){body .xr-hx.hx.fb.lab-fb .hx-bar>.btn.sm{flex:1 1 0;max-width:250px;margin-left:auto}.xr-hx .hx-bar>.hx-id{max-width:none}}
+/* phones: no logo, countdown left, button right, like Yahya */
+@media (max-width:760px){
+  body .xr-hx.hx.fb.lab-fb .xr-hx-msg{padding:7px 10px 0;font-size:10.5px;letter-spacing:.06em}
+  body .xr-hx.hx.fb.lab-fb .hx-bar{padding:6px 10px 8px!important;gap:8px}
+  body .xr-hx.hx.fb.lab-fb .hx-id{display:none!important}
+  body .xr-hx.hx.fb.lab-fb .hx-cd{gap:4px}
+  body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{min-width:40px;padding:5px 3px 4px;border-radius:8px}
+  body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u b{font-size:17px!important}
+  body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u small{font-size:9px!important}
+  body .xr-hx.hx.fb.lab-fb .hx-bar>.btn.sm{flex:1 1 auto;min-width:0;height:44px!important;min-height:44px!important}
+  .lab-pbar{display:none!important}
+}
+body .xr-hx.hx.fb.lab-fb .hx-cd{display:flex!important}
+body .xr-hx.hx.fb.lab-fb .hx-bar .hx-wm{display:block}
+body .xr-hx.hx.fb.lab-fb .hx-id small{display:none!important}
+body .xr-hx.hx.fb.lab-fb .btn.sm{background:#FFF4D6!important;color:var(--ink)!important}
+body .xr-hx.hx.fb.lab-fb .btn.sm .bt,body .xr-hx.hx.fb.lab-fb .btn.sm svg.ar{color:#2B1F12!important}
+body .xr-hx.hx.fb.lab-fb .btn.sm .bq{color:rgba(43,31,18,.6)!important}
+@media (max-width:760px){body .xr-hx.hx.fb.lab-fb .btn.sm .bt{white-space:nowrap}}
+@media (max-width:380px){body .xr-hx.hx.fb.lab-fb .btn.sm .bq{display:none}body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u{min-width:36px}}
