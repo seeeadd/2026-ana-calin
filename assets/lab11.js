@@ -84,3 +84,17 @@
   function tick() { var left = CLOSE - Date.now(); h.classList.toggle('xr-urgent', left > 0 && left < 48 * 3600e3) }
   tick(); setInterval(tick, 60e3);
 })();
+/* phones: the bottom CTA bar shows once the hero button has scrolled away, and steps aside at the final countdown */
+(function () {
+  var bar = document.getElementById('xr-mbar'), hero = document.querySelector('[data-cta="hero"]'), fin = document.querySelector('.xr-fin');
+  if (!bar) return;
+  var queued = false;
+  function set() {
+    queued = false;
+    var vh = window.innerHeight || 700, past = !hero || hero.getBoundingClientRect().bottom < 0,
+        atFin = fin ? fin.getBoundingClientRect().top < vh * 0.7 : false;
+    bar.classList.toggle('on', past && !atFin);
+  }
+  function q() { if (!queued) { queued = true; requestAnimationFrame(set) } }
+  window.addEventListener('scroll', q, { passive: true }); window.addEventListener('resize', q); set();
+})();
