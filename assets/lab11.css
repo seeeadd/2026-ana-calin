@@ -337,68 +337,13 @@ body[data-page=exit-lab] .xr-panel.sun .btn .sf-b{background:#FFF4D6!important}
 .xr .xr-rc-i{flex:none;width:96px;height:76px;object-fit:contain;border-radius:10px;background:radial-gradient(circle at 50% 55%,#fff 0,#F3EADC 80%);padding:6px}
 .xr-rc-c.pink li{padding-top:22px}
 
-/* ---- hero v5 (Sean: "hero should be lot different but still creative"): her desk. Text left; on the right, the same
-   reader question on three sticky notes, a hand-drawn arrow, and her pink price tag naming the product. */
-.xr-hero{padding:104px 0 64px;text-align:left;background:radial-gradient(rgba(26,20,18,.10) 1.2px,transparent 1.4px) 0 0/18px 18px,linear-gradient(180deg,#F6EEE0,#F3EADC);border-bottom:2px solid var(--ink)}
-.xr-hero:before,.xr-hero:after{display:none}
-.xr-hw{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;width:min(1240px,calc(100% - 48px));margin:0 auto}
-.xr-ht{padding-top:20px}
-.xr-ht .xr-pre{margin-top:26px!important;font-size:clamp(20px,2vw,26px)}
-.xr-hero h1{font-size:clamp(44px,4.5vw,66px);line-height:1.04}
-.xr-hero .xr-hl{display:inline}
-.xr-ht .xr-lede{margin:16px 0 0!important;max-width:600px;font-size:19px}
-.xr-ht .xr-sub{margin-top:18px!important}
-.xr-ht .xr-cd{justify-content:flex-start}
-.xr-ht .xr-go{margin-top:30px}
-/* the desk */
-.xr-desk{position:relative;height:560px;margin:0}
-.xr-desk-k{position:absolute;left:4px;top:0;font:800 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
-.xr-note{position:absolute;width:212px;aspect-ratio:260/252;display:grid;place-items:center;padding:30px 24px 24px;text-align:center;
-  background:url(../img/lab/real/obj/desk/note-y-blank.webp) center/100% 100% no-repeat;font:400 22px/1.2 "Nothing You Could Do",cursive;color:var(--ink);filter:drop-shadow(0 12px 14px rgba(60,40,20,.22))}
-.xr-note.n1{left:0;top:40px;transform:rotate(-6deg)}
-.xr-note.n2{left:206px;top:14px;transform:rotate(4deg);background-image:url(../img/lab/real/obj/desk/note-b-blank.webp)}
-.xr-note.n3{left:30px;top:262px;transform:rotate(-3deg)}
-.xr-tally{position:absolute;left:262px;top:246px;font:400 20px/1.2 "Nothing You Could Do",cursive;color:var(--pink-ink);transform:rotate(-4deg);white-space:nowrap}
-.xr-arw{position:absolute;left:300px;top:272px;width:118px;height:auto;transform:rotate(8deg)}
-.xr-ptag{position:absolute;right:-6px;bottom:40px;width:310px;aspect-ratio:434/292;display:flex;flex-direction:column;justify-content:center;padding:0 30px 0 92px;
-  background:url(../img/lab/real/obj/desk/tag-solid.webp) center/100% 100% no-repeat;transform:rotate(-5deg);filter:drop-shadow(0 18px 20px rgba(60,40,20,.28))}
-.xr-ptag span{font:400 29px/1.05 var(--serif);color:var(--ink)}
-.xr-ptag small{font:400 18px/1.2 "Nothing You Could Do",cursive;color:var(--ink);margin-top:8px}
-.xr-desk figcaption{position:absolute;right:10px;bottom:0;font-size:14px;color:var(--ink3)}
 /* gift #1: her real pages, printed, on the desk */
-.xr-gift.g1 .xr-gift-v{overflow:hidden}
-.xr-sheet{position:absolute;width:66%;height:auto;border:1.5px solid var(--ink);border-radius:6px;background:#fff;box-shadow:0 18px 26px -16px rgba(26,20,18,.55)}
-.xr-sheet.a{left:5%;top:30px;transform:rotate(-5deg)}
-.xr-sheet.b{right:6%;top:74px;transform:rotate(3deg)}
-.xr-stick{position:absolute;left:4%;bottom:14px;width:150px;aspect-ratio:260/252;display:grid;place-items:center;padding:20px 14px 12px;text-align:center;transform:rotate(-7deg);
-  background:url(../img/lab/real/obj/desk/note-y-blank.webp) center/100% 100% no-repeat;font:400 17px/1.15 "Nothing You Could Do",cursive;color:var(--ink);filter:drop-shadow(0 10px 12px rgba(60,40,20,.25))}
-.xr-ytag{position:absolute;right:4%;bottom:22px;width:170px;aspect-ratio:434/292;display:grid;place-items:center;padding-left:40px;transform:rotate(6deg);
-  background:url(../img/lab/real/obj/desk/tag-solid.webp) center/100% 100% no-repeat;font:400 19px/1 "Nothing You Could Do",cursive;color:var(--ink);filter:drop-shadow(0 10px 12px rgba(60,40,20,.25))}
+.xr-gift.g1 .xr-gift-v{overflow:hidden;background:#fff}
+.xr .xr-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.xr-gift.g1 .xr-tag{left:14px;right:auto;top:auto;bottom:14px;background:var(--esp);color:var(--sun);border-color:var(--ink)}
 /* bonus pictures sit inside their frame (a grid item ignores height:100%) */
 .xr-bon figure{position:relative}
 .xr-bon figure img{position:absolute;inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
-@media (max-width:1100px){
-  .xr-hw{grid-template-columns:1fr;gap:20px}
-  .xr-desk{width:min(560px,100%);margin:0 auto}
-}
-@media (max-width:640px){
-  .xr-hero{padding:96px 0 40px}
-  .xr-hw{width:calc(100% - 36px)}
-  .xr-hero h1{font-size:46px}
-  .xr-desk{height:500px}
-  .xr-note{width:150px;font-size:16.5px;padding:22px 14px 14px}
-  .xr-note.n1{left:0;top:30px}
-  .xr-note.n2{left:auto;right:0;top:20px}
-  .xr-note.n3{left:8%;top:156px}
-  .xr-tally{left:auto;right:0;top:206px;font-size:15px}
-  .xr-arw{left:auto;right:14%;top:228px;width:72px}
-  .xr-ptag{width:250px;right:0;bottom:34px;padding:0 18px 0 70px}
-  .xr-ptag span{font-size:22px}
-  .xr-ptag small{font-size:14px}
-  .xr-stick{width:112px;font-size:13px;padding:16px 10px 8px}
-  .xr-ytag{width:130px;font-size:15px;padding-left:30px}
-}
-@media (max-width:360px){.xr-hero h1{font-size:40px}.xr-ptag{width:230px}.xr-note{width:136px;font-size:15px}.xr-tally{display:none}}
 
 /* questions */
 .xr-faq{max-width:900px!important}
