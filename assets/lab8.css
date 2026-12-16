@@ -34,7 +34,7 @@ h2 em,h3 em{font-style:italic;color:var(--blue)}
 .lab-pbar .pb-cd b{font-variant-numeric:tabular-nums}
 
 /* ---------- on this page: the later parts as small pictures ---------- */
-.later{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:min(1120px,calc(100% - 48px));margin:-38px auto 0;padding:14px 18px;position:relative;z-index:2;border-radius:18px;background:rgba(255,253,249,.86);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line),var(--sh)}
+.later{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;width:min(1120px,calc(100% - 48px));margin:-38px auto 0;padding:14px 18px;position:relative;z-index:2;border-radius:18px;background:rgba(255,253,249,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line),var(--sh)}
 .later-k{font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-right:6px}
 .later a{display:flex;align-items:center;gap:9px;padding:6px 14px 6px 6px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:transform .3s var(--ease),box-shadow .3s}
 .later a:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--ink),0 8px 16px -10px rgba(26,20,18,.4)}
@@ -1008,7 +1008,7 @@ body[data-page=program] .lab-fb .btn{border-radius:7px!important}
 @keyframes evBlink{50%{opacity:.15}}
 .ev-air b{font-weight:800}.ev-airnote{color:rgba(255,248,238,.6)}
 /* the event timeline, under the header (full header only) */
-.ev-tl{pointer-events:auto;position:relative;display:flex;justify-content:space-between;width:min(1000px,calc(100% - 32px));margin:8px auto 0;padding:7px 18px 6px;list-style:none;border-radius:8px;background:rgba(255,253,249,.92);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line);transition:opacity .35s,transform .35s}
+.ev-tl{pointer-events:auto;position:relative;display:flex;justify-content:space-between;width:min(1000px,calc(100% - 32px));margin:8px auto 0;padding:7px 18px 6px;list-style:none;border-radius:8px;background:rgba(255,253,249,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 0 0 1px var(--line);transition:opacity .35s,transform .35s}
 .ev-tl:before{content:"";position:absolute;left:30px;right:30px;top:50%;height:2px;background:repeating-linear-gradient(90deg,#CFC6BA 0 6px,transparent 6px 11px)}
 .ev-tl li{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:0 8px;background:rgba(255,253,249,.96);font-size:10.5px;line-height:1.2;color:var(--ink3)}
 .ev-tl li b{font-weight:800;font-size:11px;color:var(--ink2)}

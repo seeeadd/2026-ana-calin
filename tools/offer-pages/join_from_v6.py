@@ -323,6 +323,8 @@ JBAR = ('<div class="jbar" id="jbar"><a class="btn" href="#checkout" data-join d
         + '<span class="bt">Join The Exit Lab <small class="bq" data-btnp>$850 today</small></span>' + ARR + '</a></div>\n')
 rep('<script>window.OFFER_PAGE = \'join\';</script>', JBAR + '<script>window.OFFER_PAGE = \'join\';</script>')
 rep('<script src="../assets/offer-lab.js"></script>', '<script src="../assets/offer-lab.js"></script>\n<script src="../assets/join-event.js"></script>')
+# the Exit Lab page counter (Thea, Dec 10): views and checkout clicks, no cookies (assets/ep-count.js, api/ep-hit.js)
+rep('</body>', '<script src="../assets/ep-count.js"></script>\n</body>')
 rep('Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). -->',
     'Script: ../assets/offer-lab.js (a copy of offer.js, ThriveCart checkout). The live event layer and the header (/program\'s, '
     'Dec 2): ../assets/join-event.js and the end of ../assets/join-lab.css. -->')
