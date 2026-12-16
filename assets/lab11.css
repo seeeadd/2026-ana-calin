@@ -844,3 +844,18 @@ body[data-page=exit-lab] .xr .xr-gift .xr-rib{display:inline-flex;align-items:ce
 body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib{box-shadow:3px 3px 0 var(--sun)}
 body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 .xr-gq .xr-eye{margin-top:8px}
+/* promise lead-in lines (the reference's "Most programs ... So I'm doing the opposite.") */
+.xr .xr-gq-p{max-width:640px;margin:16px auto 0;font-size:18px;line-height:1.5;color:var(--esp)}
+.xr .xr-gq-p+.xr-gq-p{margin-top:6px}
+.xr .xr-gq-p b{font-weight:800}
+.xr-ana .xr-ana-n{margin-top:18px}
+/* Sean: "plus my team will even make you a sales page fully done for you ... and you'll get featured in my newsletter",
+   with the scarcity and the guarantee in the hero */
+.xr .xr-hd .xr-plus{max-width:700px;margin:14px auto 0;padding:14px 20px;border-radius:16px;background:#FFF4D6;border:2px solid var(--esp);box-shadow:4px 4px 0 var(--esp);font-size:18px;line-height:1.5;color:var(--esp);text-wrap:pretty}
+.xr .xr-hd .xr-plus b{font-weight:800}
+.xr-hb .xr-gtee{display:inline-flex;align-items:center;gap:10px;margin:14px auto 0!important;padding:6px 16px 6px 6px;border-radius:99px;background:#fff;border:1.5px solid rgba(43,31,18,.25);font-size:15px;line-height:1.35;color:var(--esp);text-align:left}
+.xr-hb .xr-gtee b{font-weight:800}
+@media (max-width:640px){
+  .xr .xr-hd .xr-plus{font-size:16px;padding:12px 14px}
+  .xr-hb .xr-gtee{border-radius:16px;font-size:13.5px;align-items:flex-start;padding:8px 12px 8px 8px}
+}
