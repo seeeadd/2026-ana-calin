@@ -1836,3 +1836,24 @@ body .xr-hx.hx.fb.lab-fb .xr-hx-msg b{white-space:nowrap}
 #extras .xr-bow{position:absolute;top:-30px;right:-18px;width:78px;height:auto;z-index:4;transform:rotate(10deg);filter:drop-shadow(0 8px 10px rgba(43,31,18,.35));pointer-events:none}
 @media (max-width:640px){.xr-lights{height:46px}.xr-lights svg{width:1100px;height:44px}#extras .xr-bow{width:62px;top:-24px;right:-8px}}
 @media (prefers-reduced-motion:reduce){.xr-lights .xr-bulb{display:inline!important;animation:none}}
+
+/* festive (Dec 16): the three bonuses wrapped like presents: a ribbon down the middle, a bow on top, a gift tag */
+@media (min-width:901px){#extras .xr-bon,#extras .xr-bon.rev{grid-template-columns:1fr 1fr}}
+#extras .xr-bon:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;margin-left:-8px;background:linear-gradient(90deg,#A3160F,#E0322B 30%,#F0473F 50%,#E0322B 70%,#A3160F);pointer-events:none;z-index:0}
+#extras .xr-bon>figure,#extras .xr-bon>div{position:relative;z-index:1}
+#extras .xr-bon>.xr-badge{left:30px;transform:translateY(-50%) rotate(-3deg);z-index:3}
+#extras .xr-bow-b{top:-42px;right:auto;left:50%;width:100px;margin-left:-50px;transform:none}
+@media (max-width:900px){
+  #extras .xr-bon:before{left:0;right:0;top:0;bottom:auto;width:auto;height:9px;margin:0;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#F0473F,#C4221B 70%,#A3160F)}
+  #extras .xr-bon>.xr-badge{left:50%;transform:translate(-50%,-50%)}
+  #extras .xr-bow-b{left:auto;right:-8px;margin:0;width:62px;top:-26px;transform:rotate(10deg)}
+}
+/* the recap's gifts column wrapped too, and the Christmas gift tags in red */
+#everything .xr-rc-c.pink{position:relative;overflow:visible}
+#everything .xr-rc-c.pink:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:24px 24px 0 0;background:linear-gradient(180deg,#F0473F,#C4221B 70%,#A3160F);pointer-events:none}
+#everything .xr-bow-rc{position:absolute;top:-30px;right:-18px;width:78px;height:auto;z-index:4;transform:rotate(10deg);filter:drop-shadow(0 8px 10px rgba(43,31,18,.35));pointer-events:none}
+#everything .xr-rcpt-l li i.g{background:#C4221B;color:#fff}
+body[data-page=exit-lab] #everything .xr-badge.g{background:#FFFCF5;color:#C4221B}
+body[data-page=exit-lab] #everything .xr-badge.g span{color:#C4221B}
+body[data-page=exit-lab] #everything .xr-badge.g .ki{background:#C4221B;color:#fff}
+@media (max-width:640px){#everything .xr-bow-rc{width:62px;top:-24px;right:-8px}}
