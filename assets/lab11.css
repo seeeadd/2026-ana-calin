@@ -1285,3 +1285,8 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 #inside .w6-paper .pol video{height:78px!important}
 #inside .w6-gs .bub{bottom:auto;top:-22px;right:-12px;width:66px;height:66px}
 @media (max-width:640px){#inside .w6-paper .pol{width:76px;right:-4px}#inside .w6-paper .pol video{height:70px!important}#inside .w6-gs .bub{width:58px;height:58px;top:-18px;right:-6px}}
+/* closing countdown over AI Ana on the terrace (Sean, Dec 16) */
+.xr-fin{background:#2B1D10 url(../img/lab/ana-close.webp) center top/100% auto no-repeat!important;padding-top:calc(36vw)!important}
+@media (min-width:1600px){.xr-fin{background-size:1600px auto!important;padding-top:576px!important}}
+@media (max-width:760px){.xr-fin{background-image:url(../img/lab/ana-close-m.webp)!important;padding-top:calc(76vw)!important}}
+.xr-fin .xr-fin-k{text-shadow:0 2px 14px rgba(0,0,0,.5)}
