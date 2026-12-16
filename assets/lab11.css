@@ -1010,3 +1010,14 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
   .xr .xr-alert-i>p{padding:0 4px;font-size:14.5px;line-height:1.42}
   .xr .xr-alert-i>p small{font-size:12px;margin-top:4px}
 }
+/* Dec 16, Sean: "shouldnt let me coach you myself have its own line" */
+.xr-hero .xr-h1a{display:block}
+.xr-hero .xr-h1a{text-wrap:balance}
+/* Dec 16, Sean: "similar emphasis spacing to this one" (the reference's phone hero): one coloured phrase at the end
+   of the headline, on its own line and bigger; the rest plain; more air between pre-line, headline, sub and proof. */
+.xr-hero h1{text-wrap:balance}
+.xr-hero .xr-h1z{display:block;font-size:1.2em;line-height:1;letter-spacing:-.04em;color:var(--blue,#1B63A9);margin-top:.06em}
+.xr-hero .xr-pre{margin-bottom:6px}
+.xr-hero .xr-sub{margin-top:22px!important}
+.xr-hero .xr-hd .xr-lede{margin-top:24px!important}
+@media (max-width:640px){.xr-hero .xr-h1z{font-size:min(1.2em,11.4vw)}.xr-hero .xr-sub{margin-top:16px!important}.xr-hero .xr-hd .xr-lede{margin-top:18px!important}}
