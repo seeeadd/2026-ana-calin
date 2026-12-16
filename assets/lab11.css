@@ -985,3 +985,15 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 .xr-tl.tl-js li.lit>.xr-tl-c{border-color:rgba(255,212,0,.55);background:rgba(255,212,0,.06)}
 @media (max-width:900px){.xr-tl.tl-js:after{left:24px}.xr-tl.tl-js li.lit:before{transform:none}}
 @media (prefers-reduced-motion:reduce){.xr-tl.tl-js li>figure,.xr-tl.tl-js li>.xr-tl-c,.xr-tl.tl-js li:before{transition:none}.xr-tl.tl-js li:not(.lit)>figure{transform:none}}
+/* Dec 16, Sean: "make these columns not row": two side-by-side columns on desktop, picture on top (kept short),
+   copy below. Phones keep the compact rows. */
+@media (min-width:761px){
+  .xr .xr-hd .xr-alert{max-width:800px}
+  .xr .xr-alert-g{grid-template-columns:1fr 1fr;gap:12px}
+  .xr .xr-alert-i.a1,.xr .xr-alert-i.a2{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:12px;padding:10px 10px 14px}
+  .xr .xr-alert-i>p{padding:0 6px}
+  .xr .xr-alert-v{width:auto;height:136px}
+  .xr .xr-bw{width:80%;margin-top:16px}
+  .xr .xr-alert-v .xr-bw img{height:110px}
+  .xr .xr-alert-v .xr-feat{transform:translate(-50%,-50%) scale(.6) rotate(2deg)}
+}
