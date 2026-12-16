@@ -1860,3 +1860,73 @@ body[data-page=exit-lab] #everything .xr-badge.g .ki{background:#C4221B;color:#f
 @media (max-width:640px){.xr-fin .xr-fin-r{font-size:16.5px}}
 /* $1,400,000+ written out (Dec 16): on phones the label drops under a long number instead of crowding it */
 @media (max-width:640px){body[data-page=exit-lab] .xr .xr-ana-n li{display:block}body[data-page=exit-lab] .xr .xr-ana-n b{min-width:0;white-space:nowrap}}
+
+/* readability (Dec 16): Ana's readers skew older: bigger body text, darker greys, no orphans */
+body[data-page=exit-lab] .xr :is(h1,h2,h3,.xr-h>p:not(.xr-eye),.xr-fin-r,.xr-fin-b){text-wrap:balance}
+body[data-page=exit-lab] .xr :is(p,li,summary){text-wrap:pretty}
+body[data-page=exit-lab] .xr :is(.xr-faq details p,.xr-ana p,.xr-team p,.xr-gq p,.xr-gift.g1>p,.xr-h>p:not(.xr-eye),.xr-win .lk){color:#2B211C}
+body[data-page=exit-lab] .xr :is(.xr-rc-c li span,.xr-who li span,.xr-cta-n,.xr-win .n,.xr-film span){color:#4A3F37}
+body[data-page=exit-lab] .xr :is(.xr-six li p:not(.w6-cap):not(.xr-six-n),.xr-tl-c p:not(.xr-wk),.xr-gift.g2>p){color:rgba(255,255,255,.94)}
+body[data-page=exit-lab] .xr .xr-panel .xr-cta-n{color:rgba(255,255,255,.88)}
+body[data-page=exit-lab] .xr .xr-ex .xr-cta-n{color:#4A3F37}
+body[data-page=exit-lab] .xr .w6-cap{color:rgba(255,255,255,.82);font-size:14.5px}
+body[data-page=exit-lab] .xr .xr-disc{color:rgba(255,255,255,.88);font-size:15.5px}
+body[data-page=exit-lab] .xr .xr-faq details p{font-size:19px;line-height:1.6}
+body[data-page=exit-lab] .xr .xr-faq summary{font-size:21px}
+body[data-page=exit-lab] .xr .xr-six li p:not(.w6-cap):not(.xr-six-n){font-size:18px;line-height:1.55}
+body[data-page=exit-lab] .xr .xr-tl-c p:not(.xr-wk){font-size:18.5px;line-height:1.55}
+body[data-page=exit-lab] .xr .xr-tl-c .xr-wk{font-size:15.5px}
+body[data-page=exit-lab] .xr .xr-rc-c li span{font-size:16.5px}
+body[data-page=exit-lab] .xr .xr-rc-c li b{font-size:18.5px}
+body[data-page=exit-lab] .xr .xr-wins .xr-win .lk{font-size:15.5px!important;line-height:1.45}
+body[data-page=exit-lab] .xr .xr-win .n{font-size:16px}
+body[data-page=exit-lab] .xr .xr-rcpt-l li span{font-size:17px}
+body[data-page=exit-lab] .xr .xr-bon div>p:not(.y){font-size:18.5px;line-height:1.55}
+body[data-page=exit-lab] .xr .xr-bon .y{font-size:21px}
+body[data-page=exit-lab] .xr .xr-bon-f li span{font-size:15px}
+body[data-page=exit-lab] .xr :is(.xr-ana,.xr-team) p:not(.big){font-size:19px;line-height:1.6}
+body[data-page=exit-lab] .xr .xr-gq>p{font-size:20px}
+body[data-page=exit-lab] .xr .xr-gq .xr-gq-p{font-size:19.5px}
+body[data-page=exit-lab] .xr .xr-gq-l li{font-size:18.5px}
+body[data-page=exit-lab] .xr .xr-who li span{font-size:16px}
+body[data-page=exit-lab] .xr .xr-who li b{font-size:18px}
+body[data-page=exit-lab] .xr .xr-two-c{font-size:18px}
+body[data-page=exit-lab] .xr .xr-gift>p{font-size:18.5px;line-height:1.55}
+body[data-page=exit-lab] .xr .xr-gift .xr-ok li{font-size:18px}
+body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:21px;line-height:1.5}
+body[data-page=exit-lab] .xr .xr-hd .xr-lede{font-size:21px;line-height:1.55}
+body[data-page=exit-lab] .xr .xr-alert-i small{font-size:14px}
+body[data-page=exit-lab] .xr .xr-film span{font-size:14px}
+body[data-page=exit-lab] .xr .xr-cta-n{font-size:16.5px}
+body[data-page=exit-lab] .xr .xr-fin-r{font-size:20px}
+@media (max-width:640px){
+  body[data-page=exit-lab] .xr .xr-faq details p{font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-faq summary{font-size:18.5px}
+  body[data-page=exit-lab] .xr .xr-six li p:not(.w6-cap):not(.xr-six-n){font-size:17px}
+  body[data-page=exit-lab] .xr .xr-tl-c p:not(.xr-wk){font-size:17px}
+  body[data-page=exit-lab] .xr .xr-rc-c li span{font-size:16px}
+  body[data-page=exit-lab] .xr .xr-rc-c li b{font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-rcpt-l li span{font-size:16px}
+  body[data-page=exit-lab] .xr .xr-bon div>p:not(.y){font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-bon .y{font-size:19px}
+  body[data-page=exit-lab] .xr :is(.xr-ana,.xr-team) p:not(.big){font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-gq>p{font-size:18px}
+  body[data-page=exit-lab] .xr .xr-gq .xr-gq-p{font-size:18px}
+  body[data-page=exit-lab] .xr .xr-gq-l li{font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-who li span{font-size:15.5px}
+  body[data-page=exit-lab] .xr .xr-who li b{font-size:17px}
+  body[data-page=exit-lab] .xr .xr-two-c{font-size:17px}
+  body[data-page=exit-lab] .xr .xr-gift>p{font-size:17.5px}
+  body[data-page=exit-lab] .xr .xr-gift .xr-ok li{font-size:17px}
+  body[data-page=exit-lab] .xr .xr-h>p:not(.xr-eye){font-size:18px}
+  body[data-page=exit-lab] .xr .xr-hd .xr-lede{font-size:18px}
+  body[data-page=exit-lab] .xr .xr-alert-i small{font-size:13.5px}
+  body[data-page=exit-lab] .xr .xr-fin-r{font-size:17.5px}
+}
+body[data-page=exit-lab] .xr :is(.xr-faq details p,.xr-six li p:not(.w6-cap):not(.xr-six-n),.xr-tl-c p:not(.xr-wk),.xr-rc-c li span,.xr-rcpt-l li span,.xr-bon div>p:not(.y),.xr-ana p:not(.big),.xr-team p,.xr-gq>p,.xr-gq-p,.xr-who li span,.xr-two-c,.xr-gift>p,.xr-gift .xr-ok li,.xr-h>p:not(.xr-eye),.xr-hd .xr-lede,.xr-disc,.xr-cta-n){font-weight:500}
+@media (min-width:641px){body[data-page=exit-lab] #extras .xr-h h2 em{display:inline-block}}
+body[data-page=exit-lab] #extras .xr-h>p:not(.xr-eye){max-width:760px}
+body[data-page=exit-lab] .xr .xr-ana-n span{font-size:15px;font-weight:500;color:#4A3F37}
+body[data-page=exit-lab] .xr .xr-alert-k{white-space:nowrap}
+@media (max-width:640px){body[data-page=exit-lab] .xr .xr-alert-k{font-size:12.5px;gap:7px;padding-right:13px;letter-spacing:.04em}body[data-page=exit-lab] .xr .xr-alert-k>span:last-child{letter-spacing:.03em}}
+@media (max-width:360px){body[data-page=exit-lab] .xr .xr-alert-k{font-size:11px;padding-right:10px}}
