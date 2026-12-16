@@ -156,7 +156,30 @@
     return true;
   }
 
-  function run() { var a = fixBonus(); var b = addSection(); return a && b; }
+  /* ThriveCart gives this column block a fixed height and clips it. Measure what the gifts box pushed out,
+     show it, and move the blocks below down by the same amount. */
+  function fit() {
+    var g = document.getElementById('exl-gifts'), xl = g && g.closest('.xl'), body = xl && xl.parentElement;
+    var comp = body && body.parentElement, sec = comp && comp.parentElement;
+    if (!sec) return;
+    var d = Math.max(0, Math.ceil(xl.offsetHeight - comp.offsetHeight)), end = comp.getBoundingClientRect().bottom, k = sec.children, i;
+    body.style.overflow = d ? 'visible' : '';
+    for (i = 0; i < k.length; i++) {
+      if (k[i] === comp) continue;
+      k[i].style.top = '';
+      if (d && k[i].getBoundingClientRect().top >= end - 4) k[i].style.top = d + 'px';
+    }
+    sec.style.paddingBottom = d ? d + 'px' : '';
+  }
+  var watching = false;
+  function watch() {
+    var g = document.getElementById('exl-gifts'), xl = g && g.closest('.xl');
+    if (watching || !xl) return;
+    watching = true; fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(xl);
+    window.addEventListener('resize', fit); window.addEventListener('load', fit);
+  }
+  function run() { var a = fixBonus(); var b = addSection(); watch(); return a && b; }
   if (!run()) {
     document.addEventListener('DOMContentLoaded', run);
     window.addEventListener('load', run);
