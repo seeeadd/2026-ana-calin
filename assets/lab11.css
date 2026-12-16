@@ -877,3 +877,25 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 /* Dec 16, Sean: "use all of Yahya's sections": the reference's "Like X, who..." line under each proof card. */
 .xr .xr-win .lk{display:block;margin-top:12px;font:500 14.5px/1.45 var(--sans);color:var(--ink2,#4a3b2a);text-align:left;text-wrap:pretty}
 .xr-ex .xr-cta{margin-top:28px}
+/* Dec 16, team note: the done-for-you page and the February feature "could be shown better visually, like a (!)
+   thing or a red alarm, cuz it's a bonus, like those Jason Fladlien bonuses". Copy unchanged (approved); it now sits in
+   an alert box: red BONUS tab with a pulsing ! light, two tiles with a real picture each, eligibility under each. */
+.xr .xr-hd .xr-alert{position:relative;max-width:780px;margin:30px auto 0;padding:30px 16px 16px;border:2.5px solid var(--esp);border-radius:20px;background:#FFF8E6;box-shadow:6px 6px 0 #E0322B}
+.xr .xr-alert-k{position:absolute;left:50%;top:0;transform:translate(-50%,-55%);display:inline-flex;align-items:center;gap:9px;margin:0!important;padding:6px 16px 6px 7px;border-radius:99px;background:#E0322B;color:#fff;border:2.5px solid var(--esp);box-shadow:3px 3px 0 var(--esp);font:800 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.xr .xr-alert-k b{font-weight:900;color:#fff}
+.xr .xr-alert-k>span:last-child{font-weight:700;opacity:.92;letter-spacing:.06em}
+.xr .xr-alert-k>span:last-child:before{content:"·";margin-right:8px}
+.xr .xr-alert-x{position:relative;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#FFD400;color:var(--esp);font:900 16px/1 var(--sans);letter-spacing:0}
+.xr .xr-alert-x:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid #FFD400;animation:xr-alarm 1.4s ease-out infinite}
+@keyframes xr-alarm{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.xr .xr-alert-x:after{animation:none}}
+.xr .xr-alert-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.xr .xr-alert-i{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:14px;background:#fff;border:1.5px solid rgba(43,31,18,.16);text-align:left}
+.xr .xr-alert-i img{flex:none;border-radius:8px;border:1.5px solid rgba(43,31,18,.18)}
+.xr .xr-alert-i img.pg{width:88px;height:70px;object-fit:cover;object-position:left top}
+.xr .xr-alert-i img.hwg{width:88px;height:70px;object-fit:contain;padding:6px 10px;background:#FFD400}
+.xr .xr-alert-i p{margin:0!important;font:400 15.5px/1.45 var(--sans);color:var(--esp)}
+.xr .xr-alert-i p b{font-weight:800}
+.xr .xr-alert-i small{display:block;margin-top:6px;font:700 12.5px/1.35 var(--sans);color:#C4221B}
+@media (max-width:760px){.xr .xr-alert-g{grid-template-columns:1fr}.xr .xr-hd .xr-alert{padding:28px 12px 12px;box-shadow:5px 5px 0 #E0322B}.xr .xr-alert-i img.pg,.xr .xr-alert-i img.hwg{width:72px;height:58px}.xr .xr-alert-i p{font-size:15px}}
+@media (max-width:360px){.xr .xr-alert-k{font-size:11.5px;padding-right:12px}}
