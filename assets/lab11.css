@@ -972,3 +972,16 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 .xr-tl figure.xr-tl-mail .xr-feat{width:250px}
 .xr-tl figure.xr-tl-mail .xr-feat-k img{width:34px}
 @media (max-width:640px){.xr-gift.g2 .xr-feat{width:min(270px,100%)}.xr-tl figure.xr-tl-mail .xr-feat{width:min(240px,92%)}}
+/* Dec 16, Sean: "where's the scroll animation each where it lights up": the timeline line fills with sun as you
+   scroll (lab11.js sets --tlp, 0 to 1), and each week lights up (.lit) when the line reaches its number. Without JS
+   everything shows lit, as before. */
+.xr-tl.tl-js:before{background:rgba(255,255,255,.14)}
+.xr-tl.tl-js:after{content:"";position:absolute;left:50%;top:20px;width:3px;margin-left:-1.5px;height:calc((100% - 40px) * var(--tlp,0));background:var(--sun);border-radius:3px;box-shadow:0 0 14px rgba(255,212,0,.65);z-index:0}
+.xr-tl.tl-js li:before{border-color:rgba(255,255,255,.22);color:rgba(255,255,255,.55);transition:background .35s,border-color .35s,color .35s,box-shadow .35s,transform .35s}
+.xr-tl.tl-js li.lit:before{background:var(--sun);border-color:var(--sun);color:var(--esp);box-shadow:0 0 0 6px rgba(255,212,0,.18),0 0 26px rgba(255,212,0,.55);transform:translate(-50%,-50%) scale(1.08)}
+.xr-tl.tl-js li>figure,.xr-tl.tl-js li>.xr-tl-c{transition:opacity .45s,transform .45s,border-color .45s,background .45s}
+.xr-tl.tl-js li:not(.lit)>figure{opacity:.4;transform:translateY(10px)}
+.xr-tl.tl-js li:not(.lit)>.xr-tl-c{opacity:.55}
+.xr-tl.tl-js li.lit>.xr-tl-c{border-color:rgba(255,212,0,.55);background:rgba(255,212,0,.06)}
+@media (max-width:900px){.xr-tl.tl-js:after{left:24px}.xr-tl.tl-js li.lit:before{transform:none}}
+@media (prefers-reduced-motion:reduce){.xr-tl.tl-js li>figure,.xr-tl.tl-js li>.xr-tl-c,.xr-tl.tl-js li:before{transition:none}.xr-tl.tl-js li:not(.lit)>figure{transform:none}}
