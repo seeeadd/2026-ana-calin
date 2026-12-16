@@ -1819,3 +1819,6 @@ body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u.s small{color:rgba(255,255,255,.75)!impor
 @media (max-width:360px){.xr-mbar .btn.big .bt{font-size:15.5px!important}.xr-mb-p{font-size:11px}body .xr-hx.hx.fb.lab-fb .xr-hx-mm{font-size:9.5px}}
 @media (prefers-reduced-motion:reduce){.xr-mbar{transition:none}}
 @media (max-width:760px){.xr-gift-v,#weeks .w8-nl .q-hero{background-image:url(../img/lab/lab-view-v3-w.webp)!important}}
+body .xr-hx.hx.fb.lab-fb .xr-hx-msg b{white-space:nowrap}
+@media (max-width:1100px) and (min-width:761px){body .xr-hx.hx.fb.lab-fb .btn.sm .bq{display:none!important}body .xr-hx.hx.fb.lab-fb .btn.sm{min-width:150px}}
+@media (max-width:900px) and (min-width:761px){body .xr-hx.hx.fb.lab-fb .hx-id{display:none!important}}
