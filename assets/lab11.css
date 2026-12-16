@@ -920,3 +920,55 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 .xr .xr-alert-v p{margin:0!important}
 .xr .xr-stamp{position:absolute;bottom:12px;right:12px;padding:5px 10px;border:2.5px solid #E0322B;border-radius:7px;background:rgba(255,255,255,.92);color:#E0322B;font:900 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;transform:rotate(6deg);box-shadow:2px 2px 0 rgba(224,50,43,.25)}
 @media (max-width:760px){.xr .xr-alert-v{height:176px}.xr .xr-alert-v .xr-mail{width:min(250px,86%)}}
+/* Dec 16, Sean: the picture tiles were "too big, they could be more horizontal than vertical": one row per bonus,
+   picture on the left, copy on the right. */
+.xr .xr-hd .xr-alert{max-width:720px}
+.xr .xr-alert-g{grid-template-columns:1fr;gap:10px}
+.xr .xr-alert-i.a1,.xr .xr-alert-i.a2{flex-direction:row;align-items:center;gap:16px;padding:10px 16px 10px 10px}
+.xr .xr-alert-i>p{padding:0}
+.xr .xr-alert-v{flex:none;width:210px;height:124px}
+.xr .xr-bw{width:84%;margin-top:14px}
+.xr .xr-bw-bar{padding:4px 6px;gap:3px}
+.xr .xr-bw-bar i{width:5px;height:5px}
+.xr .xr-bw-bar span{font-size:8px;margin-left:5px;padding:0 6px}
+.xr .xr-alert-v .xr-bw img{height:100px}
+.xr .xr-alert-v .xr-mail{width:250px;margin-top:4px;transform:scale(.7) rotate(2deg)}
+.xr .xr-stamp{bottom:8px;right:8px;padding:4px 7px;font-size:9.5px;border-width:2px;border-radius:6px}
+@media (max-width:760px){
+  .xr .xr-alert-i.a1,.xr .xr-alert-i.a2{gap:12px;padding:8px 12px 8px 8px}
+  .xr .xr-alert-v{width:112px;height:100px}
+  .xr .xr-bw{width:92%;margin-top:10px}
+  .xr .xr-bw-bar span{display:none}
+  .xr .xr-alert-v .xr-bw img{height:82px}
+  .xr .xr-alert-v .xr-mail{transform:scale(.46) rotate(2deg)}
+  .xr .xr-stamp{font-size:8px;padding:3px 5px;bottom:6px;right:6px}
+  .xr .xr-alert-i>p{font-size:14.5px}
+  .xr .xr-alert-i>p small{font-size:12px}
+}
+.xr .xr-alert-v .xr-mail{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-46%) scale(.7) rotate(2deg)}
+@media (max-width:760px){.xr .xr-alert-v .xr-mail{transform:translate(-50%,-46%) scale(.44) rotate(2deg)}}
+.xr .xr-alert-v .xr-mail{transform:translate(-50%,-50%) scale(.6) rotate(2deg)}
+@media (max-width:760px){.xr .xr-alert-v .xr-mail{transform:translate(-50%,-48%) scale(.42) rotate(2deg)}}
+/* Dec 16, Sean: the feature mock should be "the featured one ... a showcase, like a real feature, not trying to sell
+   Ana". The member's launch is the hero of the card; How We Grow is only the "featured in" credit. */
+.xr .xr-feat{display:block;width:270px;background:#fff;border-radius:16px;border:2px solid var(--esp);overflow:hidden;text-align:left;color:var(--esp);box-shadow:0 22px 36px -18px rgba(26,20,18,.6);transform:rotate(2deg)}
+.xr .xr-feat p{margin:0!important}
+.xr .xr-feat-k{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:var(--sun);border-bottom:2px solid var(--esp);font:900 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.xr .xr-feat-k img{width:34px;height:auto;border:0;border-radius:0;padding:0;background:none}
+.xr .xr-feat-c{display:flex;align-items:center;gap:11px;padding:14px 14px 0}
+.xr .xr-feat-cv{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:linear-gradient(135deg,#1B63A9,#3F8AD1);color:#fff;font:800 22px/1 var(--sans);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.xr .xr-feat-n{display:flex;flex-direction:column;gap:2px}
+.xr .xr-feat-n b{font:800 16px/1.15 var(--sans);color:var(--esp)}
+.xr .xr-feat-n small{font:600 12.5px/1.2 var(--sans);color:rgba(43,31,18,.6)}
+.xr .xr-feat-d{padding:9px 14px 0;font:400 13px/1.4 var(--sans);color:rgba(43,31,18,.8)}
+.xr .xr-feat-b{padding:11px 14px 14px}
+.xr .xr-feat-b u{display:inline-block;padding:7px 14px;border-radius:99px;background:var(--esp);color:#FFD400;font:800 12.5px/1 var(--sans);text-decoration:none}
+.xr .xr-feat-b u:after{content:" →"}
+/* in the hero bonus tile */
+.xr .xr-alert-v .xr-feat{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(.56) rotate(2deg)}
+@media (max-width:760px){.xr .xr-alert-v .xr-feat{transform:translate(-50%,-50%) scale(.4) rotate(2deg)}}
+/* in gift #2 and the timeline */
+.xr-gift.g2 .xr-feat{width:300px}
+.xr-tl figure.xr-tl-mail .xr-feat{width:250px}
+.xr-tl figure.xr-tl-mail .xr-feat-k img{width:34px}
+@media (max-width:640px){.xr-gift.g2 .xr-feat{width:min(270px,100%)}.xr-tl figure.xr-tl-mail .xr-feat{width:min(240px,92%)}}
