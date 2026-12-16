@@ -1822,3 +1822,20 @@ body .xr-hx.hx.fb.lab-fb .hx-cd .lcd-u.s small{color:rgba(255,255,255,.75)!impor
 body .xr-hx.hx.fb.lab-fb .xr-hx-msg b{white-space:nowrap}
 @media (max-width:1100px) and (min-width:761px){body .xr-hx.hx.fb.lab-fb .btn.sm .bq{display:none!important}body .xr-hx.hx.fb.lab-fb .btn.sm{min-width:150px}}
 @media (max-width:900px) and (min-width:761px){body .xr-hx.hx.fb.lab-fb .hx-id{display:none!important}}
+
+/* festive (Dec 16): string lights over the hero and the closing countdown, a ribbon and bow on the Christmas gifts */
+.xr-hero,.xr-fin{position:relative}
+.xr-lights{position:absolute;left:0;right:0;top:0;height:58px;overflow:hidden;pointer-events:none;z-index:3}
+.xr-lights svg{position:absolute;left:50%;top:0;width:1440px;height:58px;transform:translateX(-50%)}
+@media (min-width:1441px){.xr-lights svg{width:100%;height:auto;left:0;transform:none}}
+.xr-lights .xr-bulb{display:inline!important;filter:drop-shadow(0 0 5px currentColor);animation:xr-tw 2.6s ease-in-out infinite}
+@keyframes xr-tw{0%,100%{opacity:1}50%{opacity:.42}}
+.xr-fin .xr-lights{top:0}
+#extras .xr-gift{position:relative}
+#extras .xr-gift:before{content:"";position:absolute;left:0;right:0;top:0;height:9px;border-radius:inherit;border-bottom-left-radius:0;border-bottom-right-radius:0;background:linear-gradient(180deg,#F0473F,#C4221B 70%,#A3160F);box-shadow:0 1px 0 rgba(0,0,0,.12);pointer-events:none}
+#extras .xr-bow{position:absolute;top:-30px;right:-18px;width:78px;height:auto;z-index:4;transform:rotate(10deg);filter:drop-shadow(0 8px 10px rgba(43,31,18,.35));pointer-events:none}
+@media (max-width:640px){.xr-lights{height:46px}.xr-lights svg{width:1100px;height:44px}#extras .xr-bow{width:62px;top:-24px;right:-8px}}
+@media (prefers-reduced-motion:reduce){.xr-lights .xr-bulb{display:inline!important;animation:none}}
+.xr-hero .xr-bulb[fill="#FFF4DC"]{stroke:#D9C49A;stroke-width:1}
+body .xr-hero{padding-top:40px!important}
+@media (max-width:640px){body .xr-hero{padding-top:30px!important}}
