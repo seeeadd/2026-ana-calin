@@ -861,3 +861,19 @@ body[data-page=exit-lab] .xr .xr-gift.g2 .xr-rib .ki{background:#F7B9C4}
 }
 /* Dec 16, Sean: "keep these text together": the hero text (headline to price) stays one block; the call window and
    kit come after it. Tried the visual between the headline and the proof: rejected. */
+/* Dec 16, Sean: "put the headline a little bit more up": the hero starts right under the sticky bar. */
+.xr-hero{padding-top:14px}
+.xr-hero .xr-hc{padding-top:18px}
+.xr-hero .xr-pre{margin-top:20px!important}
+@media (max-width:640px){.xr-hero{padding-top:8px}.xr-hero .xr-hc{padding-top:16px}.xr-hero .xr-pre{margin-top:16px!important}}
+/* Dec 16, Sean: "All of it": the Exit Lab logo on its card, a gift on Gifts and bonuses, real screenshots for the
+   sales page, the AI tools and HeySevo. */
+.xr .xr-rc-c h3.xr-rc-logo,.xr .xr-rc-c h3.xr-rc-gift{display:flex;align-items:center;justify-content:center;gap:10px}
+.xr .xr-rc-logo .fl{width:20px;height:40px}
+.xr .xr-rc-logo .wm{width:168px;height:32px}
+.xr .xr-rc-gift img{width:24px;height:41px}
+.xr .xr-rc-i.shot{object-fit:cover;object-position:left top;padding:0;background:#fff;border:1.5px solid rgba(43,31,18,.18);box-shadow:0 2px 6px rgba(43,31,18,.08)}
+@media (max-width:640px){.xr .xr-rc-logo .wm{width:140px;height:27px}.xr .xr-rc-logo .fl{width:17px;height:34px}}
+/* Dec 16, Sean: "use all of Yahya's sections": the reference's "Like X, who..." line under each proof card. */
+.xr .xr-win .lk{display:block;margin-top:12px;font:500 14.5px/1.45 var(--sans);color:var(--ink2,#4a3b2a);text-align:left;text-wrap:pretty}
+.xr-ex .xr-cta{margin-top:28px}
