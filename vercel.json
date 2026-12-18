@@ -2,6 +2,166 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join-v6",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join-v6/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/join-v6/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v6",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v6/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v6/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v8",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v8/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/program-v8/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v1",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v1/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v1/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v2",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v2/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/v2/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/waitlist/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/vip",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/vip/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/vip/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/partner",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/partner/",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
+      "source": "/partner/index.html",
+      "destination": "/exit-lab/",
+      "permanent": false
+    },
+    {
       "source": "/whatsapp",
       "destination": "https://chat.whatsapp.com/GYmbu9IGrZYAUUEMZRC9ZE?mode=gi_t",
       "permanent": false
@@ -20,21 +180,17 @@
       "source": "/vip-whatsapp/",
       "destination": "https://chat.whatsapp.com/JwtqO7BLaLR5n4SZkO0COd?mode=gi_t",
       "permanent": false
-    },
-    {
-      "source": "/v2",
-      "destination": "/",
-      "permanent": false
-    },
-    {
-      "source": "/v2/",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "rewrites": [
-    { "source": "/live/", "destination": "/api/ana-live?room=main" },
-    { "source": "/vip-live/", "destination": "/api/ana-live?room=vip" }
+    {
+      "source": "/live/",
+      "destination": "/api/ana-live?room=main"
+    },
+    {
+      "source": "/vip-live/",
+      "destination": "/api/ana-live?room=vip"
+    }
   ],
   "headers": [
     {
